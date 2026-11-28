@@ -54,5 +54,6 @@ Columns required by Guide 11.2. Record what really happened; humans fill "What y
 | 2026-11-29 | Claude Code | P09.01a: 24 ideas with profiles, blank label sheets and the labelling tool | no content edits by humans; no verdict written by AI | human labels are required |
 | 2026-11-29 | Claude Code | P04.05: query helper, recording and replay of the search, scores, gate and tests | queries and relevant cards written by the members, 10 each (confirmed by the account owner); AI wrote and changed none; no edits to the code by a human | measure retrieval and stop it getting worse |
 | 2026-11-29 | Claude Code | Record P04.04 done after its merge and passing checks | no content edits by humans; the owner chose two record pull requests | the Phase 4 gate needs its tasks done |
+| 2026-11-29 | Claude Code | Record P04.05 done after its merge and passing checks | no content edits by humans; the owner chose two record pull requests | the Phase 4 gate needs its tasks done |
 
 Human decisions so far: see `docs/requirements/ApprovedDecisions.md`.

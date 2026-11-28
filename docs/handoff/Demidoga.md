@@ -1,6 +1,11 @@
 # Handoff: secondary (Demidoga)
 
-## Current: P04.04 recorded done (2026-11-29)
+## Current: P04.05 recorded done (2026-11-29)
+- [#233](https://github.com/Abdullah-SE-bit/SCD_Proj/pull/233) is merged with 21 checks passing, including the
+  retrieval gate and its seeded regressions. Status: `done`.
+- Next: the P04 gate.
+
+## Earlier: P04.04 recorded done (2026-11-29)
 - [#222](https://github.com/Abdullah-SE-bit/SCD_Proj/pull/222) is merged with 21 checks passing; filters and card ids
   are tested in CI. Status: `done`.
 - Next: record P04.05 done, then the P04 gate (the account owner chose two record pull requests).

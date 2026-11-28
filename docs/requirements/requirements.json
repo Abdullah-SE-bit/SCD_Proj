@@ -993,8 +993,12 @@
    "acceptance": "Hybrid plus rerank pipeline evaluated.",
    "verification": "eval",
    "depends_on": [],
-   "status": "in_progress",
-   "evidence": []
+   "status": "implemented",
+   "evidence": [
+    "docs/evidence/phase4/retrieval.txt",
+    "eval/retrieval/test_retrieval_gate.py",
+    "eval/retrieval/results.json"
+   ]
   },
   {
    "id": "M06-003",
@@ -1062,8 +1066,13 @@
    "acceptance": ">=20 human-written queries with results.",
    "verification": "eval",
    "depends_on": [],
-   "status": "unimplemented",
-   "evidence": []
+   "status": "implemented",
+   "evidence": [
+    "docs/evidence/phase4/retrieval.txt",
+    "eval/retrieval/test_retrieval_gate.py",
+    "eval/retrieval/queries.jsonl",
+    "eval/retrieval/results.json"
+   ]
   },
   {
    "id": "M6I-001",
@@ -3207,8 +3216,12 @@
    "depends_on": [
     "M06-006"
    ],
-   "status": "unimplemented",
-   "evidence": []
+   "status": "implemented",
+   "evidence": [
+    "docs/evidence/phase4/retrieval.txt",
+    "eval/retrieval/test_retrieval_gate.py",
+    "eval/retrieval/baseline.json"
+   ]
   },
   {
    "id": "CIC-004",
@@ -3775,8 +3788,12 @@
    "acceptance": "Eval and chunk tests.",
    "verification": "test",
    "depends_on": [],
-   "status": "unimplemented",
-   "evidence": []
+   "status": "implemented",
+   "evidence": [
+    "docs/evidence/phase4/retrieval.txt",
+    "eval/retrieval/test_retrieval_gate.py",
+    "jobs/ingestion/test_ingestion_index.py"
+   ]
   },
   {
    "id": "CMN-007",

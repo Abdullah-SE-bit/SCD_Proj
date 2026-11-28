@@ -1,6 +1,14 @@
 # Handoff: secondary (Demidoga)
 
-## Current: load_secrets.sh rewritten (2026-11-29, P01.01 scope)
+## Current: P04.05 retrieval evaluation and gate (2026-11-29)
+- [Scores and seeded regression](../evidence/phase4/retrieval.txt), [how to run](../../eval/retrieval/README.md).
+- The service's search (hybrid, reranked): recall@5 0.0980 (best possible 0.2563), MRR 0.6958 on 20 queries. Word
+  search alone has a higher MRR (0.7326). `q03` and `q19` find no relevant card.
+- 20 queries saved with `eval/retrieval/label.py`, 10 under each member's name. AI wrote and changed none.
+- The gate replays a recording, so it covers the search code, not the models or the live stores.
+- Next: the P04 gate, then P05.01.
+
+## Earlier: load_secrets.sh rewritten (2026-11-29, P01.01 scope)
 - Values go to kubectl on standard input only; existing keys are kept; key names are read back.
 - Run `sh scripts/load_secrets.sh` from the clone that holds `.env`, or set `ENV_FILE`.
 - Tested in a throw-away namespace with dummy values (special characters, kept keys, failures, no temporary file)

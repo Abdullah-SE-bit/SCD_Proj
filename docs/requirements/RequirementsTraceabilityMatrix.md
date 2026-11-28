@@ -66,11 +66,11 @@ Generated. Source requirement → module → phase → task → test → evidenc
 | M05-002 | Description p3 | M5 | P04 | P04.01 | security-test | tests/security/test_poisoned_page.py | implemented |
 | M05-003 | Description p3 | M5 | P04 | P04.01 | infra-test | docs/evidence/phase4-egress.txt | implemented |
 | M06-001 | Description p3 | M6 | P04 | P04.04 | test | docs/evidence/phase4/search.txt, services/kb/test_kb_search.py | implemented |
-| M06-002 | Description p3 | M6 | P04 | P04.04 | eval | none yet | in_progress |
+| M06-002 | Description p3 | M6 | P04 | P04.04 | eval | docs/evidence/phase4/retrieval.txt, eval/retrieval/test_retrieval_gate.py, eval/retrieval/results.json | implemented |
 | M06-003 | Description p3 | M6 | P04 | P04.04 | test | docs/evidence/phase4/search.txt, services/kb/test_kb_search.py | implemented |
 | M06-004 | Description p3 | M6 | P04 | P04.04 | test | docs/evidence/phase4/search.txt, services/kb/test_kb_search.py | implemented |
 | M06-005 | Description p3 | M6 | P04 | P04.04 | test | docs/evidence/phase4/search.txt, services/kb/test_kb_search.py | implemented |
-| M06-006 | Description p3 | M6 | P04 | P04.05 | eval | none yet | unimplemented |
+| M06-006 | Description p3 | M6 | P04 | P04.05 | eval | docs/evidence/phase4/retrieval.txt, eval/retrieval/test_retrieval_gate.py, eval/retrieval/queries.jsonl, eval/retrieval/results.json | implemented |
 | M6I-001 | Description p4 | M6i | P04 | P04.03 | integration | docs/evidence/phase4/ingestion-counts.txt, jobs/ingestion/test_ingestion_job.py | implemented |
 | M6I-002 | Description p4 | M6i | P04 | P04.03 | test | docs/evidence/phase4/ingestion-counts.txt | implemented |
 | M6I-003 | Description p4 | M6i | P04 | P04.03, P04 | measurement | docs/evidence/phase4/ingestion-three-sources.txt | implemented |
@@ -203,7 +203,7 @@ Generated. Source requirement → module → phase → task → test → evidenc
 | OPS-009 | Guide p5 | M13 | P08 | P08.01, P08 | ci | none yet | unimplemented |
 | CIC-001 | Guide p5 | M14 | P01 | P01.05 | demo | none yet | in_progress |
 | CIC-002 | Guide p5 | M14 | P03 | P03 | ci | .github/workflows/pr-checks.yml, docs/evidence/phase3/gate-demo.txt | implemented |
-| CIC-003 | Guide p5 | M6 | P04 | P04.05 | ci | none yet | unimplemented |
+| CIC-003 | Guide p5 | M6 | P04 | P04.05 | ci | docs/evidence/phase4/retrieval.txt, eval/retrieval/test_retrieval_gate.py, eval/retrieval/baseline.json | implemented |
 | CIC-004 | Guide p5 | M14 | P10 | P10.03 | ci | none yet | unimplemented |
 | CIC-005 | Guide p5 | M14 | P00 | P00.05 | ci | none yet | unimplemented |
 | CIC-006 | Guide p5 | M14 | P00 | P00.02 | inspection | none yet | unimplemented |
@@ -238,6 +238,6 @@ Generated. Source requirement → module → phase → task → test → evidenc
 | CMN-003 | Guide p8 | M11 | P03 | P03.01 | test | services/verdict/test_verdict_flow.py, tests/unit/test_verdict_contract.py | implemented |
 | CMN-004 | Guide p8 | M12 | P05 | P05.03 | test | none yet | unimplemented |
 | CMN-005 | Guide p8 | M1 | P01 | P01.03 | ci | tests/unit/test_no_local_addresses.py, docs/evidence/phase1/ui-runtime-api.txt | implemented |
-| CMN-006 | Guide p8 | M6 | P04 | P04.05 | test | none yet | unimplemented |
+| CMN-006 | Guide p8 | M6 | P04 | P04.05 | test | docs/evidence/phase4/retrieval.txt, eval/retrieval/test_retrieval_gate.py, jobs/ingestion/test_ingestion_index.py | implemented |
 | CMN-007 | Guide p8 | M8 | P07 | P07.02 | test | none yet | unimplemented |
 | CMN-008 | Guide p8 | M14 | P01 | P01.03, P01 | demo | docs/evidence/phase1/gate-demo.txt, docs/evidence/screenshots/p01-gate-verdict-card.png, docs/evidence/phase1/jenkins-dev-run.txt | implemented |

@@ -22,11 +22,14 @@ python -m pytest rubrics -q
 
 CI validates the rubric contract against its examples, but no check runs this directory yet.
 
-## Student review (open)
-The students own the content. Anchors and examples were drafted by AI and have **not** been reviewed by either
-member. Each member records their own review here; nobody records it for them.
+## Student review (done)
+
+The students own the content; anchors and examples were drafted by AI. Each member entered their own row in the
+`SCD_Proj` clone; the rows were copied here unchanged after the account owner confirmed that (2026-11-29). The
+`note` inside each rubric file still says review is open: it was written earlier and is left as it is, so the files
+stay exactly the reviewed version.
 
 | Member | Reviewed version | Date | Changes asked |
 |---|---|---|---|
-| Abdullah Adnan | | | |
-| Asad Ahmed | | | |
+| Abdullah Adnan | 1.0 | `2026-11-28` | none |
+| Asad Ahmed | 1.0 | `2026-11-28` | none |

@@ -59,3 +59,7 @@
 - Accounts, profile, history, cache and search work on the cluster (`docs/evidence/P01.04-wiring.txt`).
 - The notes in the profile, kb and ingestion READMEs saying `k8s/` passes no settings are now out of date.
 - The scheduled ingestion CronJob has not been run on its own.
+
+## Secrets script fix (https://github.com/Abdullah-SE-bit/SCD_Proj/pull/229)
+- Fixed the Windows path. Incident: a test overwrote the cluster secret `api-keys` with a dummy
+  `PRODUCT_HUNT_TOKEN`; reload with `sh scripts/load_secrets.sh` before restarting `tools`.

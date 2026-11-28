@@ -3187,8 +3187,11 @@
    "acceptance": "Jobs run.",
    "verification": "ci",
    "depends_on": [],
-   "status": "unimplemented",
-   "evidence": []
+   "status": "implemented",
+   "evidence": [
+    ".github/workflows/pr-checks.yml",
+    "docs/evidence/phase3/gate-demo.txt"
+   ]
   },
   {
    "id": "CIC-003",

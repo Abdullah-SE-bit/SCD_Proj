@@ -60,5 +60,9 @@
 - The notes in the profile, kb and ingestion READMEs saying `k8s/` passes no settings are now out of date.
 - The scheduled ingestion CronJob has not been run on its own.
 
+## P03 gate (https://github.com/Abdullah-SE-bit/SCD_Proj/pull/228)
+- Demonstrated on the cluster (`docs/evidence/phase3/gate-demo.txt`). Both members reviewed rubric version 1 (#226).
+- Open: AMB-24 for the instructor. Next for this account: P09.01.
+
 ## P04.02 done (https://github.com/Abdullah-SE-bit/SCD_Proj/pull/230)
 - All three sources fetched through M5.

@@ -4,7 +4,8 @@
 - [Scores and seeded regression](../evidence/phase4/retrieval.txt), [how to run](../../eval/retrieval/README.md).
 - The service's search (hybrid, reranked): recall@5 0.0980 (best possible 0.2563), MRR 0.6958 on 20 queries. Word
   search alone has a higher MRR (0.7326). `q03` and `q19` find no relevant card.
-- 20 queries saved with `eval/retrieval/label.py`, 10 under each member's name. AI wrote and changed none.
+- 20 queries saved with `eval/retrieval/label.py`, 10 under each member's name. The account owner confirmed
+  (2026-11-29) that each member wrote their own and picked its cards. AI wrote and changed none.
 - The gate replays a recording, so it covers the search code, not the models or the live stores.
 - Next: the P04 gate, then P05.01.
 

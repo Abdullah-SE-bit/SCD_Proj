@@ -342,7 +342,7 @@ Adjustments, 14-run sensitivity, smallest change search.
 
 Versioned rubric files with anchors and worked examples; students review content.
 
-- Module M9; owner `Demidoga`; reviewer `Abdullah-SE-bit`; complexity M; status not done
+- Module M9; owner `Demidoga`; reviewer `Abdullah-SE-bit`; complexity M; status done
 - Depends on: P01
 - Requirements: RUB-001, DIM-001, DIM-002, VER-002
 - File scope: `rubrics/**`, `contracts/schemas/**`

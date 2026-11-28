@@ -21,7 +21,7 @@
 13. Roll numbers, signatures, annotations and credentials are outstanding.
 14. Security-guidance commit review and Serena analysis are unverified.
 
-Rubrics (P03.03): student review is open and CI does not run their test.
+Rubrics (P03.03): reviewed by both members; CI does not run their test.
 
 Phase 2 gate (A-10): idea history was demonstrated with records written by hand; the app cannot save an idea yet.
 

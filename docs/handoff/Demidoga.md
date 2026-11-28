@@ -1,6 +1,13 @@
 # Handoff: secondary (Demidoga)
 
-## Current: P02 gate recorded with a stated limit (2026-11-28)
+## Current: P03.03 student review recorded (2026-11-29)
+- [#226](https://github.com/Abdullah-SE-bit/SCD_Proj/pull/226). Both members reviewed rubric version 1 and asked for no changes ([table](../../rubrics/README.md)). The files are
+  unchanged since the review. Status: `done`. This was the last open task of Phase 3.
+- Next: the primary session records the P03 gate. P04.05 waits for 20 hand-written queries
+  (`python eval/retrieval/label.py [name]`, being added on `feat/P04.05-retrieval-eval`).
+- Product Hunt: the `.env` file is in the `SCD_Proj` clone; the token still has to be loaded and the data collected.
+
+## Earlier: P02 gate recorded with a stated limit (2026-11-28)
 - [Demonstration](../evidence/phase2/gate-demo.txt) on the cluster at `dev` `7e42f3e` ([script](../evidence/phase2/gate-demo.py)).
 - Holds as a user action: register, log in (wrong password refused), save and edit the profile, history page answers.
 - **Limit:** history has content only because records were written to the profile service by hand. No public

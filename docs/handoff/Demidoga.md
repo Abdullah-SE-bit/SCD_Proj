@@ -1,6 +1,14 @@
 # Handoff: secondary (Demidoga)
 
-## Current: P04.03 third source (2026-11-29)
+## Current: load_secrets.sh rewritten (2026-11-29, P01.01 scope)
+- Values go to kubectl on standard input only; existing keys are kept; key names are read back.
+- Run `sh scripts/load_secrets.sh` from the clone that holds `.env`, or set `ENV_FILE`.
+- Tested in a throw-away namespace with dummy values (special characters, kept keys, failures, no temporary file)
+  and with a stand-in kubectl on Alpine and Debian. Not tried on macOS.
+- Then run with the real file: `api-keys` holds `PRODUCT_HUNT_TOKEN`, `tools` restarted, a Product Hunt scout
+  through the cluster returned items with no error.
+
+## Earlier: P04.03 third source (2026-11-29)
 - [2,662 cards from three sources](../evidence/phase4/ingestion-three-sources.txt): GitHub 1000, Product Hunt 995,
   Hacker News 667; all indexed (2,743 chunks). P04.03 `done`.
 - The Product Hunt token is in the cluster secret `api-keys` (loaded from the `SCD_Proj` clone's `.env`).

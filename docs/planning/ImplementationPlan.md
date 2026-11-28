@@ -426,7 +426,7 @@ Dedupe, chunk, embed, index, snapshot.
 
 Search API with filters, citations, freshness.
 
-- Module M6; owner `Demidoga`; reviewer `Abdullah-SE-bit`; complexity L; status not done
+- Module M6; owner `Demidoga`; reviewer `Abdullah-SE-bit`; complexity L; status done
 - Depends on: P04.03
 - Requirements: M06-001, M06-002, M06-003, M06-004, M06-005, API-008, SCH-003, ARC-003, ETH-004
 - File scope: `services/kb/**`, `tests/**`

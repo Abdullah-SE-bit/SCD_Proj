@@ -50,5 +50,6 @@ Columns required by Guide 11.2. Record what really happened; humans fill "What y
 | 2026-11-29 | Claude Code | P04.03: load the Product Hunt token, collect and ingest the third source, record counts | the account owner created the token and added it to .env | third data source |
 | 2026-11-29 | Claude Code | Record P04.02 done after the third source was fetched | no content edits by humans (the owner added the token) | scouts acceptance met |
 | 2026-11-29 | Claude Code | Fix the secrets script on Windows; a test of it overwrote the local cluster secret with a dummy value | no content edits by humans | keys could not be loaded |
+| 2026-11-29 | Claude Code | P09.01a: 24 ideas with profiles, blank label sheets and the labelling tool | no content edits by humans; no verdict written by AI | human labels are required |
 
 Human decisions so far: see `docs/requirements/ApprovedDecisions.md`.

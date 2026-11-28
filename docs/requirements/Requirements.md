@@ -295,7 +295,7 @@ Generated from `docs/requirements/requirements.json`. Do not edit by hand. 237 r
 | DKR-002 | Guide p3 §4.4 | mandatory | Images are multi-stage, non-root, with pinned versions and a .dockerignore. | Static checks pass. | ci | in_progress |
 | DKR-003 | Guide p3 §4.4 | mandatory | Images tagged by commit SHA (never only latest) and scanned in CI. | Tags use SHA; scan job passes. | ci | implemented |
 | CIC-001 | Guide p5 §8 Fig.2 | mandatory | Feature-branch PR runs GitHub Actions; merge needs all green; Jenkins runs after merge and nightly. | Flow demonstrated. | demo | in_progress |
-| CIC-002 | Guide p5 §8.1 | mandatory | Every PR: lint and type checks; unit tests including Verdict Engine; UI component tests. | Jobs run. | ci | unimplemented |
+| CIC-002 | Guide p5 §8.1 | mandatory | Every PR: lint and type checks; unit tests including Verdict Engine; UI component tests. | Jobs run. | ci | implemented |
 | CIC-004 | Guide p5 §8.1 | mandatory | Docker build and image scan. | Jobs run and block on critical findings. | ci | unimplemented |
 | CIC-005 | Guide p5 §8.1 | mandatory | Kubernetes manifest validation. | Job runs. | ci | unimplemented |
 | CIC-006 | Guide p5 §8.1 | mandatory | All PR checks are required checks on main. | Protection lists them. | inspection | unimplemented |

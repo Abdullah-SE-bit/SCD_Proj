@@ -358,7 +358,7 @@ Versioned rubric files with anchors and worked examples; students review content
 
 All Phase 3 tasks merged and demonstrated.
 
-- Module M14; owner `Abdullah-SE-bit`; reviewer `Demidoga`; complexity S; status not done
+- Module M14; owner `Abdullah-SE-bit`; reviewer `Demidoga`; complexity S; status done
 - Depends on: P01, P03.01, P03.02, P03.03
 - Requirements: CIC-002
 - File scope: `docs/**`, `harness/task-registry/status/**`

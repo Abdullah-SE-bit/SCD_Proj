@@ -46,5 +46,6 @@ Columns required by Guide 11.2. Record what really happened; humans fill "What y
 | 2026-11-28 | Claude Code | Wire database, cache, key and search settings into the cluster; extend the smoke test | no content edits by humans | later services could not run there |
 | 2026-11-28 | Claude Code | P02 gate: deploy dev, run the account, profile and history demonstration on the cluster, record the result | no edits by a human | gate; first left open, then recorded with that limit on the owner's decision (A-10) |
 | 2026-11-29 | Claude Code | Record the students' rubric review (version 1) and mark P03.03 done | each member reviewed the rubrics and entered their row; no changes asked | student review of AI-drafted rubrics |
+| 2026-11-29 | Claude Code | P03 gate: demonstrate the verdict engine on the cluster and record the phase | no content edits by humans | close Phase 3 |
 
 Human decisions so far: see `docs/requirements/ApprovedDecisions.md`.

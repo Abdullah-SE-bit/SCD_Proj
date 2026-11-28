@@ -63,3 +63,10 @@
 ## P03 gate (https://github.com/Abdullah-SE-bit/SCD_Proj/pull/228)
 - Demonstrated on the cluster (`docs/evidence/phase3/gate-demo.txt`). Both members reviewed rubric version 1 (#226).
 - Open: AMB-24 for the instructor. Next for this account: P09.01.
+
+## P04.02 done (https://github.com/Abdullah-SE-bit/SCD_Proj/pull/230)
+- All three sources fetched through M5.
+
+## Secrets script fix (https://github.com/Abdullah-SE-bit/SCD_Proj/pull/229)
+- Fixed the Windows path. Incident: a test overwrote the cluster secret `api-keys` with a dummy
+  `PRODUCT_HUNT_TOKEN`; reload with `sh scripts/load_secrets.sh` before restarting `tools`.

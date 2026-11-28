@@ -1,0 +1,116 @@
+{
+ "recorded": {
+  "date": "2026-11-29",
+  "image": "services-kb:7e42f3e",
+  "models": [
+   "BAAI/bge-small-en-v1.5",
+   "Xenova/ms-marco-MiniLM-L-6-v2"
+  ],
+  "cards": 2662,
+  "chunks": 2743
+ },
+ "queries": 20,
+ "words_only": {
+  "recall_at_5": 0.0642,
+  "mrr": 0.7326
+ },
+ "vectors_only": {
+  "recall_at_5": 0.0427,
+  "mrr": 0.4704
+ },
+ "hybrid": {
+  "recall_at_5": 0.0782,
+  "mrr": 0.6054
+ },
+ "vectors_reranked": {
+  "recall_at_5": 0.0647,
+  "mrr": 0.575
+ },
+ "hybrid_reranked": {
+  "recall_at_5": 0.098,
+  "mrr": 0.6958
+ },
+ "per_query": {
+  "q01": {
+   "recall_at_5": 0.1579,
+   "reciprocal_rank": 1.0
+  },
+  "q02": {
+   "recall_at_5": 0.1,
+   "reciprocal_rank": 0.5
+  },
+  "q03": {
+   "recall_at_5": 0.0,
+   "reciprocal_rank": 0.0
+  },
+  "q04": {
+   "recall_at_5": 0.1333,
+   "reciprocal_rank": 1.0
+  },
+  "q05": {
+   "recall_at_5": 0.1429,
+   "reciprocal_rank": 1.0
+  },
+  "q06": {
+   "recall_at_5": 0.1739,
+   "reciprocal_rank": 1.0
+  },
+  "q07": {
+   "recall_at_5": 0.1176,
+   "reciprocal_rank": 1.0
+  },
+  "q08": {
+   "recall_at_5": 0.0645,
+   "reciprocal_rank": 0.3333
+  },
+  "q09": {
+   "recall_at_5": 0.0714,
+   "reciprocal_rank": 1.0
+  },
+  "q10": {
+   "recall_at_5": 0.0303,
+   "reciprocal_rank": 0.5
+  },
+  "q11": {
+   "recall_at_5": 0.3,
+   "reciprocal_rank": 0.3333
+  },
+  "q12": {
+   "recall_at_5": 0.0741,
+   "reciprocal_rank": 1.0
+  },
+  "q13": {
+   "recall_at_5": 0.1154,
+   "reciprocal_rank": 0.5
+  },
+  "q14": {
+   "recall_at_5": 0.0455,
+   "reciprocal_rank": 1.0
+  },
+  "q15": {
+   "recall_at_5": 0.1176,
+   "reciprocal_rank": 1.0
+  },
+  "q16": {
+   "recall_at_5": 0.1,
+   "reciprocal_rank": 0.25
+  },
+  "q17": {
+   "recall_at_5": 0.0909,
+   "reciprocal_rank": 1.0
+  },
+  "q18": {
+   "recall_at_5": 0.0769,
+   "reciprocal_rank": 0.5
+  },
+  "q19": {
+   "recall_at_5": 0.0,
+   "reciprocal_rank": 0.0
+  },
+  "q20": {
+   "recall_at_5": 0.0469,
+   "reciprocal_rank": 1.0
+  }
+ },
+ "best_possible_recall_at_5": 0.2563
+}

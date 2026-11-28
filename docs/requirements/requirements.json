@@ -890,8 +890,11 @@
    "acceptance": "Both triggers demonstrated.",
    "verification": "demo",
    "depends_on": [],
-   "status": "in_progress",
-   "evidence": []
+   "status": "implemented",
+   "evidence": [
+    "docs/evidence/phase4/gate-demo.txt",
+    "docs/evidence/phase4-scouts.txt"
+   ]
   },
   {
    "id": "M04-003",

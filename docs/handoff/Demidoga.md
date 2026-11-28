@@ -1,6 +1,14 @@
 # Handoff: secondary (Demidoga)
 
-## Current: P04.05 recorded done (2026-11-29)
+## Current: P04 gate (2026-11-29)
+- [Demonstration](../evidence/phase4/gate-demo.txt) on the cluster, code of `dev` `cec9be1`
+  ([script](../evidence/phase4/gate-demo.py)): 2,662 cards from three sources, a second ingestion adds none, 49 search
+  results cite stored cards, the live search matches the recording for 20 of 20 queries, scouts run on demand and from
+  a CronJob, only M5 reaches the internet.
+- [Limits](KnownLimitations.md). M04-002 is now `implemented`.
+- Next: the primary session may claim P05.05; P05.01 is this account's next task.
+
+## Earlier: P04.05 recorded done (2026-11-29)
 - [#233](https://github.com/Abdullah-SE-bit/SCD_Proj/pull/233) is merged with 21 checks passing, including the
   retrieval gate and its seeded regressions. Status: `done`.
 - Next: the P04 gate.

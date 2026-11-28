@@ -70,3 +70,7 @@
 ## Secrets script fix (https://github.com/Abdullah-SE-bit/SCD_Proj/pull/229)
 - Fixed the Windows path. Incident: a test overwrote the cluster secret `api-keys` with a dummy
   `PRODUCT_HUNT_TOKEN`; reload with `sh scripts/load_secrets.sh` before restarting `tools`.
+
+## P09.01 started (https://github.com/Abdullah-SE-bit/SCD_Proj/pull/231)
+- Ready for the members: `eval/verdict/README.md`. The task waits for both sheets and the settled set.
+- The cluster secret `api-keys` was restored by the Demidoga session after the test accident noted above.

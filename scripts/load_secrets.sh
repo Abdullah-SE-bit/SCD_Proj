@@ -7,7 +7,8 @@ cd "$(dirname "$0")/.."
 cluster=${1:-idea-validator}
 [ -f .env ] || { echo ".env not found; copy .env.example to .env and fill it in" >&2; exit 1; }
 
-keys=$(mktemp)
+# A relative path: kubectl on Windows cannot open Git Bash's /tmp. The name matches .env.* so git ignores it.
+keys=$(mktemp ./.env.load.XXXXXX)
 trap 'rm -f "$keys"' EXIT
 grep -E '^(HOSTED_LLM_BASE_URL|HOSTED_LLM_API_KEY|HOSTED_LLM_MODEL|GITHUB_API_TOKEN|PRODUCT_HUNT_TOKEN|JWT_SIGNING_KEY)=.' .env \
   | tr -d '\r' > "$keys" || { echo "no API key has a value in .env" >&2; exit 1; }

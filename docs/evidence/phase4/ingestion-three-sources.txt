@@ -1,0 +1,26 @@
+# P04.03 follow-up: the third source, on the idea-validator cluster, 2026-11-28T19:32Z, images jobs-ingestion:7e42f3e.
+# The token was loaded into secret api-keys with scripts/load_secrets.sh and is not recorded.
+
+$ kubectl logs job/scouts-ph        # CronJob scouts, limited to --source producthunt
+{"ts": 1795894234.941, "job": "scouts", "source": "producthunt", "items": 1000, "error": null}
+
+$ kubectl logs job/ingest-ph        # CronJob ingestion
+{"job": "ingestion", "status": "completed", "read": 2679, "unreadable": 0, "added": 995, "dropped": 1684, "indexed": 995, "cards": {"github": 1000, "hackernews": 667, "producthunt": 995}, "snapshot_cards": 2662}
+
+$ SELECT source, COUNT(*) FROM cards GROUP BY source
+github|1000
+hackernews|667
+producthunt|995
+$ SELECT COUNT(*), COUNT(DISTINCT url), SUM(indexed) FROM cards
+2662|2662|2662
+$ SELECT source, added, dropped FROM ingestion_runs ORDER BY finished_at, source
+github|1000|0
+hackernews|667|12
+github|0|1000
+hackernews|0|679
+github|0|1000
+hackernews|0|679
+producthunt|995|5
+
+$ vector index: POST /collections/chunks/points/count {"exact": true}
+{"result":{"count":2743},"status":"ok","time":0.001667322}

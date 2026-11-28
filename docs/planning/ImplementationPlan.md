@@ -358,7 +358,7 @@ Versioned rubric files with anchors and worked examples; students review content
 
 All Phase 3 tasks merged and demonstrated.
 
-- Module M14; owner `Abdullah-SE-bit`; reviewer `Demidoga`; complexity S; status not done
+- Module M14; owner `Abdullah-SE-bit`; reviewer `Demidoga`; complexity S; status done
 - Depends on: P01, P03.01, P03.02, P03.03
 - Requirements: CIC-002
 - File scope: `docs/**`, `harness/task-registry/status/**`
@@ -410,7 +410,7 @@ Connectors, CronJob and on-demand, failure handling.
 
 Dedupe, chunk, embed, index, snapshot.
 
-- Module M6i; owner `Demidoga`; reviewer `Abdullah-SE-bit`; complexity L; status not done
+- Module M6i; owner `Demidoga`; reviewer `Abdullah-SE-bit`; complexity L; status done
 - Depends on: P04.02
 - Requirements: M6I-001, M6I-002, M6I-003, ETH-003, ETH-006, SCH-001, DBS-002
 - File scope: `jobs/ingestion/**`, `services/kb/**`, `tests/**`, `docs/**`

@@ -1,6 +1,14 @@
 # Handoff: secondary (Demidoga)
 
-## Current: P03.03 student review recorded (2026-11-29)
+## Current: P04.03 third source (2026-11-29)
+- [2,662 cards from three sources](../evidence/phase4/ingestion-three-sources.txt): GitHub 1000, Product Hunt 995,
+  Hacker News 667; all indexed (2,743 chunks). P04.03 `done`.
+- The Product Hunt token is in the cluster secret `api-keys` (loaded from the `SCD_Proj` clone's `.env`).
+- `scripts/load_secrets.sh` fails in Git Bash because kubectl cannot read its temporary `/tmp` path; running it with
+  `TMPDIR` set to a `C:/...` folder works. The script is not in this task's hands; reported to the primary session.
+- Next: P04.05, which waits for the hand-written queries.
+
+## Earlier: P03.03 student review recorded (2026-11-29)
 - [#226](https://github.com/Abdullah-SE-bit/SCD_Proj/pull/226). Both members reviewed rubric version 1 and asked for no changes ([table](../../rubrics/README.md)). The files are
   unchanged since the review. Status: `done`. This was the last open task of Phase 3.
 - Next: the primary session records the P03 gate. P04.05 waits for 20 hand-written queries

@@ -1112,8 +1112,10 @@
    "depends_on": [
     "M04-001"
    ],
-   "status": "in_progress",
-   "evidence": []
+   "status": "implemented",
+   "evidence": [
+    "docs/evidence/phase4/ingestion-three-sources.txt"
+   ]
   },
   {
    "id": "M07-001",
@@ -3183,8 +3185,11 @@
    "acceptance": "Jobs run.",
    "verification": "ci",
    "depends_on": [],
-   "status": "unimplemented",
-   "evidence": []
+   "status": "implemented",
+   "evidence": [
+    ".github/workflows/pr-checks.yml",
+    "docs/evidence/phase3/gate-demo.txt"
+   ]
   },
   {
    "id": "CIC-003",

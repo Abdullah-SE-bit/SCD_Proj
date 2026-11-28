@@ -103,7 +103,7 @@ Generated from `docs/requirements/requirements.json`. Do not edit by hand. 237 r
 |---|---|---|---|---|---|---|
 | M6I-001 | Desc p4 §4 | mandatory | Ingestion turns fetched pages into idea cards: dedupe, chunk, embed, index. | Pipeline stages tested. | integration | implemented |
 | M6I-002 | Desc p4 §4 | mandatory | Ingestion is repeatable without duplicates. | Re-run adds zero duplicates. | test | implemented |
-| M6I-003 | Desc p4 §4 | mandatory | At least 1,500 cards from at least 3 sources. | Counted card total >=1500 across >=3 sources. | measurement | in_progress |
+| M6I-003 | Desc p4 §4 | mandatory | At least 1,500 cards from at least 3 sources. | Counted card total >=1500 across >=3 sources. | measurement | implemented |
 | ETH-006 | Guide p4 §5 | mandatory | Keep a snapshot of card data so the system does not depend on a website being up. | Restore from snapshot works offline. | test | implemented |
 
 ## M7
@@ -295,7 +295,7 @@ Generated from `docs/requirements/requirements.json`. Do not edit by hand. 237 r
 | DKR-002 | Guide p3 §4.4 | mandatory | Images are multi-stage, non-root, with pinned versions and a .dockerignore. | Static checks pass. | ci | in_progress |
 | DKR-003 | Guide p3 §4.4 | mandatory | Images tagged by commit SHA (never only latest) and scanned in CI. | Tags use SHA; scan job passes. | ci | implemented |
 | CIC-001 | Guide p5 §8 Fig.2 | mandatory | Feature-branch PR runs GitHub Actions; merge needs all green; Jenkins runs after merge and nightly. | Flow demonstrated. | demo | in_progress |
-| CIC-002 | Guide p5 §8.1 | mandatory | Every PR: lint and type checks; unit tests including Verdict Engine; UI component tests. | Jobs run. | ci | unimplemented |
+| CIC-002 | Guide p5 §8.1 | mandatory | Every PR: lint and type checks; unit tests including Verdict Engine; UI component tests. | Jobs run. | ci | implemented |
 | CIC-004 | Guide p5 §8.1 | mandatory | Docker build and image scan. | Jobs run and block on critical findings. | ci | unimplemented |
 | CIC-005 | Guide p5 §8.1 | mandatory | Kubernetes manifest validation. | Job runs. | ci | unimplemented |
 | CIC-006 | Guide p5 §8.1 | mandatory | All PR checks are required checks on main. | Protection lists them. | inspection | unimplemented |

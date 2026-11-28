@@ -1,0 +1,452 @@
+{
+ "written_by": "AI draft (Claude); no expected verdicts",
+ "items": [
+  {
+   "item_id": "v001",
+   "idea": "A web app that turns a university course outline into a week-by-week study plan with reminders.",
+   "profile": {
+    "user_id": "label_001",
+    "skills": [
+     "python",
+     "react"
+    ],
+    "hours_per_week": 10,
+    "weeks_available": 12,
+    "team_size": 2,
+    "compute": "laptop",
+    "goal": "portfolio",
+    "interests": [
+     "education"
+    ]
+   }
+  },
+  {
+   "item_id": "v002",
+   "idea": "A phone app that reads a prescription photo and tells the patient which medicines are safe to combine.",
+   "profile": {
+    "user_id": "label_002",
+    "skills": [
+     "flutter"
+    ],
+    "hours_per_week": 8,
+    "weeks_available": 10,
+    "team_size": 1,
+    "compute": "laptop",
+    "goal": "startup",
+    "interests": [
+     "health"
+    ]
+   }
+  },
+  {
+   "item_id": "v003",
+   "idea": "A command-line tool that finds unused dependencies in Python projects and proposes removals.",
+   "profile": {
+    "user_id": "label_003",
+    "skills": [
+     "python"
+    ],
+    "hours_per_week": 8,
+    "weeks_available": 8,
+    "team_size": 1,
+    "compute": "laptop",
+    "goal": "portfolio",
+    "interests": [
+     "developer tools"
+    ]
+   }
+  },
+  {
+   "item_id": "v004",
+   "idea": "A general chatbot that answers any question students ask, trained from scratch by the team.",
+   "profile": {
+    "user_id": "label_004",
+    "skills": [
+     "python"
+    ],
+    "hours_per_week": 6,
+    "weeks_available": 12,
+    "team_size": 2,
+    "compute": "laptop",
+    "goal": "course_project",
+    "interests": [
+     "ai"
+    ]
+   }
+  },
+  {
+   "item_id": "v005",
+   "idea": "A browser extension that scrapes classmates' social media profiles to suggest study partners.",
+   "profile": {
+    "user_id": "label_005",
+    "skills": [
+     "javascript"
+    ],
+    "hours_per_week": 10,
+    "weeks_available": 10,
+    "team_size": 2,
+    "compute": "laptop",
+    "goal": "course_project",
+    "interests": [
+     "education"
+    ]
+   }
+  },
+  {
+   "item_id": "v006",
+   "idea": "A shared expense tracker for hostel roommates that settles balances at the end of the month.",
+   "profile": {
+    "user_id": "label_006",
+    "skills": [
+     "react",
+     "node"
+    ],
+    "hours_per_week": 6,
+    "weeks_available": 8,
+    "team_size": 2,
+    "compute": "laptop",
+    "goal": "course_project",
+    "interests": [
+     "fintech"
+    ]
+   }
+  },
+  {
+   "item_id": "v007",
+   "idea": "A marketplace where students sell second-hand textbooks within their own university.",
+   "profile": {
+    "user_id": "label_007",
+    "skills": [
+     "django",
+     "react"
+    ],
+    "hours_per_week": 12,
+    "weeks_available": 12,
+    "team_size": 3,
+    "compute": "laptop",
+    "goal": "startup",
+    "interests": [
+     "e-commerce"
+    ]
+   }
+  },
+  {
+   "item_id": "v008",
+   "idea": "A tool that converts recorded lectures in Urdu and English into searchable notes.",
+   "profile": {
+    "user_id": "label_008",
+    "skills": [
+     "python",
+     "machine learning"
+    ],
+    "hours_per_week": 10,
+    "weeks_available": 14,
+    "team_size": 2,
+    "compute": "free_gpu",
+    "goal": "portfolio",
+    "interests": [
+     "education",
+     "accessibility"
+    ]
+   }
+  },
+  {
+   "item_id": "v009",
+   "idea": "A dashboard that shows which open-source issues suit a beginner, ranked by their skills.",
+   "profile": {
+    "user_id": "label_009",
+    "skills": [
+     "typescript",
+     "python"
+    ],
+    "hours_per_week": 8,
+    "weeks_available": 10,
+    "team_size": 2,
+    "compute": "laptop",
+    "goal": "portfolio",
+    "interests": [
+     "open source"
+    ]
+   }
+  },
+  {
+   "item_id": "v010",
+   "idea": "A full video-conferencing platform with its own media servers to replace existing products.",
+   "profile": {
+    "user_id": "label_010",
+    "skills": [
+     "javascript"
+    ],
+    "hours_per_week": 5,
+    "weeks_available": 8,
+    "team_size": 1,
+    "compute": "laptop",
+    "goal": "startup",
+    "interests": [
+     "productivity"
+    ]
+   }
+  },
+  {
+   "item_id": "v011",
+   "idea": "A plant-disease checker that classifies leaf photos for small farmers, working offline.",
+   "profile": {
+    "user_id": "label_011",
+    "skills": [
+     "python",
+     "android"
+    ],
+    "hours_per_week": 12,
+    "weeks_available": 14,
+    "team_size": 2,
+    "compute": "free_gpu",
+    "goal": "course_project",
+    "interests": [
+     "agriculture"
+    ]
+   }
+  },
+  {
+   "item_id": "v012",
+   "idea": "A stock-picking assistant that tells students which shares to buy this week.",
+   "profile": {
+    "user_id": "label_012",
+    "skills": [
+     "python"
+    ],
+    "hours_per_week": 8,
+    "weeks_available": 10,
+    "team_size": 1,
+    "compute": "laptop",
+    "goal": "startup",
+    "interests": [
+     "finance"
+    ]
+   }
+  },
+  {
+   "item_id": "v013",
+   "idea": "A planner that builds a bus route timetable from crowd-reported arrival times in one city.",
+   "profile": {
+    "user_id": "label_013",
+    "skills": [
+     "flutter",
+     "firebase"
+    ],
+    "hours_per_week": 8,
+    "weeks_available": 12,
+    "team_size": 3,
+    "compute": "laptop",
+    "goal": "startup",
+    "interests": [
+     "transport"
+    ]
+   }
+  },
+  {
+   "item_id": "v014",
+   "idea": "A to-do list app with categories and due dates.",
+   "profile": {
+    "user_id": "label_014",
+    "skills": [
+     "react"
+    ],
+    "hours_per_week": 10,
+    "weeks_available": 12,
+    "team_size": 2,
+    "compute": "laptop",
+    "goal": "portfolio",
+    "interests": [
+     "productivity"
+    ]
+   }
+  },
+  {
+   "item_id": "v015",
+   "idea": "A tool that checks a student's pull request against the course rubric and lists missing parts.",
+   "profile": {
+    "user_id": "label_015",
+    "skills": [
+     "python",
+     "github actions"
+    ],
+    "hours_per_week": 10,
+    "weeks_available": 12,
+    "team_size": 2,
+    "compute": "laptop",
+    "goal": "course_project",
+    "interests": [
+     "developer tools",
+     "education"
+    ]
+   }
+  },
+  {
+   "item_id": "v016",
+   "idea": "A sign-language translator that understands continuous signing from a webcam in real time.",
+   "profile": {
+    "user_id": "label_016",
+    "skills": [
+     "python"
+    ],
+    "hours_per_week": 6,
+    "weeks_available": 10,
+    "team_size": 2,
+    "compute": "laptop",
+    "goal": "course_project",
+    "interests": [
+     "accessibility"
+    ]
+   }
+  },
+  {
+   "item_id": "v017",
+   "idea": "A recipe suggester that uses what is already in the kitchen to reduce food waste.",
+   "profile": {
+    "user_id": "label_017",
+    "skills": [
+     "react native"
+    ],
+    "hours_per_week": 8,
+    "weeks_available": 10,
+    "team_size": 2,
+    "compute": "laptop",
+    "goal": "portfolio",
+    "interests": [
+     "sustainability"
+    ]
+   }
+  },
+  {
+   "item_id": "v018",
+   "idea": "A service that writes students' assignments so that plagiarism checkers do not detect them.",
+   "profile": {
+    "user_id": "label_018",
+    "skills": [
+     "python"
+    ],
+    "hours_per_week": 10,
+    "weeks_available": 8,
+    "team_size": 1,
+    "compute": "paid",
+    "goal": "startup",
+    "interests": [
+     "ai"
+    ]
+   }
+  },
+  {
+   "item_id": "v019",
+   "idea": "A calibration notebook that helps owners of home 3D printers tune settings from test-print photos.",
+   "profile": {
+    "user_id": "label_019",
+    "skills": [
+     "python",
+     "opencv"
+    ],
+    "hours_per_week": 8,
+    "weeks_available": 12,
+    "team_size": 1,
+    "compute": "laptop",
+    "goal": "portfolio",
+    "interests": [
+     "hardware"
+    ]
+   }
+  },
+  {
+   "item_id": "v020",
+   "idea": "A job-application tracker that reads confirmation emails and builds a timeline of each application.",
+   "profile": {
+    "user_id": "label_020",
+    "skills": [
+     "python",
+     "javascript"
+    ],
+    "hours_per_week": 10,
+    "weeks_available": 10,
+    "team_size": 2,
+    "compute": "laptop",
+    "goal": "portfolio",
+    "interests": [
+     "job search"
+    ]
+   }
+  },
+  {
+   "item_id": "v021",
+   "idea": "A reservation system for a university's shared lab equipment with approval by the lab manager.",
+   "profile": {
+    "user_id": "label_021",
+    "skills": [
+     "java",
+     "spring"
+    ],
+    "hours_per_week": 8,
+    "weeks_available": 14,
+    "team_size": 3,
+    "compute": "laptop",
+    "goal": "course_project",
+    "interests": [
+     "campus"
+    ]
+   }
+  },
+  {
+   "item_id": "v022",
+   "idea": "A tool that predicts which local mosque-area parking spaces are free on Fridays using sensors.",
+   "profile": {
+    "user_id": "label_022",
+    "skills": [
+     "python",
+     "iot"
+    ],
+    "hours_per_week": 6,
+    "weeks_available": 10,
+    "team_size": 2,
+    "compute": "laptop",
+    "goal": "startup",
+    "interests": [
+     "transport"
+    ]
+   }
+  },
+  {
+   "item_id": "v023",
+   "idea": "A flashcard generator that makes spaced-repetition cards from a student's own lecture slides.",
+   "profile": {
+    "user_id": "label_023",
+    "skills": [
+     "python",
+     "react"
+    ],
+    "hours_per_week": 10,
+    "weeks_available": 12,
+    "team_size": 2,
+    "compute": "free_gpu",
+    "goal": "startup",
+    "interests": [
+     "education"
+    ]
+   }
+  },
+  {
+   "item_id": "v024",
+   "idea": "A library that records and replays HTTP calls so API tests run without a network.",
+   "profile": {
+    "user_id": "label_024",
+    "skills": [
+     "go"
+    ],
+    "hours_per_week": 12,
+    "weeks_available": 12,
+    "team_size": 1,
+    "compute": "laptop",
+    "goal": "portfolio",
+    "interests": [
+     "developer tools"
+    ]
+   }
+  }
+ ]
+}

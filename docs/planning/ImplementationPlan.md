@@ -442,7 +442,7 @@ Search API with filters, citations, freshness.
 
 Students hand-write 20+ queries with relevant cards; baseline stored.
 
-- Module M6; owner `Demidoga`; reviewer `Abdullah-SE-bit`; complexity M; status not done
+- Module M6; owner `Demidoga`; reviewer `Abdullah-SE-bit`; complexity M; status done
 - Depends on: P04.04
 - Requirements: M06-006, CIC-003, CMN-006
 - File scope: `eval/retrieval/**`, `harness/**`, `.github/**`

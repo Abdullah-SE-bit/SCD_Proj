@@ -73,7 +73,7 @@ Generated. Source requirement → module → phase → task → test → evidenc
 | M06-006 | Description p3 | M6 | P04 | P04.05 | eval | none yet | unimplemented |
 | M6I-001 | Description p4 | M6i | P04 | P04.03 | integration | docs/evidence/phase4/ingestion-counts.txt, jobs/ingestion/test_ingestion_job.py | implemented |
 | M6I-002 | Description p4 | M6i | P04 | P04.03 | test | docs/evidence/phase4/ingestion-counts.txt | implemented |
-| M6I-003 | Description p4 | M6i | P04 | P04.03, P04 | measurement | none yet | in_progress |
+| M6I-003 | Description p4 | M6i | P04 | P04.03, P04 | measurement | docs/evidence/phase4/ingestion-three-sources.txt | implemented |
 | M07-001 | Description p4 | M7 | P07 | P07.01 | test | none yet | unimplemented |
 | M07-002 | Description p4 | M7 | P07 | P07.01 | integration | none yet | unimplemented |
 | M08-001 | Description p4 | M8 | P07 | P07.02 | test | none yet | unimplemented |

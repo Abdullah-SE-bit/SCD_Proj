@@ -103,7 +103,7 @@ Generated from `docs/requirements/requirements.json`. Do not edit by hand. 237 r
 |---|---|---|---|---|---|---|
 | M6I-001 | Desc p4 §4 | mandatory | Ingestion turns fetched pages into idea cards: dedupe, chunk, embed, index. | Pipeline stages tested. | integration | implemented |
 | M6I-002 | Desc p4 §4 | mandatory | Ingestion is repeatable without duplicates. | Re-run adds zero duplicates. | test | implemented |
-| M6I-003 | Desc p4 §4 | mandatory | At least 1,500 cards from at least 3 sources. | Counted card total >=1500 across >=3 sources. | measurement | in_progress |
+| M6I-003 | Desc p4 §4 | mandatory | At least 1,500 cards from at least 3 sources. | Counted card total >=1500 across >=3 sources. | measurement | implemented |
 | ETH-006 | Guide p4 §5 | mandatory | Keep a snapshot of card data so the system does not depend on a website being up. | Restore from snapshot works offline. | test | implemented |
 
 ## M7

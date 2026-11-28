@@ -410,7 +410,7 @@ Connectors, CronJob and on-demand, failure handling.
 
 Dedupe, chunk, embed, index, snapshot.
 
-- Module M6i; owner `Demidoga`; reviewer `Abdullah-SE-bit`; complexity L; status not done
+- Module M6i; owner `Demidoga`; reviewer `Abdullah-SE-bit`; complexity L; status done
 - Depends on: P04.02
 - Requirements: M6I-001, M6I-002, M6I-003, ETH-003, ETH-006, SCH-001, DBS-002
 - File scope: `jobs/ingestion/**`, `services/kb/**`, `tests/**`, `docs/**`

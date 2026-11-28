@@ -1,6 +1,7 @@
 # Handoff: secondary (Demidoga)
 
 ## Current: P04.05 retrieval evaluation and gate (2026-11-29)
+- [#233](https://github.com/Abdullah-SE-bit/SCD_Proj/pull/233). Status: `in_review`.
 - [Scores and seeded regression](../evidence/phase4/retrieval.txt), [how to run](../../eval/retrieval/README.md).
 - The service's search (hybrid, reranked): recall@5 0.0980 (best possible 0.2563), MRR 0.6958 on 20 queries. Word
   search alone has a higher MRR (0.7326). `q03` and `q19` find no relevant card.

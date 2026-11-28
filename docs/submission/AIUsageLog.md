@@ -48,6 +48,7 @@ Columns required by Guide 11.2. Record what really happened; humans fill "What y
 | 2026-11-29 | Claude Code | Record the students' rubric review (version 1) and mark P03.03 done | each member reviewed the rubrics and entered their row; no changes asked | student review of AI-drafted rubrics |
 | 2026-11-29 | Claude Code | P03 gate: demonstrate the verdict engine on the cluster and record the phase | no content edits by humans | close Phase 3 |
 | 2026-11-29 | Claude Code | P04.03: load the Product Hunt token, collect and ingest the third source, record counts | the account owner created the token and added it to .env | third data source |
+| 2026-11-29 | Claude Code | Record P04.02 done after the third source was fetched | no content edits by humans (the owner added the token) | scouts acceptance met |
 | 2026-11-29 | Claude Code | Fix the secrets script on Windows; a test of it overwrote the local cluster secret with a dummy value | no content edits by humans | keys could not be loaded |
 
 Human decisions so far: see `docs/requirements/ApprovedDecisions.md`.

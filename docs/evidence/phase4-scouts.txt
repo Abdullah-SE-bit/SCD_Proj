@@ -10,3 +10,19 @@ HTTP 200 items 3 error None
   github https://github.com/ramya0715/Student_Study_Planner
   github https://github.com/vitchyr/StudyPlanner
   github https://github.com/15H4NT/Grade-Prophet
+
+--- third source, after the Product Hunt token was loaded
+scouts job (Product Hunt only), then ingestion, on idea-validator; logs read 2026-11-29T00:46:29+05:00
+--- kubectl logs job/scouts-171432
+{"ts": 1795868703.868, "job": "scouts", "source": "hackernews", "items": 679, "error": null}
+{"ts": 1795868866.759, "job": "scouts", "source": "github", "items": 1000, "error": null}
+{"ts": 1795868867.49, "job": "scouts", "source": "producthunt", "items": 0, "error": "502: api.producthunt.com answered 401"}
+--- kubectl logs job/scouts-ph
+{"ts": 1795894234.941, "job": "scouts", "source": "producthunt", "items": 1000, "error": null}
+--- kubectl logs job/ingest-ph
+{"job": "ingestion", "event": "indexed", "cards": 200, "of": 995}
+{"job": "ingestion", "event": "indexed", "cards": 400, "of": 995}
+{"job": "ingestion", "event": "indexed", "cards": 600, "of": 995}
+{"job": "ingestion", "event": "indexed", "cards": 800, "of": 995}
+{"job": "ingestion", "event": "indexed", "cards": 995, "of": 995}
+{"job": "ingestion", "status": "completed", "read": 2679, "unreadable": 0, "added": 995, "dropped": 1684, "indexed": 995, "cards": {"github": 1000, "hackernews": 667, "producthunt": 995}, "snapshot_cards": 2662}

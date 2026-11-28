@@ -1,6 +1,7 @@
 # Handoff: secondary (Demidoga)
 
 ## Current: P04 gate (2026-11-29)
+- [#236](https://github.com/Abdullah-SE-bit/SCD_Proj/pull/236). Status: `done`.
 - [Demonstration](../evidence/phase4/gate-demo.txt) on the cluster, code of `dev` `cec9be1`
   ([script](../evidence/phase4/gate-demo.py)): 2,662 cards from three sources, a second ingestion adds none, 49 search
   results cite stored cards, the live search matches the recording for 20 of 20 queries, scouts run on demand and from

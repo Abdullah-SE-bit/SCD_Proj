@@ -202,7 +202,7 @@ Generated. Source requirement → module → phase → task → test → evidenc
 | OPS-008 | Guide p5 | M13 | P08 | P08.02 | demo | none yet | unimplemented |
 | OPS-009 | Guide p5 | M13 | P08 | P08.01, P08 | ci | none yet | unimplemented |
 | CIC-001 | Guide p5 | M14 | P01 | P01.05 | demo | none yet | in_progress |
-| CIC-002 | Guide p5 | M14 | P03 | P03 | ci | none yet | unimplemented |
+| CIC-002 | Guide p5 | M14 | P03 | P03 | ci | .github/workflows/pr-checks.yml, docs/evidence/phase3/gate-demo.txt | implemented |
 | CIC-003 | Guide p5 | M6 | P04 | P04.05 | ci | none yet | unimplemented |
 | CIC-004 | Guide p5 | M14 | P10 | P10.03 | ci | none yet | unimplemented |
 | CIC-005 | Guide p5 | M14 | P00 | P00.05 | ci | none yet | unimplemented |

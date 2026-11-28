@@ -1,6 +1,6 @@
 # Verdict engine specification (M11)
 
-Specification only. Source: Description section 5. Defaults: `config/verdict.defaults.json`. Items marked
+Implemented in `services/verdict` (P03.01, P03.02; [demonstration](../evidence/phase3/gate-demo.txt)). Source: Description section 5. Defaults: `config/verdict.defaults.json`. Items marked
 (proposed) depend on decision D-07.
 
 ## Inputs and outputs

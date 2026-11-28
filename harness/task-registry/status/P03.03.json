@@ -1,8 +1,8 @@
 {
- "status": "in_review",
- "pr": "https://github.com/Abdullah-SE-bit/SCD_Proj/pull/213",
+ "status": "done",
+ "pr": "https://github.com/Abdullah-SE-bit/SCD_Proj/pull/226",
  "evidence": [
-  "docs/evidence/phase3/rubric-tests.txt",
-  "rubrics/README.md"
+  "rubrics/README.md",
+  "docs/evidence/phase3/rubric-tests.txt"
  ]
 }

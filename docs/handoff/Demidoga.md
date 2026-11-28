@@ -1,7 +1,7 @@
 # Handoff: secondary (Demidoga)
 
 ## Current: P03.03 student review recorded (2026-11-29)
-- Both members reviewed rubric version 1 and asked for no changes ([table](../../rubrics/README.md)). The files are
+- [#226](https://github.com/Abdullah-SE-bit/SCD_Proj/pull/226). Both members reviewed rubric version 1 and asked for no changes ([table](../../rubrics/README.md)). The files are
   unchanged since the review. Status: `done`. This was the last open task of Phase 3.
 - Next: the primary session records the P03 gate. P04.05 waits for 20 hand-written queries
   (`python eval/retrieval/label.py [name]`, being added on `feat/P04.05-retrieval-eval`).

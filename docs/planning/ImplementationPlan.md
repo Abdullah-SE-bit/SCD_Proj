@@ -394,7 +394,7 @@ Allow-list, robots.txt, rate limit, cache, sanitiser, egress.
 
 Connectors, CronJob and on-demand, failure handling.
 
-- Module M4; owner `Abdullah-SE-bit`; reviewer `Demidoga`; complexity M; status not done
+- Module M4; owner `Abdullah-SE-bit`; reviewer `Demidoga`; complexity M; status done
 - Depends on: P04.01
 - Requirements: M04-001, M04-002, M04-003, K8S-003
 - File scope: `services/scouts/**`, `jobs/ingestion/**`, `k8s/**`, `tests/**`

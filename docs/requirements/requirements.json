@@ -873,8 +873,10 @@
    "acceptance": "Three connectors produce cards.",
    "verification": "integration",
    "depends_on": [],
-   "status": "in_progress",
-   "evidence": []
+   "status": "implemented",
+   "evidence": [
+    "docs/evidence/phase4-scouts.txt"
+   ]
   },
   {
    "id": "M04-002",

@@ -1,6 +1,11 @@
 # Handoff: secondary (Demidoga)
 
-## Current: P04.05 retrieval evaluation and gate (2026-11-29)
+## Current: P04.04 recorded done (2026-11-29)
+- [#222](https://github.com/Abdullah-SE-bit/SCD_Proj/pull/222) is merged with 21 checks passing; filters and card ids
+  are tested in CI. Status: `done`.
+- Next: record P04.05 done, then the P04 gate (the account owner chose two record pull requests).
+
+## Earlier: P04.05 retrieval evaluation and gate (2026-11-29)
 - [#233](https://github.com/Abdullah-SE-bit/SCD_Proj/pull/233). Status: `in_review`.
 - [Scores and seeded regression](../evidence/phase4/retrieval.txt), [how to run](../../eval/retrieval/README.md).
 - The service's search (hybrid, reranked): recall@5 0.0980 (best possible 0.2563), MRR 0.6958 on 20 queries. Word

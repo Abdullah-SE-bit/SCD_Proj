@@ -1,0 +1,8 @@
+P05.05 replay demonstration, 2026-11-29T05:19:47+05:00
+agentops and verdict run as local processes; the inputs are test inputs, not collected evidence; the
+decision is recorded by this script, standing in for the orchestrator (P05.02).
+stored records for demo-051947: 1 (decision verdict, verdict GO 70.5)
+metrics: {"records": 1, "tool_call": 0, "llm_call": 0, "decision": 1, "errors": 0, "cache_hits": 0, "tokens_in": 0, "tokens_out": 0, "cost_usd": 0.0, "storage": "files"}
+$ python -m scd_agentops.replay demo-051947
+{"step_id": 232829170529567, "agent": "orchestrator", "kind": "decision", "tool": "verdict", "result": "same"}
+exit 0

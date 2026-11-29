@@ -1149,8 +1149,11 @@
    "acceptance": "Niches labelled rising/flat/saturated with gaps.",
    "verification": "test",
    "depends_on": [],
-   "status": "unimplemented",
-   "evidence": []
+   "status": "implemented",
+   "evidence": [
+    "docs/evidence/phase7/niche-map.txt",
+    "services/analyst/test_analyst.py"
+   ]
   },
   {
    "id": "M07-002",
@@ -1164,8 +1167,11 @@
    "acceptance": "Outputs consumed by M8 and M9.",
    "verification": "integration",
    "depends_on": [],
-   "status": "unimplemented",
-   "evidence": []
+   "status": "in_progress",
+   "evidence": [
+    "docs/evidence/phase7/niche-map.txt",
+    "services/analyst/test_analyst.py"
+   ]
   },
   {
    "id": "M08-001",

@@ -112,8 +112,8 @@ Generated from `docs/requirements/requirements.json`. Do not edit by hand. 237 r
 |---|---|---|---|---|---|---|
 | GEN-001 | Desc p1 §1.1 | mandatory | The system collects startup ideas, products and niches from public sources (YC directory, Hacker News, GitHub, Product Hunt or Reddit) and organises them into a map of niches and trends. | Niche map with trend series is built from collected public-source cards. | e2e | unimplemented |
 | VAL-004 | Desc p3 §3.2 Fig.3 | mandatory | Features are numbers computed in code from the evidence. | Features are deterministic functions of retrieved data. | unit | implemented |
-| M07-001 | Desc p4 §4 | mandatory | Cluster cards into niches and find rising, flat and saturated niches and gaps. | Niches labelled rising/flat/saturated with gaps. | test | unimplemented |
-| M07-002 | Desc p4 §4 | mandatory | Named niches, monthly time series, and a list of gaps that feeds M8 and M9. | Outputs consumed by M8 and M9. | integration | unimplemented |
+| M07-001 | Desc p4 §4 | mandatory | Cluster cards into niches and find rising, flat and saturated niches and gaps. | Niches labelled rising/flat/saturated with gaps. | test | implemented |
+| M07-002 | Desc p4 §4 | mandatory | Named niches, monthly time series, and a list of gaps that feeds M8 and M9. | Outputs consumed by M8 and M9. | integration | in_progress |
 
 ## M8
 

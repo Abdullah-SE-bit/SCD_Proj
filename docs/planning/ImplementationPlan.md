@@ -678,7 +678,7 @@ Demonstrable result: Discover returns ranked gap-based ideas with cards.
 
 Clustering, naming, monthly series, rising/flat/saturated, gaps.
 
-- Module M7; owner `Demidoga`; reviewer `Abdullah-SE-bit`; complexity L; status not done
+- Module M7; owner `Demidoga`; reviewer `Abdullah-SE-bit`; complexity L; status done
 - Depends on: P04
 - Requirements: M07-001, M07-002, GEN-001
 - File scope: `services/analyst/**`, `tests/**`

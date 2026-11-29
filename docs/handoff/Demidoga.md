@@ -1,6 +1,12 @@
 # Handoff: secondary (Demidoga)
 
-## Current: P05.01 feasibility estimate (2026-11-29)
+## Current: P07.01 recorded done (2026-11-29)
+- [Checks before recording](../evidence/phase7/P07.01-live.txt): the deployed analyst rebuilt the map from 2,791
+  cards (36 niches, 250 s) with monthly series and gaps. GEN-001 is now `implemented`.
+- Still open: M07-002 stays `in_progress` until M8 and M9 consume the map. Trend series use GitHub cards only.
+- Next: P05.04 (gateway, live progress, verdict card).
+
+## Earlier: P05.01 feasibility estimate (2026-11-29)
 - A Validate run seen by the primary session got no verdict: the model abstained on feasibility because no card stated
   hours or skills. The instruction now asks it to estimate from comparable projects and to abstain only without one.
   [Three live samples](../evidence/phase5/feasibility-estimate.txt); the observed abstention was not reproduced.

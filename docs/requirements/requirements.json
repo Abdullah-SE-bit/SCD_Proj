@@ -13,8 +13,10 @@
    "acceptance": "Niche map with trend series is built from collected public-source cards.",
    "verification": "e2e",
    "depends_on": [],
-   "status": "unimplemented",
-   "evidence": []
+   "status": "implemented",
+   "evidence": [
+    "docs/evidence/phase7/P07.01-live.txt"
+   ]
   },
   {
    "id": "GEN-002",
@@ -1174,7 +1176,8 @@
    "evidence": [
     "docs/evidence/phase7/niche-map.txt",
     "services/analyst/test_analyst.py",
-    "docs/evidence/phase7/niche-map-embeddings.txt"
+    "docs/evidence/phase7/niche-map-embeddings.txt",
+    "docs/evidence/phase7/P07.01-live.txt"
    ]
   },
   {

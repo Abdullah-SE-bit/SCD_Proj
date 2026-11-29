@@ -1,0 +1,18 @@
+P07.01: checks before recording the task done, 2026-11-29, kind-idea-validator, deployed analyst (image built from
+origin/dev 1eacf4e plus two service wiring branches; services/analyst there equals dev), limits 1 CPU and 128Mi.
+
+Acceptance "Series and gaps produced":
+- GET /niches (stored map, before the rebuild): 200, as_of 2026-11, 2662 cards, 36 niches, 0 unclustered; names
+  unique; 13 monthly points per niche; labels rising 4, flat 5, saturated 1, unknown 26; 26 gaps in 13 niches.
+- POST /analyze at 10:20:10 UTC: 200 after 250.6 s; 2791 cards, 36 niches, 3 unclustered; GET /niches afterwards
+  equals the reply. The pod showed no restart.
+- Example: niche "education", rising, growth 0.564, 132 cards; monthly counts 2025-11 to 2026-11:
+  1 2 3 1 0 4 0 3 1 6 3 5 12 (the last month unfinished); a gap quoted from a Hacker News card with its link.
+
+Cards come from GitHub, Hacker News and Product Hunt (kb /search). Trend series use GitHub cards only.
+
+Verify command `pytest services/analyst -q`: 31 passed. CI run: all checks passed on
+https://github.com/Abdullah-SE-bit/SCD_Proj/pull/242 before its merge.
+
+Not shown here: M8 or M9 consuming the map (M07-002 stays in_progress); 26 of 36 niches have too little dated history
+for a label; niche names and gaps are not judged by a person; the run took 250 s against 131 s in the earlier trial.

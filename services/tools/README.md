@@ -6,7 +6,8 @@ The only module with internet access (NetworkPolicy `allow-tools-internet`).
   robots.txt where it applies, minimum interval and back-off per domain, cache, sanitiser. Answers 403 refused,
   429 rate limited, 502 source failed. Fields: `content`, `content_type`, `removed_instructions`, `cached`,
   `retrieved_at`.
-- `POST /llm` `{messages, max_tokens?, temperature?, json?, run_id?}`: the hosted model (Groq free tier) with a token
+- `POST /llm` `{messages, max_tokens?, temperature?, json?, run_id?, model?}` (`model` names one of three allowed
+  Groq models instead of the configured one): the hosted model (Groq free tier) with a token
   budget per run and per day. 503 when no key and model are configured. A provider rate limit (429 with
   `retry-after`) is waited out, at most 40 seconds and 6 tries per call; after that 502 with `retry_after`.
 

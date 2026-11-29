@@ -82,3 +82,27 @@
 ## P05.06 (https://github.com/Abdullah-SE-bit/SCD_Proj/pull/239)
 - Done: each cap tested; pause with approve and decline; tool-layer hard caps; version registry.
 - Open: the run workflow must use `Budget` (P05.02); caps are unmeasured; evaluation on a new version (P08.02).
+
+## P05.02 (https://github.com/Abdullah-SE-bit/SCD_Proj/pull/241)
+- Done: Validate runs in `services/orchestrator` (routes in its README). All 20 harness checks passed locally.
+- Real run (orchestrator, validators, scorer and verdict from this branch; cluster knowledge base and M5 `/llm` with
+  `openai/gpt-oss-120b`): finished in 14.1 s as `INSUFFICIENT_EVIDENCE`. demand_pain, feasibility and risk were
+  scored; the provider answered 429 (retry after a few seconds) to later calls. Fix next in `services/tools` (P04.01).
+- Not done: Skeptic (P07.02) and critic (P05.03) are not built; gateway, live progress and card screen are P05.04;
+  Discover (M03-001) is P07.03; cluster images are older than this code.
+- Deviation to report: the clarifying check runs after scoring, because M11 needs scores to simulate (AMB-12).
+
+## P05.02 (https://github.com/Abdullah-SE-bit/SCD_Proj/pull/241)
+- Done: Validate runs in `services/orchestrator` (routes in its README). All 20 harness checks passed locally.
+- Real run (orchestrator, validators, scorer and verdict from this branch; cluster knowledge base and M5 `/llm` with
+  `openai/gpt-oss-120b`): two runs ended `INSUFFICIENT_EVIDENCE` after 14.1 s and 24.1 s, with three and two of six
+  dimensions scored. The provider answers 429 (retry after a few seconds) when calls arrive together, so the rest
+  abstained. Fix next in `services/tools` (P04.01). Evidence: `docs/evidence/phase5/P05.02-real-run.txt`.
+- Not done: Skeptic (P07.02) and critic (P05.03) are not built; gateway, live progress and card screen are P05.04;
+  Discover (M03-001) is P07.03; cluster images are older than this code.
+- Deviation to report: the clarifying check runs after scoring, because M11 needs scores to simulate (AMB-12).
+
+## P04.01 follow-up: wait out the provider rate limit
+- Done: `services/tools` waits as long as the provider asks, at most 40 s and 6 tries per call, then answers 502 with `retry_after`.
+- Live (cluster, 600-token replies, before PR 243): one run scored 6 of 6; a run a minute later scored 4 of 6, two calls still refused after about 40 s. Evidence: `docs/evidence/phase5/live-cluster-run.txt`.
+- Not measured yet: the same with the 2,000-token replies of PR 243, which reserve more of the free tier's per-minute quota.

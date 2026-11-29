@@ -25,11 +25,11 @@ Generated from `docs/requirements/requirements.json`. Do not edit by hand. 107 r
 
 | ID | Source | Level | Requirement | Acceptance | Verify by | Status |
 |---|---|---|---|---|---|---|
-| ARC-002 | Desc p2 §3 Fig.1 | mandatory | M3 supervises M8, M7 and M9 and exchanges data with M2 and M12. | Call graph matches diagram or deviation is documented. | inspection | unimplemented |
-| M03-002 | Desc p3 §4 | mandatory | Parallel agents with retries and timeouts. | Retry and timeout tests pass. | test | unimplemented |
-| M03-004 | Desc p3 §4 | mandatory | Re-run only what changed. | A what-if re-run skips unaffected steps. | test | unimplemented |
-| M03-005 | Desc p3 §4 | mandatory | Every decision is traced. | Decision records present in trace. | test | unimplemented |
-| CMN-001 | Guide p8 §12 | mandatory | Avoid one do-everything prompt; limit retries, debate rounds and spending. | Limits configured. | test | unimplemented |
+| ARC-002 | Desc p2 §3 Fig.1 | mandatory | M3 supervises M8, M7 and M9 and exchanges data with M2 and M12. | Call graph matches diagram or deviation is documented. | inspection | in_progress |
+| M03-002 | Desc p3 §4 | mandatory | Parallel agents with retries and timeouts. | Retry and timeout tests pass. | test | implemented |
+| M03-004 | Desc p3 §4 | mandatory | Re-run only what changed. | A what-if re-run skips unaffected steps. | test | implemented |
+| M03-005 | Desc p3 §4 | mandatory | Every decision is traced. | Decision records present in trace. | test | implemented |
+| CMN-001 | Guide p8 §12 | mandatory | Avoid one do-everything prompt; limit retries, debate rounds and spending. | Limits configured. | test | in_progress |
 
 ## M4
 
@@ -87,8 +87,8 @@ Generated from `docs/requirements/requirements.json`. Do not edit by hand. 107 r
 
 | ID | Source | Level | Requirement | Acceptance | Verify by | Status |
 |---|---|---|---|---|---|---|
-| ARC-004 | Desc p2 §3 Fig.1 | mandatory | M9 sends scores via M10 to M11; M11's verdict goes to M12. | Scores flow to M11; verdict passes critic/guardrail path. | inspection | unimplemented |
-| VAL-006 | Desc p3 §3.2 Fig.3 | mandatory | The language model gives scores with evidence; only the Verdict Engine decides the verdict. | No model output can set a verdict. | test | unimplemented |
+| ARC-004 | Desc p2 §3 Fig.1 | mandatory | M9 sends scores via M10 to M11; M11's verdict goes to M12. | Scores flow to M11; verdict passes critic/guardrail path. | inspection | in_progress |
+| VAL-006 | Desc p3 §3.2 Fig.3 | mandatory | The language model gives scores with evidence; only the Verdict Engine decides the verdict. | No model output can set a verdict. | test | implemented |
 | M11-001 | Desc p4 §4 | mandatory | Verdict Engine turns six scores into a verdict by fixed rules; plain code with no LLM. | No model dependency in M11. | inspection | implemented |
 | M11-002 | Desc p4 §4 | mandatory | Same input gives same output. | Determinism test passes. | unit | implemented |
 | M11-003 | Desc p4 §4 | mandatory | Rules are in a ConfigMap. | Changing ConfigMap changes thresholds without rebuild. | infra-test | implemented |

@@ -494,7 +494,7 @@ Parallel scorers, schemas, abstention; hosted model behind interface.
 
 Intake, clarify, evidence, scorers, verdict, challenge, stability, card; retries, budgets, approval.
 
-- Module M3; owner `Abdullah-SE-bit`; reviewer `Demidoga`; complexity L; status not done
+- Module M3; owner `Abdullah-SE-bit`; reviewer `Demidoga`; complexity L; status done
 - Depends on: P04, P05.05, P05.06
 - Requirements: M03-001, M03-002, M03-003, M03-004, M03-005, VAL-001, VAL-002, VAL-005, VAL-006, USR-004, USR-005, ARC-002, ARC-004, CMN-001
 - File scope: `services/orchestrator/**`, `tests/**`

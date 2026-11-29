@@ -9,7 +9,7 @@ from typing import Any
 
 from scd_scorer.scoring import Ask, Unavailable
 
-MAX_TOKENS = 600
+MAX_TOKENS = 2000  # a reasoning model spends most of it before the answer starts
 Send = Callable[[str, dict[str, Any], str], tuple[int, dict[str, Any]]]
 
 

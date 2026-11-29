@@ -1325,8 +1325,11 @@
    "acceptance": "Training set count >=300.",
    "verification": "measurement",
    "depends_on": [],
-   "status": "unimplemented",
-   "evidence": []
+   "status": "in_progress",
+   "evidence": [
+    "docs/evidence/phase6/dataset-trial.txt",
+    "jobs/finetune/test_finetune.py"
+   ]
   },
   {
    "id": "M10-003",
@@ -1340,8 +1343,11 @@
    "acceptance": ">=60 marked human-checked with annotator.",
    "verification": "measurement",
    "depends_on": [],
-   "status": "unimplemented",
-   "evidence": []
+   "status": "in_progress",
+   "evidence": [
+    "docs/evidence/phase6/dataset-trial.txt",
+    "jobs/finetune/test_finetune.py"
+   ]
   },
   {
    "id": "M10-004",
@@ -2943,8 +2949,11 @@
     "M6I-003",
     "RUB-001"
    ],
-   "status": "unimplemented",
-   "evidence": []
+   "status": "in_progress",
+   "evidence": [
+    "docs/evidence/phase6/dataset-trial.txt",
+    "jobs/finetune/test_finetune.py"
+   ]
   },
   {
    "id": "FT-002",
@@ -2960,8 +2969,11 @@
    "depends_on": [
     "FT-001"
    ],
-   "status": "unimplemented",
-   "evidence": []
+   "status": "in_progress",
+   "evidence": [
+    "docs/evidence/phase6/dataset-trial.txt",
+    "jobs/finetune/test_finetune.py"
+   ]
   },
   {
    "id": "FT-003",
@@ -2975,8 +2987,11 @@
    "acceptance": "Leakage test passes.",
    "verification": "test",
    "depends_on": [],
-   "status": "unimplemented",
-   "evidence": []
+   "status": "in_progress",
+   "evidence": [
+    "docs/evidence/phase6/dataset-trial.txt",
+    "jobs/finetune/test_finetune.py"
+   ]
   },
   {
    "id": "FT-004",
@@ -2990,8 +3005,11 @@
    "acceptance": "Dataset validates.",
    "verification": "contract",
    "depends_on": [],
-   "status": "unimplemented",
-   "evidence": []
+   "status": "in_progress",
+   "evidence": [
+    "docs/evidence/phase6/dataset-trial.txt",
+    "jobs/finetune/test_finetune.py"
+   ]
   },
   {
    "id": "FT-005",

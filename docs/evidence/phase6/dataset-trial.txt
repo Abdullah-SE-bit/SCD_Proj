@@ -72,3 +72,12 @@ Second batch, 2026-11-29 about 09:40 to 10:03 UTC, `draft --model openai/gpt-oss
 
   Estimate for the rest: about 13 more rows from gpt-oss-120b on new ideas for evaluation and about 200 more training
   rows, near 430,000 tokens, with a few more ideas than the 79 held.
+
+Second run of 2026-11-29, about 14:00 UTC (PR from feat/P06.01-draft-data-2)
+  12 more examples: 4 on openai/gpt-oss-120b (idea ft042, stopped: "the model route asks to wait 516 s"), then 8 on
+  openai/gpt-oss-20b (stopped: "the model route asks to wait 617 s"). One 20b answer was refused by the scorer's
+  reader (wrong evidence ids) and not kept as given.
+  Now 162 examples (58 gpt-oss-120b, 104 gpt-oss-20b) from 38 of 79 ideas, 66 abstentions. Ledger 355,573 tokens for
+  the day (the ledger counts this job only; the app's own runs that day are not in it). Leakage test passed.
+  Evaluation split as it stands: 13 ideas, 57 rows (60 required, 66 aimed at); 105 rows left for training (200
+  needed).

@@ -1,7 +1,9 @@
 """Trace records kept per run (M13-001, API-012, SCH-006).
 
 With TRACE_DIR set, each run is a JSON-lines file there (a volume on the cluster); without it records stay in memory
-and are lost on restart. Every record is also printed as one JSON line (K8S-009).
+and are lost on restart. Every record is also printed as one JSON line (K8S-009) with its metadata only: inputs,
+outputs and error text can hold user and fetched content, so they stay in the store and never reach the logs.
+Secrets are removed again here, so a sender that forgot cannot store them.
 """
 
 import json
@@ -12,8 +14,12 @@ from collections import Counter
 from pathlib import Path
 from typing import Any
 
+from scd_agentops.trace import redact
+
 RUN_ID = re.compile(r"[A-Za-z0-9_-]{1,80}")
 KINDS = ("tool_call", "llm_call", "decision")
+LOGGED = ("run_id", "step_id", "parent_step", "agent", "kind", "tool", "tokens_in", "tokens_out", "cost_usd",
+          "latency_ms", "retries", "model", "cache_hit", "ts")
 TEXT, OPTIONAL_TEXT = ("run_id", "agent", "ts"), ("tool", "model", "error")
 COUNTS, AMOUNTS = ("tokens_in", "tokens_out", "retries"), ("cost_usd", "latency_ms")
 FIELDS = ("run_id", "step_id", "parent_step", "agent", "kind", "tool", "input", "output", "tokens_in", "tokens_out",
@@ -52,7 +58,8 @@ def check(record: Any) -> dict[str, Any]:
     bad = sorted(name for name, fine in checks.items() if not fine)
     if bad:
         raise Invalid(f"invalid fields: {', '.join(bad)}")
-    return {name: record[name] for name in FIELDS}
+    clean = {name: record[name] for name in FIELDS}
+    return clean | {"input": redact(clean["input"]), "output": redact(clean["output"])}
 
 
 class Store:
@@ -95,7 +102,8 @@ class Store:
                                 "cache_hits": int(clean["cache_hit"]), "tokens_in": clean["tokens_in"],
                                 "tokens_out": clean["tokens_out"]})
             self.cost += clean["cost_usd"]
-        print(line, flush=True)
+        summary = {name: clean[name] for name in LOGGED} | {"failed": clean["error"] is not None}
+        print(json.dumps({"trace": summary}), flush=True)
         return clean
 
     def run(self, run_id: str) -> list[dict[str, Any]]:

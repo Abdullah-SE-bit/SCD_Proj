@@ -97,3 +97,14 @@ def test_memory_is_bounded(monkeypatch):
     for number in range(5):
         post(record(run_id=f"run_{number}"))
     assert read("run_0")[0] == 404 and read("run_4")[0] == 200
+
+
+def test_the_log_line_has_no_content_and_the_store_has_no_secrets(store, capsys):
+    post(record(input={"idea": "private idea text", "password": "p-secret"}, output={"quote": "fetched text"},
+                error="failed on private idea text"))
+    logged = capsys.readouterr().out
+    assert '"trace"' in logged and '"failed": true' in logged
+    for content in ("private idea text", "fetched text", "p-secret"):
+        assert content not in logged
+    kept = read("run_1")[1][0]
+    assert kept["input"] == {"idea": "private idea text", "password": "<redacted>"}

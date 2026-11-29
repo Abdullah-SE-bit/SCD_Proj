@@ -119,3 +119,7 @@
 - Not done: the orchestrator calls `/input` in a follow-up; the gateway and screen for Challenge are P05.04; a
   scorer's `duplicate_product` is not yet checked against the evidence (CMN-004, services/validators or scorer).
 - Deviation to report: the budget approval gate (M12-004) is in the orchestrator, which holds the run's budget.
+
+## P05.02 follow-up: input rail at intake
+- Done: intake checks the idea, title and claims with M12 `/input`; refused input ends the run with the reason, and an unreachable rail ends it too.
+- Not run in the cluster yet.

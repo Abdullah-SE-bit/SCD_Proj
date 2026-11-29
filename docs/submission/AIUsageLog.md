@@ -83,6 +83,7 @@ Columns required by Guide 11.2. Record what really happened; humans fill "What y
 | 2026-11-29 | Claude Code | P06.01: drafted 12 more training examples on openai/gpt-oss-120b and openai/gpt-oss-20b until both asked for long waits | no content edits by humans; no label checked yet | more of the scoring data set; the primary session relayed the owner's token terms |
 | 2026-11-29 | Claude Code | Implemented the M8 idea debate (Ideator, Gap Analyst, Skeptic, critic, three rounds, duplicate and hours checks) and the Validate Skeptic with tests; ran one real debate | no content edits by humans | P07.02; the real run used a preview model after the other two hit their quota; no quality claim |
 | 2026-11-29 | Claude Code | P08.01: behaviour tests that replay one recorded run through the real services for invalid scorer JSON, tool timeout, empty source and poisoned page | no edits by humans | OPS-009; no live model in CI |
+| 2026-11-29 | Claude Code | P08.01: recorded done with the merge and CI run | no edits by humans | close the task so later gates can rely on it |
 | 2026-11-29 | Claude Code | P07.03: Discover flow in the orchestrator, ranked results screen, component and end-to-end tests, fixture screenshots | no edits by humans | DSC-004, USR-002, API-004; no live search run yet |
 
 Human decisions so far: see `docs/requirements/ApprovedDecisions.md`.

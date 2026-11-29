@@ -1,0 +1,5 @@
+P08.01 after the merge
+PR 262 (head 0513080) merged into dev on 2026-11-29 14:42:08 UTC (merge f29a19d) with every required check green.
+CI run of agent-behaviour-tests on that head:
+https://github.com/Abdullah-SE-bit/SCD_Proj/actions/runs/46273601045/job/141379756269
+The check runs `python -m pytest eval/agent-behaviour -q`.

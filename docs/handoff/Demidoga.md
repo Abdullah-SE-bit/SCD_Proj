@@ -11,6 +11,11 @@
   now. The gateway accepts a niche up to 200 characters, the orchestrator and M8 up to 100.
 - Next: record done after merge; P07 gate and later tasks wait on P06.01 to P06.04.
 
+## Earlier: P08.01 recorded done; P07.03 claimed (2026-11-29, about 16:30 UTC)
+- PR 262 is in `dev` with green checks. [Merge and CI run](../evidence/phase8/P08.01-merged.txt).
+- P07.03 is claimed: M3 Discover route over M8 `POST /debate` (merged in PR 263) and the results screen.
+- P08.02 and the P08 gate still wait on P09.01 (human labels) and P07.
+
 ## Earlier: P08.01 behaviour tests (2026-11-29, about 14:35 UTC)
 - `pytest eval/agent-behaviour -q`: 10 pass without a live model. [Log](../evidence/phase8/P08.01-tests.txt),
   [what each case shows](../../eval/agent-behaviour/README.md).

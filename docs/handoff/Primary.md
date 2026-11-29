@@ -101,3 +101,8 @@
 - Not done: Skeptic (P07.02) and critic (P05.03) are not built; gateway, live progress and card screen are P05.04;
   Discover (M03-001) is P07.03; cluster images are older than this code.
 - Deviation to report: the clarifying check runs after scoring, because M11 needs scores to simulate (AMB-12).
+
+## P04.01 follow-up: wait out the provider rate limit
+- Done: `services/tools` waits as long as the provider asks, at most 40 s and 6 tries per call, then answers 502 with `retry_after`.
+- Live (cluster, 600-token replies, before PR 243): one run scored 6 of 6; a run a minute later scored 4 of 6, two calls still refused after about 40 s. Evidence: `docs/evidence/phase5/live-cluster-run.txt`.
+- Not measured yet: the same with the 2,000-token replies of PR 243, which reserve more of the free tier's per-minute quota.

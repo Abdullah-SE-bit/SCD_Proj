@@ -3,13 +3,14 @@
 import time
 from typing import Any
 
-from scd_tools import fetch, limits, llm, policy
+from scd_tools import fetch, limits, llm, policy, runs
 from scd_tools.base import Request, Service
 from scd_tools.trace import Tracer
 
 service = Service("tools", "M5")
 fetcher = fetch.Fetcher()
-proxy = llm.Proxy()
+caps = runs.RunCaps(llm.CONFIG["hard"]["pages"], llm.CONFIG["hard"]["cost_usd"])
+proxy = llm.Proxy(caps=caps)
 tracer = Tracer("tools")
 
 
@@ -19,20 +20,27 @@ def traced(request: Request, kind: str, tool: str, asked: Any, status: int, answ
     run_id = asked.get("run_id") if isinstance(asked.get("run_id"), str) and asked.get("run_id") else request["run_id"]
     tracer.record(run_id, kind, tool, asked, answer, started=started, model=answer.get("model"),
                   tokens_in=usage.get("prompt_tokens") or 0, tokens_out=usage.get("completion_tokens") or 0,
+                  cost_usd=answer.get("cost_usd") or 0.0,
                   cache_hit=bool(answer.get("cached")), error=None if status == 200 else str(answer.get("error")))
 
 
 @service.route("POST", "/fetch")
 def post_fetch(request: Request) -> tuple[int, Any]:
     started = time.monotonic()
-    status, answer = fetched(request["body"])
+    status, answer = fetched(request["body"], request["run_id"])
     traced(request, "tool_call", "fetch", request["body"], status, answer, started)
     return status, answer
 
 
-def fetched(body: dict[str, Any]) -> tuple[int, Any]:
+def fetched(body: dict[str, Any], run_id: str) -> tuple[int, Any]:
     try:
-        return 200, fetcher.fetch(body.get("url"), body.get("method", "GET"), body.get("payload"))
+        caps.check(run_id, "pages", 1)
+        answer = fetcher.fetch(body.get("url"), body.get("method", "GET"), body.get("payload"))
+        if not answer.get("cached"):
+            caps.add(run_id, "pages", 1)  # a cached answer costs no page
+        return 200, answer
+    except runs.Exhausted as error:
+        return 429, {"error": str(error), "budget_exceeded": True}
     except policy.Refused as error:
         return 403, {"error": str(error)}
     except limits.RateLimited as error:

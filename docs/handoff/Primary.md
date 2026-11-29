@@ -74,3 +74,7 @@
 ## P09.01 started (https://github.com/Abdullah-SE-bit/SCD_Proj/pull/231)
 - Ready for the members: `eval/verdict/README.md`. The task waits for both sheets and the settled set.
 - The cluster secret `api-keys` was restored by the Demidoga session after the test accident noted above.
+
+## P05.05 (https://github.com/Abdullah-SE-bit/SCD_Proj/pull/237)
+- Done: trace API, client in every service, replay of verdict decisions, local demonstration.
+- Open: cluster wiring (`TRACE_URL`, `TRACE_DIR` with a volume); orchestrator records and replayers (P05.02).

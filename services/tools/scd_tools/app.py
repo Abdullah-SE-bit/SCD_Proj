@@ -1,18 +1,36 @@
 """M5 tool layer: the single controlled way out to the internet (M05-001, ARC-007)."""
 
+import time
 from typing import Any
 
 from scd_tools import fetch, limits, llm, policy
 from scd_tools.base import Request, Service
+from scd_tools.trace import Tracer
 
 service = Service("tools", "M5")
 fetcher = fetch.Fetcher()
 proxy = llm.Proxy()
+tracer = Tracer("tools")
+
+
+def traced(request: Request, kind: str, tool: str, asked: Any, status: int, answer: Any, started: float) -> None:
+    """One record per call, with the answer so a run can be replayed (OPS-002)."""
+    usage = (answer.get("usage") or {}) if kind == "llm_call" and status == 200 else {}
+    run_id = asked.get("run_id") if isinstance(asked.get("run_id"), str) and asked.get("run_id") else request["run_id"]
+    tracer.record(run_id, kind, tool, asked, answer, started=started, model=answer.get("model"),
+                  tokens_in=usage.get("prompt_tokens") or 0, tokens_out=usage.get("completion_tokens") or 0,
+                  cache_hit=bool(answer.get("cached")), error=None if status == 200 else str(answer.get("error")))
 
 
 @service.route("POST", "/fetch")
 def post_fetch(request: Request) -> tuple[int, Any]:
-    body = request["body"]
+    started = time.monotonic()
+    status, answer = fetched(request["body"])
+    traced(request, "tool_call", "fetch", request["body"], status, answer, started)
+    return status, answer
+
+
+def fetched(body: dict[str, Any]) -> tuple[int, Any]:
     try:
         return 200, fetcher.fetch(body.get("url"), body.get("method", "GET"), body.get("payload"))
     except policy.Refused as error:
@@ -25,6 +43,13 @@ def post_fetch(request: Request) -> tuple[int, Any]:
 
 @service.route("POST", "/llm")
 def post_llm(request: Request) -> tuple[int, Any]:
+    started = time.monotonic()
+    status, answer = completed(request)
+    traced(request, "llm_call", "chat", request["body"], status, answer, started)
+    return status, answer
+
+
+def completed(request: Request) -> tuple[int, Any]:
     try:
         return 200, proxy.complete(request["body"], request["run_id"])
     except llm.Invalid as error:

@@ -13,6 +13,7 @@ from scd_profile.base import Request, Service, log
 from scd_profile.cache import Redis, VerdictCache
 from scd_profile.db import Database, url_from_env
 from scd_profile.services import BadCredentials, Exists, Invalid, NotFound, ProfileService
+from scd_profile.trace import Tracer
 
 Answer = tuple[int, Any]
 Action = Callable[[ProfileService, Request], Answer]
@@ -34,6 +35,7 @@ url = url_from_env(os.environ)
 database = Database.from_url(url) if url else None
 service = Service("profile", "M2", ready=lambda: ready(database))
 cache_url = os.environ.get("REDIS_URL", "")
+tracer = Tracer("profile")
 verdicts = VerdictCache(Redis(cache_url) if cache_url else None)  # no address, no cache: every lookup misses
 
 
@@ -125,7 +127,10 @@ def parts_of(records: ProfileService, request: Request) -> dict[str, Any]:
 
 @api("POST", f"{CACHE}/lookup")
 def look_up(records: ProfileService, request: Request) -> Answer:
-    found = verdicts.get(parts_of(records, request))
+    parts = parts_of(records, request)
+    found = verdicts.get(parts)
+    tracer.record(request["run_id"], "tool_call", "verdict_cache", parts, {"hit": found is not None, "verdict": found},
+                  cache_hit=found is not None)
     if found is not None:
         log(service="profile", run_id=request["run_id"], event="cache_hit", verdict=found.get("verdict"))
     return 200, {"hit": found is not None, "verdict": found}

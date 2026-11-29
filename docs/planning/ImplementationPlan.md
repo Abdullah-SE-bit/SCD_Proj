@@ -542,7 +542,7 @@ SSE stream, approvals, card, insufficient evidence view.
 
 Trace APIs, JSON lines, replay.
 
-- Module M13; owner `Abdullah-SE-bit`; reviewer `Demidoga`; complexity M; status not done
+- Module M13; owner `Abdullah-SE-bit`; reviewer `Demidoga`; complexity M; status done
 - Depends on: P04
 - Requirements: M13-001, OPS-001, OPS-002, API-012, SCH-006, ARC-006, K8S-009
 - File scope: `services/agentops/**`, `services/**`, `tests/**`

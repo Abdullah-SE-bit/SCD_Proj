@@ -1,7 +1,7 @@
-"""M1 public API: accounts, profile and the walking-skeleton run.
+"""M1 public API: accounts, profile, history and runs.
 
-/validate and /runs serve one fixed verdict, labelled FIXTURE DATA, and need no login until the UI has one
-(P02.04). Nothing is evaluated and the orchestrator is not called yet; the real flow arrives with P05.04.
+A student starts a run with their saved profile, watches it, answers its questions and changes it. The orchestrator
+(M3) does the work and keeps the run; the gateway checks who is asking and that the run is theirs.
 """
 
 import os
@@ -9,43 +9,24 @@ import re
 import secrets
 from typing import Any
 
-from scd_gateway import tokens
+from scd_gateway import runs, tokens
 from scd_gateway.base import Request, log
 from scd_gateway.limits import RateLimiter
-from scd_gateway.query import QueryService, parameters
+from scd_gateway.query import parameters
+from scd_gateway.stream import Stream, StreamingService
 from scd_gateway.upstream import Client, Unavailable
 
-MAX_IDEA = 2000
+MAX_IDEA, MAX_NICHE = 2000, 200
 IDEA_ID = re.compile(r"[A-Za-z0-9_]{1,80}")
-RUN_ID = "fixture-run"
-SCORES = {"demand_pain": (3.5, 15), "competition": (2.0, 15), "differentiation": (3.0, 15),
-          "feasibility": (4.0, 25), "risk": (3.5, 10), "learning": (4.5, 20)}  # dimension: score, weight
-RUN: dict[str, Any] = {
-    "run_id": RUN_ID,
-    "status": "completed",
-    "label": "FIXTURE DATA",
-    "verdict": {
-        "idea_id": "fixture-idea", "version": 1, "run_id": RUN_ID,
-        "verdict": "GO", "stability": "BORDERLINE", "score": 70.5, "confidence": 0.74,
-        "gates": {"evidence": "pass", "feasibility": "pass", "risk": "pass", "duplicate": "pass"},
-        "weights": {dimension: weight for dimension, (_, weight) in SCORES.items()},
-        "thresholds": {"T_go": 70, "T_no": 50, "floor": 1.5},
-        "scores": [{"dimension": dimension, "score": score, "confidence": 0.7,
-                    "evidence_ids": ["fixture_card#c0"], "features": {},
-                    "reason": "FIXTURE DATA: no evidence was collected or scored.",
-                    "rubric_version": f"{dimension}@v0", "model": "fixture"}
-                   for dimension, (score, _) in SCORES.items()],
-        "weakest_dimension": "competition",
-        "what_would_make_go": [],
-        "sensitivity": {"runs": 14, "flipped": 3},
-        "versions": {"engine": "fixture", "rubrics": "fixture", "profile_weights": "fixture"},
-    },
-}
+RUN_ID = re.compile(r"[A-Za-z0-9_-]{1,80}")
+CHANGES = {"challenge": {"objections"}, "whatif": {"text", "profile"}}  # what each action may change in a run
 
-# per minute: logins for one email; all registrations; all validations (a request carries no client address)
-LOGINS, REGISTRATIONS, VALIDATIONS = 5, 20, 60
-service = QueryService("gateway", "M1")
-profile = Client(os.environ.get("PROFILE_URL", "http://profile:8000"))
+# per minute: logins for one email; all registrations; all new runs; new runs and streams of one student
+LOGINS, REGISTRATIONS, RUNS, RUNS_PER_STUDENT, STREAMS_PER_STUDENT = 5, 20, 60, 10, 60
+service = StreamingService("gateway", "M1")
+profile = Client(os.environ.get("PROFILE_URL") or "http://profile:8000")
+orchestrator = Client(os.environ.get("ORCHESTRATOR_URL") or "http://orchestrator:8000")
+agentops = Client(os.environ.get("AGENTOPS_URL") or "http://agentops:8000")
 limiter = RateLimiter()
 key = os.environ.get("JWT_SIGNING_KEY", "").encode()
 if len(key) < 32:  # never a built-in key: without one, logins end when the process does
@@ -148,19 +129,149 @@ def metrics(request: Request) -> tuple[int, Any]:
     return (200, {"cache": answer}) if status == 200 else (status, answer)
 
 
+# --- runs -------------------------------------------------------------------------------------------------------------
+
+def orchestrate(method: str, path: str, body: Any = None) -> tuple[int, Any]:
+    try:
+        return orchestrator(method, path, body)
+    except Unavailable as error:
+        log(service="gateway", error=f"orchestrator: {error}")
+        return 503, {"error": "runs are unavailable"}
+
+
+def may_start(user: str) -> tuple[int, Any] | None:
+    return limited(f"run:{user}", RUNS_PER_STUDENT) or limited("runs", RUNS)
+
+
+def begin(user: str, path: str, wanted: dict[str, Any]) -> tuple[int, Any]:
+    """Start a run with the student's saved profile."""
+    refused = may_start(user)
+    if refused:
+        return refused
+    status, saved = forward("GET", f"/users/{user}/profile")
+    if status == 404:
+        return 409, {"error": "save your profile first"}
+    if status != 200:
+        return status, saved
+    status, answer = orchestrate("POST", path, {"profile": saved | {"user_id": user}, **wanted})
+    return (200, {"run_id": answer["run_id"]}) if status == 202 else (status, answer)
+
+
 @service.route("POST", "/validate")
 def validate(request: Request) -> tuple[int, Any]:
-    idea = request["body"].get("idea")
+    user, body = signed_in(request), request["body"]
+    if not user:
+        return 401, {"error": "log in first"}
+    idea, deep, idea_id = body.get("idea"), body.get("deep", False), body.get("idea_id")
     if not isinstance(idea, str) or not idea.strip() or len(idea) > MAX_IDEA:
         return 400, {"error": f"idea must be text of 1 to {MAX_IDEA} characters"}
-    return limited("validate", VALIDATIONS) or (200, {"run_id": RUN_ID})
+    if not isinstance(deep, bool):
+        return 400, {"error": "deep must be true or false"}
+    if idea_id is not None and not (isinstance(idea_id, str) and IDEA_ID.fullmatch(idea_id)):
+        return 400, {"error": "invalid idea_id"}
+    wanted = {"text": idea.strip()} | ({"idea_id": idea_id} if idea_id else {})
+    return begin(user, "/runs", {"idea": wanted, "deep": deep})
+
+
+@service.route("POST", "/discover")
+def discover(request: Request) -> tuple[int, Any]:
+    """The Discover workflow is the orchestrator's (P07.03); until it has the route this answers 503."""
+    user = signed_in(request)
+    if not user:
+        return 401, {"error": "log in first"}
+    niche = request["body"].get("niche")
+    if niche is not None and not (isinstance(niche, str) and 0 < len(niche) <= MAX_NICHE):
+        return 400, {"error": f"niche must be text of 1 to {MAX_NICHE} characters"}
+    status, answer = begin(user, "/discover", {"niche": niche} if niche else {})
+    return (503, {"error": "Discover is not available yet"}) if status == 404 else (status, answer)
+
+
+def owned(run_id: str, user: str) -> tuple[int, Any]:
+    """The orchestrator's view of a run, for its owner only. Another student's run does not exist."""
+    if not RUN_ID.fullmatch(run_id):  # it becomes part of an internal address
+        return 404, {"error": "unknown run"}
+    status, run = orchestrate("GET", f"/runs/{run_id}")
+    if status == 404 or (status == 200 and run.get("user_id") != user):
+        return 404, {"error": "unknown run"}
+    return status, run
+
+
+def show(run_id: str, user: str) -> tuple[int, Any]:
+    status, run = owned(run_id, user)
+    if status != 200:
+        return status, run
+    return 200, {k: v for k, v in run.items() if k != "user_id"} | runs.traced(agentops, run_id)
 
 
 @service.route("GET", "/runs/{id}")
-def run(request: Request) -> tuple[int, Any]:
-    if request["params"]["id"] != RUN_ID:
-        return 404, {"error": "unknown run"}
-    return 200, RUN
+def run_state(request: Request) -> tuple[int, Any]:
+    user = signed_in(request)
+    return show(request["params"]["id"], user) if user else (401, {"error": "log in first"})
+
+
+@service.route("GET", "/runs/{id}/events")
+def run_events(request: Request) -> tuple[int, Any]:
+    user = signed_in(request)
+    if not user:
+        return 401, {"error": "log in first"}
+    run_id = request["params"]["id"]
+    status, run = owned(run_id, user)
+    if status != 200:
+        return status, run
+    return limited(f"stream:{user}", STREAMS_PER_STUDENT) or (200, Stream(runs.events(lambda: show(run_id, user))))
+
+
+def reply_to(request: Request, action: str) -> tuple[int, Any]:
+    user = signed_in(request)
+    if not user:
+        return 401, {"error": "log in first"}
+    run_id = request["params"]["id"]
+    status, run = owned(run_id, user)
+    if status != 200:
+        return status, run
+    status, answer = orchestrate("POST", f"/runs/{run_id}/{action}", request["body"])
+    return (200, {"run_id": run_id, "state": answer["state"]}) if status == 200 else (status, answer)
+
+
+@service.route("POST", "/runs/{id}/answer")
+def answer_run(request: Request) -> tuple[int, Any]:
+    return reply_to(request, "answer")
+
+
+@service.route("POST", "/runs/{id}/approve")
+def approve_run(request: Request) -> tuple[int, Any]:
+    return reply_to(request, "approve")
+
+
+def change(request: Request, action: str) -> tuple[int, Any]:
+    """Challenge a claim (USR-008) or try a change (USR-007): a new run, and a new version of the idea."""
+    user = signed_in(request)
+    if not user:
+        return 401, {"error": "log in first"}
+    body = dict(request["body"])
+    run_id = body.pop("run_id", None)
+    if not isinstance(run_id, str) or not body or set(body) - CHANGES[action]:
+        return 400, {"error": f"send run_id and {' or '.join(sorted(CHANGES[action]))}"}
+    status, run = owned(run_id, user)
+    if status != 200:
+        return status, run
+    if ((run.get("card") or {}).get("idea") or {}).get("idea_id") != request["params"]["id"]:
+        return 404, {"error": "this run has no finished verdict for that idea"}
+    refused = may_start(user)
+    if refused:
+        return refused
+    status, answer = orchestrate("POST", f"/runs/{run_id}/change", body)
+    return (200, {"run_id": answer["run_id"]}) if status == 202 else (status, answer)
+
+
+@service.route("POST", "/ideas/{id}/challenge")
+def challenge_claim(request: Request) -> tuple[int, Any]:
+    return change(request, "challenge")
+
+
+@service.route("POST", "/ideas/{id}/whatif")
+def what_if(request: Request) -> tuple[int, Any]:
+    return change(request, "whatif")
 
 
 if __name__ == "__main__":

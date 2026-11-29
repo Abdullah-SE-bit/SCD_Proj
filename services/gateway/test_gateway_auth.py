@@ -90,10 +90,12 @@ def test_repeated_logins_for_one_account_are_limited(profile):
     assert call("POST", "/auth/login", LOGIN | {"email": "other@example.org"})[0] == 401
 
 
-def test_registrations_and_validations_have_a_shared_limit(profile):
+def test_registrations_and_runs_have_a_shared_limit(profile, monkeypatch):
     statuses = [call("POST", "/auth/register", LOGIN)[0] for _ in range(app.REGISTRATIONS + 1)]
     assert statuses[-1] == 429 and statuses[:-1] == [201] * app.REGISTRATIONS
-    statuses = [call("POST", "/validate", {"idea": "x"})[0] for _ in range(app.VALIDATIONS + 1)]
+    monkeypatch.setattr(app, "orchestrator", lambda *_: (202, {"run_id": "r1"}))
+    statuses = [call("POST", "/validate", {"idea": "x"}, tokens.issue(f"u_{n}", app.key))[0]
+                for n in range(app.RUNS + 1)]  # a different student each time
     assert statuses[-1] == 429 and set(statuses[:-1]) == {200}
 
 

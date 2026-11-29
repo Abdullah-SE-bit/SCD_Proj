@@ -27,6 +27,9 @@ CONFIG = runs.load()
 RUN_CAP, DAY_CAP = CONFIG["hard"]["tokens"], CONFIG["per_day"]["tokens"]
 PRICE = CONFIG["price_usd_per_1k_tokens"]
 ROLES = ("system", "user", "assistant")
+# A caller may name one of these instead of the configured model. Groq lists daily limits per model (2026-11-29).
+# qwen is a preview model there. The project's own daily budget covers all models together.
+MODELS = ("openai/gpt-oss-120b", "openai/gpt-oss-20b", "qwen/qwen3.8-27b")
 # One call's waits for the provider's rate limit. The scorer gives M5 60 seconds, so the waits stay below that.
 MAX_TRIES, MAX_WAIT_SECONDS = 6, 40.0
 
@@ -102,6 +105,10 @@ def check_request(body: dict[str, Any]) -> dict[str, Any]:
                                "max_tokens": max_tokens, "temperature": temperature}
     if body.get("json") is True:
         request["response_format"] = {"type": "json_object"}
+    if body.get("model") is not None:
+        if body["model"] not in MODELS:
+            raise Invalid(f"model must be one of {', '.join(MODELS)}")
+        request["model"] = body["model"]
     return request
 
 

@@ -48,8 +48,7 @@ class World:
             body["idea"], body["profile"], body["evidence"], self.model, run)))
         self.verdict = Service(self.engine)
         self.skeptic = Service(lambda *_: (200, {"objections": self.objections}))
-        self.critic = Service(lambda _, body, __: (200, {"results": [
-            {"claim_id": c["claim_id"], "supported": c["text"] in self.supported} for c in body["claims"]]}))
+        self.critic = Service(self.check)
         self.profile = Service(self.history)
         self.versions = 0
         tracer = Tracer("orchestrator", url="http://m13", send=lambda _, record: self.sent.append(record))
@@ -66,6 +65,12 @@ class World:
         return {"dimension": dimension, "score": score, "confidence": 0.8, "evidence_ids": CITED,
                 "features": extra, "reason": "fixture", "model": "fixture",
                 "rubric_version": f"{dimension}@v{body['rubric']['version']}"}
+
+    def check(self, path, body, run_id):
+        if path == "/input":
+            return 200, {"allowed": True, "reasons": []}
+        return 200, {"results": [{"claim_id": c["claim_id"], "supported": c["text"] in self.supported}
+                                 for c in body["claims"]]}
 
     def engine(self, _, body, run_id):
         return 200, api.verdict(body, run_id)

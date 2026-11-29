@@ -1,9 +1,10 @@
 {
- "status": "in_review",
+ "status": "done",
  "pr": "https://github.com/Abdullah-SE-bit/SCD_Proj/pull/242",
  "evidence": [
   "docs/evidence/phase7/niche-map.txt",
   "services/analyst/test_analyst.py",
-  "docs/evidence/phase7/niche-map-embeddings.txt"
+  "docs/evidence/phase7/niche-map-embeddings.txt",
+  "docs/evidence/phase7/P07.01-live.txt"
  ]
 }

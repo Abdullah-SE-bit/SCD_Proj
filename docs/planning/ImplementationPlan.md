@@ -478,7 +478,7 @@ Demonstrable result: Validate a real idea with live progress and evidence-linked
 
 Parallel scorers, schemas, abstention; hosted model behind interface.
 
-- Module M9; owner `Demidoga`; reviewer `Abdullah-SE-bit`; complexity L; status not done
+- Module M9; owner `Demidoga`; reviewer `Abdullah-SE-bit`; complexity L; status done
 - Depends on: P04
 - Requirements: M09-001, M09-002, M09-003, M09-004, VAL-003, VAL-004, DIM-003, SCH-004, API-009
 - File scope: `services/validators/**`, `services/scorer/**`, `rubrics/**`, `tests/**`
@@ -678,7 +678,7 @@ Demonstrable result: Discover returns ranked gap-based ideas with cards.
 
 Clustering, naming, monthly series, rising/flat/saturated, gaps.
 
-- Module M7; owner `Demidoga`; reviewer `Abdullah-SE-bit`; complexity L; status not done
+- Module M7; owner `Demidoga`; reviewer `Abdullah-SE-bit`; complexity L; status done
 - Depends on: P04
 - Requirements: M07-001, M07-002, GEN-001
 - File scope: `services/analyst/**`, `tests/**`

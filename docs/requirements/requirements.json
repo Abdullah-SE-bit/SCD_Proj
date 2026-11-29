@@ -596,7 +596,8 @@
    "status": "implemented",
    "evidence": [
     "docs/evidence/phase5/scorers.txt",
-    "services/validators/test_validators.py"
+    "services/validators/test_validators.py",
+    "docs/evidence/phase5/P05.01-live.txt"
    ]
   },
   {
@@ -614,7 +615,8 @@
    "status": "implemented",
    "evidence": [
     "docs/evidence/phase5/scorers.txt",
-    "services/validators/test_validators.py"
+    "services/validators/test_validators.py",
+    "docs/evidence/phase5/P05.01-live.txt"
    ]
   },
   {
@@ -1242,7 +1244,8 @@
    "status": "implemented",
    "evidence": [
     "docs/evidence/phase5/scorers.txt",
-    "services/validators/test_validators.py"
+    "services/validators/test_validators.py",
+    "docs/evidence/phase5/P05.01-live.txt"
    ]
   },
   {
@@ -1277,7 +1280,8 @@
    "status": "implemented",
    "evidence": [
     "docs/evidence/phase5/scorers.txt",
-    "services/validators/test_validators.py"
+    "services/validators/test_validators.py",
+    "docs/evidence/phase5/P05.01-live.txt"
    ]
   },
   {
@@ -1296,7 +1300,8 @@
    "evidence": [
     "docs/evidence/phase5/scorers.txt",
     "services/validators/test_validators.py",
-    "services/scorer/test_scorer.py"
+    "services/scorer/test_scorer.py",
+    "docs/evidence/phase5/P05.01-live.txt"
    ]
   },
   {
@@ -2394,7 +2399,8 @@
    "status": "implemented",
    "evidence": [
     "docs/evidence/phase5/scorers.txt",
-    "services/scorer/test_scorer.py"
+    "services/scorer/test_scorer.py",
+    "docs/evidence/phase5/P05.01-live.txt"
    ]
   },
   {
@@ -2582,7 +2588,8 @@
    "status": "implemented",
    "evidence": [
     "docs/evidence/phase5/scorers.txt",
-    "services/scorer/test_scorer.py"
+    "services/scorer/test_scorer.py",
+    "docs/evidence/phase5/P05.01-live.txt"
    ]
   },
   {

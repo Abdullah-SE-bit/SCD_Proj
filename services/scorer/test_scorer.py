@@ -101,10 +101,29 @@ def test_feasibility_needs_an_effort_estimate_for_the_hours_gate():
     assert status == 200 and record["features"]["effort_hours"] == record["features"]["estimated_hours"] == 120
 
 
-@pytest.mark.parametrize("dimension, fact", [("risk", "blocker"), ("differentiation", "duplicate_product")])
-def test_gate_facts_are_kept_only_when_stated(dimension, fact):
-    status, record = post(body(dimension), Model(answer(**{fact: "card_1 does this"})))
-    assert status == 200 and record["features"][fact] == "card_1 does this"
+def test_feasibility_may_estimate_effort_from_comparable_projects():
+    """On the cluster the model abstained because no card stated hours or skills, so the hours gate had no estimate
+    (docs/evidence/phase5/feasibility-estimate.txt). It still has to cite what it compared with."""
+    system = scoring.messages(rubric("feasibility"), "Check README links", [item(1)], {})[0]["content"]
+    assert "need not" in system and "comparable" in system and "Abstain only if" in system
+    other = scoring.messages(rubric("demand_pain"), "Check README links", [item(1)], {})[0]["content"]
+    assert "comparable" not in other
+
+
+@pytest.mark.parametrize("quote, kept", [("acme/Linkly. Finds broken links", True), ("A link checker", False)])
+def test_a_duplicate_product_must_be_named_in_a_cited_quote(quote, kept):
+    """CMN-004: no competitor that the knowledge base does not show. The second card names it but is not cited."""
+    cards = [item(1, quote), item(2, "Linkly appears only on this card")]
+    status, record = post(body("differentiation", evidence=cards), Model(answer(duplicate_product="linkly")))
+    assert status == 200 and record["score"] == 3
+    assert record["features"].get("duplicate_product") == ("linkly" if kept else None)
+
+
+@pytest.mark.parametrize("dimension, fact, value", [("risk", "blocker", "card_1 does this"),
+                                                    ("differentiation", "duplicate_product", "Checking links")])
+def test_gate_facts_are_kept_only_when_stated(dimension, fact, value):
+    status, record = post(body(dimension), Model(answer(**{fact: value})))
+    assert status == 200 and record["features"][fact] == value
     status, record = post(body(dimension), Model(answer(**{fact: None})))
     assert status == 200 and fact not in record["features"]
     assert post(body(dimension), Model(answer(**{fact: 7}), answer(**{fact: 7})))[0] == 422

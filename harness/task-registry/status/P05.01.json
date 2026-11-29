@@ -6,6 +6,7 @@
   "services/validators/test_validators.py",
   "services/scorer/test_scorer.py",
   "tests/unit/test_scoring_flow.py",
-  "docs/evidence/phase5/answer-length.txt"
+  "docs/evidence/phase5/answer-length.txt",
+  "docs/evidence/phase5/feasibility-estimate.txt"
  ]
 }

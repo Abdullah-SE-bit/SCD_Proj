@@ -31,6 +31,20 @@ def test_a_call_goes_to_the_provider_with_the_key_and_counts_tokens():
     assert "test-key" not in json.dumps(result)
 
 
+@pytest.mark.parametrize("named", [None, *llm.MODELS])
+def test_the_configured_model_answers_unless_an_allowed_one_is_named(named):
+    model, network = proxy(answer())
+    model.complete({**BODY, "model": named}, "run-1")
+    assert json.loads(network.calls[0]["body"])["model"] == (named or "test-model")
+
+
+def test_every_model_counts_against_the_same_daily_budget():
+    model, _ = proxy(answer(900), answer(900), run_cap=10_000, day_cap=1000)
+    model.complete({**BODY, "model": llm.MODELS[0]}, "run-1")
+    with pytest.raises(llm.OverBudget, match="daily"):
+        model.complete({**BODY, "model": llm.MODELS[1]}, "run-2")
+
+
 @pytest.mark.parametrize("env", [{}, {"HOSTED_LLM_API_KEY": "k"},
                                  {**ENV, "HOSTED_LLM_BASE_URL": "https://evil.example/v1"},
                                  {**ENV, "HOSTED_LLM_BASE_URL": "http://api.groq.com/openai/v1"}])
@@ -45,6 +59,7 @@ def test_unconfigured_or_foreign_provider_sends_nothing(env):
     {}, {"messages": []}, {"messages": [{"role": "tool", "content": "a"}]}, {"messages": [{"role": "user"}]},
     {**BODY, "max_tokens": 0}, {**BODY, "max_tokens": 10_000}, {**BODY, "temperature": 5},
     {"messages": [{"role": "user", "content": "a" * 70_000}]},
+    {**BODY, "model": "openai/gpt-5"}, {**BODY, "model": 7},
 ])
 def test_bad_requests(body):
     model, network = proxy()

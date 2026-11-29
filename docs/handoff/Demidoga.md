@@ -1,6 +1,13 @@
 # Handoff: secondary (Demidoga)
 
-## Current: P05.01 room for the model's answer (2026-11-29)
+## Current: P05.01 feasibility estimate (2026-11-29)
+- A Validate run seen by the primary session got no verdict: the model abstained on feasibility because no card stated
+  hours or skills. The instruction now asks it to estimate from comparable projects and to abstain only without one.
+  [Three live samples](../evidence/phase5/feasibility-estimate.txt); the observed abstention was not reproduced.
+- Open: check one Validate run after the next redeploy. `jobs/finetune` holds a copy of this prompt; its next pull
+  request carries the new one.
+
+## Earlier: P05.01 room for the model's answer (2026-11-29)
 - The scorer allowed 600 tokens per answer. The configured model reasons first, so the provider refused many requests
   with 400. Measured: [answer length](../evidence/phase5/answer-length.txt). Now 2,000.
 - Open: measure the scorer again after the next redeploy; then P05.01 can be recorded as done.

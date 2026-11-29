@@ -74,8 +74,8 @@ Generated. Source requirement → module → phase → task → test → evidenc
 | M6I-001 | Description p4 | M6i | P04 | P04.03 | integration | docs/evidence/phase4/ingestion-counts.txt, jobs/ingestion/test_ingestion_job.py | implemented |
 | M6I-002 | Description p4 | M6i | P04 | P04.03 | test | docs/evidence/phase4/ingestion-counts.txt | implemented |
 | M6I-003 | Description p4 | M6i | P04 | P04.03, P04 | measurement | docs/evidence/phase4/ingestion-three-sources.txt | implemented |
-| M07-001 | Description p4 | M7 | P07 | P07.01 | test | docs/evidence/phase7/niche-map.txt, services/analyst/test_analyst.py | implemented |
-| M07-002 | Description p4 | M7 | P07 | P07.01 | integration | docs/evidence/phase7/niche-map.txt, services/analyst/test_analyst.py | in_progress |
+| M07-001 | Description p4 | M7 | P07 | P07.01 | test | docs/evidence/phase7/niche-map.txt, services/analyst/test_analyst.py, docs/evidence/phase7/niche-map-embeddings.txt | implemented |
+| M07-002 | Description p4 | M7 | P07 | P07.01 | integration | docs/evidence/phase7/niche-map.txt, services/analyst/test_analyst.py, docs/evidence/phase7/niche-map-embeddings.txt | in_progress |
 | M08-001 | Description p4 | M8 | P07 | P07.02 | test | none yet | unimplemented |
 | M08-002 | Description p4 | M8 | P07 | P07.02 | test | none yet | unimplemented |
 | M09-001 | Description p4 | M9 | P05 | P05.01 | test | docs/evidence/phase5/scorers.txt, services/validators/test_validators.py | implemented |

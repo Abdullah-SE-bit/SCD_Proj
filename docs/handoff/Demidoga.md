@@ -1,6 +1,20 @@
 # Handoff: secondary (Demidoga)
 
-## Current: P07.01 niche and trend analyst (2026-11-29)
+## Current: P07.01 niches from stored embeddings (2026-11-29)
+- [#242](https://github.com/Abdullah-SE-bit/SCD_Proj/pull/242). Status: `in_review`. [Niche map](../evidence/phase7/niche-map-embeddings.txt),
+  [method and limits](../../services/analyst/README.md). Replaces the topic grouping merged in #240. Asked for by the
+  primary session, which relayed an owner instruction: no compute-driven shortcuts, GPU work on Kaggle.
+- 2,662 cards into 36 k-means clusters of the stored embeddings, none left out: 4 rising, 5 flat, 1 saturated, 26
+  unknown (only GitHub has trend history). 131 s with one CPU, 592.6 s with the manifest's 250m.
+- Open: the analyst Deployment needs database settings and more CPU than 250m (manifests are the primary's). Names of
+  Hacker News heavy clusters are one repeated word and often poor; naming them with the hosted model would be better.
+- Word-list stand-ins still owned here: the validators' features (`services/validators/scd_validators/features.py`:
+  complaint, gap, skill, platform, data, legal and safety lists, shared-word similarity) and the analyst's gap
+  phrases. An embedding would do better for similarity, but no service offers an embedding endpoint yet.
+- P05.01: the primary session reports a Groq key working in the cluster and 429s on simultaneous calls, which it is
+  fixing in M5; the live verification here waits for that and a redeploy.
+
+## Earlier: P07.01 niche and trend analyst (2026-11-29)
 - [#240](https://github.com/Abdullah-SE-bit/SCD_Proj/pull/240). Status: `in_review`. [Niche map from the cluster's cards](../evidence/phase7/niche-map.txt),
   [method and limits](../../services/analyst/README.md).
 - 96 niches from 2,662 cards (688 in none): 4 rising, 3 flat, 89 unknown, none saturated. Only GitHub has the history

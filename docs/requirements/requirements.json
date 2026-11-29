@@ -47,7 +47,8 @@
    "evidence": [
     "services/ui/src/VerdictCard.test.tsx",
     "tests/e2e/test_e2e_validate.py",
-    "docs/evidence/phase5/P05.04-live.txt"
+    "docs/evidence/phase5/P05.04-live.txt",
+    "docs/evidence/phase5/P05.04-merged.txt"
    ]
   },
   {
@@ -252,7 +253,8 @@
     "services/gateway/test_gateway_runs.py",
     "services/ui/src/App.test.tsx",
     "tests/e2e/test_e2e_validate.py",
-    "docs/evidence/phase5/P05.04-live.txt"
+    "docs/evidence/phase5/P05.04-live.txt",
+    "docs/evidence/phase5/P05.04-merged.txt"
    ]
   },
   {
@@ -304,7 +306,8 @@
     "services/ui/src/VerdictCard.test.tsx",
     "tests/e2e/test_e2e_validate.py",
     "docs/evidence/phase5/P05.04-live.txt",
-    "docs/evidence/phase5/P05.04-card-fixture.png"
+    "docs/evidence/phase5/P05.04-card-fixture.png",
+    "docs/evidence/phase5/P05.04-merged.txt"
    ]
   },
   {

@@ -150,3 +150,6 @@
   kept and three dropped, on `qwen/qwen3.8-27b`; the two gpt-oss models were over quota.
 - Not done: Discover workflow and screen (P07.03); `TRACE_URL` for the deployed ideation service (P01.04 manifests);
   a deployed run on the configured model.
+
+## P01.04 follow-up: README status and tracing for ideation and critic
+- Done: README says what works and what is not built; ideation and critic send traces. Cluster redeployed at 0cd9bbe (dev b9c5968 plus this change) and the smoke test passed (`docs/evidence/phase5/redeploy-smoke.txt`).

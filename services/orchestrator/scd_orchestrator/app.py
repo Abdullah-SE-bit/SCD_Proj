@@ -1,6 +1,6 @@
 """M3 orchestrator: the Validate run over HTTP. These routes are internal; the gateway authenticates students.
 
-POST /runs starts a run, GET /runs/{id} shows it, POST /runs/{id}/answer and /change continue it.
+POST /runs starts a run, GET /runs/{id} shows it, POST /runs/{id}/answer, /approve and /change continue it.
 """
 
 import os
@@ -69,6 +69,11 @@ def show(request: Request) -> Run:
 @api("POST", "/runs/{id}/answer", 200)
 def answer(request: Request) -> Run:
     return flows.answer(request["params"]["id"], request["body"])
+
+
+@api("POST", "/runs/{id}/approve", 200)
+def approve(request: Request) -> Run:
+    return flows.approve(request["params"]["id"], request["body"])
 
 
 @api("POST", "/runs/{id}/change", 202)

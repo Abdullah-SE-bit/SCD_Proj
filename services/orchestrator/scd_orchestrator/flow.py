@@ -1,4 +1,6 @@
-"""What a student can do with a run: start it, answer its questions, and change something afterwards (M03-004)."""
+"""What a student can do with a run: start it, answer it, approve or decline spending, and change something afterwards
+(M03-003, M03-004, USR-004).
+"""
 
 from collections.abc import Callable
 from typing import Any
@@ -52,6 +54,34 @@ class Flows:
             run.question = None
             self.machine.move(run, "intake")
         self.spawn(self.machine.advance, run)
+        return run
+
+    def approve(self, run_id: str, body: dict[str, Any]) -> Run:
+        """Yes raises the budget to the stated amount and goes on. No skips a search; anything else stops there."""
+        run = self.get(run_id)
+        approved = body.get("approved")
+        if not isinstance(approved, bool):
+            raise intake.Refused("approved must be true or false")
+        with run.lock:  # one answer per question
+            if run.state != "await_approval" or run.question is None:
+                raise Conflict("this run is not waiting for approval")
+            asked = run.question
+            try:
+                run.budget.answer(approved)
+            except ValueError as error:  # above the hard limit: only "no" is possible
+                raise Conflict(str(error)) from None
+            run.question = None
+            if approved:
+                target = run.resume
+            elif run.resume == "evidence" and "pages" in asked["would_reach"]:
+                run.declined.add("evidence")
+                target = "evidence"
+            else:
+                run.error = "stopped at the budget"
+                target = "stopped"
+            self.machine.move(run, target)
+        if run.state != "stopped":
+            self.spawn(self.machine.advance, run)
         return run
 
     def change(self, run_id: str, body: dict[str, Any]) -> Run:

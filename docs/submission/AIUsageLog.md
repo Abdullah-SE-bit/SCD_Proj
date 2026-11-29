@@ -66,5 +66,6 @@ Columns required by Guide 11.2. Record what really happened; humans fill "What y
 | 2026-11-29 | Claude Code | P06.01: dataset pipeline with tests first (ideas, hosted-model drafts, split by idea, leakage test, blind check sheets) and a two-idea trial on the cluster | no content edits by humans; no label made or changed by a person yet | the primary session relayed the owner's instruction to build the full pipeline for Kaggle training |
 | 2026-11-29 | Claude Code | P05.01: found on the cluster that 600 answer tokens are too few for the hosted model and raised the limit, test first | no content edits by humans | none in this change |
 | 2026-11-29 | Claude Code | Made M5 /llm wait out the provider's rate limit (429 with retry-after) within 40 seconds and 6 tries, with tests, and ran it live in the cluster | no content edits by humans | fix/P04.01; live runs showed scorers abstaining when calls arrived together |
+| 2026-11-29 | Claude Code | P06.01: drafted the first batch with the hosted model (79 ideas, 54 examples) under the token cap agreed with the primary session | no content edits by humans; no label checked yet | none in this batch |
 
 Human decisions so far: see `docs/requirements/ApprovedDecisions.md`.

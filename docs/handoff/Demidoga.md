@@ -1,6 +1,15 @@
 # Handoff: secondary (Demidoga)
 
-## Current: P06.01 dataset pipeline (2026-11-29)
+## Current: P06.01 first batch (2026-11-29)
+- 54 examples from 13 of 79 ideas, committed on `feat/P06.01-draft-data` with the token ledger.
+  [Numbers](../evidence/phase6/dataset-trial.txt). Run `draft` from that branch; it resumes.
+- Blocked by the model quota: about 550,000 more tokens are estimated, and the provider asked for a long wait near
+  200,000 tokens in the day. The owner decides: a paid tier, another approved provider, or more days than the deadline
+  allows. Budgets and caps were not raised or reset.
+- Finding: the model abstains on risk often (8 of 12). Not changed.
+- Open the pull request after the P05.01 feasibility fix is merged (the branch holds that scorer change too).
+
+## Earlier: P06.01 dataset pipeline (2026-11-29)
 - [#244](https://github.com/Abdullah-SE-bit/SCD_Proj/pull/244). Status: `in_review` for the pipeline; the dataset and the hand check are not done. [How to draft and check](../../eval/scoring/README.md),
   [method and limits](../../jobs/finetune/README.md), [trial](../evidence/phase6/dataset-trial.txt).
 - Done: ideas, drafting, split by idea, leakage test, coverage, blind check sheets, build of the checked set.

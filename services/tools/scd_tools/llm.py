@@ -13,12 +13,14 @@ import threading
 from typing import Any
 from urllib.parse import urlsplit
 
-from scd_tools import policy, transport
+from scd_tools import policy, runs, transport
 
 DEFAULT_BASE = "https://api.groq.com/openai/v1"
 PROVIDERS = ("api.groq.com",)
 MAX_OUTPUT, MAX_PROMPT_CHARS = 2048, 60_000
-RUN_CAP, DAY_CAP = 40_000, 400_000
+CONFIG = runs.load()
+RUN_CAP, DAY_CAP = CONFIG["hard"]["tokens"], CONFIG["per_day"]["tokens"]
+PRICE = CONFIG["price_usd_per_1k_tokens"]
 ROLES = ("system", "user", "assistant")
 
 
@@ -89,10 +91,13 @@ def check_request(body: dict[str, Any]) -> dict[str, Any]:
 
 class Proxy:
     def __init__(self, send: Any = transport.send, resolver: policy.Resolver = policy.resolve,
-                 env: dict[str, str] | None = None, budget: Budget | None = None) -> None:
+                 env: dict[str, str] | None = None, budget: Budget | None = None,
+                 caps: runs.RunCaps | None = None, price: dict[str, float] | None = None) -> None:
         self.send, self.resolver = send, resolver
         self.env = os.environ if env is None else env
         self.budget = budget or Budget(RUN_CAP, DAY_CAP)
+        self.caps = caps or runs.RunCaps(CONFIG["hard"]["pages"], CONFIG["hard"]["cost_usd"])
+        self.price = price or PRICE
 
     def complete(self, body: dict[str, Any], run_id: str) -> dict[str, Any]:
         request = check_request(body)
@@ -104,6 +109,12 @@ class Proxy:
         if base.scheme != "https" or base.hostname not in PROVIDERS:
             raise Unavailable("the hosted model address is not an allowed provider")
         reserved = sum(len(m["content"]) for m in request["messages"]) // 3 + request["max_tokens"]
+        output_price = request["max_tokens"] * self.price["output"] / 1000
+        prompt_price = (reserved - request["max_tokens"]) * self.price["input"] / 1000
+        try:
+            self.caps.check(run_id, "cost_usd", prompt_price + output_price)
+        except runs.Exhausted as error:
+            raise OverBudget(str(error)) from None
         self.budget.reserve(run_id, reserved)
         used = 0
         try:
@@ -117,7 +128,10 @@ class Proxy:
             raise ProviderError("the provider answer was not understood") from None
         finally:
             total = self.budget.settle(run_id, reserved, used)
-        return {"content": content, "model": answer.get("model", model), "usage": usage,
+        cost = (int(usage.get("prompt_tokens") or 0) * self.price["input"]
+                + int(usage.get("completion_tokens") or 0) * self.price["output"]) / 1000
+        self.caps.add(run_id, "cost_usd", cost)
+        return {"content": content, "model": answer.get("model", model), "usage": usage, "cost_usd": round(cost, 6),
                 "run_tokens_used": total, "run_tokens_cap": self.budget.run_cap}
 
     def _call(self, host: str, path: str, key: str, payload: dict[str, Any]) -> dict[str, Any]:

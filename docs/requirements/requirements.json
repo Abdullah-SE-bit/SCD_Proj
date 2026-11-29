@@ -1525,7 +1525,7 @@
    "acceptance": "Budget limits enforced.",
    "verification": "test",
    "depends_on": [],
-   "status": "unimplemented",
+   "status": "in_progress",
    "evidence": []
   },
   {
@@ -1540,8 +1540,11 @@
    "acceptance": "Versions recorded per verdict.",
    "verification": "test",
    "depends_on": [],
-   "status": "unimplemented",
-   "evidence": []
+   "status": "implemented",
+   "evidence": [
+    "services/agentops/test_agentops_registry.py",
+    "config/registry.json"
+   ]
   },
   {
    "id": "M13-004",
@@ -3111,7 +3114,7 @@
    "acceptance": "Each cap tested.",
    "verification": "test",
    "depends_on": [],
-   "status": "unimplemented",
+   "status": "in_progress",
    "evidence": []
   },
   {
@@ -3126,7 +3129,7 @@
    "acceptance": "Version bump triggers evaluation.",
    "verification": "ci",
    "depends_on": [],
-   "status": "unimplemented",
+   "status": "in_progress",
    "evidence": []
   },
   {

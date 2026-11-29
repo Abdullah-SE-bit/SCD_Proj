@@ -1,0 +1,10 @@
+{
+  "_source": "OPS-003: starting caps, not measured yet. run: what a run may spend before asking; hard: never exceeded",
+  "run": {
+    "validate": {"tokens": 30000, "pages": 40, "steps": 60, "cost_usd": 0.25},
+    "discover": {"tokens": 80000, "pages": 120, "steps": 150, "cost_usd": 0.75}
+  },
+  "hard": {"tokens": 150000, "pages": 300, "steps": 400, "cost_usd": 2.0},
+  "per_day": {"tokens": 400000},
+  "price_usd_per_1k_tokens": {"input": 0.0, "output": 0.0}
+}

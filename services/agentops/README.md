@@ -10,6 +10,11 @@
   Tool and model calls are not repeated: their recorded results are shown. Only verdict decisions can be replayed so
   far, and no service records one until the orchestrator does (P05.02).
 
-Not yet: budgets and the prompt registry (P05.06). The cluster sets neither `TRACE_URL` nor a trace volume yet.
+- `GET /registry` lists the registered prompt and rubric versions (`config/registry.json`); add versions with
+  `python -m scd_agentops.registry .`. A test fails when a file differs from its registered version.
+- Budgets: `config/budgets.json`. The tool layer enforces hard per-run page, cost and token caps; the orchestrator's
+  `Budget` pauses a run and asks before it passes the lower caps (the run workflow uses it from P05.02).
+
+The cluster sets neither `TRACE_URL` nor a trace volume yet.
 
 Tests: `pytest services/agentops tests/unit`.

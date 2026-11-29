@@ -558,7 +558,7 @@ Trace APIs, JSON lines, replay.
 
 Caps for tokens, pages, steps, cost; prompt and rubric registry.
 
-- Module M13; owner `Abdullah-SE-bit`; reviewer `Demidoga`; complexity M; status not done
+- Module M13; owner `Abdullah-SE-bit`; reviewer `Demidoga`; complexity M; status done
 - Depends on: P05.05
 - Requirements: M13-002, M13-003, OPS-003, OPS-004
 - File scope: `services/agentops/**`, `services/orchestrator/**`, `services/tools/**`, `config/**`, `tests/**`

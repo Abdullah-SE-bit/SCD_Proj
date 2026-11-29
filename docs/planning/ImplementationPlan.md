@@ -510,7 +510,7 @@ Intake, clarify, evidence, scorers, verdict, challenge, stability, card; retries
 
 Claim check, injection defence, input rail, challenge handling.
 
-- Module M12; owner `Abdullah-SE-bit`; reviewer `Demidoga`; complexity M; status not done
+- Module M12; owner `Abdullah-SE-bit`; reviewer `Demidoga`; complexity M; status done
 - Depends on: P04
 - Requirements: M12-001, M12-002, M12-003, M12-004, API-011, USR-008, ETH-005, CMN-004
 - File scope: `services/critic/**`, `tests/**`

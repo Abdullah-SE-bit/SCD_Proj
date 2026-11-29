@@ -24,7 +24,7 @@ Generated. Source requirement → module → phase → task → test → evidenc
 | USR-005 | Description p2 | M3 | P05 | P05.02 | e2e | none yet | in_progress |
 | USR-006 | Description p2 | M1 | P05 | P05.04 | component | none yet | unimplemented |
 | USR-007 | Description p2 | M11 | P05 | P05.04 | e2e | none yet | unimplemented |
-| USR-008 | Description p2 | M12 | P05 | P05.03 | e2e | none yet | unimplemented |
+| USR-008 | Description p2 | M12 | P05 | P05.03 | e2e | none yet | in_progress |
 | USR-009 | Description p2 | M2 | P02 | P02.03 | e2e | services/profile/test_profile_history.py, services/profile/test_profile_compare.py, services/gateway/test_gateway_history.py | implemented |
 | USR-010 | Description p2 | M1 | P05 | P05.04 | e2e | none yet | unimplemented |
 | USR-011 | Description p2 | M11 | P03, P07 | P03.02, P07 | test | services/verdict/test_verdict_suggest.py | implemented |
@@ -92,10 +92,10 @@ Generated. Source requirement → module → phase → task → test → evidenc
 | M11-002 | Description p4 | M11 | P03 | P03.01 | unit | services/verdict/test_verdict_flow.py, tests/unit/test_verdict_contract.py | implemented |
 | M11-003 | Description p4 | M11 | P03, P10 | P03.01, P10.01 | infra-test | docs/evidence/P03.01-configmap.txt, tests/unit/test_verdict_contract.py | implemented |
 | M11-004 | Description p4 | M11 | P03 | P03.02 | ci | services/verdict/test_verdict_sensitivity.py, services/verdict/test_verdict_suggest.py, services/verdict/test_verdict_challenge.py, tests/unit/test_verdict_whatif.py | implemented |
-| M12-001 | Description p4 | M12 | P05 | P05.03 | test | none yet | unimplemented |
-| M12-002 | Description p4 | M12 | P05 | P05.03 | security-test | none yet | unimplemented |
-| M12-003 | Description p4 | M12 | P05 | P05.03 | security-test | none yet | unimplemented |
-| M12-004 | Description p4 | M12 | P05 | P05.03 | test | none yet | unimplemented |
+| M12-001 | Description p4 | M12 | P05 | P05.03 | test | services/critic/scd_critic/claims.py, services/critic/test_critic_check.py | implemented |
+| M12-002 | Description p4 | M12 | P05 | P05.03 | security-test | services/critic/scd_critic/guard.py, tests/security/test_critic_guards.py | implemented |
+| M12-003 | Description p4 | M12 | P05 | P05.03 | security-test | none yet | in_progress |
+| M12-004 | Description p4 | M12 | P05 | P05.03 | test | services/orchestrator/scd_orchestrator/flow.py, tests/integration/test_challenge_and_approval.py | implemented |
 | M13-001 | Description p4 | M13 | P05 | P05.05 | test | services/agentops/test_agentops_trace.py, docs/evidence/phase5/replay.txt | implemented |
 | M13-002 | Description p4 | M13 | P05 | P05.06 | test | none yet | in_progress |
 | M13-003 | Description p4 | M13 | P05 | P05.06 | test | services/agentops/test_agentops_registry.py, config/registry.json | implemented |
@@ -160,7 +160,7 @@ Generated. Source requirement → module → phase → task → test → evidenc
 | API-008 | Guide p3 | M6 | P04 | P04.04 | contract | docs/evidence/phase4/search.txt, services/kb/test_kb_search.py | implemented |
 | API-009 | Guide p3 | M10 | P05 | P05.01 | contract | docs/evidence/phase5/scorers.txt, services/scorer/test_scorer.py | implemented |
 | API-010 | Guide p3 | M11 | P03 | P03.01 | contract | tests/unit/test_verdict_whatif.py, tests/unit/test_verdict_contract.py | implemented |
-| API-011 | Guide p3 | M12 | P05 | P05.03 | contract | none yet | unimplemented |
+| API-011 | Guide p3 | M12 | P05 | P05.03 | contract | services/critic/scd_critic/app.py, services/critic/test_critic_check.py | implemented |
 | API-012 | Guide p3 | M13 | P05 | P05.05 | contract | services/agentops/test_agentops_trace.py | implemented |
 | REP-001 | Guide p3 | M14 | P00 | P00.05 | ci | none yet | unimplemented |
 | REP-002 | Guide p3 | M14 | P01 | P01.02 | ci | tests/unit/test_images.py, docs/evidence/phase1/cluster-state.txt | implemented |
@@ -179,7 +179,7 @@ Generated. Source requirement → module → phase → task → test → evidenc
 | ETH-002 | Guide p4 | M5 | P04 | P04.01 | test | services/tools/test_tools_politeness.py, services/tools/test_tools_fetch.py | implemented |
 | ETH-003 | Guide p4 | M6 | P04 | P04.03 | inspection | none yet | in_progress |
 | ETH-004 | Guide p4 | M6 | P04 | P04.04 | e2e | none yet | in_progress |
-| ETH-005 | Guide p4 | M12 | P05 | P05.03 | security-test | none yet | unimplemented |
+| ETH-005 | Guide p4 | M12 | P05 | P05.03 | security-test | services/critic/scd_critic/guard.py, tests/security/test_critic_guards.py | implemented |
 | ETH-006 | Guide p4 | M6i | P04 | P04.03 | test | docs/evidence/phase4/ingestion-counts.txt, jobs/ingestion/test_ingestion_job.py | implemented |
 | FT-001 | Guide p4 | M10t | P06 | P06.01 | measurement | docs/evidence/phase6/dataset-trial.txt, jobs/finetune/test_finetune.py | in_progress |
 | FT-002 | Guide p4 | M10t | P06 | P06.01 | inspection | docs/evidence/phase6/dataset-trial.txt, jobs/finetune/test_finetune.py | in_progress |
@@ -236,7 +236,7 @@ Generated. Source requirement → module → phase → task → test → evidenc
 | CMN-001 | Guide p8 | M3 | P05 | P05.02 | test | none yet | in_progress |
 | CMN-002 | Guide p8 | M2 | P02 | P02.03 | unit | services/profile/test_profile_cache.py | implemented |
 | CMN-003 | Guide p8 | M11 | P03 | P03.01 | test | services/verdict/test_verdict_flow.py, tests/unit/test_verdict_contract.py | implemented |
-| CMN-004 | Guide p8 | M12 | P05 | P05.03 | test | none yet | unimplemented |
+| CMN-004 | Guide p8 | M12 | P05 | P05.03 | test | none yet | in_progress |
 | CMN-005 | Guide p8 | M1 | P01 | P01.03 | ci | tests/unit/test_no_local_addresses.py, docs/evidence/phase1/ui-runtime-api.txt | implemented |
 | CMN-006 | Guide p8 | M6 | P04 | P04.05 | test | docs/evidence/phase4/retrieval.txt, eval/retrieval/test_retrieval_gate.py, jobs/ingestion/test_ingestion_index.py | implemented |
 | CMN-007 | Guide p8 | M8 | P07 | P07.02 | test | none yet | unimplemented |

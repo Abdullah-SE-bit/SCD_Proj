@@ -17,8 +17,8 @@ def found(n, quote="Another planner for revision timetables"):
             "url": f"https://x/kb{n}", "retrieved_at": "2026-11-28"}
 
 
-def idea(title, hours=80, gap="gap0#c0"):
-    return {"title": title, "text": f"{title} helps students revise from their own notes.", "niche": "study",
+def idea(title, hours=80, gap="gap0#c0", text=None):
+    return {"title": title, "text": text or f"{title} helps students revise from their own notes.", "niche": "study",
             "gap_ids": [gap], "effort_hours": hours}
 
 

@@ -11,6 +11,7 @@ import urllib.request
 from collections.abc import Callable
 from typing import Any
 
+from scd_critic import guard
 from scd_critic.base import log
 
 MAX_CLAIMS, MAX_TEXT, MAX_IDS, MAX_NAMES, MAX_EVIDENCE, MAX_QUOTE, MAX_REASON = 20, 500, 10, 10, 50, 600, 300
@@ -54,11 +55,20 @@ def check_request(body: dict[str, Any]) -> tuple[list[dict[str, Any]], dict[str,
             isinstance(e, dict) and isinstance(e.get("evidence_id"), str) and isinstance(e.get("quote"), str)
             for e in evidence)):
         raise BadRequest(f"evidence must be at most {MAX_EVIDENCE} items with evidence_id and quote")
-    return claims, {e["evidence_id"]: e["quote"][:MAX_QUOTE] for e in evidence}
+    quotes = {}
+    for item in evidence:
+        quote, removed = guard.quoted(item["quote"][:MAX_QUOTE])
+        quotes[item["evidence_id"]] = quote
+        if removed:  # the blocked-injection count of OPS-008
+            log(service="critic", event="blocked_injection", evidence_id=item["evidence_id"][:80], sentences=removed)
+    return claims, quotes
 
 
 def refusal(claim: dict[str, Any], quotes: dict[str, str]) -> str | None:
     """Why code alone can call this claim unsupported, or None."""
+    if guard.carries_instructions(claim["text"]):
+        log(service="critic", event="blocked_injection", claim_id=claim["claim_id"])
+        return "it contains instructions aimed at the model"
     if not claim["evidence_ids"]:
         return "it cites no evidence"
     if not all(i in quotes for i in claim["evidence_ids"]):

@@ -4,6 +4,7 @@ import os
 from pathlib import Path
 from typing import Any
 
+from scd_agentops import registry
 from scd_agentops.base import Request, Service
 from scd_agentops.store import Full, Invalid, Store
 
@@ -34,6 +35,11 @@ def read_trace(request: Request) -> tuple[int, Any]:
 @service.route("GET", "/metrics")
 def metrics(_: Request) -> tuple[int, Any]:
     return 200, store.metrics()
+
+
+@service.route("GET", "/registry")
+def versions(_: Request) -> tuple[int, Any]:
+    return 200, registry.load()
 
 
 if __name__ == "__main__":

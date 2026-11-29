@@ -1,0 +1,46 @@
+{
+ "entries": [
+  {
+   "kind": "rubric",
+   "name": "competition",
+   "version": 1,
+   "file": "rubrics/competition.json",
+   "sha256": "ecbbe9810e6ea7fedab467ca533405f281d569e6cff8858b070639bc0ebc5d64"
+  },
+  {
+   "kind": "rubric",
+   "name": "demand_pain",
+   "version": 1,
+   "file": "rubrics/demand_pain.json",
+   "sha256": "8b533c3ed65f168a9a3793c9e524e81a600b6a79b53177a13cf0af115cc28e74"
+  },
+  {
+   "kind": "rubric",
+   "name": "differentiation",
+   "version": 1,
+   "file": "rubrics/differentiation.json",
+   "sha256": "fa50964455cd0cc96307e1fba8a6eb2bf764dfbff4e1fef057a2753f6caf8640"
+  },
+  {
+   "kind": "rubric",
+   "name": "feasibility",
+   "version": 1,
+   "file": "rubrics/feasibility.json",
+   "sha256": "93efc480ad6fdf597f17e8490f227ef6b7de9c4bb0fcb8af444cdb414f85dbb9"
+  },
+  {
+   "kind": "rubric",
+   "name": "learning",
+   "version": 1,
+   "file": "rubrics/learning.json",
+   "sha256": "9a0cd29c67a8a955d8abffca3621a6de82736efbebff0af70b574068bfc37248"
+  },
+  {
+   "kind": "rubric",
+   "name": "risk",
+   "version": 1,
+   "file": "rubrics/risk.json",
+   "sha256": "56f864eedcfcbaa3cb30070c080193e0d896638b57630d33a446f1fb4389f82c"
+  }
+ ]
+}

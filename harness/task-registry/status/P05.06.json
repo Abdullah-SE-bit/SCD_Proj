@@ -1,0 +1,9 @@
+{
+ "status": "done",
+ "pr": "https://github.com/Abdullah-SE-bit/SCD_Proj/pull/239",
+ "evidence": [
+  "services/orchestrator/test_orchestrator_budget.py",
+  "services/tools/test_tools_runs.py",
+  "services/agentops/test_agentops_registry.py"
+ ]
+}

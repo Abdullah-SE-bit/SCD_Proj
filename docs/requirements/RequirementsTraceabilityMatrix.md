@@ -97,8 +97,8 @@ Generated. Source requirement → module → phase → task → test → evidenc
 | M12-003 | Description p4 | M12 | P05 | P05.03 | security-test | none yet | unimplemented |
 | M12-004 | Description p4 | M12 | P05 | P05.03 | test | none yet | unimplemented |
 | M13-001 | Description p4 | M13 | P05 | P05.05 | test | services/agentops/test_agentops_trace.py, docs/evidence/phase5/replay.txt | implemented |
-| M13-002 | Description p4 | M13 | P05 | P05.06 | test | none yet | unimplemented |
-| M13-003 | Description p4 | M13 | P05 | P05.06 | test | none yet | unimplemented |
+| M13-002 | Description p4 | M13 | P05 | P05.06 | test | none yet | in_progress |
+| M13-003 | Description p4 | M13 | P05 | P05.06 | test | services/agentops/test_agentops_registry.py, config/registry.json | implemented |
 | M13-004 | Description p4 | M13 | P08 | P08.02 | eval | none yet | unimplemented |
 | M13-005 | Description p4 | M13 | P08 | P08.02 | test | none yet | unimplemented |
 | M13-006 | Description p4 | M13 | P08 | P08.02 | demo | none yet | unimplemented |
@@ -194,8 +194,8 @@ Generated. Source requirement → module → phase → task → test → evidenc
 | FT-011 | Guide p4 | M10t | P06 | P06.02 | inspection | none yet | unimplemented |
 | OPS-001 | Guide p4 | M13 | P05 | P05.05 | test | none yet | in_progress |
 | OPS-002 | Guide p4 | M13 | P05 | P05.05 | test | none yet | in_progress |
-| OPS-003 | Guide p4 | M13 | P05 | P05.06 | test | none yet | unimplemented |
-| OPS-004 | Guide p5 | M13 | P05 | P05.06 | ci | none yet | unimplemented |
+| OPS-003 | Guide p4 | M13 | P05 | P05.06 | test | none yet | in_progress |
+| OPS-004 | Guide p5 | M13 | P05 | P05.06 | ci | none yet | in_progress |
 | OPS-005 | Guide p5 | M13 | P08, P09 | P08.02, P09 | eval | none yet | unimplemented |
 | OPS-006 | Guide p5 | M13 | P08 | P08.02 | demo | none yet | unimplemented |
 | OPS-007 | Guide p5 | M13 | P08 | P08.02 | test | none yet | unimplemented |

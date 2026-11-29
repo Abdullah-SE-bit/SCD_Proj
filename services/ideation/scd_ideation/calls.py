@@ -1,6 +1,7 @@
 """What M8 asks of others: the hosted model through M5, niches from M7, evidence from M6, claim checks from M12."""
 
 import json
+import time
 import urllib.error
 import urllib.request
 from collections.abc import Callable
@@ -10,6 +11,8 @@ from scd_ideation.base import log
 
 MAX_TOKENS = 2000  # the model's reasoning counts towards this; M5 allows at most 2048
 TIMEOUT = {"llm": 55, "search": 60, "niches": 30, "check": 120}  # M5 and M12 may wait out a rate limit
+# A debate can wait longer for the model than M5 does, which a student's scoring request cannot.
+MAX_WAITS, MAX_WAIT_SECONDS = 4, 300.0
 
 Send = Callable[[str, str, Any, str, float], tuple[int, Any]]  # method, url, body, run id, timeout
 Check = Callable[[Any], Any]
@@ -29,23 +32,44 @@ def send_http(method: str, url: str, body: Any, run_id: str, timeout: float) -> 
         with urllib.request.urlopen(request, timeout=timeout) as reply:  # nosec B310
             return reply.status, json.load(reply)
     except urllib.error.HTTPError as error:
-        return error.code, None
+        try:
+            return error.code, json.load(error)
+        except ValueError:
+            return error.code, None
+
+
+def pause_asked(answer: Any) -> float | None:
+    """The seconds a refused model call says to wait, if it says."""
+    try:
+        seconds = float(answer["retry_after"])
+    except (KeyError, TypeError, ValueError):
+        return None
+    return max(seconds, 1.0) if 0 <= seconds <= MAX_WAIT_SECONDS else None
 
 
 class Others:
-    def __init__(self, tools: str, analyst: str, kb: str, critic: str, send: Send = send_http) -> None:
+    def __init__(self, tools: str, analyst: str, kb: str, critic: str, send: Send = send_http,
+                 sleep: Callable[[float], None] = time.sleep) -> None:
         self.urls = {"llm": tools.rstrip("/") + "/llm", "niches": analyst.rstrip("/") + "/niches",
                      "search": kb.rstrip("/") + "/search", "check": critic.rstrip("/") + "/check"}
-        self.send = send
+        self.send, self.sleep = send, sleep
 
     def call(self, name: str, body: Any, run_id: str, method: str = "POST") -> Any:
-        try:
-            status, answer = self.send(method, self.urls[name], body, run_id, TIMEOUT[name])
-        except (OSError, ValueError) as error:
-            raise Unavailable(f"{name} is unreachable ({type(error).__name__})") from None
-        if status != 200:
-            raise Unavailable(f"{name} answered {status}")
-        return answer
+        waited = 0.0
+        for attempt in range(MAX_WAITS + 1):
+            try:
+                status, answer = self.send(method, self.urls[name], body, run_id, TIMEOUT[name])
+            except (OSError, ValueError) as error:
+                raise Unavailable(f"{name} is unreachable ({type(error).__name__})") from None
+            if status == 200:
+                return answer
+            pause = pause_asked(answer) if name == "llm" and status == 502 else None
+            if pause is None or attempt == MAX_WAITS or waited + pause > MAX_WAIT_SECONDS:
+                break
+            log(service="ideation", run_id=run_id, event="waiting_for_model", seconds=pause)
+            self.sleep(pause)
+            waited += pause
+        raise Unavailable(f"{name} answered {status}")
 
     def niches(self, run_id: str) -> dict[str, Any]:
         """M7's niche map: `as_of` and `niches`."""

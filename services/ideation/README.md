@@ -19,7 +19,8 @@ A debate (Description Figure 2, steps 1 to 6):
 6. Dropped ideas are replaced in a further round, three rounds at most.
 
 Addresses: `TOOLS_URL` (hosted model through M5), `ANALYST_URL`, `KB_URL`, `CRITIC_URL`; `TRACE_URL` records each
-round. A service that cannot answer ends the debate with 503; nothing is filled in.
+round. A service that cannot answer ends the debate with 503; nothing is filled in. When the model refuses a call
+and says how long to wait, the debate waits, at most 300 seconds per call, so a caller must allow several minutes.
 
 Limits: effort is the model's estimate; duplicates are only found among the nearest search results; one gap per card
 is used and its evidence id points at the card's first chunk.

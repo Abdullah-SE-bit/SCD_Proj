@@ -89,6 +89,31 @@ def test_the_other_services_are_asked_at_their_routes():
     assert len(sent[1][2]["query"]) == 500
 
 
+def limited(seconds):
+    return 502, {"error": "the provider answered 429", "retry_after": seconds}
+
+
+def patient(*replies):
+    queue, waits = list(replies), []
+    service = calls.Others("http://t", "http://a", "http://k", "http://c", lambda *_: queue.pop(0), waits.append)
+    return service, waits
+
+
+def test_the_debate_waits_when_the_model_says_how_long():
+    service, waits = patient(limited("100"), limited(0.2), reply([IDEA]))
+    assert service.ask("system", {}, lambda a: a, "run-1") == [IDEA] and waits == [100.0, 1.0]
+
+
+@pytest.mark.parametrize("replies,slept", [([limited("200"), limited("200")], [200.0]),
+                                           ([limited("3600")], []), ([limited(None)], []),
+                                           ([limited("1")] * 5, [1.0] * 4)])
+def test_the_waiting_is_bounded(replies, slept):
+    service, waits = patient(*replies)
+    with pytest.raises(calls.Unavailable, match="502"):
+        service.ask("system", {}, lambda a: a, "run-1")
+    assert waits == slept
+
+
 def test_an_unreachable_service_is_reported():
     def down(*_):
         raise ConnectionError()

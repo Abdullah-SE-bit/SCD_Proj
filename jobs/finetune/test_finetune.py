@@ -112,6 +112,25 @@ def test_a_refusal_that_waiting_cannot_fix_stops_the_run(reply):
         ask([{"role": "user", "content": "x"}], "run")
 
 
+def test_a_prompt_the_provider_rejects_does_not_block_the_run():
+    """The same prompt would be rejected on every rerun, so it counts as an unusable answer."""
+    ask = draft.hosted("http://tools:8000", lambda url, body, run_id: (502, {"error": "the provider answered 400"}))
+    assert ask([{"role": "user", "content": "x"}], "run") == ("", "")
+    assert draft.draft(idea(1), EVIDENCE, ask) == ([], list(scoring.DIMENSIONS))
+
+
+def test_the_answer_length_asked_for_is_sent():
+    sent = []
+
+    def send(url, body, run_id):
+        sent.append(body["max_tokens"])
+        return 200, {"content": "{}", "model": "m"}
+
+    for length in ({}, {"max_tokens": draft.IDEA_TOKENS}):
+        draft.hosted("http://tools:8000", send, **length)([{"role": "user", "content": "x"}], "run")
+    assert sent == [draft.MAX_TOKENS, draft.IDEA_TOKENS]
+
+
 # --- ideas --------------------------------------------------------------------------------------------------------
 
 def test_new_ideas_leave_out_labelled_and_repeated_ones():

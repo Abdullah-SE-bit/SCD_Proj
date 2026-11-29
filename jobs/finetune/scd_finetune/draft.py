@@ -33,7 +33,8 @@ PROFILES = (
      "weeks_available": 20, "team_size": 4, "compute": "paid", "goal": "startup", "interests": ["developer tools"]},
 )
 SHOWN = (2, 4, 6, 8)  # evidence items per idea, in turn: some ideas get thin evidence, and the prompts cost less
-PER_TOPIC, MIN_IDEA, MAX_IDEA, MAX_TOKENS, ATTEMPTS = 10, 15, 300, 600, 8
+PER_TOPIC, MIN_IDEA, MAX_IDEA, ATTEMPTS = 10, 15, 300, 8
+MAX_TOKENS, IDEA_TOKENS = 600, 2000  # a score is asked as the scorer asks it; ten ideas need more room
 IDEA_PROMPT = (
     f"Write {PER_TOPIC} different project ideas a university student might propose about the topic, one sentence each. "
     "Make them varied, because they will be scored: some that nearly copy a product on the cards, some with a clear "
@@ -78,16 +79,19 @@ def seconds(text: Any) -> float | None:
         return None
 
 
-def hosted(base: str, send: Send = http_post, sleep: Callable[[float], None] = time.sleep) -> scoring.Ask:
+def hosted(base: str, send: Send = http_post, sleep: Callable[[float], None] = time.sleep,
+           max_tokens: int = MAX_TOKENS) -> scoring.Ask:
     """The hosted model through M5, which holds the key and the budgets. Waits as long as the provider asks."""
     url = base.rstrip("/") + "/llm"
 
     def ask(messages: list[dict[str, str]], run_id: str) -> tuple[str, str]:
-        body = {"messages": messages, "max_tokens": MAX_TOKENS, "temperature": 0, "json": True, "run_id": run_id}
+        body = {"messages": messages, "max_tokens": max_tokens, "temperature": 0, "json": True, "run_id": run_id}
         for _ in range(ATTEMPTS):
             status, answer = call(send, url, body, run_id)
             if status == 200:
                 return answer["content"], str(answer.get("model") or "")
+            if str(answer.get("error", "")).endswith("answered 400"):
+                return "", ""  # this prompt is refused every time: an unusable answer, not a reason to stop
             wait = seconds(answer.get("retry_after"))
             if wait is None or answer.get("budget_exceeded"):
                 raise Stopped(f"the model route answered {status}: {answer.get('error')}")

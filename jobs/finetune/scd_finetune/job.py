@@ -41,7 +41,7 @@ def run(args: argparse.Namespace) -> int:
     excluded = [item["idea"] for item in labelled["items"]]  # no file, no run (FT-003)
 
     if args.command == "ideas":
-        search, ask = draft.searcher(args.kb), draft.hosted(args.tools)
+        search, ask = draft.searcher(args.kb), draft.hosted(args.tools, max_tokens=draft.IDEA_TOKENS)
         path = data / "ideas.jsonl"
         known = dataset.read_jsonl(path)
         while len(known) < args.ideas:

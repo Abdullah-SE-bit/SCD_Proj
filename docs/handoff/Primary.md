@@ -106,3 +106,8 @@
 - Done: `services/tools` waits as long as the provider asks, at most 40 s and 6 tries per call, then answers 502 with `retry_after`.
 - Live (cluster, 600-token replies, before PR 243): one run scored 6 of 6; a run a minute later scored 4 of 6, two calls still refused after about 40 s. Evidence: `docs/evidence/phase5/live-cluster-run.txt`.
 - Not measured yet: the same with the 2,000-token replies of PR 243, which reserve more of the free tier's per-minute quota.
+
+## P01.04 follow-up: analyst database, tracing and trace storage
+- Done: the analyst gets `POSTGRES_*` and one CPU; tools, scouts, kb, analyst, profile, validators and orchestrator get `TRACE_URL`; agentops keeps traces on the `agentops-traces` volume.
+- Live: `GET /niches` answered 200 (2662 cards, 36 niches); a run stored 22 trace records and its verdict replayed to the same answer (`docs/evidence/phase5/live-cluster-run.txt`).
+- With the 2,000-token scorer replies, one run made six model calls, all answered, 11,749 tokens, 34.3 s; feasibility abstained by the model's choice, so the verdict was `INSUFFICIENT_EVIDENCE` (`docs/evidence/phase5/live-cluster-run-2000.txt`).

@@ -1,0 +1,34 @@
+P05.01 features and four scorers, 2026-11-29T05:36:21+05:00
+No live model was called: no hosted model key is loaded. Model replies below and in the tests are stand-ins.
+The idea, profile and cards are invented test inputs, not collected evidence.
+
+$ pytest services/validators services/scorer tests/unit/test_scoring_flow.py -q
+........................................................................ [100%]
+72 passed in 1.09s
+
+Smoke test: images built from services/validators and services/scorer, run on one Docker network,
+POST /scores sent to the validators container.
+== no evidence
+status 200 scores 0 abstained 6
+ abstained demand_pain - no evidence was retrieved
+ abstained competition - no evidence was retrieved
+ abstained differentiation - no evidence was retrieved
+ abstained feasibility - no evidence was retrieved
+ abstained learning - no evidence was retrieved
+ abstained risk - no evidence was retrieved
+== evidence, no tool layer (no model reachable)
+status 200 scores 0 abstained 6
+ abstained demand_pain - the scoring model is unavailable
+ abstained competition - the scoring model is unavailable
+ abstained differentiation - the scoring model is unavailable
+ abstained feasibility - the scoring model is unavailable
+ abstained learning - the scoring model is unavailable
+ abstained risk - the scoring model is unavailable
+== evidence, stand-in tool layer (a fixed reply, not a model)
+status 200 scores 6 abstained 0
+ score demand_pain 3 stand-in-not-a-model {"n_sources": 1, "n_platforms": 1, "complaint_count": 1, "trend_growth": null}
+ score competition 3 stand-in-not-a-model {"n_direct_competitors": 0, "strong_competitor_count": null, "recent_launch_count": null, "niche_saturation": 0.0}
+ score differentiation 3 stand-in-not-a-model {"max_similarity": 0.2857, "n_similar_cards": 0, "uncovered_gap_count": 0}
+ score feasibility 3 stand-in-not-a-model {"available_hours": 160, "skill_gap_count": 0, "compute_fit": true, "effort_hours": 80, "estimated_hours": 80}
+ score learning 3 stand-in-not-a-model {"wanted_skill_overlap": 0.0, "new_skill_count": 0, "goal_match": null}
+ score risk 3 stand-in-not-a-model {"sensitive_data": false, "platform_dependency_count": 0, "legal_concern_count": 0, "safety_concern": false}

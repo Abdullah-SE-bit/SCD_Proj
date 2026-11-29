@@ -1,6 +1,12 @@
 # Handoff: secondary (Demidoga)
 
-## Current: P05.01 feasibility estimate (2026-11-29)
+## Current: P05.01 recorded done (2026-11-29)
+- [Checks before recording](../evidence/phase5/P05.01-live.txt): evidence-free request abstains live; feasibility
+  answered live with the new instruction; the other five were refused by the model quota in that request.
+- Still open elsewhere: M09-002 (per-scorer tool list) and DIM-003 (fine-tuned model, P06) stay `in_progress`.
+- Next: P05.04 (gateway, live progress, verdict card).
+
+## Earlier: P05.01 feasibility estimate (2026-11-29)
 - A Validate run seen by the primary session got no verdict: the model abstained on feasibility because no card stated
   hours or skills. The instruction now asks it to estimate from comparable projects and to abstain only without one.
   [Three live samples](../evidence/phase5/feasibility-estimate.txt); the observed abstention was not reproduced.

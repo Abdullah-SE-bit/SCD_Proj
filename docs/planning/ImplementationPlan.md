@@ -478,7 +478,7 @@ Demonstrable result: Validate a real idea with live progress and evidence-linked
 
 Parallel scorers, schemas, abstention; hosted model behind interface.
 
-- Module M9; owner `Demidoga`; reviewer `Abdullah-SE-bit`; complexity L; status not done
+- Module M9; owner `Demidoga`; reviewer `Abdullah-SE-bit`; complexity L; status done
 - Depends on: P04
 - Requirements: M09-001, M09-002, M09-003, M09-004, VAL-003, VAL-004, DIM-003, SCH-004, API-009
 - File scope: `services/validators/**`, `services/scorer/**`, `rubrics/**`, `tests/**`

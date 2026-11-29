@@ -71,5 +71,6 @@ Columns required by Guide 11.2. Record what really happened; humans fill "What y
 | 2026-11-29 | Claude Code | Implemented the M12 critic (claim check, injection defence, input rail, challenge) with security and end-to-end tests, and checked three claims once with the hosted model | no content edits by humans | P05.03; one real call only, so no quality claim |
 | 2026-11-29 | Claude Code | Made the orchestrator send the student's texts to the critic's input rail at intake, with tests | no content edits by humans | fix/P05.02; the critic's input rail (P05.03) was not called by the workflow |
 | 2026-11-29 | Claude Code | Let M5 /llm callers name one of three allowed Groq models, with tests; deployed the tool layer and called each model once | no content edits by humans | fix/P04.01; the owner chose to use other free Groq models because one model's daily quota does not cover the training-data drafting |
+| 2026-11-29 | Claude Code | P05.01: ran the tests and live checks in the cluster and recorded the task done | no content edits by humans | none in this change; the primary session asked for the record |
 
 Human decisions so far: see `docs/requirements/ApprovedDecisions.md`.

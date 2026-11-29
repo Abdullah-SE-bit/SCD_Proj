@@ -39,7 +39,8 @@ class Service:
 def parts(search, scouted=()):
     kb = Service(search if isinstance(search, Exception) else (200, search))
     scouts = Service((200, {"items": list(scouted), "error": None}))
-    return steps.Validate(kb, scouts, kb, Tracer("orchestrator", url="")), kb, scouts
+    services = steps.Services(kb, scouts, *[kb] * 5)
+    return steps.Validate(services, Tracer("orchestrator", url="")), kb, scouts
 
 
 def run_for(deep=False):

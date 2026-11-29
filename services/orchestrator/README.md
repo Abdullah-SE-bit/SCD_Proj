@@ -14,6 +14,8 @@ intake → evidence → scorers → verdict → challenge → stability → card
 - A run waits in `clarify` (only for values that would change the verdict or a gate) or in `await_approval` (the
   question states what the work needs and the limit). It ends as `done`, `stopped` or `failed`.
 - Pages and steps are counted here; M5 enforces its own hard caps on pages, tokens and cost.
+- Intake sends everything the student typed to the critic's input rail (`POST /input`). Refused input ends the run
+  with the reason, and so does a rail that cannot be reached.
 - The challenge step calls the Skeptic (M8, `POST /objections`) and the critic (M12, `POST /check`). Until those are
   built the card says they did not run, and no objection changes a score.
 - Runs are held in memory, so there is one replica and a restart forgets unfinished runs.

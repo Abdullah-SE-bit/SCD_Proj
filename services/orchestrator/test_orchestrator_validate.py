@@ -6,6 +6,7 @@ import jsonschema  # type: ignore[import-untyped]
 import pytest
 from orchestrator_fakes import CITED, IDEA, PROFILE, ROOT, World, api
 from scd_orchestrator import app, flow, intake
+from scd_orchestrator.clients import Unavailable
 
 OBJECTION = {"dimension": "demand_pain", "text": "the pages are about planning, not flashcards",
              "evidence_ids": [CITED[0]]}
@@ -58,10 +59,47 @@ def test_the_students_own_claim_is_checked_the_same_way():
 def test_a_missing_agent_is_said_on_the_card_and_changes_no_score(which, note):
     world = World()
     world.objections, world.supported = [OBJECTION], {OBJECTION["text"]}
-    getattr(world, which).down = True
+    if which == "skeptic":
+        world.skeptic.down = True
+    else:
+        world.critic.reply = only_the_input_check(world)
     card = world.start().out["card"]
     assert note in card["challenge"]["notes"] and card["challenge"]["accepted"] == []
     assert card["verdict"]["score"] == card["before_challenge"]["score"]
+
+
+def only_the_input_check(world):
+    """A critic that passes input but cannot judge claims."""
+    def reply(path, body, run_id):
+        if path != "/input":
+            raise Unavailable("down")
+        return world.check(path, body, run_id)
+
+    return reply
+
+
+def test_input_the_rail_refuses_stops_the_run_before_anything_uses_it():
+    world = World()
+    world.critic.reply = lambda *_: (200, {"allowed": False, "reasons": ["it contains personal data"]})
+    run = world.start()
+    assert run.state == "failed" and "personal data" in run.error
+    assert world.kb.asked == [] and world.profile.asked == []
+
+
+def test_without_the_input_check_no_run_goes_ahead():
+    world = World()
+    world.critic.down = True
+    run = world.start()
+    assert run.state == "failed" and "input check" in run.error and world.kb.asked == []
+
+
+def test_every_typed_text_is_checked_once_per_run():
+    world = World(effort_hours=200)
+    world.supported = {OBJECTION["text"]}
+    run = world.start(without("hours_per_week"), objections=[OBJECTION])
+    world.flows.answer(run.run_id, {"answers": {"hours_per_week": 30}})
+    checked = [body["text"] for path, body in world.critic.asked if path == "/input"]
+    assert run.state == "done" and sorted(checked) == sorted([IDEA, IDEA, OBJECTION["text"]])
 
 
 def without(*fields):
@@ -90,7 +128,7 @@ def test_an_answer_the_scorers_do_not_read_scores_nothing_again():
     assert run.state == "clarify" and [q["field"] for q in run.question["questions"]] == ["goal"]
     world.flows.answer(run.run_id, {"answers": {"goal": "startup"}})
     assert run.state == "done" and run.out["card"]["verdict"]["verdict"] == "PIVOT"
-    assert len(world.validators.asked) == 1 and run.reused == ["evidence", "scorers"]
+    assert len(world.validators.asked) == 1 and run.reused == ["rail", "evidence", "scorers"]
 
 
 def test_only_a_waiting_run_takes_an_answer():
@@ -108,7 +146,7 @@ def test_changing_the_goal_reruns_only_the_verdict():
     second = world.flows.change(first.run_id, {"profile": {"goal": "startup"}})
     assert second.state == "done" and second.run_id != first.run_id
     assert (len(world.kb.asked), len(world.validators.asked), len(world.skeptic.asked)) == (1, 1, 1)
-    assert second.reused == ["evidence", "scorers", "skeptic"]
+    assert second.reused == ["rail", "evidence", "scorers", "skeptic"]
     assert second.out["card"]["idea"]["version"] == 2
     assert second.out["card"]["verdict"]["weights"] != first.out["card"]["verdict"]["weights"]
 

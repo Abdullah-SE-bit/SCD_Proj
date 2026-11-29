@@ -147,3 +147,9 @@ def test_the_hosted_model_goes_through_the_tool_layer():
 def test_a_refusal_by_the_tool_layer_is_unavailable(status):
     with pytest.raises(scoring.Unavailable):
         model.hosted("http://tools:8000", lambda *a: (status, {"error": "no"}))([], "r")
+
+
+def test_the_answer_has_room_for_a_reasoning_model():
+    """On the cluster, 600 tokens were too few for the configured model: its reasoning counts against the limit
+    (docs/evidence/phase5/answer-length.txt)."""
+    assert 1500 <= model.MAX_TOKENS <= 2048  # 2048 is the most the tool layer accepts

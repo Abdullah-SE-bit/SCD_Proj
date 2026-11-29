@@ -258,7 +258,7 @@
    "acceptance": "Run pauses with stated cost; approve and decline both work.",
    "verification": "e2e",
    "depends_on": [],
-   "status": "unimplemented",
+   "status": "in_progress",
    "evidence": []
   },
   {
@@ -273,7 +273,7 @@
    "acceptance": "Only result-changing questions are asked; card appears.",
    "verification": "e2e",
    "depends_on": [],
-   "status": "unimplemented",
+   "status": "in_progress",
    "evidence": []
   },
   {
@@ -403,7 +403,7 @@
    "acceptance": "Call graph matches diagram or deviation is documented.",
    "verification": "inspection",
    "depends_on": [],
-   "status": "unimplemented",
+   "status": "in_progress",
    "evidence": []
   },
   {
@@ -433,7 +433,7 @@
    "acceptance": "Scores flow to M11; verdict passes critic/guardrail path.",
    "verification": "inspection",
    "depends_on": [],
-   "status": "unimplemented",
+   "status": "in_progress",
    "evidence": []
   },
   {
@@ -557,8 +557,11 @@
    "acceptance": "Intake asks only when needed.",
    "verification": "test",
    "depends_on": [],
-   "status": "unimplemented",
-   "evidence": []
+   "status": "implemented",
+   "evidence": [
+    "services/orchestrator/scd_orchestrator/intake.py",
+    "services/orchestrator/test_orchestrator_intake.py"
+   ]
   },
   {
    "id": "VAL-002",
@@ -572,8 +575,11 @@
    "acceptance": "Thin evidence triggers on-demand scouting within budget.",
    "verification": "test",
    "depends_on": [],
-   "status": "unimplemented",
-   "evidence": []
+   "status": "implemented",
+   "evidence": [
+    "services/orchestrator/scd_orchestrator/evidence.py",
+    "services/orchestrator/test_orchestrator_evidence.py"
+   ]
   },
   {
    "id": "VAL-003",
@@ -623,7 +629,7 @@
    "acceptance": "Trace shows the order and cost.",
    "verification": "test",
    "depends_on": [],
-   "status": "unimplemented",
+   "status": "in_progress",
    "evidence": []
   },
   {
@@ -638,8 +644,11 @@
    "acceptance": "No model output can set a verdict.",
    "verification": "test",
    "depends_on": [],
-   "status": "unimplemented",
-   "evidence": []
+   "status": "implemented",
+   "evidence": [
+    "services/orchestrator/scd_orchestrator/steps.py",
+    "services/orchestrator/test_orchestrator_validate.py"
+   ]
   },
   {
    "id": "M01-001",
@@ -804,7 +813,7 @@
    "acceptance": "State transitions unit-tested.",
    "verification": "unit",
    "depends_on": [],
-   "status": "unimplemented",
+   "status": "in_progress",
    "evidence": []
   },
   {
@@ -819,8 +828,11 @@
    "acceptance": "Retry and timeout tests pass.",
    "verification": "test",
    "depends_on": [],
-   "status": "unimplemented",
-   "evidence": []
+   "status": "implemented",
+   "evidence": [
+    "services/orchestrator/scd_orchestrator/clients.py",
+    "services/orchestrator/test_orchestrator_scorers.py"
+   ]
   },
   {
    "id": "M03-003",
@@ -834,8 +846,11 @@
    "acceptance": "Budget exhaustion pauses and asks.",
    "verification": "test",
    "depends_on": [],
-   "status": "unimplemented",
-   "evidence": []
+   "status": "implemented",
+   "evidence": [
+    "services/orchestrator/scd_orchestrator/flow.py",
+    "services/orchestrator/test_orchestrator_approval.py"
+   ]
   },
   {
    "id": "M03-004",
@@ -849,8 +864,11 @@
    "acceptance": "A what-if re-run skips unaffected steps.",
    "verification": "test",
    "depends_on": [],
-   "status": "unimplemented",
-   "evidence": []
+   "status": "implemented",
+   "evidence": [
+    "services/orchestrator/scd_orchestrator/flow.py",
+    "services/orchestrator/test_orchestrator_validate.py"
+   ]
   },
   {
    "id": "M03-005",
@@ -864,8 +882,11 @@
    "acceptance": "Decision records present in trace.",
    "verification": "test",
    "depends_on": [],
-   "status": "unimplemented",
-   "evidence": []
+   "status": "implemented",
+   "evidence": [
+    "services/orchestrator/scd_orchestrator/machine.py",
+    "services/orchestrator/test_orchestrator_machine.py"
+   ]
   },
   {
    "id": "M04-001",
@@ -1152,7 +1173,8 @@
    "status": "implemented",
    "evidence": [
     "docs/evidence/phase7/niche-map.txt",
-    "services/analyst/test_analyst.py"
+    "services/analyst/test_analyst.py",
+    "docs/evidence/phase7/niche-map-embeddings.txt"
    ]
   },
   {
@@ -1170,7 +1192,8 @@
    "status": "in_progress",
    "evidence": [
     "docs/evidence/phase7/niche-map.txt",
-    "services/analyst/test_analyst.py"
+    "services/analyst/test_analyst.py",
+    "docs/evidence/phase7/niche-map-embeddings.txt"
    ]
   },
   {
@@ -3751,7 +3774,7 @@
    "acceptance": "Limits configured.",
    "verification": "test",
    "depends_on": [],
-   "status": "unimplemented",
+   "status": "in_progress",
    "evidence": []
   },
   {

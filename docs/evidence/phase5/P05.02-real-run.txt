@@ -1,0 +1,15 @@
+P05.02: one real Validate run, 2026-11-29. Orchestrator, validators, scorer and verdict from this branch, run locally;
+knowledge base and M5 /llm (openai/gpt-oss-120b) from the cluster (images 7e42f3e). Skeptic, critic, scouts and
+profile were pointed at a closed port on purpose. One run, no quality claim.
+idea: An AI tool that screens job candidates and schedules interviews for small businesses
+
+state done error None seconds 24.1
+verdict INSUFFICIENT_EVIDENCE STABLE score 88.0 confidence 0.432
+gates {'evidence': 'pass', 'feasibility': 'fail', 'risk': 'pass', 'duplicate': 'fail'}
+reasons ['no build effort estimate', 'not scored for lack of evidence: competition, differentiation, feasibility'] {'evidence': '4 sources on 2 platforms', 'feasibility': 'no build effort estimate', 'risk': 'no legal or safety blocker found', 'duplicate': 'differentiation was not scored'}
+  demand_pain 4 0.85 cites 4 | Multiple independent sources across three platforms (Product Hunt, GitHub, Hacker News) describe tools that sc
+    facts {}
+  risk 5 0.8 cites 2 | The evidence describes comparable AI screening tools without mentioning any legal, privacy, safety, or platfor
+    facts {}
+abstained [{'dimension': 'competition', 'reason': 'the scoring model is unavailable'}, {'dimension': 'differentiation', 'reason': 'the scoring model is unavailable'}, {'dimension': 'feasibility', 'reason': 'the scoring model is unavailable'}, {'dimension': 'learning', 'reason': 'the scoring model is unavailable'}]
+evidence 10 search {'scouted': [], 'problems': [], 'search_declined': False} usage {'tokens': 0.0, 'pages': 0.0, 'steps': 7.0, 'cost_usd': 0.0}

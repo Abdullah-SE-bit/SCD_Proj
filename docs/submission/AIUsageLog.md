@@ -74,5 +74,6 @@ Columns required by Guide 11.2. Record what really happened; humans fill "What y
 | 2026-11-29 | Claude Code | Let M5 /llm callers name one of three allowed Groq models, with tests; deployed the tool layer and called each model once | no content edits by humans | fix/P04.01; the owner chose to use other free Groq models because one model's daily quota does not cover the training-data drafting |
 | 2026-11-29 | Claude Code | P05.01: ran the tests and live checks in the cluster and recorded the task done | no content edits by humans | none in this change; the primary session asked for the record |
 | 2026-11-29 | Claude Code | P07.01: ran the tests, rebuilt the niche map on the deployed analyst and recorded the task done | no content edits by humans | none in this change; the primary session asked for the record |
+| 2026-11-29 | Claude Code | Replaced the smoke test's fixture validate and run checks with a gateway health check through the ingress, and ran it passing and failing | no content edits by humans | fix/P01.04; P05.04 removes the unauthenticated fixture routes that Jenkins' smoke test called |
 
 Human decisions so far: see `docs/requirements/ApprovedDecisions.md`.

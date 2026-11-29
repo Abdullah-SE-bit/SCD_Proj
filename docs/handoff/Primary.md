@@ -131,3 +131,7 @@
 - Not shown: that their daily quotas are independent. Groq's limits page lists limits per model; the drafting run will show it.
 - Unchanged: the project's own cap of 400,000 tokens a day covers all models together. Raising it needs the owner.
 - Dataset drafting: record which model wrote each example and keep `openai/gpt-oss-120b` for the examples to be hand-checked. qwen is a preview model on Groq.
+
+## P01.04 follow-up: smoke test no longer needs the fixture routes
+- Done: `scripts/smoke_test.sh` checks `GET /api/health` through the ingress; `SMOKE_EXPECT` still makes a failing run. Passing and failing output: `docs/evidence/phase5/smoke-health.txt`.
+- README still describes the fixture verdict; update it when P05.04 is merged.

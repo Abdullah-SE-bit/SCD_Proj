@@ -4,6 +4,8 @@
 - A Validate run seen by the primary session got no verdict: the model abstained on feasibility because no card stated
   hours or skills. The instruction now asks it to estimate from comparable projects and to abstain only without one.
   [Three live samples](../evidence/phase5/feasibility-estimate.txt); the observed abstention was not reproduced.
+- Also: a `duplicate_product` that no cited card names is now dropped (CMN-004, suggested by the primary session), so
+  it cannot close the duplicate gate. All 7 names in the drafted batch were on a cited card.
 - Open: check one Validate run after the next redeploy. `jobs/finetune` holds a copy of this prompt; its next pull
   request carries the new one.
 

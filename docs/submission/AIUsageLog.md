@@ -68,5 +68,6 @@ Columns required by Guide 11.2. Record what really happened; humans fill "What y
 | 2026-11-29 | Claude Code | Made M5 /llm wait out the provider's rate limit (429 with retry-after) within 40 seconds and 6 tries, with tests, and ran it live in the cluster | no content edits by humans | fix/P04.01; live runs showed scorers abstaining when calls arrived together |
 | 2026-11-29 | Claude Code | Added the analyst's database settings and CPU limit, TRACE_URL for the tracing services, and a volume for agentops traces to the manifests; redeployed and ran it live | no content edits by humans | fix/P01.04; the deployed analyst had no database settings and no service sent traces in the cluster |
 | 2026-11-29 | Claude Code | Implemented the M12 critic (claim check, injection defence, input rail, challenge) with security and end-to-end tests, and checked three claims once with the hosted model | no content edits by humans | P05.03; one real call only, so no quality claim |
+| 2026-11-29 | Claude Code | Let M5 /llm callers name one of three allowed Groq models, with tests; deployed the tool layer and called each model once | no content edits by humans | fix/P04.01; the owner chose to use other free Groq models because one model's daily quota does not cover the training-data drafting |
 
 Human decisions so far: see `docs/requirements/ApprovedDecisions.md`.

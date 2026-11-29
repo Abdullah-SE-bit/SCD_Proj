@@ -1,0 +1,7 @@
+Three allowed models through POST /llm in the kind cluster, 2026-11-29, tools image e995c53. One request each.
+
+openai/gpt-oss-120b -> 200 answered by openai/gpt-oss-120b total tokens 432
+    {"score":4,"reason":"A flashcard scheduler leverages spaced‑repetition to improve learning efficiency and can be tailored to students' timet
+openai/gpt-oss-20b -> 200 answered by openai/gpt-oss-20b total tokens 292
+    {"score":4,"reason":"A flashcard scheduler taps into the proven spaced repetition technique, offering clear value to students. It’s a straig
+qwen/qwen3.8-27b -> 502 {"error": "the provider answered 429", "retry_after": null}

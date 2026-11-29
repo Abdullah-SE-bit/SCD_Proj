@@ -119,3 +119,9 @@
 - Not done: the orchestrator calls `/input` in a follow-up; the gateway and screen for Challenge are P05.04; a
   scorer's `duplicate_product` is not yet checked against the evidence (CMN-004, services/validators or scorer).
 - Deviation to report: the budget approval gate (M12-004) is in the orchestrator, which holds the run's budget.
+
+## P04.01 follow-up: three allowed Groq models
+- Done: `/llm` takes an optional `model` (`openai/gpt-oss-120b`, `openai/gpt-oss-20b`, `qwen/qwen3.8-27b`); without it the configured model answers. All three answered once (`docs/evidence/phase5/three-models.txt`).
+- Not shown: that their daily quotas are independent. Groq's limits page lists limits per model; the drafting run will show it.
+- Unchanged: the project's own cap of 400,000 tokens a day covers all models together. Raising it needs the owner.
+- Dataset drafting: record which model wrote each example and keep `openai/gpt-oss-120b` for the examples to be hand-checked. qwen is a preview model on Groq.

@@ -32,6 +32,7 @@ def parse(argv: Sequence[str]) -> argparse.Namespace:
     parser.add_argument("--kb", default=os.environ.get("KB_URL") or "http://kb:8000")
     parser.add_argument("--tools", default=os.environ.get("TOOLS_URL") or "http://tools:8000")
     parser.add_argument("--ideas", type=int, default=75, help="how many ideas to hold before stopping")
+    parser.add_argument("--tokens", type=int, default=250_000, help="the most this job uses of the model in a UTC day")
     return parser.parse_args(argv)
 
 
@@ -40,8 +41,9 @@ def run(args: argparse.Namespace) -> int:
     labelled = json.loads((args.root / "eval/verdict/ideas.json").read_text("utf-8"))
     excluded = [item["idea"] for item in labelled["items"]]  # no file, no run (FT-003)
 
+    meter = draft.Meter(data / "usage.jsonl", args.tokens)
     if args.command == "ideas":
-        search, ask = draft.searcher(args.kb), draft.hosted(args.tools, max_tokens=draft.IDEA_TOKENS)
+        search, ask = draft.searcher(args.kb), draft.hosted(args.tools, max_tokens=draft.IDEA_TOKENS, meter=meter)
         path = data / "ideas.jsonl"
         known = dataset.read_jsonl(path)
         while len(known) < args.ideas:
@@ -59,10 +61,10 @@ def run(args: argparse.Namespace) -> int:
 
     drafts = data / "drafts.jsonl"
     if args.command == "draft":
-        draft.draft_all(dataset.read_jsonl(data / "ideas.jsonl"), draft.searcher(args.kb), draft.hosted(args.tools),
-                        drafts)
+        draft.draft_all(dataset.read_jsonl(data / "ideas.jsonl"), draft.searcher(args.kb),
+                        draft.hosted(args.tools, meter=meter), drafts)
         rows = dataset.read_jsonl(drafts)
-        say(rows=len(rows), **dataset.coverage(rows))
+        say(rows=len(rows), tokens_today=meter.used(), **dataset.coverage(rows))
         return 0
 
     rows = dataset.read_jsonl(drafts)

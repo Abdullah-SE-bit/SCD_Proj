@@ -132,6 +132,41 @@ def test_the_answer_length_asked_for_is_sent():
     assert 1500 <= draft.MAX_TOKENS <= 2048  # 600 was too few for a reasoning model; 2048 is what M5 accepts
 
 
+def test_a_long_wait_stops_the_run():
+    """A wait of many minutes is the provider's daily quota: stop and resume later."""
+    waited = []
+    ask = draft.hosted("http://tools:8000", lambda *a: (502, {"error": "the provider answered 429",
+                                                               "retry_after": "3600"}), waited.append)
+    with pytest.raises(draft.Stopped, match="3600"):
+        ask([{"role": "user", "content": "x"}], "run")
+    assert waited == []
+
+
+def test_the_job_stops_at_its_daily_token_cap_even_after_a_restart(tmp_path):
+    path = tmp_path / "usage.jsonl"
+
+    def ask(day):
+        meter = draft.Meter(path, 1500, lambda: day)
+        send = lambda *a: (200, {"content": "{}", "model": "m", "usage": {"total_tokens": 1000}})  # noqa: E731
+        return draft.hosted("http://tools:8000", send, meter=meter)
+
+    first = ask("2026-11-29")
+    first([{"role": "user", "content": "x"}], "run")
+    first([{"role": "user", "content": "x"}], "run")
+    for stopped in (first, ask("2026-11-29")):
+        with pytest.raises(draft.Stopped, match="1500"):
+            stopped([{"role": "user", "content": "x"}], "run")
+    ask("2026-11-30")([{"role": "user", "content": "x"}], "run")
+    assert [row["tokens"] for row in dataset.read_jsonl(path)] == [1000, 1000, 1000]
+
+
+def test_an_answer_without_usage_is_counted_in_full(tmp_path):
+    meter = draft.Meter(tmp_path / "usage.jsonl", 10_000, lambda: "2026-11-29")
+    draft.hosted("http://tools:8000", lambda *a: (200, {"content": "{}", "model": "m"}), meter=meter)(
+        [{"role": "user", "content": "x" * 300}], "run")
+    assert meter.used() == 100 + draft.MAX_TOKENS
+
+
 # --- ideas --------------------------------------------------------------------------------------------------------
 
 def test_new_ideas_leave_out_labelled_and_repeated_ones():

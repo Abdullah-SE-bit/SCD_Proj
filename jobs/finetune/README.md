@@ -4,7 +4,7 @@ The dataset job for the scoring model (P06.01). Training arrives with P06.02. St
 
 | Command | Reads | Writes |
 |---|---|---|
-| `ideas` | knowledge base search, hosted model | `data/ideas.jsonl` |
+| `ideas` | knowledge base search, hosted model | `data/ideas.jsonl`, `data/usage.jsonl` (tokens per day) |
 | `draft` | ideas, knowledge base, hosted model | `data/drafts.jsonl`, `data/abstained.jsonl` |
 | `sheets` | drafts | `data/train.jsonl`, `eval/scoring/split.json`, one blank sheet per member, `coverage.json` |
 | `check` | the filled sheets | a report, and `eval/scoring/resolve.csv` where the members differ |

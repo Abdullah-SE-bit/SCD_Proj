@@ -6,7 +6,7 @@ Generated. Source requirement → module → phase → task → test → evidenc
 |---|---|---|---|---|---|---|---|
 | GEN-001 | Description p1 | M7 | P07 | P07.01 | e2e | none yet | in_progress |
 | GEN-002 | Description p1 | M8 | P07 | P07.03 | e2e | none yet | unimplemented |
-| GEN-003 | Description p1 | M11 | P05 | P05.04 | e2e | none yet | unimplemented |
+| GEN-003 | Description p1 | M11 | P05 | P05.04 | e2e | services/ui/src/VerdictCard.test.tsx, tests/e2e/test_e2e_validate.py, docs/evidence/phase5/P05.04-live.txt | implemented |
 | GEN-004 | Description p1 | M14 | P10 | P10 | demo | none yet | unimplemented |
 | GEN-005 | Description p1 | M14 | P10 | P10 | inspection | none yet | unimplemented |
 | GEN-006 | Description p1 | M14 | P01 | P01.02 | demo | none yet | in_progress |
@@ -19,14 +19,14 @@ Generated. Source requirement → module → phase → task → test → evidenc
 | SEC-002 | Description p1 | M14 | P00, P10 | P00.04, P10.03 | ci | none yet | unimplemented |
 | USR-001 | Description p2 | M2 | P07 | P07.03 | e2e | none yet | unimplemented |
 | USR-002 | Description p2 | M8 | P07 | P07.03 | e2e | none yet | unimplemented |
-| USR-003 | Description p2 | M1 | P05 | P05.04 | e2e | none yet | unimplemented |
+| USR-003 | Description p2 | M1 | P05 | P05.04 | e2e | services/gateway/test_gateway_runs.py, services/ui/src/App.test.tsx, tests/e2e/test_e2e_validate.py, docs/evidence/phase5/P05.04-live.txt | implemented |
 | USR-004 | Description p2 | M3 | P05 | P05.02 | e2e | none yet | in_progress |
 | USR-005 | Description p2 | M3 | P05 | P05.02 | e2e | none yet | in_progress |
-| USR-006 | Description p2 | M1 | P05 | P05.04 | component | none yet | unimplemented |
-| USR-007 | Description p2 | M11 | P05 | P05.04 | e2e | none yet | unimplemented |
+| USR-006 | Description p2 | M1 | P05 | P05.04 | component | services/ui/src/VerdictCard.test.tsx, tests/e2e/test_e2e_validate.py, docs/evidence/phase5/P05.04-live.txt, docs/evidence/phase5/P05.04-card-fixture.png | implemented |
+| USR-007 | Description p2 | M11 | P05 | P05.04 | e2e | services/ui/src/App.test.tsx, tests/e2e/test_e2e_validate.py, docs/evidence/phase5/P05.04-live.txt | implemented |
 | USR-008 | Description p2 | M12 | P05 | P05.03 | e2e | none yet | in_progress |
 | USR-009 | Description p2 | M2 | P02 | P02.03 | e2e | services/profile/test_profile_history.py, services/profile/test_profile_compare.py, services/gateway/test_gateway_history.py | implemented |
-| USR-010 | Description p2 | M1 | P05 | P05.04 | e2e | none yet | unimplemented |
+| USR-010 | Description p2 | M1 | P05 | P05.04 | e2e | services/ui/src/VerdictCard.test.tsx, tests/e2e/test_e2e_validate.py | implemented |
 | USR-011 | Description p2 | M11 | P03, P07 | P03.02, P07 | test | services/verdict/test_verdict_suggest.py | implemented |
 | ARC-001 | Description p2 | M1 | P01 | P01.03 | test | none yet | in_progress |
 | ARC-002 | Description p2 | M3 | P05 | P05.02 | inspection | none yet | in_progress |
@@ -153,8 +153,8 @@ Generated. Source requirement → module → phase → task → test → evidenc
 | API-001 | Guide p2 | M14 | P00 | P00.03 | inspection | none yet | unimplemented |
 | API-002 | Guide p2 | M14 | P01 | P01.02 | test | tests/unit/test_services.py, docs/evidence/phase1/smoke-test.txt | implemented |
 | API-003 | Guide p2 | M1 | P02 | P02.02 | contract | docs/evidence/phase2/accounts-http.txt, tests/integration/test_accounts_over_http.py | implemented |
-| API-004 | Guide p2 | M1 | P05 | P05.04 | contract | none yet | unimplemented |
-| API-005 | Guide p2 | M1 | P05 | P05.04 | contract | none yet | unimplemented |
+| API-004 | Guide p2 | M1 | P05 | P05.04 | contract | services/gateway/test_gateway_runs.py, tests/e2e/test_e2e_validate.py, docs/evidence/phase5/P05.04-live.txt | in_progress |
+| API-005 | Guide p2 | M1 | P05 | P05.04 | contract | services/gateway/test_gateway_runs.py, tests/e2e/test_e2e_validate.py | implemented |
 | API-006 | Guide p2 | M1 | P02 | P02.03 | contract | services/gateway/test_gateway_history.py | implemented |
 | API-007 | Guide p2 | M5 | P04 | P04.01 | test | services/tools/test_tools_fetch.py, services/tools/test_tools_politeness.py, tests/security/test_poisoned_page.py | implemented |
 | API-008 | Guide p3 | M6 | P04 | P04.04 | contract | docs/evidence/phase4/search.txt, services/kb/test_kb_search.py | implemented |

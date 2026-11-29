@@ -43,8 +43,12 @@
    "acceptance": "Verdict card shows verdict, evidence, what-would-change and stability.",
    "verification": "e2e",
    "depends_on": [],
-   "status": "unimplemented",
-   "evidence": []
+   "status": "implemented",
+   "evidence": [
+    "services/ui/src/VerdictCard.test.tsx",
+    "tests/e2e/test_e2e_validate.py",
+    "docs/evidence/phase5/P05.04-live.txt"
+   ]
   },
   {
    "id": "GEN-004",
@@ -243,8 +247,13 @@
    "acceptance": "Live stream shows agent, tool calls, spend during a run.",
    "verification": "e2e",
    "depends_on": [],
-   "status": "unimplemented",
-   "evidence": []
+   "status": "implemented",
+   "evidence": [
+    "services/gateway/test_gateway_runs.py",
+    "services/ui/src/App.test.tsx",
+    "tests/e2e/test_e2e_validate.py",
+    "docs/evidence/phase5/P05.04-live.txt"
+   ]
   },
   {
    "id": "USR-004",
@@ -290,8 +299,13 @@
    "depends_on": [
     "SCH-005"
    ],
-   "status": "unimplemented",
-   "evidence": []
+   "status": "implemented",
+   "evidence": [
+    "services/ui/src/VerdictCard.test.tsx",
+    "tests/e2e/test_e2e_validate.py",
+    "docs/evidence/phase5/P05.04-live.txt",
+    "docs/evidence/phase5/P05.04-card-fixture.png"
+   ]
   },
   {
    "id": "USR-007",
@@ -307,8 +321,12 @@
    "depends_on": [
     "SCR-010"
    ],
-   "status": "unimplemented",
-   "evidence": []
+   "status": "implemented",
+   "evidence": [
+    "services/ui/src/App.test.tsx",
+    "tests/e2e/test_e2e_validate.py",
+    "docs/evidence/phase5/P05.04-live.txt"
+   ]
   },
   {
    "id": "USR-008",
@@ -356,8 +374,11 @@
    "acceptance": "Card names missing evidence and shows no guessed verdict.",
    "verification": "e2e",
    "depends_on": [],
-   "status": "unimplemented",
-   "evidence": []
+   "status": "implemented",
+   "evidence": [
+    "services/ui/src/VerdictCard.test.tsx",
+    "tests/e2e/test_e2e_validate.py"
+   ]
   },
   {
    "id": "USR-011",
@@ -2501,8 +2522,12 @@
    "acceptance": "Endpoints exist; stream works.",
    "verification": "contract",
    "depends_on": [],
-   "status": "unimplemented",
-   "evidence": []
+   "status": "in_progress",
+   "evidence": [
+    "services/gateway/test_gateway_runs.py",
+    "tests/e2e/test_e2e_validate.py",
+    "docs/evidence/phase5/P05.04-live.txt"
+   ]
   },
   {
    "id": "API-005",
@@ -2516,8 +2541,11 @@
    "acceptance": "Endpoints exist.",
    "verification": "contract",
    "depends_on": [],
-   "status": "unimplemented",
-   "evidence": []
+   "status": "implemented",
+   "evidence": [
+    "services/gateway/test_gateway_runs.py",
+    "tests/e2e/test_e2e_validate.py"
+   ]
   },
   {
    "id": "API-006",

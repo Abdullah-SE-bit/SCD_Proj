@@ -6,13 +6,13 @@ Generated from `docs/requirements/requirements.json`. Do not edit by hand. 130 r
 
 | ID | Source | Level | Requirement | Acceptance | Verify by | Status |
 |---|---|---|---|---|---|---|
-| USR-003 | Desc p2 §2 U3 | mandatory | U3: Watch the agents work live. Done when the screen shows the running agent, its tool calls and its spend as they happen. | Live stream shows agent, tool calls, spend during a run. | e2e | unimplemented |
-| USR-006 | Desc p2 §2 U6 | mandatory | U6: Read a verdict card showing verdict, gates, six scores with evidence links, weights, confidence and stability. | Card renders every listed element. | component | unimplemented |
-| USR-010 | Desc p2 §2 U10 | mandatory | U10: See why a verdict is INSUFFICIENT EVIDENCE; the card says what was missing and does not guess. | Card names missing evidence and shows no guessed verdict. | e2e | unimplemented |
+| USR-003 | Desc p2 §2 U3 | mandatory | U3: Watch the agents work live. Done when the screen shows the running agent, its tool calls and its spend as they happen. | Live stream shows agent, tool calls, spend during a run. | e2e | implemented |
+| USR-006 | Desc p2 §2 U6 | mandatory | U6: Read a verdict card showing verdict, gates, six scores with evidence links, weights, confidence and stability. | Card renders every listed element. | component | implemented |
+| USR-010 | Desc p2 §2 U10 | mandatory | U10: See why a verdict is INSUFFICIENT EVIDENCE; the card says what was missing and does not guess. | Card names missing evidence and shows no guessed verdict. | e2e | implemented |
 | M01-004 | Desc p3 §4 | mandatory | M1 has component tests. | UI component tests run in CI. | ci | implemented |
 | API-003 | Guide p2 §3 | mandatory | Public: POST /auth/register, /auth/login; GET, PUT /profile. | Endpoints exist. | contract | implemented |
-| API-004 | Guide p2 §3 | mandatory | Public: POST /discover, /validate return a run id; GET /runs/{id} and live /runs/{id}/events (SSE or WebSocket). | Endpoints exist; stream works. | contract | unimplemented |
-| API-005 | Guide p2 §3 | mandatory | Public: POST /runs/{id}/answer, /approve; POST /ideas/{id}/challenge, /whatif. | Endpoints exist. | contract | unimplemented |
+| API-004 | Guide p2 §3 | mandatory | Public: POST /discover, /validate return a run id; GET /runs/{id} and live /runs/{id}/events (SSE or WebSocket). | Endpoints exist; stream works. | contract | in_progress |
+| API-005 | Guide p2 §3 | mandatory | Public: POST /runs/{id}/answer, /approve; POST /ideas/{id}/challenge, /whatif. | Endpoints exist. | contract | implemented |
 | API-006 | Guide p2 §3 | mandatory | Public: GET /ideas, /ideas/{id}/versions, /compare; GET /metrics (Prometheus-style or JSON). | Endpoints exist. | contract | implemented |
 
 ## M2
@@ -146,8 +146,8 @@ Generated from `docs/requirements/requirements.json`. Do not edit by hand. 130 r
 
 | ID | Source | Level | Requirement | Acceptance | Verify by | Status |
 |---|---|---|---|---|---|---|
-| GEN-003 | Desc p1 §1.1 | mandatory | Validate: for a brought or proposed idea the system returns GO, PIVOT, NO-GO or INSUFFICIENT EVIDENCE with evidence, what would change it, and how stable it is. | Verdict card shows verdict, evidence, what-would-change and stability. | e2e | unimplemented |
-| USR-007 | Desc p2 §2 U7 | mandatory | U7: Ask what would make this GO; concrete changes are proposed and one can be applied, giving version 2 computed by the engine. | Apply a change and receive version 2. | e2e | unimplemented |
+| GEN-003 | Desc p1 §1.1 | mandatory | Validate: for a brought or proposed idea the system returns GO, PIVOT, NO-GO or INSUFFICIENT EVIDENCE with evidence, what would change it, and how stable it is. | Verdict card shows verdict, evidence, what-would-change and stability. | e2e | implemented |
+| USR-007 | Desc p2 §2 U7 | mandatory | U7: Ask what would make this GO; concrete changes are proposed and one can be applied, giving version 2 computed by the engine. | Apply a change and receive version 2. | e2e | implemented |
 | USR-011 | Desc p2 §2 | mandatory | The same idea can get different verdicts for different students (profile-dependent). | Test with two profiles yields differing verdicts for a large idea. | test | implemented |
 | M11-004 | Desc p4 §4 | mandatory | Unit tests for every gate, threshold edge, sensitivity check and what-if. | Tests enumerate each case and pass. | ci | implemented |
 | GAT-001 | Desc p5 §5.2 | mandatory | Hard gates are checked first; a failed gate decides the verdict whatever the score. | Gate precedence tests. | unit | implemented |

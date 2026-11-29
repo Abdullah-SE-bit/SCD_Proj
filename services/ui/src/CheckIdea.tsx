@@ -1,8 +1,8 @@
 import { type SubmitEvent, useEffect, useRef, useState } from "react";
 import type { ApiError } from "./account";
+import { ENDS, followRun, post, type RunView } from "./api";
 import { LiveRun } from "./LiveRun";
 import { Result } from "./Result";
-import { ENDS, followRun, post, type RunView } from "./run";
 
 export function CheckIdea({ token, onSignedOut }: { token: string; onSignedOut: () => void }) {
   const [idea, setIdea] = useState("");

@@ -1,0 +1,12 @@
+P05.04 tests, 2026-11-29, commit 703fa7e
+
+$ npm --prefix services/ui test
+ Test Files  3 passed (3)
+      Tests  31 passed (31)
+
+$ python -m pytest services/gateway tests/e2e -q
+........................................................................ [ 86%]
+...........                                                              [100%]
+83 passed in 27.07s
+
+The tests use fixtures for model, search and critic replies. The two screenshots P05.04-*-fixture.png show those fixtures.

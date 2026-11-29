@@ -1,6 +1,6 @@
 // A finished run: the verdict card, what went into it, and the two ways to ask for a new one (USR-007, USR-008).
 import { type SubmitEvent, useState } from "react";
-import type { Card } from "./run";
+import type { Card } from "./api";
 import { evidenceName, VerdictCard } from "./VerdictCard";
 import { DIMENSIONS, type Dimension, title } from "./verdict";
 

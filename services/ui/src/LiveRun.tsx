@@ -1,6 +1,6 @@
 // A run while it works or waits (USR-003): the working agent, its calls, the spend and any question for the student.
 import { type SubmitEvent, useState } from "react";
-import type { Question, RunView } from "./run";
+import type { Question, RunView } from "./api";
 
 const STEPS: Record<string, string> = {
   intake: "The critic is checking your input",

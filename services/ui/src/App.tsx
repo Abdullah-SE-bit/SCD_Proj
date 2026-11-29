@@ -1,11 +1,8 @@
-import { type SubmitEvent, useState } from "react";
-import { checkIdea, type Run } from "./api";
+import { useState } from "react";
+import { CheckIdea } from "./CheckIdea";
 import { History } from "./History";
 import { ProfileForm } from "./ProfileForm";
 import { SignIn } from "./SignIn";
-import { VerdictCard } from "./VerdictCard";
-
-type State = { step: "empty" } | { step: "loading" } | { step: "error"; message: string } | { step: "done"; run: Run };
 
 const TABS = ["Check an idea", "Profile", "History"] as const;
 
@@ -22,6 +19,8 @@ export function App() {
     setNotice(message);
   }
 
+  const signedOut = () => keep("", "Your sign-in ended. Sign in again.");
+
   return (
     <main>
       <nav aria-label="Pages">
@@ -36,44 +35,15 @@ export function App() {
           </button>
         )}
       </nav>
-      <div hidden={tab !== TABS[0]}>
-        <CheckIdea />
-      </div>
-      {tab !== TABS[0] && !token && <SignIn notice={notice} onToken={keep} />}
-      {tab === "Profile" && token && <ProfileForm token={token} onSignedOut={() => keep("", "Your sign-in ended. Sign in again.")} />}
-      {tab === "History" && token && <History token={token} onSignedOut={() => keep("", "Your sign-in ended. Sign in again.")} />}
+      {!token && <SignIn notice={notice} onToken={keep} />}
+      {/* stays mounted behind the other pages so a run goes on being watched */}
+      {token && (
+        <div hidden={tab !== TABS[0]}>
+          <CheckIdea token={token} onSignedOut={signedOut} />
+        </div>
+      )}
+      {tab === "Profile" && token && <ProfileForm token={token} onSignedOut={signedOut} />}
+      {tab === "History" && token && <History token={token} onSignedOut={signedOut} />}
     </main>
-  );
-}
-
-function CheckIdea() {
-  const [idea, setIdea] = useState("");
-  const [state, setState] = useState<State>({ step: "empty" });
-
-  async function submit(event: SubmitEvent<HTMLFormElement>) {
-    event.preventDefault();
-    setState({ step: "loading" });
-    try {
-      setState({ step: "done", run: await checkIdea(idea) });
-    } catch (error) {
-      setState({ step: "error", message: (error as Error).message });
-    }
-  }
-
-  return (
-    <>
-      <h1>Check a project idea</h1>
-      <form onSubmit={submit}>
-        <label htmlFor="idea">Your project idea</label>
-        <textarea id="idea" rows={4} maxLength={2000} value={idea} onChange={(e) => setIdea(e.target.value)} />
-        <button type="submit" disabled={!idea.trim() || state.step === "loading"}>
-          Check this idea
-        </button>
-      </form>
-      {state.step === "empty" && <p>No result yet.</p>}
-      {state.step === "loading" && <p role="status">Checking your idea...</p>}
-      {state.step === "error" && <p role="alert">{state.message} Try again.</p>}
-      {state.step === "done" && <VerdictCard verdict={state.run.verdict} label={state.run.label} />}
-    </>
   );
 }

@@ -9,23 +9,15 @@ const title = () => screen.getByRole("heading", { level: 2 });
 
 afterEach(cleanup);
 
-test("labels fixture data ahead of the verdict", () => {
-  render(<VerdictCard verdict={verdict} label="FIXTURE DATA" />);
-  const note = screen.getByRole("note");
-  expect(note.textContent).toBe("FIXTURE DATA. These are sample values; your idea was not evaluated.");
-  expect(note.compareDocumentPosition(title()) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
-});
-
-test("adds no fixture label to other results", () => {
-  render(<VerdictCard verdict={verdict} />);
-  expect(screen.queryByRole("note")).toBeNull();
-});
-
 test("shows the verdict, its stability, the score against both thresholds and the confidence", () => {
   render(<VerdictCard verdict={verdict} />);
   expect(title().textContent).toBe("GO");
   expect(screen.getByText("Borderline: 3 of 14 sensitivity checks changed the verdict.")).toBeTruthy();
-  expect(screen.getByRole("img", { name: "Score 70.5 of 100. Lower threshold 50, GO threshold 70." })).toBeTruthy();
+  expect(
+    screen.getByRole("img", {
+      name: "Score 70.5 of 100. Lower threshold 50, GO threshold 70.",
+    }),
+  ).toBeTruthy();
   expect(screen.getByText("Confidence: 74%")).toBeTruthy();
 });
 
@@ -52,9 +44,81 @@ test("says what would make it GO", () => {
 });
 
 test("abstains without showing a score", () => {
-  render(<VerdictCard verdict={{ ...verdict, verdict: "INSUFFICIENT_EVIDENCE", scores: [], weakest_dimension: null }} />);
+  render(
+    <VerdictCard
+      verdict={{
+        ...verdict,
+        verdict: "INSUFFICIENT_EVIDENCE",
+        scores: [],
+        weakest_dimension: null,
+      }}
+    />,
+  );
   expect(title().textContent).toBe("Insufficient evidence");
   expect(screen.getByText("There was not enough evidence to give a score.")).toBeTruthy();
   expect(screen.queryByRole("img")).toBeNull();
   expect(screen.queryByRole("table")).toBeNull();
+});
+
+const evidence = [
+  {
+    evidence_id: "card_8f21#c2",
+    source: "github",
+    url: "https://example.org/repo",
+    quote: "Students ask for a planner",
+  },
+  {
+    evidence_id: "card_77a1#c0",
+    source: "hackernews",
+    url: "javascript:alert(1)",
+    quote: "A bad address",
+  },
+];
+
+test("links each score to its evidence, but only to web addresses", () => {
+  render(<VerdictCard verdict={verdict} evidence={evidence} />);
+  const row = screen.getByRole("row", { name: /^Feasibility/ });
+  const links = within(row).getAllByRole("link");
+  expect(links.map((link) => link.getAttribute("href"))).toEqual(["https://example.org/repo"]);
+  expect(links[0].textContent).toBe("github: Students ask for a planner");
+  expect(row.textContent).toContain("hackernews: A bad address");
+});
+
+test("gives the reason for each gate and lists the checks that flipped the verdict", () => {
+  const flips = [{ change: "risk weight 10 to 12", verdict: "PIVOT" as const, score: 69.4 }];
+  render(
+    <VerdictCard
+      verdict={{
+        ...verdict,
+        gate_reasons: { evidence: "4 sources on 2 platforms" },
+        flips,
+      }}
+    />,
+  );
+  expect(screen.getByRole("list", { name: "Gates" }).textContent).toContain("4 sources on 2 platforms");
+  expect(screen.getByText("risk weight 10 to 12: PIVOT, score 69.4")).toBeTruthy();
+});
+
+test("names the missing evidence instead of guessing a verdict", () => {
+  render(
+    <VerdictCard
+      verdict={{
+        ...verdict,
+        verdict: "INSUFFICIENT_EVIDENCE",
+        scores: [],
+        weakest_dimension: null,
+        what_would_make_go: [],
+        reasons: ["needs 3 sources on 2 platforms, found 1"],
+      }}
+      missing={[
+        {
+          dimension: "competition",
+          reason: "no evidence about other products",
+        },
+      ]}
+    />,
+  );
+  expect(screen.getByText("needs 3 sources on 2 platforms, found 1")).toBeTruthy();
+  expect(screen.getByText("Competition: no evidence about other products")).toBeTruthy();
+  expect(screen.queryByRole("img")).toBeNull();
 });

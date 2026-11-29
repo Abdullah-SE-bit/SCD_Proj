@@ -56,13 +56,10 @@ until curl -fsS -m 3 "$base/" >/dev/null 2>&1; do   # no -o /dev/null: Windows c
   sleep 1
 done
 echo "OK: ingress serves the UI"
-run=$(curl -fsS -m 10 -H 'Content-Type: application/json' -d '{"idea":"smoke test idea"}' "$base/api/validate") \
-  || fail "POST /api/validate through the ingress"
-case $run in *run_id*) ;; *) fail "unexpected validate answer: $run" ;; esac
-result=$(curl -fsS -m 10 "$base/api/runs/fixture-run") || fail "GET /api/runs through the ingress"
-expect=${SMOKE_EXPECT:-FIXTURE DATA}   # Jenkins sets another text to demonstrate a failing run
-case $result in *"$expect"*) ;; *) fail "run answer does not contain '$expect'" ;; esac
-echo "OK: UI to gateway through the ingress returns the labelled fixture verdict"
+health=$(curl -fsS -m 10 "$base/api/health") || fail "GET /api/health through the ingress"
+expect=${SMOKE_EXPECT:-'"service": "gateway"'}   # Jenkins sets another text to demonstrate a failing run
+case $health in *"$expect"*) ;; *) fail "gateway answer does not contain '$expect'" ;; esac
+echo "OK: UI to gateway through the ingress"
 # 5. accounts and profile reach the database; search answers. Uses a throw-away account with a random password.
 mail="smoke-$$-$(date +%s)@example.org"
 secret=$(od -An -N16 -tx1 /dev/urandom | tr -d ' \n')

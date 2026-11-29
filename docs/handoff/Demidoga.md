@@ -1,6 +1,13 @@
 # Handoff: secondary (Demidoga)
 
-## Current: P06.01 training data so far (2026-11-29)
+## Current: P01.05 follow-up, smoke test no longer uses the sample routes (2026-11-29)
+- `scripts/smoke_test.sh` now checks the UI-to-gateway path with `GET /api/health`; `SMOKE_EXPECT` still makes
+  Jenkins' deliberate failing run. [Both runs](../evidence/phase1/smoke-gateway-health.txt) on the kind cluster.
+  Jenkins itself was not re-run.
+- Needed before P05.04 merges, which removes `POST /validate` without login and `GET /runs/fixture-run`.
+- Next: open the P05.04 pull request. The root `README.md` (P01.04) still says the verdict is `FIXTURE DATA`.
+
+## Earlier: P06.01 training data so far (2026-11-29)
 - 150 examples (54 gpt-oss-120b, 96 gpt-oss-20b) from 35 of 79 ideas, in `jobs/finetune/data`.
   [Numbers](../evidence/phase6/dataset-trial.txt).
 - `draft --model` names another allowed model; only ideas drafted wholly by gpt-oss-120b can be held out for checking.

@@ -1,0 +1,18 @@
+scripts/smoke_test.sh against kind-idea-validator, 2026-11-29T12:23Z, deployed images from before P05.04
+--- default run
+OK: every workload is ready
+OK: 14 services answer /health and /ready
+OK: postgres, redis and qdrant answer
+OK: ingress serves the UI
+OK: UI to gateway through the ingress
+OK: register, log in, profile, history and cache metrics through the ingress
+OK: knowledge base search answers: [{"evidence_id": "card_8f3b96b989c15d5f#c0", "card_id": "card_8f3b96b989c15d5f",
+PASS: smoke test
+exit 0
+--- with SMOKE_EXPECT='deliberate failure' (the Jenkins failing-run demonstration)
+OK: every workload is ready
+OK: 14 services answer /health and /ready
+OK: postgres, redis and qdrant answer
+OK: ingress serves the UI
+FAIL: gateway answer does not contain 'deliberate failure'
+exit 1

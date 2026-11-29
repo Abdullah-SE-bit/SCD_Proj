@@ -101,6 +101,15 @@ def test_feasibility_needs_an_effort_estimate_for_the_hours_gate():
     assert status == 200 and record["features"]["effort_hours"] == record["features"]["estimated_hours"] == 120
 
 
+def test_feasibility_may_estimate_effort_from_comparable_projects():
+    """On the cluster the model abstained because no card stated hours or skills, so the hours gate had no estimate
+    (docs/evidence/phase5/feasibility-estimate.txt). It still has to cite what it compared with."""
+    system = scoring.messages(rubric("feasibility"), "Check README links", [item(1)], {})[0]["content"]
+    assert "need not" in system and "comparable" in system and "Abstain only if" in system
+    other = scoring.messages(rubric("demand_pain"), "Check README links", [item(1)], {})[0]["content"]
+    assert "comparable" not in other
+
+
 @pytest.mark.parametrize("dimension, fact", [("risk", "blocker"), ("differentiation", "duplicate_product")])
 def test_gate_facts_are_kept_only_when_stated(dimension, fact):
     status, record = post(body(dimension), Model(answer(**{fact: "card_1 does this"})))

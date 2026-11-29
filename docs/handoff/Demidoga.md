@@ -1,7 +1,7 @@
 # Handoff: secondary (Demidoga)
 
 ## Current: P07.01 niche and trend analyst (2026-11-29)
-- Status: `in_review`. [Niche map from the cluster's cards](../evidence/phase7/niche-map.txt),
+- [#240](https://github.com/Abdullah-SE-bit/SCD_Proj/pull/240). Status: `in_review`. [Niche map from the cluster's cards](../evidence/phase7/niche-map.txt),
   [method and limits](../../services/analyst/README.md).
 - 96 niches from 2,662 cards (688 in none): 4 rising, 3 flat, 89 unknown, none saturated. Only GitHub has the history
   a trend needs; `saturated` is shown by tests only.

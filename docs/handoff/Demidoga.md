@@ -6,8 +6,10 @@
   evidence into an abstention. `POST /score` (scorer) asks the hosted model through M5, retries once, else abstains.
 - Not verified: no live model call. Every model reply in the tests is a hand-written stand-in. It needs
   `HOSTED_LLM_BASE_URL`, `HOSTED_LLM_API_KEY` and `HOSTED_LLM_MODEL` in the account owner's `.env`.
-- Open: M09-002 (no separate output schema file per scorer; `contracts/` is outside this task), VAL-003 (needs the
-  P05.05 trace), DIM-003 (fine-tuned model, P06). Features are word-list heuristics; four of them are always null.
+- Each scorer's run is traced when `TRACE_URL` is set; the manifests do not set it for these two services.
+- Open: M09-002 (no separate output schema file per scorer; `contracts/` is outside this task), DIM-003
+  (fine-tuned model, P06). Features are word-list heuristics; four of them are always null.
+- Local `docker-build` of all images was stopped as too slow; only these two images were built here.
 - Next: the live call once a key exists; then P07.01.
 
 ## Earlier: P04 gate (2026-11-29)

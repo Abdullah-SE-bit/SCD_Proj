@@ -1,13 +1,16 @@
 """M9: computed features and four scorers running in parallel (M09-001 to M09-004, VAL-003, VAL-004). The cards and
 the scoring answers here are invented."""
 
+import datetime
 import json
 import threading
+import time
 from pathlib import Path
 
 import pytest
 from jsonschema import Draft202012Validator  # type: ignore[import-untyped]
 from scd_validators import app, features, team
+from scd_validators.trace import Tracer
 
 ROOT = Path(__file__).resolve().parents[2]
 DIMENSIONS = ("demand_pain", "competition", "differentiation", "feasibility", "risk", "learning")
@@ -138,6 +141,30 @@ def test_the_four_scorers_run_at_the_same_time():
     spans = answered["timings"]
     assert [t["scorer"] for t in spans] == list(team.SCORERS)
     assert max(t["started"] for t in spans) < min(t["finished"] for t in spans)
+
+
+def test_the_trace_shows_the_scorers_overlapping(monkeypatch):
+    sent = []
+    tracer = Tracer("validators", url="http://agentops:8000", send=lambda url, record: sent.append(record))
+    monkeypatch.setattr(team, "tracer", tracer)
+    together = threading.Barrier(4, timeout=5)
+
+    def ask(body, run_id):
+        if body["rubric"]["dimension"] in {s.dimensions[0] for s in team.SCORERS.values()}:
+            together.wait()
+            time.sleep(0.05)
+        return record(body["rubric"]["dimension"])
+
+    run(ask)
+    assert tracer.flush()
+    schema = json.loads((ROOT / "contracts/schemas/trace-record.schema.json").read_text("utf-8"))
+    for found in sent:
+        Draft202012Validator(schema).validate(found)
+    assert sorted(r["tool"] for r in sent) == sorted(team.SCORERS) and {r["run_id"] for r in sent} == {"run-1"}
+    assert all(r["kind"] == "tool_call" and r["output"]["scores"] and r["output"]["abstained"] == [] for r in sent)
+    ends = [datetime.datetime.fromisoformat(r["ts"]).timestamp() for r in sent]
+    starts = [end - r["latency_ms"] / 1000 for end, r in zip(ends, sent, strict=True)]
+    assert max(starts) < min(ends)
 
 
 @pytest.mark.parametrize("change, why", [

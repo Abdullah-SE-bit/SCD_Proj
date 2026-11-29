@@ -463,7 +463,7 @@
    "acceptance": "Traces from every module appear under a run id.",
    "verification": "test",
    "depends_on": [],
-   "status": "unimplemented",
+   "status": "in_progress",
    "evidence": []
   },
   {
@@ -587,8 +587,9 @@
    "acceptance": "Trace shows overlapping scorer execution.",
    "verification": "test",
    "depends_on": [],
-   "status": "in_progress",
+   "status": "implemented",
    "evidence": [
+    "docs/evidence/phase5/scorers.txt",
     "services/validators/test_validators.py"
    ]
   },
@@ -1506,8 +1507,11 @@
    "acceptance": "Run trace retrievable by id.",
    "verification": "test",
    "depends_on": [],
-   "status": "unimplemented",
-   "evidence": []
+   "status": "implemented",
+   "evidence": [
+    "services/agentops/test_agentops_trace.py",
+    "docs/evidence/phase5/replay.txt"
+   ]
   },
   {
    "id": "M13-002",
@@ -2374,8 +2378,11 @@
    "acceptance": "Schema contains all fields.",
    "verification": "contract",
    "depends_on": [],
-   "status": "unimplemented",
-   "evidence": []
+   "status": "implemented",
+   "evidence": [
+    "services/agentops/test_agentops_trace.py",
+    "tests/unit/test_trace.py"
+   ]
   },
   {
    "id": "API-001",
@@ -2575,8 +2582,10 @@
    "acceptance": "Contract test.",
    "verification": "contract",
    "depends_on": [],
-   "status": "unimplemented",
-   "evidence": []
+   "status": "implemented",
+   "evidence": [
+    "services/agentops/test_agentops_trace.py"
+   ]
   },
   {
    "id": "REP-001",
@@ -3072,7 +3081,7 @@
    "acceptance": "Completeness test.",
    "verification": "test",
    "depends_on": [],
-   "status": "unimplemented",
+   "status": "in_progress",
    "evidence": []
   },
   {
@@ -3087,7 +3096,7 @@
    "acceptance": "Replay reproduces decisions.",
    "verification": "test",
    "depends_on": [],
-   "status": "unimplemented",
+   "status": "in_progress",
    "evidence": []
   },
   {
@@ -3503,7 +3512,7 @@
    "acceptance": "Observable in cluster.",
    "verification": "demo",
    "depends_on": [],
-   "status": "unimplemented",
+   "status": "in_progress",
    "evidence": []
   },
   {

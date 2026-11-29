@@ -6,7 +6,10 @@ import time
 import urllib.error
 import urllib.request
 from collections.abc import Callable
+from contextvars import ContextVar
 from typing import Any
+
+current_run: ContextVar[str] = ContextVar("current_run", default="")  # sent on, so M5 traces under the same run
 
 MAX_WAIT = 90.0
 ATTEMPTS = 4
@@ -18,7 +21,10 @@ class SourceError(Exception):
 
 
 def http_post(url: str, body: dict[str, Any]) -> tuple[int, dict[str, Any]]:
-    request = urllib.request.Request(url, json.dumps(body).encode(), {"Content-Type": "application/json"})
+    headers = {"Content-Type": "application/json"}
+    if current_run.get():
+        headers["X-Run-Id"] = current_run.get()
+    request = urllib.request.Request(url, json.dumps(body).encode(), headers)
     try:
         with urllib.request.urlopen(request, timeout=60) as reply:
             return reply.status, json.load(reply)

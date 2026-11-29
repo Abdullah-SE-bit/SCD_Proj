@@ -108,10 +108,10 @@ Generated from `docs/requirements/requirements.json`. Do not edit by hand. 107 r
 
 | ID | Source | Level | Requirement | Acceptance | Verify by | Status |
 |---|---|---|---|---|---|---|
-| ARC-006 | Desc p2 §3 Fig.1 | mandatory | All modules send telemetry to M13. | Traces from every module appear under a run id. | test | unimplemented |
+| ARC-006 | Desc p2 §3 Fig.1 | mandatory | All modules send telemetry to M13. | Traces from every module appear under a run id. | test | in_progress |
 | SUB-008 | Desc p6 §6.3 | mandatory | Screenshots: a trace, dashboard, drift report, retrieval result and fine-tuning comparison. | Captured and captioned. | evidence | unimplemented |
 | OPS-006 | Guide p5 §7 | mandatory | Evaluation runs as a Kubernetes Job and nightly from Jenkins. | Both runs shown. | demo | unimplemented |
-| K8S-009 | Guide p6 §9 Fig.3 | mandatory | Traces to stdout as JSON lines and to a trace volume; metrics endpoint; dashboard; cost per verdict. | Observable in cluster. | demo | unimplemented |
+| K8S-009 | Guide p6 §9 Fig.3 | mandatory | Traces to stdout as JSON lines and to a trace volume; metrics endpoint; dashboard; cost per verdict. | Observable in cluster. | demo | in_progress |
 
 ## M14
 

@@ -5,6 +5,7 @@ Without database settings the probes work and both routes answer 503.
 
 import datetime
 import os
+import time
 from functools import partial
 from typing import Any
 from urllib.parse import quote
@@ -12,6 +13,7 @@ from urllib.parse import quote
 from scd_kb import models, search
 from scd_kb.base import Request, Service, log
 from scd_kb.corpus import Corpus, Unavailable, fetched_times
+from scd_kb.trace import Tracer
 
 MAX_QUERY = 500
 FILTERS = ("date_from", "date_to", "source", "niche")
@@ -34,6 +36,7 @@ if url:
     engine = search.Search(corpus, models.embed, models.rerank)
 
 service = Service("kb", "M6")
+tracer = Tracer("kb")
 
 
 def problem(body: dict[str, Any]) -> str | None:
@@ -57,6 +60,14 @@ def problem(body: dict[str, Any]) -> str | None:
 
 @service.route("POST", "/search")
 def post_search(request: Request) -> tuple[int, Any]:
+    started = time.monotonic()
+    status, answer = searched(request)
+    tracer.record(request["run_id"], "tool_call", "search", request["body"], answer, started=started,
+                  error=None if status == 200 else str(answer.get("error")))
+    return status, answer
+
+
+def searched(request: Request) -> tuple[int, Any]:
     wrong = problem(request["body"])
     if wrong:
         return 400, {"error": wrong}

@@ -33,7 +33,7 @@ Generated. Source requirement → module → phase → task → test → evidenc
 | ARC-003 | Description p2 | M6 | P04 | P04.04 | inspection | none yet | in_progress |
 | ARC-004 | Description p2 | M11 | P05 | P05.02 | inspection | none yet | unimplemented |
 | ARC-005 | Description p2 | M10 | P06 | P06.02 | inspection | none yet | unimplemented |
-| ARC-006 | Description p2 | M13 | P05 | P05.05 | test | none yet | unimplemented |
+| ARC-006 | Description p2 | M13 | P05 | P05.05 | test | none yet | in_progress |
 | ARC-007 | Description p2 | M5 | P04 | P04.01 | infra-test | docs/evidence/phase4-egress.txt | implemented |
 | DSC-001 | Description p3 | M8 | P07 | P07.02 | test | none yet | unimplemented |
 | DSC-002 | Description p3 | M8 | P07 | P07.02 | test | none yet | unimplemented |
@@ -41,8 +41,8 @@ Generated. Source requirement → module → phase → task → test → evidenc
 | DSC-004 | Description p3 | M3 | P07 | P07.03 | e2e | none yet | unimplemented |
 | VAL-001 | Description p3 | M3 | P05 | P05.02 | test | none yet | unimplemented |
 | VAL-002 | Description p3 | M3 | P05 | P05.02 | test | none yet | unimplemented |
-| VAL-003 | Description p3 | M9 | P05 | P05.01 | test | none yet | unimplemented |
-| VAL-004 | Description p3 | M7 | P05 | P05.01 | unit | none yet | unimplemented |
+| VAL-003 | Description p3 | M9 | P05 | P05.01 | test | docs/evidence/phase5/scorers.txt, services/validators/test_validators.py | implemented |
+| VAL-004 | Description p3 | M7 | P05 | P05.01 | unit | docs/evidence/phase5/scorers.txt, services/validators/test_validators.py | implemented |
 | VAL-005 | Description p3 | M3 | P05 | P05.02 | test | none yet | unimplemented |
 | VAL-006 | Description p3 | M11 | P05 | P05.02, P05 | test | none yet | unimplemented |
 | M01-001 | Description p3 | M1 | P02 | P02.04 | e2e | none yet | in_progress |
@@ -78,10 +78,10 @@ Generated. Source requirement → module → phase → task → test → evidenc
 | M07-002 | Description p4 | M7 | P07 | P07.01 | integration | none yet | unimplemented |
 | M08-001 | Description p4 | M8 | P07 | P07.02 | test | none yet | unimplemented |
 | M08-002 | Description p4 | M8 | P07 | P07.02 | test | none yet | unimplemented |
-| M09-001 | Description p4 | M9 | P05 | P05.01 | test | none yet | unimplemented |
-| M09-002 | Description p4 | M9 | P05 | P05.01 | inspection | none yet | unimplemented |
-| M09-003 | Description p4 | M9 | P05 | P05.01 | test | none yet | unimplemented |
-| M09-004 | Description p4 | M9 | P05 | P05.01 | unit | none yet | unimplemented |
+| M09-001 | Description p4 | M9 | P05 | P05.01 | test | docs/evidence/phase5/scorers.txt, services/validators/test_validators.py | implemented |
+| M09-002 | Description p4 | M9 | P05 | P05.01 | inspection | services/validators/test_validators.py | in_progress |
+| M09-003 | Description p4 | M9 | P05 | P05.01 | test | docs/evidence/phase5/scorers.txt, services/validators/test_validators.py | implemented |
+| M09-004 | Description p4 | M9 | P05 | P05.01 | unit | docs/evidence/phase5/scorers.txt, services/validators/test_validators.py, services/scorer/test_scorer.py | implemented |
 | M10-001 | Description p4 | M10 | P06 | P06.02 | inspection | none yet | unimplemented |
 | M10-002 | Description p4 | M10 | P06 | P06.01 | measurement | none yet | unimplemented |
 | M10-003 | Description p4 | M10 | P06 | P06.01 | measurement | none yet | unimplemented |
@@ -96,7 +96,7 @@ Generated. Source requirement → module → phase → task → test → evidenc
 | M12-002 | Description p4 | M12 | P05 | P05.03 | security-test | none yet | unimplemented |
 | M12-003 | Description p4 | M12 | P05 | P05.03 | security-test | none yet | unimplemented |
 | M12-004 | Description p4 | M12 | P05 | P05.03 | test | none yet | unimplemented |
-| M13-001 | Description p4 | M13 | P05 | P05.05 | test | none yet | unimplemented |
+| M13-001 | Description p4 | M13 | P05 | P05.05 | test | services/agentops/test_agentops_trace.py, docs/evidence/phase5/replay.txt | implemented |
 | M13-002 | Description p4 | M13 | P05 | P05.06 | test | none yet | unimplemented |
 | M13-003 | Description p4 | M13 | P05 | P05.06 | test | none yet | unimplemented |
 | M13-004 | Description p4 | M13 | P08 | P08.02 | eval | none yet | unimplemented |
@@ -111,7 +111,7 @@ Generated. Source requirement → module → phase → task → test → evidenc
 | VER-002 | Description p4 | M9 | P03 | P03.03 | contract | none yet | in_progress |
 | DIM-001 | Description p4 | M9 | P03 | P03.03 | contract | none yet | in_progress |
 | DIM-002 | Description p4 | M9 | P03 | P03.03 | inspection | none yet | in_progress |
-| DIM-003 | Description p4 | M9 | P05 | P05.01 | test | none yet | unimplemented |
+| DIM-003 | Description p4 | M9 | P05 | P05.01 | test | services/scorer/test_scorer.py | in_progress |
 | GAT-001 | Description p5 | M11 | P03 | P03.01 | unit | services/verdict/test_verdict_flow.py | implemented |
 | GAT-002 | Description p5 | M11 | P03 | P03.01 | unit | services/verdict/test_verdict_gates.py | implemented |
 | GAT-003 | Description p5 | M11 | P03 | P03.01 | unit | services/verdict/test_verdict_gates.py | implemented |
@@ -147,9 +147,9 @@ Generated. Source requirement → module → phase → task → test → evidenc
 | SCH-001 | Guide p2 | M6 | P00, P04 | P00.03, P04.03 | contract | jobs/ingestion/test_ingestion_cards.py, docs/evidence/phase4/ingestion-counts.txt | implemented |
 | SCH-002 | Guide p2 | M2 | P00, P02 | P00.03, P02.02 | contract | services/profile/test_profile_records.py, docs/evidence/phase2/accounts-http.txt | implemented |
 | SCH-003 | Guide p2 | M6 | P00, P04 | P00.03, P04.04 | contract | docs/evidence/phase4/search.txt, services/kb/test_kb_search.py | implemented |
-| SCH-004 | Guide p2 | M9 | P00, P05 | P00.03, P05.01 | contract | none yet | unimplemented |
+| SCH-004 | Guide p2 | M9 | P00, P05 | P00.03, P05.01 | contract | docs/evidence/phase5/scorers.txt, services/scorer/test_scorer.py | implemented |
 | SCH-005 | Guide p2 | M11 | P00, P03 | P00.03, P03.01 | contract | tests/unit/test_verdict_contract.py | implemented |
-| SCH-006 | Guide p2 | M13 | P00, P05 | P00.03, P05.05 | contract | none yet | unimplemented |
+| SCH-006 | Guide p2 | M13 | P00, P05 | P00.03, P05.05 | contract | services/agentops/test_agentops_trace.py, tests/unit/test_trace.py | implemented |
 | API-001 | Guide p2 | M14 | P00 | P00.03 | inspection | none yet | unimplemented |
 | API-002 | Guide p2 | M14 | P01 | P01.02 | test | tests/unit/test_services.py, docs/evidence/phase1/smoke-test.txt | implemented |
 | API-003 | Guide p2 | M1 | P02 | P02.02 | contract | docs/evidence/phase2/accounts-http.txt, tests/integration/test_accounts_over_http.py | implemented |
@@ -158,10 +158,10 @@ Generated. Source requirement → module → phase → task → test → evidenc
 | API-006 | Guide p2 | M1 | P02 | P02.03 | contract | services/gateway/test_gateway_history.py | implemented |
 | API-007 | Guide p2 | M5 | P04 | P04.01 | test | services/tools/test_tools_fetch.py, services/tools/test_tools_politeness.py, tests/security/test_poisoned_page.py | implemented |
 | API-008 | Guide p3 | M6 | P04 | P04.04 | contract | docs/evidence/phase4/search.txt, services/kb/test_kb_search.py | implemented |
-| API-009 | Guide p3 | M10 | P05 | P05.01 | contract | none yet | unimplemented |
+| API-009 | Guide p3 | M10 | P05 | P05.01 | contract | docs/evidence/phase5/scorers.txt, services/scorer/test_scorer.py | implemented |
 | API-010 | Guide p3 | M11 | P03 | P03.01 | contract | tests/unit/test_verdict_whatif.py, tests/unit/test_verdict_contract.py | implemented |
 | API-011 | Guide p3 | M12 | P05 | P05.03 | contract | none yet | unimplemented |
-| API-012 | Guide p3 | M13 | P05 | P05.05 | contract | none yet | unimplemented |
+| API-012 | Guide p3 | M13 | P05 | P05.05 | contract | services/agentops/test_agentops_trace.py | implemented |
 | REP-001 | Guide p3 | M14 | P00 | P00.05 | ci | none yet | unimplemented |
 | REP-002 | Guide p3 | M14 | P01 | P01.02 | ci | tests/unit/test_images.py, docs/evidence/phase1/cluster-state.txt | implemented |
 | GIT-001 | Guide p3 | M14 | P00 | P00.02, P00 | inspection | docs/evidence/phase0/github-protection.md | implemented |
@@ -192,8 +192,8 @@ Generated. Source requirement → module → phase → task → test → evidenc
 | FT-009 | Guide p4 | M10t | P06 | P06.04 | eval | none yet | unimplemented |
 | FT-010 | Guide p4 | M10t | P06 | P06.04 | inspection | none yet | unimplemented |
 | FT-011 | Guide p4 | M10t | P06 | P06.02 | inspection | none yet | unimplemented |
-| OPS-001 | Guide p4 | M13 | P05 | P05.05 | test | none yet | unimplemented |
-| OPS-002 | Guide p4 | M13 | P05 | P05.05 | test | none yet | unimplemented |
+| OPS-001 | Guide p4 | M13 | P05 | P05.05 | test | none yet | in_progress |
+| OPS-002 | Guide p4 | M13 | P05 | P05.05 | test | none yet | in_progress |
 | OPS-003 | Guide p4 | M13 | P05 | P05.06 | test | none yet | unimplemented |
 | OPS-004 | Guide p5 | M13 | P05 | P05.06 | ci | none yet | unimplemented |
 | OPS-005 | Guide p5 | M13 | P08, P09 | P08.02, P09 | eval | none yet | unimplemented |
@@ -219,7 +219,7 @@ Generated. Source requirement → module → phase → task → test → evidenc
 | K8S-006 | Guide p6 | M14 | P10 | P10.01 | demo | none yet | unimplemented |
 | K8S-007 | Guide p6 | M14 | P01 | P01.04 | demo | none yet | in_progress |
 | K8S-008 | Guide p6 | M14 | P01 | P01.04 | ci | none yet | in_progress |
-| K8S-009 | Guide p6 | M13 | P05 | P05.05 | demo | none yet | unimplemented |
+| K8S-009 | Guide p6 | M13 | P05 | P05.05 | demo | none yet | in_progress |
 | K8S-010 | Guide p6 | M1 | P01 | P01.01 | infra-test | docs/evidence/phase1/netpol-test.txt | implemented |
 | NET-001 | Guide p7 | M14 | P00, P01 | P00.05, P01.01 | infra-test | docs/evidence/phase1/netpol-test.txt | implemented |
 | NET-002 | Guide p7 | M14 | P01 | P01.01 | infra-test | docs/evidence/phase1/netpol-test.txt | implemented |

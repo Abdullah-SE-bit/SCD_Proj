@@ -87,7 +87,7 @@ Generated from `docs/requirements/requirements.json`. Do not edit by hand. 130 r
 | ID | Source | Level | Requirement | Acceptance | Verify by | Status |
 |---|---|---|---|---|---|---|
 | GEN-001 | Desc p1 §1.1 | mandatory | The system collects startup ideas, products and niches from public sources (YC directory, Hacker News, GitHub, Product Hunt or Reddit) and organises them into a map of niches and trends. | Niche map with trend series is built from collected public-source cards. | e2e | unimplemented |
-| VAL-004 | Desc p3 §3.2 Fig.3 | mandatory | Features are numbers computed in code from the evidence. | Features are deterministic functions of retrieved data. | unit | unimplemented |
+| VAL-004 | Desc p3 §3.2 Fig.3 | mandatory | Features are numbers computed in code from the evidence. | Features are deterministic functions of retrieved data. | unit | implemented |
 | M07-001 | Desc p4 §4 | mandatory | Cluster cards into niches and find rising, flat and saturated niches and gaps. | Niches labelled rising/flat/saturated with gaps. | test | unimplemented |
 | M07-002 | Desc p4 §4 | mandatory | Named niches, monthly time series, and a list of gaps that feeds M8 and M9. | Outputs consumed by M8 and M9. | integration | unimplemented |
 
@@ -107,16 +107,16 @@ Generated from `docs/requirements/requirements.json`. Do not edit by hand. 130 r
 
 | ID | Source | Level | Requirement | Acceptance | Verify by | Status |
 |---|---|---|---|---|---|---|
-| VAL-003 | Desc p3 §3.2 Fig.3 | mandatory | Four scorers run in parallel, each with its own rubric. | Trace shows overlapping scorer execution. | test | unimplemented |
-| M09-001 | Desc p4 §4 | mandatory | Four scorers in parallel: Demand and Pain; Competition and Differentiation; Feasibility for this student; Risk. | Four scorers exist and run concurrently. | test | unimplemented |
-| M09-002 | Desc p4 §4 | mandatory | Each scorer has its own rubric, tools and output schema. | Separate rubric, tool list and schema each. | inspection | unimplemented |
-| M09-003 | Desc p4 §4 | mandatory | Scores combine computed features with model judgment. | Score records include features. | test | unimplemented |
-| M09-004 | Desc p4 §4 | mandatory | Every score cites evidence ids, otherwise the scorer abstains. | Score without evidence is rejected as abstention. | unit | unimplemented |
+| VAL-003 | Desc p3 §3.2 Fig.3 | mandatory | Four scorers run in parallel, each with its own rubric. | Trace shows overlapping scorer execution. | test | implemented |
+| M09-001 | Desc p4 §4 | mandatory | Four scorers in parallel: Demand and Pain; Competition and Differentiation; Feasibility for this student; Risk. | Four scorers exist and run concurrently. | test | implemented |
+| M09-002 | Desc p4 §4 | mandatory | Each scorer has its own rubric, tools and output schema. | Separate rubric, tool list and schema each. | inspection | in_progress |
+| M09-003 | Desc p4 §4 | mandatory | Scores combine computed features with model judgment. | Score records include features. | test | implemented |
+| M09-004 | Desc p4 §4 | mandatory | Every score cites evidence ids, otherwise the scorer abstains. | Score without evidence is rejected as abstention. | unit | implemented |
 | VER-002 | Desc p4 §5 | mandatory | Every score carries evidence ids and uses a versioned rubric. | Schema requires both. | contract | in_progress |
 | DIM-001 | Desc p4 §5.1 | mandatory | Each of six dimensions is scored 0 to 5 (higher is better for the student) with confidence 0 to 1 and evidence ids. | Schema bounds enforced. | contract | in_progress |
 | DIM-002 | Desc p4 §5.1 | mandatory | The six dimensions and what a score of 5 means: demand and pain: many independent sources show the same strong, recurring problem; competition: few or weak direct competitors, so there is room to enter; differentiation: a clear gap that existing products do not address; feasibility for this student: fits the student's hours, skills and compute with margin; risk: no legal, privacy, safety or platform-dependency concern; learning and portfolio value: teaches skills the student wants and shows well on a CV. | All six produced; each rubric's anchor 5 matches the stated meaning. | inspection | in_progress |
-| DIM-003 | Desc p4 §5.1 | mandatory | Each score combines computed features with the fine-tuned model's judgment under a versioned rubric. | Score record has features, model and rubric version. | test | unimplemented |
-| SCH-004 | Guide p2 §2.2 | mandatory | Dimension score schema with dimension, score, confidence, evidence_ids, features, reason, rubric_version, model. | Schema contains all fields. | contract | unimplemented |
+| DIM-003 | Desc p4 §5.1 | mandatory | Each score combines computed features with the fine-tuned model's judgment under a versioned rubric. | Score record has features, model and rubric version. | test | in_progress |
+| SCH-004 | Guide p2 §2.2 | mandatory | Dimension score schema with dimension, score, confidence, evidence_ids, features, reason, rubric_version, model. | Schema contains all fields. | contract | implemented |
 
 ## M10
 
@@ -126,7 +126,7 @@ Generated from `docs/requirements/requirements.json`. Do not edit by hand. 130 r
 | M10-002 | Desc p4 §4 | mandatory | At least 300 training examples. | Training set count >=300. | measurement | unimplemented |
 | M10-003 | Desc p4 §4 | mandatory | At least 60 examples checked by hand. | >=60 marked human-checked with annotator. | measurement | unimplemented |
 | M10-005 | Desc p4 §4 | mandatory | Comparison of base, fine-tuned and hosted models. | Comparison table from real runs. | eval | unimplemented |
-| API-009 | Guide p3 §3 | mandatory | M10 POST /score takes rubric, idea, evidence and returns dimension score JSON. | Contract test. | contract | unimplemented |
+| API-009 | Guide p3 §3 | mandatory | M10 POST /score takes rubric, idea, evidence and returns dimension score JSON. | Contract test. | contract | implemented |
 | FT-006 | Guide p4 §6.2 | mandatory | Merge adapter into base model (optionally quantise to GGUF). | Merged artefact produced. | inspection | unimplemented |
 
 ## M10t
@@ -188,17 +188,17 @@ Generated from `docs/requirements/requirements.json`. Do not edit by hand. 130 r
 
 | ID | Source | Level | Requirement | Acceptance | Verify by | Status |
 |---|---|---|---|---|---|---|
-| M13-001 | Desc p4 §4 | mandatory | Tracing per run. | Run trace retrievable by id. | test | unimplemented |
+| M13-001 | Desc p4 §4 | mandatory | Tracing per run. | Run trace retrievable by id. | test | implemented |
 | M13-002 | Desc p4 §4 | mandatory | Budgets. | Budget limits enforced. | test | unimplemented |
 | M13-003 | Desc p4 §4 | mandatory | Prompt and rubric registry. | Versions recorded per verdict. | test | unimplemented |
 | M13-004 | Desc p4 §4 | mandatory | Evaluation harness. | Harness runs and stores results. | eval | unimplemented |
 | M13-005 | Desc p4 §4 | mandatory | Drift reports. | Report generated after ingestion. | test | unimplemented |
 | M13-006 | Desc p4 §4 | mandatory | Dashboard. | Dashboard shows required metrics. | demo | unimplemented |
 | DBS-003 | Guide p1 §2 Fig.1 | mandatory | Files on volumes: traces/*.jsonl, prompts/ and rubrics/ versioned in git, eval/results/*.json; Redis only holds cache entries with TTL. | Layout implemented; Redis TTL set. | inspection | in_progress |
-| SCH-006 | Guide p2 §2.3 | mandatory | Trace record per step with run_id, step_id, parent_step, agent, kind, tool, input, output, tokens, cost_usd, latency_ms, retries, model, cache_hit, error, ts. | Schema contains all fields. | contract | unimplemented |
-| API-012 | Guide p3 §3 | mandatory | M13 POST /trace and GET /runs/{id}/trace write and read traces. | Contract test. | contract | unimplemented |
-| OPS-001 | Guide p4 §7 | mandatory | Every agent step, tool call and model call writes a trace record under one run id. | Completeness test. | test | unimplemented |
-| OPS-002 | Guide p4 §7 | mandatory | A replay command re-runs a stored run using recorded tool results. | Replay reproduces decisions. | test | unimplemented |
+| SCH-006 | Guide p2 §2.3 | mandatory | Trace record per step with run_id, step_id, parent_step, agent, kind, tool, input, output, tokens, cost_usd, latency_ms, retries, model, cache_hit, error, ts. | Schema contains all fields. | contract | implemented |
+| API-012 | Guide p3 §3 | mandatory | M13 POST /trace and GET /runs/{id}/trace write and read traces. | Contract test. | contract | implemented |
+| OPS-001 | Guide p4 §7 | mandatory | Every agent step, tool call and model call writes a trace record under one run id. | Completeness test. | test | in_progress |
+| OPS-002 | Guide p4 §7 | mandatory | A replay command re-runs a stored run using recorded tool results. | Replay reproduces decisions. | test | in_progress |
 | OPS-003 | Guide p4 §7 | mandatory | Caps on tokens, pages, steps and cost per run enforced in orchestrator and tool layer; over budget stops or asks. | Each cap tested. | test | unimplemented |
 | OPS-004 | Guide p5 §7 | mandatory | Prompts and rubrics are versioned files; each verdict records versions; a change means a new version and a new evaluation. | Version bump triggers evaluation. | ci | unimplemented |
 | OPS-005 | Guide p5 §7 | mandatory | Evaluation harness scores verdicts on labelled ideas (agreement, confusion matrix) and checks tools used, evidence cited, budget kept, injection resisted. | Report includes all checks. | eval | unimplemented |

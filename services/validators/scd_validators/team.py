@@ -14,6 +14,7 @@ from typing import Any, NamedTuple
 
 from scd_validators import features
 from scd_validators.base import log
+from scd_validators.trace import Tracer
 
 
 class Scorer(NamedTuple):
@@ -31,6 +32,8 @@ SCORERS = {
 RUBRICS = {d: json.loads((Path(__file__).with_name("rubrics") / f"{d}.json").read_text("utf-8"))
            for s in SCORERS.values() for d in s.dimensions}
 FIELDS = ("dimension", "score", "confidence", "evidence_ids", "features", "reason", "rubric_version", "model")
+
+tracer = Tracer("validators")  # sends only when TRACE_URL is set
 
 Ask = Callable[[dict[str, Any], str], dict[str, Any]]  # POST /score body, run_id -> score record
 Send = Callable[[str, dict[str, Any], str], tuple[int, dict[str, Any]]]
@@ -101,7 +104,7 @@ def validate(idea: str, profile: dict[str, Any], evidence: list[dict[str, Any]],
 
     def work(name: str) -> tuple[list[dict[str, Any]], list[dict[str, str]], dict[str, Any]]:
         scorer, scores, abstained = SCORERS[name], [], []
-        began = time.perf_counter() - start
+        began, clock = time.perf_counter() - start, time.monotonic()
         log(service="validators", run_id=run_id, scorer=name, event="start")
         for dimension, tool in zip(scorer.dimensions, scorer.tools, strict=True):
             try:
@@ -113,6 +116,8 @@ def validate(idea: str, profile: dict[str, Any], evidence: list[dict[str, Any]],
             except Exception as error:  # one failing scorer must not stop the others
                 abstained.append({"dimension": dimension, "reason": f"the scorer failed ({type(error).__name__})"})
         ended = time.perf_counter() - start
+        tracer.record(run_id, "tool_call", name, {"dimensions": scorer.dimensions, "evidence_ids": sorted(retrieved)},
+                      {"scores": scores, "abstained": abstained}, started=clock)
         log(service="validators", run_id=run_id, scorer=name, event="end", scored=len(scores),
             abstained=len(abstained))
         return scores, abstained, {"scorer": name, "started": round(began, 6), "finished": round(ended, 6)}

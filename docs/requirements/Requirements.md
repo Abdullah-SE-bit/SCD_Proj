@@ -41,19 +41,19 @@ Generated from `docs/requirements/requirements.json`. Do not edit by hand. 237 r
 
 | ID | Source | Level | Requirement | Acceptance | Verify by | Status |
 |---|---|---|---|---|---|---|
-| USR-004 | Desc p2 §2 U4 | mandatory | U4: Approve or decline an expensive deep search. Done when the system states the cost and waits before going over budget. | Run pauses with stated cost; approve and decline both work. | e2e | unimplemented |
-| USR-005 | Desc p2 §2 U5 | mandatory | U5: Submit own idea (Validate) and answer clarifying questions. Done when only questions that change the result are asked, then a verdict card is shown. | Only result-changing questions are asked; card appears. | e2e | unimplemented |
-| ARC-002 | Desc p2 §3 Fig.1 | mandatory | M3 supervises M8, M7 and M9 and exchanges data with M2 and M12. | Call graph matches diagram or deviation is documented. | inspection | unimplemented |
+| USR-004 | Desc p2 §2 U4 | mandatory | U4: Approve or decline an expensive deep search. Done when the system states the cost and waits before going over budget. | Run pauses with stated cost; approve and decline both work. | e2e | in_progress |
+| USR-005 | Desc p2 §2 U5 | mandatory | U5: Submit own idea (Validate) and answer clarifying questions. Done when only questions that change the result are asked, then a verdict card is shown. | Only result-changing questions are asked; card appears. | e2e | in_progress |
+| ARC-002 | Desc p2 §3 Fig.1 | mandatory | M3 supervises M8, M7 and M9 and exchanges data with M2 and M12. | Call graph matches diagram or deviation is documented. | inspection | in_progress |
 | DSC-004 | Desc p3 §3.1 Fig.2 | mandatory | Survivors go through the Validate workflow (M9 to M11); result is ranked ideas with verdict cards. | Each ranked idea has a card produced by Validate. | e2e | unimplemented |
-| VAL-001 | Desc p3 §3.2 Fig.3 | mandatory | Validate intake takes idea plus profile and clarifies if needed. | Intake asks only when needed. | test | unimplemented |
-| VAL-002 | Desc p3 §3.2 Fig.3 | mandatory | Evidence step retrieves cards and scouts on demand (M6, M4, M5). | Thin evidence triggers on-demand scouting within budget. | test | unimplemented |
-| VAL-005 | Desc p3 §3.2 Fig.3 | mandatory | Order: verdict, then challenge (Skeptic objects, critic checks claims), then stability (sensitivity and what-would-make-GO), then card with trace and cost recorded. | Trace shows the order and cost. | test | unimplemented |
-| M03-001 | Desc p3 §4 | mandatory | Supervisor runs Discover and Validate as testable state machines. | State transitions unit-tested. | unit | unimplemented |
-| M03-002 | Desc p3 §4 | mandatory | Parallel agents with retries and timeouts. | Retry and timeout tests pass. | test | unimplemented |
-| M03-003 | Desc p3 §4 | mandatory | Stop at budget and ask the user. | Budget exhaustion pauses and asks. | test | unimplemented |
-| M03-004 | Desc p3 §4 | mandatory | Re-run only what changed. | A what-if re-run skips unaffected steps. | test | unimplemented |
-| M03-005 | Desc p3 §4 | mandatory | Every decision is traced. | Decision records present in trace. | test | unimplemented |
-| CMN-001 | Guide p8 §12 | mandatory | Avoid one do-everything prompt; limit retries, debate rounds and spending. | Limits configured. | test | unimplemented |
+| VAL-001 | Desc p3 §3.2 Fig.3 | mandatory | Validate intake takes idea plus profile and clarifies if needed. | Intake asks only when needed. | test | implemented |
+| VAL-002 | Desc p3 §3.2 Fig.3 | mandatory | Evidence step retrieves cards and scouts on demand (M6, M4, M5). | Thin evidence triggers on-demand scouting within budget. | test | implemented |
+| VAL-005 | Desc p3 §3.2 Fig.3 | mandatory | Order: verdict, then challenge (Skeptic objects, critic checks claims), then stability (sensitivity and what-would-make-GO), then card with trace and cost recorded. | Trace shows the order and cost. | test | in_progress |
+| M03-001 | Desc p3 §4 | mandatory | Supervisor runs Discover and Validate as testable state machines. | State transitions unit-tested. | unit | in_progress |
+| M03-002 | Desc p3 §4 | mandatory | Parallel agents with retries and timeouts. | Retry and timeout tests pass. | test | implemented |
+| M03-003 | Desc p3 §4 | mandatory | Stop at budget and ask the user. | Budget exhaustion pauses and asks. | test | implemented |
+| M03-004 | Desc p3 §4 | mandatory | Re-run only what changed. | A what-if re-run skips unaffected steps. | test | implemented |
+| M03-005 | Desc p3 §4 | mandatory | Every decision is traced. | Decision records present in trace. | test | implemented |
+| CMN-001 | Guide p8 §12 | mandatory | Avoid one do-everything prompt; limit retries, debate rounds and spending. | Limits configured. | test | in_progress |
 
 ## M4
 
@@ -180,8 +180,8 @@ Generated from `docs/requirements/requirements.json`. Do not edit by hand. 237 r
 | GEN-003 | Desc p1 §1.1 | mandatory | Validate: for a brought or proposed idea the system returns GO, PIVOT, NO-GO or INSUFFICIENT EVIDENCE with evidence, what would change it, and how stable it is. | Verdict card shows verdict, evidence, what-would-change and stability. | e2e | unimplemented |
 | USR-007 | Desc p2 §2 U7 | mandatory | U7: Ask what would make this GO; concrete changes are proposed and one can be applied, giving version 2 computed by the engine. | Apply a change and receive version 2. | e2e | unimplemented |
 | USR-011 | Desc p2 §2 | mandatory | The same idea can get different verdicts for different students (profile-dependent). | Test with two profiles yields differing verdicts for a large idea. | test | implemented |
-| ARC-004 | Desc p2 §3 Fig.1 | mandatory | M9 sends scores via M10 to M11; M11's verdict goes to M12. | Scores flow to M11; verdict passes critic/guardrail path. | inspection | unimplemented |
-| VAL-006 | Desc p3 §3.2 Fig.3 | mandatory | The language model gives scores with evidence; only the Verdict Engine decides the verdict. | No model output can set a verdict. | test | unimplemented |
+| ARC-004 | Desc p2 §3 Fig.1 | mandatory | M9 sends scores via M10 to M11; M11's verdict goes to M12. | Scores flow to M11; verdict passes critic/guardrail path. | inspection | in_progress |
+| VAL-006 | Desc p3 §3.2 Fig.3 | mandatory | The language model gives scores with evidence; only the Verdict Engine decides the verdict. | No model output can set a verdict. | test | implemented |
 | M11-001 | Desc p4 §4 | mandatory | Verdict Engine turns six scores into a verdict by fixed rules; plain code with no LLM. | No model dependency in M11. | inspection | implemented |
 | M11-002 | Desc p4 §4 | mandatory | Same input gives same output. | Determinism test passes. | unit | implemented |
 | M11-003 | Desc p4 §4 | mandatory | Rules are in a ConfigMap. | Changing ConfigMap changes thresholds without rebuild. | infra-test | implemented |

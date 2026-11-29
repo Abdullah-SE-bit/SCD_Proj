@@ -1,0 +1,22 @@
+P05.02: output of 'python harness/verification/scd.py all' on feat/P05.02-orchestrator after merging origin/dev, 2026-11-29 (summary lines only)
+PASS repo-structure: 94 required files, 21 CI jobs
+PASS requirements-registry: 237 requirements, all 16 modules, U1-U10
+PASS traceability: 237 requirements mapped to 55 tasks
+PASS task-policy: task graph, statuses and phase rules hold
+PASS branch-policy: not a pull request; nothing to check
+PASS protected-files: source documents unchanged
+PASS secret-scan: 574 files scanned
+PASS harness-tests: harness tests passed
+PASS lint: ruff clean (and UI lint when UI code exists)
+PASS typecheck: types check
+PASS verdict-unit-tests: tests passed
+PASS backend-unit-tests: tests passed
+PASS ui-component-tests: tests passed
+PASS contract-tests: 10 schemas, 20 examples, 7 OpenAPI documents
+PASS retrieval-gate: tests passed
+PASS agent-behaviour-tests: NOT APPLICABLE: no code under eval/agent-behaviour/**/*.py and gate P08 not passed
+PASS docker-build: 17 module images
+PASS image-scan: 17 module images
+PASS k8s-validate: Summary: 55 resources found in 9 files - Valid: 55, Invalid: 0, Errors: 0, Skipped: 0
+PASS dependency-security: dependency audit and static analysis clean
+20/20 passed; failed: none

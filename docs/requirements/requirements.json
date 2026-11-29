@@ -519,8 +519,12 @@
    "acceptance": "State machine test covers steps 1-4.",
    "verification": "test",
    "depends_on": [],
-   "status": "unimplemented",
-   "evidence": []
+   "status": "implemented",
+   "evidence": [
+    "services/ideation/scd_ideation/material.py",
+    "services/ideation/test_ideation_roles.py",
+    "services/ideation/test_ideation_debate.py"
+   ]
   },
   {
    "id": "DSC-002",
@@ -534,8 +538,11 @@
    "acceptance": "Unsupported objections are dropped in tests.",
    "verification": "test",
    "depends_on": [],
-   "status": "unimplemented",
-   "evidence": []
+   "status": "implemented",
+   "evidence": [
+    "services/ideation/scd_ideation/debate.py",
+    "services/ideation/test_ideation_debate.py"
+   ]
   },
   {
    "id": "DSC-003",
@@ -549,8 +556,11 @@
    "acceptance": "Never exceeds 3 rounds; defeated ideas absent.",
    "verification": "test",
    "depends_on": [],
-   "status": "unimplemented",
-   "evidence": []
+   "status": "implemented",
+   "evidence": [
+    "services/ideation/scd_ideation/debate.py",
+    "services/ideation/test_ideation_debate.py"
+   ]
   },
   {
    "id": "DSC-004",
@@ -1235,8 +1245,12 @@
    "acceptance": "Three roles participate; ideas fit profile.",
    "verification": "test",
    "depends_on": [],
-   "status": "unimplemented",
-   "evidence": []
+   "status": "implemented",
+   "evidence": [
+    "services/ideation/scd_ideation/roles.py",
+    "services/ideation/test_ideation_debate.py",
+    "docs/evidence/phase7/P07.02-live.txt"
+   ]
   },
   {
    "id": "M08-002",
@@ -1250,8 +1264,11 @@
    "acceptance": "Round cap, citations and drops tested.",
    "verification": "test",
    "depends_on": [],
-   "status": "unimplemented",
-   "evidence": []
+   "status": "implemented",
+   "evidence": [
+    "services/ideation/scd_ideation/debate.py",
+    "services/ideation/test_ideation_debate.py"
+   ]
   },
   {
    "id": "M09-001",
@@ -3948,8 +3965,11 @@
    "acceptance": "Duplicate and hours checks.",
    "verification": "test",
    "depends_on": [],
-   "status": "unimplemented",
-   "evidence": []
+   "status": "implemented",
+   "evidence": [
+    "services/ideation/scd_ideation/debate.py",
+    "services/ideation/test_ideation_checks.py"
+   ]
   },
   {
    "id": "CMN-008",

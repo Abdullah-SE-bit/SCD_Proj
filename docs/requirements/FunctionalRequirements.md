@@ -97,11 +97,11 @@ Generated from `docs/requirements/requirements.json`. Do not edit by hand. 130 r
 |---|---|---|---|---|---|---|
 | GEN-002 | Desc p1 §1.1 | mandatory | Discover: from a student profile (skills, hours, team size, compute, goal) the system proposes fitting ideas and niches, including new ideas built from gaps found in the data. | A Discover run returns profile-fitting ideas including at least one gap-derived idea with cited gap evidence. | e2e | unimplemented |
 | USR-002 | Desc p2 §2 U2 | mandatory | U2: Ask for ideas in a niche or in general (Discover). Done when a ranked list of ideas is returned, each with a verdict and a short reason. | Ranked list with verdict and reason per idea. | e2e | unimplemented |
-| DSC-001 | Desc p3 §3.1 Fig.2 | mandatory | Discover steps: request, niches (M7+M6), Ideator proposes ideas citing gap evidence, Gap Analyst adds complaints and missing features (M8+M6). | State machine test covers steps 1-4. | test | unimplemented |
-| DSC-002 | Desc p3 §3.1 Fig.2 | mandatory | Skeptic argues against each idea with evidence; Critic keeps only objections backed by evidence. | Unsupported objections are dropped in tests. | test | unimplemented |
-| DSC-003 | Desc p3 §3.1 Fig.2 | mandatory | Debate steps 3 to 6 repeat up to 3 rounds; ideas the Skeptic defeats with evidence are dropped. | Never exceeds 3 rounds; defeated ideas absent. | test | unimplemented |
-| M08-001 | Desc p4 §4 | mandatory | Ideator, Gap Analyst and Skeptic debate to propose ideas that fit the profile. | Three roles participate; ideas fit profile. | test | unimplemented |
-| M08-002 | Desc p4 §4 | mandatory | Limited debate rounds; every idea cites its gap evidence; ideas defeated with evidence are dropped. | Round cap, citations and drops tested. | test | unimplemented |
+| DSC-001 | Desc p3 §3.1 Fig.2 | mandatory | Discover steps: request, niches (M7+M6), Ideator proposes ideas citing gap evidence, Gap Analyst adds complaints and missing features (M8+M6). | State machine test covers steps 1-4. | test | implemented |
+| DSC-002 | Desc p3 §3.1 Fig.2 | mandatory | Skeptic argues against each idea with evidence; Critic keeps only objections backed by evidence. | Unsupported objections are dropped in tests. | test | implemented |
+| DSC-003 | Desc p3 §3.1 Fig.2 | mandatory | Debate steps 3 to 6 repeat up to 3 rounds; ideas the Skeptic defeats with evidence are dropped. | Never exceeds 3 rounds; defeated ideas absent. | test | implemented |
+| M08-001 | Desc p4 §4 | mandatory | Ideator, Gap Analyst and Skeptic debate to propose ideas that fit the profile. | Three roles participate; ideas fit profile. | test | implemented |
+| M08-002 | Desc p4 §4 | mandatory | Limited debate rounds; every idea cites its gap evidence; ideas defeated with evidence are dropped. | Round cap, citations and drops tested. | test | implemented |
 
 ## M9
 

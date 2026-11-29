@@ -149,6 +149,10 @@ Source wording is never rewritten; these are interpretations. Status of every en
 - **Recommendation:** (a) using a small fixed question set tied to engine inputs.
 - **Support:** Testable with the deterministic engine.
 - **Instructor clarification:** Yes. **Human approval:** No (revisit in P05).
+- **As built (P05.02):** (a). The set is `hours_per_week`, `weeks_available`, `team_size` and `goal`, each asked only
+  when missing from the profile and only when the verdict or a gate differs across its plausible answers. M11 needs
+  scores to simulate, so the check runs after scoring and the run then returns to Intake; a value that changes nothing
+  is assumed and named on the card.
 - **Status:** open.
 
 ## AMB-13 Smallest what-if change

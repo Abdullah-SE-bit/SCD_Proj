@@ -83,8 +83,8 @@ Generated. Source requirement → module → phase → task → test → evidenc
 | M09-003 | Description p4 | M9 | P05 | P05.01 | test | docs/evidence/phase5/scorers.txt, services/validators/test_validators.py | implemented |
 | M09-004 | Description p4 | M9 | P05 | P05.01 | unit | docs/evidence/phase5/scorers.txt, services/validators/test_validators.py, services/scorer/test_scorer.py | implemented |
 | M10-001 | Description p4 | M10 | P06 | P06.02 | inspection | none yet | unimplemented |
-| M10-002 | Description p4 | M10 | P06 | P06.01 | measurement | none yet | unimplemented |
-| M10-003 | Description p4 | M10 | P06 | P06.01 | measurement | none yet | unimplemented |
+| M10-002 | Description p4 | M10 | P06 | P06.01 | measurement | docs/evidence/phase6/dataset-trial.txt, jobs/finetune/test_finetune.py | in_progress |
+| M10-003 | Description p4 | M10 | P06 | P06.01 | measurement | docs/evidence/phase6/dataset-trial.txt, jobs/finetune/test_finetune.py | in_progress |
 | M10-004 | Description p4 | M10 | P06 | P06.03 | test | none yet | unimplemented |
 | M10-005 | Description p4 | M10 | P06 | P06.04 | eval | none yet | unimplemented |
 | M10T-001 | Description p4 | M10t | P06 | P06.02 | inspection | none yet | unimplemented |
@@ -181,10 +181,10 @@ Generated. Source requirement → module → phase → task → test → evidenc
 | ETH-004 | Guide p4 | M6 | P04 | P04.04 | e2e | none yet | in_progress |
 | ETH-005 | Guide p4 | M12 | P05 | P05.03 | security-test | none yet | unimplemented |
 | ETH-006 | Guide p4 | M6i | P04 | P04.03 | test | docs/evidence/phase4/ingestion-counts.txt, jobs/ingestion/test_ingestion_job.py | implemented |
-| FT-001 | Guide p4 | M10t | P06 | P06.01 | measurement | none yet | unimplemented |
-| FT-002 | Guide p4 | M10t | P06 | P06.01 | inspection | none yet | unimplemented |
-| FT-003 | Guide p4 | M10t | P06 | P06.01 | test | none yet | unimplemented |
-| FT-004 | Guide p4 | M10t | P06 | P06.01 | contract | none yet | unimplemented |
+| FT-001 | Guide p4 | M10t | P06 | P06.01 | measurement | docs/evidence/phase6/dataset-trial.txt, jobs/finetune/test_finetune.py | in_progress |
+| FT-002 | Guide p4 | M10t | P06 | P06.01 | inspection | docs/evidence/phase6/dataset-trial.txt, jobs/finetune/test_finetune.py | in_progress |
+| FT-003 | Guide p4 | M10t | P06 | P06.01 | test | docs/evidence/phase6/dataset-trial.txt, jobs/finetune/test_finetune.py | in_progress |
+| FT-004 | Guide p4 | M10t | P06 | P06.01 | contract | docs/evidence/phase6/dataset-trial.txt, jobs/finetune/test_finetune.py | in_progress |
 | FT-005 | Guide p4 | M10t | P06 | P06.02 | inspection | none yet | unimplemented |
 | FT-006 | Guide p4 | M10 | P06 | P06.02 | inspection | none yet | unimplemented |
 | FT-007 | Guide p4 | M10 | P06 | P06.03 | infra-test | none yet | unimplemented |

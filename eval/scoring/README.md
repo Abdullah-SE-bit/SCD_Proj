@@ -1,7 +1,7 @@
 # eval/scoring: the scoring dataset and the hand-checked set
 
-Status: 67 evaluation rows are in the two sheets, waiting to be checked; none is checked yet. 105 of the 300
-training rows are drafted.
+Status: 65 of the 67 evaluation rows are checked by the two members (`eval.jsonl`,
+[record](../../docs/evidence/phase6/hand-check.txt)). 105 of the 300 training rows are drafted.
 
 ## 1. Draft (needs the cluster with a hosted model key)
 

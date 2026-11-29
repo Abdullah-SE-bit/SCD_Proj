@@ -61,5 +61,11 @@
   "risk 0",
   "risk 1",
   "learning 5"
- ]
+ ],
+ "checked_rows": 65,
+ "agreement": {
+  "shared_scored": 10,
+  "exact": 10,
+  "within_1": 10
+ }
 }

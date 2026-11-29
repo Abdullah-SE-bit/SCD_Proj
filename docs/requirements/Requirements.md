@@ -151,7 +151,7 @@ Generated from `docs/requirements/requirements.json`. Do not edit by hand. 237 r
 | ARC-005 | Desc p2 §3 Fig.1 | mandatory | M10t is offline and supplies the model to M10. | Model artefact produced offline and loaded by M10. | inspection | unimplemented |
 | M10-001 | Desc p4 §4 | mandatory | Fine-tuned 1B to 3B model (LoRA or QLoRA) in its own container applies the rubrics. | Model size in range; served by own container. | inspection | unimplemented |
 | M10-002 | Desc p4 §4 | mandatory | At least 300 training examples. | Training set count >=300. | measurement | in_progress |
-| M10-003 | Desc p4 §4 | mandatory | At least 60 examples checked by hand. | >=60 marked human-checked with annotator. | measurement | in_progress |
+| M10-003 | Desc p4 §4 | mandatory | At least 60 examples checked by hand. | >=60 marked human-checked with annotator. | measurement | implemented |
 | M10-004 | Desc p4 §4 | mandatory | Fallback to a hosted model. | Invalid or unavailable local model falls back and logs. | test | unimplemented |
 | M10-005 | Desc p4 §4 | mandatory | Comparison of base, fine-tuned and hosted models. | Comparison table from real runs. | eval | unimplemented |
 | API-009 | Guide p3 §3 | mandatory | M10 POST /score takes rubric, idea, evidence and returns dimension score JSON. | Contract test. | contract | implemented |

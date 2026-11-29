@@ -1,6 +1,14 @@
 # Handoff: secondary (Demidoga)
 
-## Current: P06.01 hand-check sheets ready (2026-11-29, about 17:20 UTC)
+## Current: P06.01 evaluation rows checked (2026-11-29, about 18:10 UTC)
+- Both members filled their sheets; `eval/scoring/eval.jsonl` has 65 checked rows (60 required).
+  [Record](../evidence/phase6/hand-check.txt).
+- The 10 shared rows agree exactly. The project owner states that the members scored them separately.
+- Still needed for P06.01: 195 more training rows (draft when the model quota allows, then `sheets` writes
+  `train.jsonl`; filled sheets are kept). Nine score levels have no draft example (`eval/scoring/coverage.json`).
+- Then P06.02: training on a free GPU.
+
+## Earlier: P06.01 hand-check sheets ready (2026-11-29, about 17:20 UTC)
 - 67 evaluation rows are in `eval/scoring/sheets` (39 and 38, 10 shared); 60 checked rows are needed. Each member runs,
   from the repository root:
   `$env:PYTHONPATH="jobs/finetune"; python -m scd_finetune.job label --member <your name>`

@@ -1407,10 +1407,12 @@
    "acceptance": ">=60 marked human-checked with annotator.",
    "verification": "measurement",
    "depends_on": [],
-   "status": "in_progress",
+   "status": "implemented",
    "evidence": [
     "docs/evidence/phase6/dataset-trial.txt",
-    "jobs/finetune/test_finetune.py"
+    "jobs/finetune/test_finetune.py",
+    "eval/scoring/eval.jsonl",
+    "docs/evidence/phase6/hand-check.txt"
    ]
   },
   {
@@ -3062,7 +3064,9 @@
    "status": "in_progress",
    "evidence": [
     "docs/evidence/phase6/dataset-trial.txt",
-    "jobs/finetune/test_finetune.py"
+    "jobs/finetune/test_finetune.py",
+    "eval/scoring/eval.jsonl",
+    "docs/evidence/phase6/hand-check.txt"
    ]
   },
   {

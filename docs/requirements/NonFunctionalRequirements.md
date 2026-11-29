@@ -60,7 +60,7 @@ Generated from `docs/requirements/requirements.json`. Do not edit by hand. 107 r
 
 | ID | Source | Level | Requirement | Acceptance | Verify by | Status |
 |---|---|---|---|---|---|---|
-| CMN-007 | Guide p8 §12 | mandatory | Ideas must not be renamed copies of existing products or ignore the student's hours. | Duplicate and hours checks. | test | unimplemented |
+| CMN-007 | Guide p8 §12 | mandatory | Ideas must not be renamed copies of existing products or ignore the student's hours. | Duplicate and hours checks. | test | implemented |
 
 ## M9
 

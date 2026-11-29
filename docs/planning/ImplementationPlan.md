@@ -694,7 +694,7 @@ Clustering, naming, monthly series, rising/flat/saturated, gaps.
 
 Ideator, Gap Analyst, Skeptic, 3 rounds max.
 
-- Module M8; owner `Abdullah-SE-bit`; reviewer `Demidoga`; complexity L; status not done
+- Module M8; owner `Abdullah-SE-bit`; reviewer `Demidoga`; complexity L; status done
 - Depends on: P07.01, P05
 - Requirements: M08-001, M08-002, DSC-001, DSC-002, DSC-003, CMN-007
 - File scope: `services/ideation/**`, `tests/**`

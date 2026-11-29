@@ -1,0 +1,23 @@
+One real debate (P07.02), 2026-11-29T19:31:51+05:00: M8 and M12 code of feat/P07.02-ideation at b7b5738 run on the
+development machine; niche map, knowledge base and M5 from the cluster; model openai/gpt-oss-20b named per request.
+Earlier the deployed debate stopped twice with 503: openai/gpt-oss-120b refused the second call (retry after 100 s,
+then 502 s). One run; no quality claim.
+
+stopped after 9.9 s: llm answered 502; model calls [200, 200, 502]
+
+Third attempt, 2026-11-29T19:32:20+05:00, same code, model qwen/qwen3.8-27b (a preview model at the provider). The second
+attempt, on openai/gpt-oss-20b, stopped at its third call (429, retry after 843 s).
+
+run 5739c7fd895749bd8a83efb3c7ef1447: 139.6 s, rounds 3, model calls [200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200], tokens 17571
+niches [('education', 'rising'), ('productivity', 'unknown'), ('developer-tools-productivity', 'flat')]
+IDEA (round 1): LabSync (150 h)
+   A collaborative workspace for math and science students to aggregate, version, and share updates across different university labs or study groups. It features a real-time React dashboard for viewing diff-like changes in problem sets and a Python backend that syncs repository or LMS data to ensure everyone is working on the latest material.
+   answers gaps at ['https://bedolpab.github.io/antoai-math', 'https://joonoo.art/create-comic']
+   complaints 2 missing features 1
+   supported objections [] | unsupported 1
+DROPPED (round 1): ConsistencyCockpit | The 'Dessn' product already exists and explicitly solves the stated problem of tracking live features and maintaining consistency in AI-assisted deployments by running the codebase
+DROPPED (round 2): MathDelta | The evidence describes tracking math preprints from AI labs (Anthropic/OpenAI) rather than course instances, and no evidence indicates a need for a tool to sync math content across
+DROPPED (round 3): OnboardLoop | The core value proposition of automating onboarding workflows and answering repetitive questions is already provided by existing products like Avatar HR Suite and Blomma, which spe
+traced round 1 {"proposed": ["LabSync", "ConsistencyCockpit"], "objections": 2, "supported": 1}
+traced round 2 {"proposed": ["MathDelta"], "objections": 1, "supported": 1}
+traced round 3 {"proposed": ["OnboardLoop"], "objections": 1, "supported": 1}

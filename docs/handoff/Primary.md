@@ -142,3 +142,11 @@
 - The run used `openai/gpt-oss-20b` (set on the tools deployment, then restored); `openai/gpt-oss-120b` was over its
   quota (`gate-demo-attempt1.txt`).
 - Open: the Skeptic does not run until P07.02 adds `/objections`.
+
+## P07.02 (https://github.com/Abdullah-SE-bit/SCD_Proj/pull/263)
+- Done: `services/ideation` serves `/debate` and `/objections` (README there). A caller of `/debate` must allow
+  several minutes.
+- Real run (`docs/evidence/phase7/P07.02-live.txt`): three rounds, 15 model calls, 17,571 tokens, 139.6 s, one idea
+  kept and three dropped, on `qwen/qwen3.8-27b`; the two gpt-oss models were over quota.
+- Not done: Discover workflow and screen (P07.03); `TRACE_URL` for the deployed ideation service (P01.04 manifests);
+  a deployed run on the configured model.

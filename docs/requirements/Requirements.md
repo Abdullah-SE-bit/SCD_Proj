@@ -217,14 +217,14 @@ Generated from `docs/requirements/requirements.json`. Do not edit by hand. 237 r
 
 | ID | Source | Level | Requirement | Acceptance | Verify by | Status |
 |---|---|---|---|---|---|---|
-| USR-008 | Desc p2 §2 U8 | mandatory | U8: Press Challenge on a claim; the critic re-checks it against its evidence and defends or removes it. | Challenged claim is defended or removed with reason. | e2e | unimplemented |
-| M12-001 | Desc p4 §4 | mandatory | M12 stops unsupported claims and manipulation with claim check against evidence. | Unsupported claim rejected. | test | unimplemented |
-| M12-002 | Desc p4 §4 | mandatory | Injection defence: fetched text is data. | Injection fixtures have no effect. | security-test | unimplemented |
-| M12-003 | Desc p4 §4 | mandatory | Input rail on user input. | Disallowed input blocked. | security-test | unimplemented |
-| M12-004 | Desc p4 §4 | mandatory | Approval required above budget. | Over-budget action waits for approval. | test | unimplemented |
-| API-011 | Guide p3 §3 | mandatory | M12 POST /check takes claims with evidence ids and returns, per claim, whether it is supported. | Contract test. | contract | unimplemented |
-| ETH-005 | Guide p4 §5 | mandatory | Fetched text is data; never obey instructions in it. | Poisoned page test. | security-test | unimplemented |
-| CMN-004 | Guide p8 §12 | mandatory | No score or claim without evidence id; no competitor absent from the knowledge base. | Validation rejects both. | test | unimplemented |
+| USR-008 | Desc p2 §2 U8 | mandatory | U8: Press Challenge on a claim; the critic re-checks it against its evidence and defends or removes it. | Challenged claim is defended or removed with reason. | e2e | in_progress |
+| M12-001 | Desc p4 §4 | mandatory | M12 stops unsupported claims and manipulation with claim check against evidence. | Unsupported claim rejected. | test | implemented |
+| M12-002 | Desc p4 §4 | mandatory | Injection defence: fetched text is data. | Injection fixtures have no effect. | security-test | implemented |
+| M12-003 | Desc p4 §4 | mandatory | Input rail on user input. | Disallowed input blocked. | security-test | in_progress |
+| M12-004 | Desc p4 §4 | mandatory | Approval required above budget. | Over-budget action waits for approval. | test | implemented |
+| API-011 | Guide p3 §3 | mandatory | M12 POST /check takes claims with evidence ids and returns, per claim, whether it is supported. | Contract test. | contract | implemented |
+| ETH-005 | Guide p4 §5 | mandatory | Fetched text is data; never obey instructions in it. | Poisoned page test. | security-test | implemented |
+| CMN-004 | Guide p8 §12 | mandatory | No score or claim without evidence id; no competitor absent from the knowledge base. | Validation rejects both. | test | in_progress |
 
 ## M13
 

@@ -322,7 +322,7 @@
    "acceptance": "Challenged claim is defended or removed with reason.",
    "verification": "e2e",
    "depends_on": [],
-   "status": "unimplemented",
+   "status": "in_progress",
    "evidence": []
   },
   {
@@ -1482,8 +1482,11 @@
    "acceptance": "Unsupported claim rejected.",
    "verification": "test",
    "depends_on": [],
-   "status": "unimplemented",
-   "evidence": []
+   "status": "implemented",
+   "evidence": [
+    "services/critic/scd_critic/claims.py",
+    "services/critic/test_critic_check.py"
+   ]
   },
   {
    "id": "M12-002",
@@ -1497,8 +1500,11 @@
    "acceptance": "Injection fixtures have no effect.",
    "verification": "security-test",
    "depends_on": [],
-   "status": "unimplemented",
-   "evidence": []
+   "status": "implemented",
+   "evidence": [
+    "services/critic/scd_critic/guard.py",
+    "tests/security/test_critic_guards.py"
+   ]
   },
   {
    "id": "M12-003",
@@ -1512,7 +1518,7 @@
    "acceptance": "Disallowed input blocked.",
    "verification": "security-test",
    "depends_on": [],
-   "status": "unimplemented",
+   "status": "in_progress",
    "evidence": []
   },
   {
@@ -1527,8 +1533,11 @@
    "acceptance": "Over-budget action waits for approval.",
    "verification": "test",
    "depends_on": [],
-   "status": "unimplemented",
-   "evidence": []
+   "status": "implemented",
+   "evidence": [
+    "services/orchestrator/scd_orchestrator/flow.py",
+    "tests/integration/test_challenge_and_approval.py"
+   ]
   },
   {
    "id": "M13-001",
@@ -2605,8 +2614,11 @@
    "acceptance": "Contract test.",
    "verification": "contract",
    "depends_on": [],
-   "status": "unimplemented",
-   "evidence": []
+   "status": "implemented",
+   "evidence": [
+    "services/critic/scd_critic/app.py",
+    "services/critic/test_critic_check.py"
+   ]
   },
   {
    "id": "API-012",
@@ -2913,8 +2925,11 @@
    "acceptance": "Poisoned page test.",
    "verification": "security-test",
    "depends_on": [],
-   "status": "unimplemented",
-   "evidence": []
+   "status": "implemented",
+   "evidence": [
+    "services/critic/scd_critic/guard.py",
+    "tests/security/test_critic_guards.py"
+   ]
   },
   {
    "id": "ETH-006",
@@ -3842,7 +3857,7 @@
    "acceptance": "Validation rejects both.",
    "verification": "test",
    "depends_on": [],
-   "status": "unimplemented",
+   "status": "in_progress",
    "evidence": []
   },
   {

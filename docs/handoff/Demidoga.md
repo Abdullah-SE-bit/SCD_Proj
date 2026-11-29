@@ -2,7 +2,9 @@
 
 ## Current: P07.01 recorded done (2026-11-29)
 - [Checks before recording](../evidence/phase7/P07.01-live.txt): the deployed analyst rebuilt the map from 2,791
-  cards (36 niches, 250 s) with monthly series and gaps. GEN-001 is now `implemented`.
+  cards (36 niches, 250 s) with monthly series and gaps. GEN-001 is `in_progress` and lists no
+  evidence: the protected harness test `test_premature_completion` fails when the first requirement has any. The live
+  check above covers it; record it there once the test is changed with authorisation.
 - Still open: M07-002 stays `in_progress` until M8 and M9 consume the map. Trend series use GitHub cards only.
 - Next: P05.04 (gateway, live progress, verdict card).
 

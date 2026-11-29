@@ -9,7 +9,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 sys.path[:0] = [str(ROOT / "services" / name) for name in ("verdict", "validators")]
 
-from scd_orchestrator import flow, machine, steps  # noqa: E402
+from scd_orchestrator import discover, flow, machine, steps  # noqa: E402
 from scd_orchestrator.clients import Unavailable  # noqa: E402
 from scd_orchestrator.trace import Tracer  # noqa: E402
 from scd_validators import team  # noqa: E402
@@ -22,6 +22,19 @@ EVIDENCE = [{"evidence_id": f"card{n}#c0", "card_id": f"card{n}", "quote": "stud
              "source": source, "url": f"https://example.com/{n}", "retrieved_at": "2026-01-01"}
             for n, source in enumerate(("github", "hackernews", "producthunt"))]
 CITED = [item["evidence_id"] for item in EVIDENCE]
+
+
+def candidate(name):
+    """One surviving idea as M8 answers it."""
+    return {"title": name, "text": f"{name} flashcard revision idea", "niche": "study", "gap_ids": [CITED[0]],
+            "effort_hours": 80, "evidence_ids": CITED, "complaints": [], "missing_features": [],
+            "objections": [{"text": "others plan revision", "evidence_ids": [CITED[1]], "fatal": False}],
+            "round": 1}
+
+
+def debate(ideas):
+    return {"ideas": ideas, "dropped": [{"title": "Copy", "round": 1, "why": "a product exists"}], "rounds": 2,
+            "niches": [{"name": "study", "title": "Study tools", "label": "rising"}], "evidence": EVIDENCE}
 
 
 class Service:
@@ -50,13 +63,18 @@ class World:
         self.skeptic = Service(lambda *_: (200, {"objections": self.objections}))
         self.critic = Service(self.check)
         self.profile = Service(self.history)
+        self.debate = debate([candidate("Flashcards")])
+        self.ideation = Service(lambda *_: (200, self.debate))
         self.versions = 0
         tracer = Tracer("orchestrator", url="http://m13", send=lambda _, record: self.sent.append(record))
         self.tracer = tracer
         services = steps.Services(self.kb, self.scouts, self.validators, self.verdict, self.skeptic, self.critic,
                                   self.profile)
         self.runs = machine.Runs()
-        self.flows = flow.Flows(steps.Validate(services, tracer).machine(), self.runs, lambda work, run: work(run))
+        validate = steps.Validate(services, tracer)
+        runner = validate.machine()
+        self.flows = flow.Flows(runner, self.runs, lambda work, run: work(run))
+        runner.steps |= discover.Discover(validate, self.ideation, self.flows.check, tracer).steps()
 
     def model(self, body, run_id):
         dimension = body["rubric"]["dimension"]

@@ -28,8 +28,12 @@
    "acceptance": "A Discover run returns profile-fitting ideas including at least one gap-derived idea with cited gap evidence.",
    "verification": "e2e",
    "depends_on": [],
-   "status": "unimplemented",
-   "evidence": []
+   "status": "in_progress",
+   "evidence": [
+    "services/orchestrator/test_orchestrator_discover.py",
+    "tests/e2e/test_e2e_validate.py",
+    "docs/evidence/phase7/P07.03-tests.txt"
+   ]
   },
   {
    "id": "GEN-003",
@@ -216,8 +220,11 @@
    "acceptance": "Register, login, edit profile; a later recommendation differs accordingly.",
    "verification": "e2e",
    "depends_on": [],
-   "status": "unimplemented",
-   "evidence": []
+   "status": "in_progress",
+   "evidence": [
+    "services/orchestrator/test_orchestrator_discover.py",
+    "docs/evidence/phase7/P07.03-tests.txt"
+   ]
   },
   {
    "id": "USR-002",
@@ -233,8 +240,13 @@
    "depends_on": [
     "DSC-004"
    ],
-   "status": "unimplemented",
-   "evidence": []
+   "status": "implemented",
+   "evidence": [
+    "tests/e2e/test_e2e_validate.py",
+    "services/ui/src/App.test.tsx",
+    "docs/evidence/phase7/P07.03-ideas-fixture.png",
+    "docs/evidence/phase7/P07.03-tests.txt"
+   ]
   },
   {
    "id": "USR-003",
@@ -576,8 +588,13 @@
    "depends_on": [
     "VAL-006"
    ],
-   "status": "unimplemented",
-   "evidence": []
+   "status": "implemented",
+   "evidence": [
+    "services/orchestrator/scd_orchestrator/discover.py",
+    "services/orchestrator/test_orchestrator_discover.py",
+    "tests/e2e/test_e2e_validate.py",
+    "docs/evidence/phase7/P07.03-tests.txt"
+   ]
   },
   {
    "id": "VAL-001",
@@ -2542,11 +2559,13 @@
    "acceptance": "Endpoints exist; stream works.",
    "verification": "contract",
    "depends_on": [],
-   "status": "in_progress",
+   "status": "implemented",
    "evidence": [
     "services/gateway/test_gateway_runs.py",
     "tests/e2e/test_e2e_validate.py",
-    "docs/evidence/phase5/P05.04-live.txt"
+    "docs/evidence/phase5/P05.04-live.txt",
+    "services/orchestrator/test_orchestrator_discover.py",
+    "docs/evidence/phase7/P07.03-tests.txt"
    ]
   },
   {
@@ -3327,7 +3346,8 @@
    "status": "implemented",
    "evidence": [
     "eval/agent-behaviour/test_behaviour.py",
-    "docs/evidence/phase8/P08.01-tests.txt"
+    "docs/evidence/phase8/P08.01-tests.txt",
+    "docs/evidence/phase8/P08.01-merged.txt"
    ]
   },
   {

@@ -44,6 +44,22 @@ class Flows:
         request, profile = intake.request(body)
         return self.accept(Run(profile["user_id"], {**request, "profile": profile}, Budget.for_flow("validate")))
 
+    def discover(self, body: dict[str, Any]) -> Run:
+        request, profile = intake.discover(body)
+        return self.accept(Run(profile["user_id"], {**request, "profile": profile}, Budget.for_flow("discover"),
+                               state="request"))
+
+    def check(self, body: dict[str, Any], started: Callable[[str], None]) -> Run:
+        """Validate one generated idea here and now, as a run the student can open. ValueError if it cannot."""
+        request, profile = intake.request(body)
+        run = Run(profile["user_id"], {**request, "profile": profile, "source": "generated"},
+                  Budget.for_flow("validate"))
+        if not self.runs.add(run):
+            raise ValueError("too many runs are in progress; try again later")
+        started(run.run_id)
+        self.machine.advance(run)
+        return run
+
     def answer(self, run_id: str, body: dict[str, Any]) -> Run:
         run = self.get(run_id)
         with run.lock:  # two answers must not both restart the run
@@ -87,8 +103,8 @@ class Flows:
     def change(self, run_id: str, body: dict[str, Any]) -> Run:
         """A new run from a finished one. Steps whose inputs stayed the same reuse their results."""
         parent = self.get(run_id)
-        if parent.state != "done":
-            raise Conflict("only a finished run can be changed")
+        if parent.state != "done" or "card" not in parent.out:
+            raise Conflict("only a finished idea check can be changed")
         if not set(body) or set(body) - set(CHANGEABLE):
             raise intake.Refused(f"change one or more of {', '.join(CHANGEABLE)}")
         changes = body.get("profile", {})

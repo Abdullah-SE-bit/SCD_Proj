@@ -1,0 +1,26 @@
+P07.03 tests, 2026-11-29, branch feat/P07.03-discover from dev b9c5968
+
+$ python -m pytest services/orchestrator -q
+126 passed
+
+$ python -m pytest tests/e2e -q
+5 passed
+
+$ python -m pytest services jobs tests eval/agent-behaviour -q
+933 passed
+
+$ npm --prefix services/ui test
+Test Files  3 passed (3)
+Tests  38 passed (38)
+
+$ npm --prefix services/ui run typecheck     (passed)
+$ npm --prefix services/ui run lint          (passed; 2 CSS specificity warnings that were there before)
+$ npm --prefix services/ui run build         (built)
+
+What these show: a search ranks the surviving ideas by verdict and score with a reason each, every judged idea has a
+card made by Validate and is saved as a generated idea, failures are listed with their reason, and the screen shows
+the list and opens a card. The end-to-end test uses the real gateway, orchestrator, profile and agentops services.
+
+What they do not show: the debate (M8), model, search and critic replies are test fixtures. The two screenshots
+P07.03-ideas-fixture.png and P07.03-card-fixture.png show fixtures (ideas named FIXTURE-A, B, C). No live search for
+ideas has been run: it needs a redeploy and hosted-model quota.

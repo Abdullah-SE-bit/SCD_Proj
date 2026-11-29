@@ -1,0 +1,65 @@
+# P05 gate demonstration, 2026-11-29T18:54:43+05:00
+images:
+  agentops services-agentops:9f6057b
+  analyst services-analyst:9f6057b
+  critic services-critic:9f6057b
+  gateway services-gateway:9f6057b
+  ideation services-ideation:9f6057b
+  kb services-kb:9f6057b
+  orchestrator services-orchestrator:9f6057b
+  profile services-profile:9f6057b
+  redis redis:7-alpine@sha256:7f7d30b7fdd09467bac58198a1f166dd69789d348d4fe859cccb20e0cf287fbe
+  scorer services-scorer:9f6057b
+  scouts services-scouts:9f6057b
+  tools services-tools:9f6057b
+  ui services-ui:9f6057b
+  validators services-validators:9f6057b
+  verdict services-verdict:9f6057b
+model: openai/gpt-oss-20b, set on the tools deployment for this demonstration (owner's approval); the configured
+openai/gpt-oss-120b had refused all six calls at 18:12 (429, retry after 348 to 435 s).
+
+OK: a student registers through the ingress
+OK: the student saves a profile
+OK: a Validate run starts for: An AI tool that screens job candidates and schedules interviews for small businesses
+run 7bfb687399754eb58d749e2c9a927101
+  +   0.1s state=intake model_calls=0 tokens=0
+  +   1.2s state=evidence model_calls=0 tokens=0
+  +   7.6s state=scorers model_calls=0 tokens=0
+  +  10.8s state=scorers model_calls=3 tokens=6267
+  +  21.6s state=scorers model_calls=4 tokens=9007
+  +  39.8s state=scorers model_calls=5 tokens=10870
+  +  55.0s state=scorers model_calls=6 tokens=13038
+  +  73.2s state=scorers model_calls=7 tokens=15045
+  +  74.3s state=done model_calls=7 tokens=15045
+OK: the run ends done (state done, error None)
+OK: progress arrived while the run worked
+verdict NO-GO score 60.0 confidence 0.843 STABLE
+reasons ['Hirekal already serves the same user with the same core features']
+gates {'evidence': '5 sources on 3 platforms', 'feasibility': 'estimated 180 hours fit the 288 available', 'risk': 'no legal or safety blocker found', 'duplicate': 'Hirekal already serves the same user with the same core features'}
+  demand_pain: 4 (openai/gpt-oss-20b) cites
+      card_1025194687566220#c0 https://producthunt.com/products/hirekal
+      card_49ec30a6dae680f2#c0 https://producthunt.com/products/vanira
+      card_e138dff6804336b3#c0 https://producthunt.com/products/hiringnow/launches/hiringnow-3
+      card_5b00c6970f97eaca#c0 https://tilen.cc
+  competition: 2 (openai/gpt-oss-20b) cites
+      card_1025194687566220#c0 https://producthunt.com/products/hirekal
+      card_49ec30a6dae680f2#c0 https://producthunt.com/products/vanira
+      card_ea8e94f0364cb686#c0 https://github.com/he-yufeng/FindJobs-Agent
+  differentiation: 1 (openai/gpt-oss-20b) cites
+      card_1025194687566220#c0 https://producthunt.com/products/hirekal
+  feasibility: 5 (openai/gpt-oss-20b) cites
+      card_1025194687566220#c0 https://producthunt.com/products/hirekal
+      card_49ec30a6dae680f2#c0 https://producthunt.com/products/vanira
+      card_5b00c6970f97eaca#c0 https://tilen.cc
+  risk: 5 (openai/gpt-oss-20b) cites
+      card_1025194687566220#c0 https://producthunt.com/products/hirekal
+  learning: 1 (openai/gpt-oss-20b) cites
+      card_1025194687566220#c0 https://producthunt.com/products/hirekal
+abstained []
+challenge notes ['the skeptic did not run']
+OK: 6 of 6 dimensions are scored
+OK: every score cites retrieved evidence with a web address
+OK: the verdict is in the history
+OK: the traced verdict decision replays to the same answer
+PASS: P05 gate demonstration
+exit 0

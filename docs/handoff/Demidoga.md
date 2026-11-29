@@ -1,6 +1,13 @@
 # Handoff: secondary (Demidoga)
 
-## Current: P06.01 more training data (2026-11-29, about 14:05 UTC)
+## Current: P08.01 behaviour tests (2026-11-29, about 14:35 UTC)
+- `pytest eval/agent-behaviour -q`: 10 pass without a live model. [Log](../evidence/phase8/P08.01-tests.txt),
+  [what each case shows](../../eval/agent-behaviour/README.md).
+- Replayed from a real trace on gpt-oss-20b, including its one refused reply. Poisoned and cut-off replies are
+  hand-written and marked so.
+- Left: after the merge, record done with the CI run. P08.02 and the P08 gate depend on it and on P07.
+
+## Earlier: P06.01 more training data (2026-11-29, about 14:05 UTC)
 - 162 examples (58 gpt-oss-120b, 104 gpt-oss-20b) from 38 of 79 ideas.
   [Numbers](../evidence/phase6/dataset-trial.txt).
 - Still needed: at least 3 more evaluation rows (9 for the aim of 66) from gpt-oss-120b on new ideas, and 95 more

@@ -200,7 +200,7 @@ Generated. Source requirement → module → phase → task → test → evidenc
 | OPS-006 | Guide p5 | M13 | P08 | P08.02 | demo | none yet | unimplemented |
 | OPS-007 | Guide p5 | M13 | P08 | P08.02 | test | none yet | unimplemented |
 | OPS-008 | Guide p5 | M13 | P08 | P08.02 | demo | none yet | unimplemented |
-| OPS-009 | Guide p5 | M13 | P08 | P08.01, P08 | ci | none yet | unimplemented |
+| OPS-009 | Guide p5 | M13 | P08 | P08.01, P08 | ci | eval/agent-behaviour/test_behaviour.py, docs/evidence/phase8/P08.01-tests.txt | implemented |
 | CIC-001 | Guide p5 | M14 | P01 | P01.05 | demo | none yet | in_progress |
 | CIC-002 | Guide p5 | M14 | P03 | P03 | ci | .github/workflows/pr-checks.yml, docs/evidence/phase3/gate-demo.txt | implemented |
 | CIC-003 | Guide p5 | M6 | P04 | P04.05 | ci | docs/evidence/phase4/retrieval.txt, eval/retrieval/test_retrieval_gate.py, eval/retrieval/baseline.json | implemented |

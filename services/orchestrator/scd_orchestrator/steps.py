@@ -41,10 +41,32 @@ class Validate:
         return Machine({name: getattr(self, name) for name in names}, self.tracer)
 
     def intake(self, run: Run) -> str:
-        """Record the idea in the student's history. The request was checked when the run was accepted."""
+        """Pass the student's texts through the input rail, then record the idea in their history."""
+        self.rail(run)
         if "idea" not in run.out:  # a run that comes back from a question keeps its idea
             run.out["idea"] = self.record(run)
         return "evidence"
+
+    def rail(self, run: Run) -> None:
+        """M12 sees everything the student typed before any other module uses it (M12-003). No check, no run."""
+        typed = [("idea", run.request["text"]), ("claim", run.request["title"])]
+        typed += [("claim", item["text"]) for item in run.request["objections"]]
+
+        def ask() -> list[str]:
+            reasons: list[str] = []
+            for kind, text in typed:
+                try:
+                    status, answer = self.to.critic("/input", {"kind": kind, "text": text}, run.run_id)
+                except Unavailable:
+                    status, answer = 503, {}
+                if status != 200 or not isinstance(answer.get("allowed"), bool):
+                    raise Failed("the input check is unavailable; try again later")
+                if not answer["allowed"]:
+                    reasons += answer.get("reasons") or ["it is not allowed"]
+            return sorted(set(reasons))
+
+        if blocked := run.cached("rail", typed, ask):
+            raise Failed(f"this input was not accepted: {'; '.join(blocked)}")
 
     def record(self, run: Run) -> dict[str, Any]:
         request, base = run.request, f"/users/{run.user_id}/ideas"

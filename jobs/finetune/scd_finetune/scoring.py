@@ -140,6 +140,13 @@ def score(body: dict[str, Any], ask: Ask, run_id: str) -> dict[str, Any]:
             sent = [*first, {"role": "user", "content": f"The previous reply was refused: {str(error)[:200]}. "
                                                         "Reply again with one valid JSON object."}]
             continue
+        product = facts.get("duplicate_product")
+        if product and not any(product.lower() in item["quote"][:MAX_QUOTE].lower() for item in shown
+                               if item["evidence_id"] in fields["evidence_ids"]):
+            # CMN-004: a product the cited cards do not name must not close the duplicate gate. A reworded name is
+            # dropped too, which only leaves the gate open.
+            log(service="scorer", run_id=run_id, dimension=dimension, dropped=product[:200])
+            del facts["duplicate_product"]
         return {"dimension": dimension, **fields, "features": {**features, **facts},
                 "rubric_version": f"{dimension}@v{rubric['version']}", "model": model or "unknown"}
     raise Abstain("the model gave no valid answer in 2 attempts")

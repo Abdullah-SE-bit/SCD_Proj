@@ -1,0 +1,8 @@
+{
+ "status": "done",
+ "pr": "https://github.com/Abdullah-SE-bit/SCD_Proj/pull/247",
+ "evidence": [
+  "docs/evidence/phase5/P05.03-real-check.txt",
+  "services/critic/README.md"
+ ]
+}

@@ -9,6 +9,15 @@
 - Finding: the model abstains on risk often (8 of 12). Not changed.
 - Open the pull request after the P05.01 feasibility fix is merged (the branch holds that scorer change too).
 
+## Earlier: P05.01 feasibility estimate (2026-11-29)
+- A Validate run seen by the primary session got no verdict: the model abstained on feasibility because no card stated
+  hours or skills. The instruction now asks it to estimate from comparable projects and to abstain only without one.
+  [Three live samples](../evidence/phase5/feasibility-estimate.txt); the observed abstention was not reproduced.
+- Also: a `duplicate_product` that no cited card names is now dropped (CMN-004, suggested by the primary session), so
+  it cannot close the duplicate gate. All 7 names in the drafted batch were on a cited card.
+- Open: check one Validate run after the next redeploy. `jobs/finetune` holds a copy of this prompt; its next pull
+  request carries the new one.
+
 ## Earlier: P06.01 dataset pipeline (2026-11-29)
 - [#244](https://github.com/Abdullah-SE-bit/SCD_Proj/pull/244). Status: `in_review` for the pipeline; the dataset and the hand check are not done. [How to draft and check](../../eval/scoring/README.md),
   [method and limits](../../jobs/finetune/README.md), [trial](../evidence/phase6/dataset-trial.txt).

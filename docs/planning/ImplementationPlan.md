@@ -458,7 +458,7 @@ Students hand-write 20+ queries with relevant cards; baseline stored.
 
 All Phase 4 tasks merged and demonstrated.
 
-- Module M14; owner `Demidoga`; reviewer `Abdullah-SE-bit`; complexity S; status not done
+- Module M14; owner `Demidoga`; reviewer `Abdullah-SE-bit`; complexity S; status done
 - Depends on: P03, P04.01, P04.02, P04.03, P04.04, P04.05
 - Requirements: M6I-003
 - File scope: `docs/**`, `harness/task-registry/status/**`

@@ -124,7 +124,7 @@ Generated from `docs/requirements/requirements.json`. Do not edit by hand. 130 r
 |---|---|---|---|---|---|---|
 | M10-001 | Desc p4 §4 | mandatory | Fine-tuned 1B to 3B model (LoRA or QLoRA) in its own container applies the rubrics. | Model size in range; served by own container. | inspection | unimplemented |
 | M10-002 | Desc p4 §4 | mandatory | At least 300 training examples. | Training set count >=300. | measurement | in_progress |
-| M10-003 | Desc p4 §4 | mandatory | At least 60 examples checked by hand. | >=60 marked human-checked with annotator. | measurement | in_progress |
+| M10-003 | Desc p4 §4 | mandatory | At least 60 examples checked by hand. | >=60 marked human-checked with annotator. | measurement | implemented |
 | M10-005 | Desc p4 §4 | mandatory | Comparison of base, fine-tuned and hosted models. | Comparison table from real runs. | eval | unimplemented |
 | API-009 | Guide p3 §3 | mandatory | M10 POST /score takes rubric, idea, evidence and returns dimension score JSON. | Contract test. | contract | implemented |
 | FT-006 | Guide p4 §6.2 | mandatory | Merge adapter into base model (optionally quantise to GGUF). | Merged artefact produced. | inspection | unimplemented |

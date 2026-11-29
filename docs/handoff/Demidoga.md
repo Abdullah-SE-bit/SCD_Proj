@@ -1,7 +1,7 @@
 # Handoff: secondary (Demidoga)
 
 ## Current: P06.01 dataset pipeline (2026-11-29)
-- Status: `in_review` for the pipeline; the dataset and the hand check are not done. [How to draft and check](../../eval/scoring/README.md),
+- [#244](https://github.com/Abdullah-SE-bit/SCD_Proj/pull/244). Status: `in_review` for the pipeline; the dataset and the hand check are not done. [How to draft and check](../../eval/scoring/README.md),
   [method and limits](../../jobs/finetune/README.md), [trial](../evidence/phase6/dataset-trial.txt).
 - Done: ideas, drafting, split by idea, leakage test, coverage, blind check sheets, build of the checked set.
 - Not done: the full draft (about 450 requests, estimated 900,000 tokens against the 400,000 daily cap, so three days

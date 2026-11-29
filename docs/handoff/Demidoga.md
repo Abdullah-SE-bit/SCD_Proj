@@ -1,6 +1,16 @@
 # Handoff: secondary (Demidoga)
 
-## Current: P05.01 room for the model's answer (2026-11-29)
+## Current: P06.01 dataset pipeline (2026-11-29)
+- [#244](https://github.com/Abdullah-SE-bit/SCD_Proj/pull/244). Status: `in_review` for the pipeline; the dataset and the hand check are not done. [How to draft and check](../../eval/scoring/README.md),
+  [method and limits](../../jobs/finetune/README.md), [trial](../evidence/phase6/dataset-trial.txt).
+- Done: ideas, drafting, split by idea, leakage test, coverage, blind check sheets, build of the checked set.
+- Not done: the full draft (about 450 requests, estimated 900,000 tokens against the 400,000 daily cap, so three days
+  at this cap; the project is due about 2026-12-01), and the hand check of 60+ rows by the two members. No AI may fill
+  those cells.
+- Choices to confirm: 300 training rows plus 60 separate evaluation rows (AMB-14 recommendation); members score without
+  seeing the draft (annotation plan); 66+ evaluation rows, 10 shared, so each member scores about 38.
+
+## Earlier: P05.01 room for the model's answer (2026-11-29)
 - The scorer allowed 600 tokens per answer. The configured model reasons first, so the provider refused many requests
   with 400. Measured: [answer length](../evidence/phase5/answer-length.txt). Now 2,000.
 - Open: measure the scorer again after the next redeploy; then P05.01 can be recorded as done.

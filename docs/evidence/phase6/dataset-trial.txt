@@ -1,0 +1,22 @@
+P06.01: trial of the dataset job on 2026-11-29 against kind-idea-validator (M6 /search and M5 /llm through
+port-forwards, model openai/gpt-oss-120b). This is a trial, not the dataset: its rows are not kept in the repository.
+
+`ideas --ideas 1`: one request, 10 ideas offered and kept (about 9 s). The first two were drafted.
+
+`draft` on those 2 ideas, 600 answer tokens (the scorer's value then):
+  7 of 12 examples; 5 left unanswered after the provider answered 400. About 2 min 50 s with rate-limit waits.
+
+`draft` on the same 2 ideas, 2000 answer tokens:
+  12 of 12 requests answered 200, no wait; 10 examples, 2 abstentions by the model. About 1 min.
+
+Coverage of the 10 examples by level 0 to 5 (from the job's report):
+  demand_pain       1 1 0 0 0 0
+  competition       0 1 0 1 0 0
+  differentiation   1 0 1 0 0 0
+  feasibility       0 0 0 1 1 0
+  risk              1 0 0 0 0 0
+  learning          1 0 0 0 0 0
+
+Not done: the full draft (300+ training and 60+ evaluation rows), the sheets, and any hand check. At about 2,000
+tokens a request (one measured request used 2,045), about 450 requests are near 900,000 tokens, against the tool
+layer's daily cap of 400,000. That total is an estimate from one measurement.

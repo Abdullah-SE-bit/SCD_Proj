@@ -1,0 +1,7 @@
+{
+ "status": "in_review",
+ "evidence": [
+  "docs/evidence/phase7/niche-map.txt",
+  "services/analyst/test_analyst.py"
+ ]
+}

@@ -1,7 +1,17 @@
 # Handoff: secondary (Demidoga)
 
-## Current: P05.01 features and four scorers (2026-11-29)
-- [#238](https://github.com/Abdullah-SE-bit/SCD_Proj/pull/238). Status: `in_review`. [Evidence](../evidence/phase5/scorers.txt).
+## Current: P07.01 niche and trend analyst (2026-11-29)
+- Status: `in_review`. [Niche map from the cluster's cards](../evidence/phase7/niche-map.txt),
+  [method and limits](../../services/analyst/README.md).
+- 96 niches from 2,662 cards (688 in none): 4 rising, 3 flat, 89 unknown, none saturated. Only GitHub has the history
+  a trend needs; `saturated` is shown by tests only.
+- Open: M07-002 (M8 and M9 do not read the output yet). The analyst Deployment has no database settings, so it
+  answers 503 in the cluster; the demonstration used a temporary pod, since deleted. Its three tables remain in the
+  cluster database. No `analyst.json` contract and no decision record (both outside this task's files).
+- Next: those manifest settings, then P07.01 can be recorded done.
+
+## Earlier: P05.01 features and four scorers (2026-11-29)
+- [#238](https://github.com/Abdullah-SE-bit/SCD_Proj/pull/238). Merged as `881958e` with 21 checks passing. Status: `in_review`. [Evidence](../evidence/phase5/scorers.txt).
 - `POST /scores` (validators) computes the features, runs four scorers in parallel and turns a score without retrieved
   evidence into an abstention. `POST /score` (scorer) asks the hosted model through M5, retries once, else abstains.
 - Not verified: no live model call. Every model reply in the tests is a hand-written stand-in. It needs

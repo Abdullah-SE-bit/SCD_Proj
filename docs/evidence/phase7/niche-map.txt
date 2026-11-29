@@ -1,0 +1,128 @@
+P07.01 niche map from the cluster's collected cards, 2026-11-29T12:12:39+05:00
+Analyst image built from this branch, run in the temporary pod docs/evidence/phase7/analyst-pod.yaml (128Mi limit).
+Script: docs/evidence/phase7/niche-map.py
+
+POST /analyze took 4.5s
+second run identical: True | GET /niches identical: True
+as_of 2026-11 | cards 2662 | unclustered 688 | niches 96 | trend sources ['github']
+months 2025-11 2025-12 2026-01 2026-02 2026-03 2026-04 2026-05 2026-06 2026-07 2026-08 2026-09 2026-10 2026-11 (last one unfinished)
+niche                       label        growth  cards  gaps  cards published per month
+developer-tools             unknown           -    174     1  0 0 0 0 0 0 0 0 0 0 0 11 146
+productivity                unknown           -    168     2  0 0 0 0 1 0 0 1 0 0 0 15 135
+education                   rising        +1.87     54     0  0 0 0 0 0 2 1 0 1 0 2 2 17
+agent                       unknown           -     48     1  0 0 1 1 1 0 0 0 0 0 0 0 25
+design-tools                unknown           -     41     1  0 0 0 0 0 0 0 0 0 0 0 3 38
+health                      unknown           -     36     0  1 1 0 0 1 1 0 0 0 0 1 0 4
+automation                  unknown           -     35     0  0 0 2 1 0 1 1 0 0 0 0 0 0
+student                     unknown           -     33     0  1 0 0 0 0 0 0 1 0 3 0 0 3
+video                       unknown           -     33     0  0 0 0 0 0 0 0 0 0 0 0 0 31
+chatbot                     unknown           -     32     0  0 0 0 1 0 1 0 0 0 0 0 0 2
+fintech                     unknown           -     30     0  0 0 0 1 0 0 4 0 0 0 0 0 11
+e-commerce                  unknown           -     28     0  0 0 2 0 0 1 0 0 0 0 0 0 9
+menu-bar-apps               unknown           -     28     0  0 0 0 0 0 0 0 0 0 0 0 5 23
+security                    unknown           -     28     1  0 0 0 0 0 0 0 0 0 0 0 1 25
+travel                      unknown           -     27     0  0 0 0 0 0 0 0 0 0 2 0 1 7
+accessibility               unknown           -     25     0  0 0 0 1 0 1 0 1 0 0 0 1 0
+email                       unknown           -     25     1  0 0 0 0 0 0 0 0 0 0 0 2 21
+chrome-extension            unknown           -     24     0  0 0 0 0 0 1 0 0 1 0 0 1 14
+map                         unknown           -     24     0  0 0 0 0 0 0 0 0 0 0 0 0 17
+privacy                     unknown           -     23     0  0 0 0 0 1 0 0 1 0 0 0 2 18
+sales                       unknown           -     23     0  0 0 0 0 0 0 0 0 0 0 0 2 21
+marketing                   unknown           -     22     0  0 0 0 0 0 0 0 0 0 0 0 0 22
+study-planner               rising        +0.91     22     0  0 0 1 1 1 2 2 3 1 3 0 1 2
+database                    unknown           -     21     0  0 0 0 0 0 0 0 0 0 0 0 2 9
+game                        unknown           -     21     1  0 0 0 0 0 0 0 0 0 0 0 0 18
+health-fitness              unknown           -     21     1  0 0 0 0 0 0 0 0 0 0 0 0 21
+sustainability              unknown           -     21     0  0 0 0 0 0 0 0 0 0 0 0 0 0
+career                      flat          -0.43     20     0  0 0 0 1 1 3 0 1 0 1 0 1 7
+data                        unknown           -     20     0  0 0 0 0 0 0 0 0 0 0 0 0 14
+finance                     unknown           -     20     0  0 0 0 0 0 0 0 0 0 0 0 0 3
+language                    unknown           -     20     0  0 0 0 0 0 0 0 0 0 0 0 0 18
+mcp                         unknown           -     20     1  0 1 1 0 0 2 0 2 0 0 0 0 10
+bot                         unknown           -     19     0  0 0 0 0 1 0 0 0 0 0 0 0 4
+dashboard                   unknown           -     19     0  0 1 0 0 0 0 0 0 3 1 1 0 4
+analytics                   unknown           -     18     0  0 0 0 0 0 0 0 0 0 0 0 3 11
+apple                       unknown           -     18     0  0 0 0 0 0 0 0 0 0 0 0 4 13
+markdown                    unknown           -     18     0  0 0 0 1 0 1 1 1 0 0 0 0 4
+note                        unknown           -     17     0  0 0 0 0 0 0 0 0 0 0 0 0 17
+book                        unknown           -     16     3  0 0 0 0 0 0 0 0 0 0 0 0 6
+fitness                     unknown           -     16     0  0 0 0 1 0 1 0 0 1 1 0 0 1
+learning                    unknown           -     16     0  1 0 0 0 0 0 0 0 0 0 2 0 3
+meeting                     unknown           -     16     0  0 0 0 0 0 0 0 0 0 0 0 2 14
+vibe-coding                 unknown           -     16     0  0 0 0 0 0 1 0 0 0 0 0 3 12
+development                 unknown           -     15     0  0 0 0 0 0 0 0 0 0 0 0 0 11
+hardware                    unknown           -     15     0  0 0 0 0 0 0 0 0 0 0 0 2 12
+messaging                   unknown           -     15     0  0 0 0 0 0 0 0 0 0 0 0 2 13
+seo                         unknown           -     15     2  0 0 0 0 0 0 0 0 0 0 0 0 12
+user-experience             unknown           -     15     2  0 0 0 0 0 0 0 0 0 0 0 1 14
+agent-skill                 flat          -0.68     14     0  0 1 2 0 1 5 1 1 0 1 0 0 1
+audio                       unknown           -     14     0  0 0 0 0 0 0 0 0 0 0 0 2 9
+carbon-footprint            unknown           -     14     0  0 0 0 0 0 1 0 0 1 1 0 0 0
+design                      unknown           -     14     1  0 0 0 0 0 0 0 0 0 0 0 1 5
+hiring                      unknown           -     14     1  0 0 0 0 0 0 0 2 0 0 0 0 7
+youtube                     unknown           -     14     0  0 0 0 0 0 0 0 0 0 0 0 0 13
+ai-assistant                unknown           -     13     0  0 0 1 1 0 1 1 0 1 1 0 1 2
+ai-coding                   unknown           -     13     0  0 0 3 1 0 1 0 1 0 0 0 1 3
+chart                       unknown           -     13     0  0 0 0 0 0 0 0 0 1 0 0 0 2
+flight                      unknown           -     13     0  0 0 0 0 3 1 0 0 0 1 0 0 1
+no-code                     unknown           -     13     0  0 0 0 0 0 0 0 0 0 0 0 2 10
+social-media                unknown           -     13     1  0 0 0 0 0 0 0 0 0 0 0 0 13
+advertising                 unknown           -     12     0  0 0 0 0 0 1 0 0 0 0 0 1 9
+agentic-ai                  unknown           -     12     0  1 1 0 0 0 0 0 0 0 0 0 0 0
+algorithmic-trading         unknown           -     12     0  0 0 0 0 0 1 0 1 0 0 0 0 0
+calendar                    unknown           -     12     0  0 0 0 0 0 0 1 0 0 0 1 0 7
+cart                        unknown           -     12     0  0 0 0 0 0 0 0 0 0 0 0 0 0
+claude-skill                rising        +0.67     12     0  0 0 1 0 0 3 2 2 0 1 1 1 1
+desktop-app                 unknown           -     12     0  0 0 0 0 0 0 0 0 0 2 2 1 3
+music                       unknown           -     12     0  0 0 0 0 0 0 0 0 0 0 0 2 8
+notes-app                   unknown           -     12     0  0 0 0 1 0 0 0 0 0 0 0 0 1
+writing                     unknown           -     12     0  0 0 0 0 0 0 0 0 0 0 0 0 12
+browser-automation          unknown           -     11     0  0 0 2 0 0 1 0 0 0 0 1 1 0
+climate-change              unknown           -     11     0  0 0 0 0 0 0 0 0 0 0 0 0 0
+command-line                unknown           -     11     0  0 0 1 0 1 0 0 0 0 0 0 0 0
+component                   unknown           -     11     0  0 0 0 0 0 0 0 0 0 0 0 1 2
+data-visualization          unknown           -     11     0  0 0 0 0 0 0 0 0 0 0 0 0 1
+design-system               unknown           -     11     0  0 0 0 0 1 0 0 0 0 1 0 0 0
+job                         unknown           -     11     0  0 0 0 0 0 0 0 0 1 1 0 0 1
+job-search                  rising        +1.23     11     0  2 0 0 0 1 0 0 1 2 1 2 1 0
+knowledge-management        unknown           -     11     0  0 0 0 0 0 0 0 0 0 0 0 1 0
+note-taking                 unknown           -     11     0  0 0 0 0 0 0 0 0 0 0 0 0 0
+visualization               unknown           -     11     0  0 0 0 0 0 0 0 0 0 0 0 0 0
+ai-agent                    flat          -0.04     10     0  1 0 0 0 0 3 0 0 0 2 1 1 0
+business-intelligence       unknown           -     10     0  0 0 0 0 0 0 0 0 0 0 0 1 1
+data-analytics              unknown           -     10     0  0 0 0 0 0 0 0 0 0 0 0 0 9
+ecommerce                   unknown           -     10     0  0 0 0 0 0 0 0 0 0 0 0 0 0
+ecommerce-platform          unknown           -     10     0  0 0 0 0 0 0 0 0 0 0 0 0 0
+local-first                 unknown           -     10     0  0 0 0 0 0 0 0 0 1 2 0 1 1
+photo-video                 unknown           -     10     1  0 0 0 0 0 0 0 0 0 0 0 1 9
+virtual-assistants          unknown           -     10     0  0 0 0 0 0 0 0 0 0 0 0 0 10
+a11y                        unknown           -      9     0  0 0 0 0 0 0 0 0 0 0 0 0 0
+data-analysis               unknown           -      9     0  1 0 1 0 0 0 0 0 0 0 0 0 0
+data-science                unknown           -      9     0  0 0 0 0 0 0 0 0 0 0 0 0 0
+graphql                     unknown           -      9     0  0 0 0 0 0 0 0 0 0 0 0 0 1
+knowledge-base              unknown           -      9     0  1 0 0 0 0 1 0 1 0 1 0 0 0
+ai-tools                    unknown           -      8     0  0 0 0 0 1 0 0 1 0 1 0 0 0
+headless                    unknown           -      7     0  0 0 0 0 0 0 0 0 0 0 0 0 0
+gap citations (niche, card id, url):
+  developer-tools card_1bb08244fedbf1b0 https://producthunt.com/products/default-tamer/launches/default-tamer
+  productivity card_92e45b31bd75617d https://producthunt.com/products/pitchavatar
+  productivity card_93aa9cce7547b976 https://producthunt.com/products/textwhisk/launches/textwhisk
+  agent card_5f860b9a13e70914 https://github.com/fwilhe2/grind
+  design-tools card_c493c00c475774b4 https://producthunt.com/products/dessn-2/launches/dessn-2
+  security card_1056cf382c1b9a2f https://news.ycombinator.com/item?id=50650947
+  email card_bfa793ac47145426 https://news.ycombinator.com/item?id=50625996
+  game card_d0c7a2169488225d https://bouncemarket.minhanhday.com
+  health-fitness card_1da649044c6e4de9 https://producthunt.com/products/the-calm-creator-mastermind
+  mcp card_f13f50765ddb35d9 https://news.ycombinator.com/item?id=50634426
+  book card_16dc45523745c64d https://themouseless.dev/vim
+  book card_51a7b30accc3d769 https://joonoo.art/create-comic
+  seo card_4a5eeb69d5b9ec3c https://producthunt.com/products/finseo-ai
+  seo card_0b6e11f457567339 https://producthunt.com/products/rankfender/launches/rankfender-v3-0
+  user-experience card_a170cf15418b37bc https://producthunt.com/products/replayio
+  user-experience card_a170cf15418b37bc https://producthunt.com/products/replayio
+  design card_3bc948d2f98f30f4 https://news.ycombinator.com/item?id=50646423
+  hiring card_38199f4c6b4ab0c4 https://news.ycombinator.com/item?id=50625683
+  social-media card_72b240d2e445878b https://producthunt.com/products/beaquaro-studio/launches/beaquaro-studio
+  photo-video card_0f8c7a8ed148d7bd https://producthunt.com/products/superframes-ai-video-editor
+
+restarts: 0

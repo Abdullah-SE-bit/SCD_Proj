@@ -135,3 +135,10 @@
 ## P01.04 follow-up: smoke test no longer needs the fixture routes
 - Done: `scripts/smoke_test.sh` checks `GET /api/health` through the ingress; `SMOKE_EXPECT` still makes a failing run. Passing and failing output: `docs/evidence/phase5/smoke-health.txt`.
 - README still describes the fixture verdict; update it when P05.04 is merged.
+
+## P05 (https://github.com/Abdullah-SE-bit/SCD_Proj/pull/260)
+- Done: Phase 5 demonstrated (`docs/evidence/phase5/gate-demo.txt`): six of six dimensions scored with cited evidence,
+  verdict NO-GO from M11, history saved, decision replayed to the same answer.
+- The run used `openai/gpt-oss-20b` (set on the tools deployment, then restored); `openai/gpt-oss-120b` was over its
+  quota (`gate-demo-attempt1.txt`).
+- Open: the Skeptic does not run until P07.02 adds `/objections`.

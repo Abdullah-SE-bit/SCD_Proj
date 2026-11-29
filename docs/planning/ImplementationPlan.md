@@ -574,7 +574,7 @@ Caps for tokens, pages, steps, cost; prompt and rubric registry.
 
 All Phase 5 tasks merged and demonstrated.
 
-- Module M14; owner `Abdullah-SE-bit`; reviewer `Demidoga`; complexity S; status not done
+- Module M14; owner `Abdullah-SE-bit`; reviewer `Demidoga`; complexity S; status done
 - Depends on: P04, P05.01, P05.02, P05.03, P05.04, P05.05, P05.06
 - Requirements: VAL-006
 - File scope: `docs/**`, `harness/task-registry/status/**`

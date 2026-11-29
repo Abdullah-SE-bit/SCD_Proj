@@ -6,9 +6,9 @@ Generated from `docs/requirements/requirements.json`. Do not edit by hand. 237 r
 
 | ID | Source | Level | Requirement | Acceptance | Verify by | Status |
 |---|---|---|---|---|---|---|
-| USR-003 | Desc p2 §2 U3 | mandatory | U3: Watch the agents work live. Done when the screen shows the running agent, its tool calls and its spend as they happen. | Live stream shows agent, tool calls, spend during a run. | e2e | unimplemented |
-| USR-006 | Desc p2 §2 U6 | mandatory | U6: Read a verdict card showing verdict, gates, six scores with evidence links, weights, confidence and stability. | Card renders every listed element. | component | unimplemented |
-| USR-010 | Desc p2 §2 U10 | mandatory | U10: See why a verdict is INSUFFICIENT EVIDENCE; the card says what was missing and does not guess. | Card names missing evidence and shows no guessed verdict. | e2e | unimplemented |
+| USR-003 | Desc p2 §2 U3 | mandatory | U3: Watch the agents work live. Done when the screen shows the running agent, its tool calls and its spend as they happen. | Live stream shows agent, tool calls, spend during a run. | e2e | implemented |
+| USR-006 | Desc p2 §2 U6 | mandatory | U6: Read a verdict card showing verdict, gates, six scores with evidence links, weights, confidence and stability. | Card renders every listed element. | component | implemented |
+| USR-010 | Desc p2 §2 U10 | mandatory | U10: See why a verdict is INSUFFICIENT EVIDENCE; the card says what was missing and does not guess. | Card names missing evidence and shows no guessed verdict. | e2e | implemented |
 | ARC-001 | Desc p2 §3 Fig.1 | mandatory | M1 is the browser's entry; chat and progress stream between user and M1; M1 talks to M3. | Browser only calls M1. | test | in_progress |
 | M01-001 | Desc p3 §4 | mandatory | M1 Web UI and API Gateway is the only entrance: chat, live progress, verdict card, approval prompt, history. | All listed views exist behind M1. | e2e | in_progress |
 | M01-002 | Desc p3 §4 | mandatory | UI API address is set at runtime. | Same image runs against two API addresses. | test | implemented |
@@ -16,8 +16,8 @@ Generated from `docs/requirements/requirements.json`. Do not edit by hand. 237 r
 | M01-004 | Desc p3 §4 | mandatory | M1 has component tests. | UI component tests run in CI. | ci | implemented |
 | SUB-007 | Desc p6 §6.3 | mandatory | Interface screenshots: profile, Discover results, verdict card, challenge, what-if version 2, INSUFFICIENT EVIDENCE. | Captured and captioned. | evidence | unimplemented |
 | API-003 | Guide p2 §3 | mandatory | Public: POST /auth/register, /auth/login; GET, PUT /profile. | Endpoints exist. | contract | implemented |
-| API-004 | Guide p2 §3 | mandatory | Public: POST /discover, /validate return a run id; GET /runs/{id} and live /runs/{id}/events (SSE or WebSocket). | Endpoints exist; stream works. | contract | unimplemented |
-| API-005 | Guide p2 §3 | mandatory | Public: POST /runs/{id}/answer, /approve; POST /ideas/{id}/challenge, /whatif. | Endpoints exist. | contract | unimplemented |
+| API-004 | Guide p2 §3 | mandatory | Public: POST /discover, /validate return a run id; GET /runs/{id} and live /runs/{id}/events (SSE or WebSocket). | Endpoints exist; stream works. | contract | in_progress |
+| API-005 | Guide p2 §3 | mandatory | Public: POST /runs/{id}/answer, /approve; POST /ideas/{id}/challenge, /whatif. | Endpoints exist. | contract | implemented |
 | API-006 | Guide p2 §3 | mandatory | Public: GET /ideas, /ideas/{id}/versions, /compare; GET /metrics (Prometheus-style or JSON). | Endpoints exist. | contract | implemented |
 | K8S-010 | Guide p6 §9 Fig.3 | mandatory | UI reaches the API only. | NetworkPolicy blocks UI to other services. | infra-test | implemented |
 | CMN-005 | Guide p8 §12 | mandatory | Never call model or scouts from the browser; no hard-coded localhost in images. | Static check and NetworkPolicy. | ci | implemented |
@@ -177,8 +177,8 @@ Generated from `docs/requirements/requirements.json`. Do not edit by hand. 237 r
 
 | ID | Source | Level | Requirement | Acceptance | Verify by | Status |
 |---|---|---|---|---|---|---|
-| GEN-003 | Desc p1 §1.1 | mandatory | Validate: for a brought or proposed idea the system returns GO, PIVOT, NO-GO or INSUFFICIENT EVIDENCE with evidence, what would change it, and how stable it is. | Verdict card shows verdict, evidence, what-would-change and stability. | e2e | unimplemented |
-| USR-007 | Desc p2 §2 U7 | mandatory | U7: Ask what would make this GO; concrete changes are proposed and one can be applied, giving version 2 computed by the engine. | Apply a change and receive version 2. | e2e | unimplemented |
+| GEN-003 | Desc p1 §1.1 | mandatory | Validate: for a brought or proposed idea the system returns GO, PIVOT, NO-GO or INSUFFICIENT EVIDENCE with evidence, what would change it, and how stable it is. | Verdict card shows verdict, evidence, what-would-change and stability. | e2e | implemented |
+| USR-007 | Desc p2 §2 U7 | mandatory | U7: Ask what would make this GO; concrete changes are proposed and one can be applied, giving version 2 computed by the engine. | Apply a change and receive version 2. | e2e | implemented |
 | USR-011 | Desc p2 §2 | mandatory | The same idea can get different verdicts for different students (profile-dependent). | Test with two profiles yields differing verdicts for a large idea. | test | implemented |
 | ARC-004 | Desc p2 §3 Fig.1 | mandatory | M9 sends scores via M10 to M11; M11's verdict goes to M12. | Scores flow to M11; verdict passes critic/guardrail path. | inspection | in_progress |
 | VAL-006 | Desc p3 §3.2 Fig.3 | mandatory | The language model gives scores with evidence; only the Verdict Engine decides the verdict. | No model output can set a verdict. | test | implemented |

@@ -10,11 +10,33 @@ export type Verdict = {
   gates: Record<"evidence" | "feasibility" | "risk" | "duplicate", "pass" | "fail">;
   weights: Record<Dimension, number>;
   thresholds: { T_go: number; T_no: number; floor: number };
-  scores: { dimension: Dimension; score: number; confidence: number; evidence_ids: string[]; reason: string }[];
+  scores: {
+    dimension: Dimension;
+    score: number;
+    confidence: number;
+    evidence_ids: string[];
+    reason: string;
+  }[];
   weakest_dimension: Dimension | null;
-  what_would_make_go: { change: string; new_score: number; new_verdict: string }[];
+  what_would_make_go: {
+    change: string;
+    new_score: number;
+    new_verdict: string;
+  }[];
   sensitivity: { runs: number; flipped: number };
+  // M11 also says why; the contract lists these as extras
+  reasons?: string[];
+  gate_reasons?: Partial<Record<"evidence" | "feasibility" | "risk" | "duplicate", string>>;
+  flips?: { change: string; verdict: string; score: number }[];
 };
+
+export type Evidence = {
+  evidence_id: string;
+  source: string;
+  url: string;
+  quote: string;
+};
+export type Missing = { dimension: Dimension; reason: string };
 
 export const DIMENSIONS: Record<Dimension, string> = {
   demand_pain: "Demand and pain",
@@ -24,4 +46,5 @@ export const DIMENSIONS: Record<Dimension, string> = {
   risk: "Risk",
   learning: "Learning",
 };
-export const title = (verdict: Verdict["verdict"]) => (verdict === "INSUFFICIENT_EVIDENCE" ? "Insufficient evidence" : verdict);
+export const title = (verdict: Verdict["verdict"]) =>
+  verdict === "INSUFFICIENT_EVIDENCE" ? "Insufficient evidence" : verdict;

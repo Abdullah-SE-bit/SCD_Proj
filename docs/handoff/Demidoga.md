@@ -1,6 +1,17 @@
 # Handoff: secondary (Demidoga)
 
-## Current: P06.01 training data so far (2026-11-29)
+## Current: P05.04 gateway runs, live progress and verdict card (2026-11-29)
+- Gateway: run routes of API-004 and API-005 with login and ownership, and `GET /runs/{id}/events` (server-sent
+  events). The sample routes are gone. UI: live run, questions, approval, verdict card, challenge and what-if.
+- [Real run on the cluster](../evidence/phase5/P05.04-live.txt); [tests](../evidence/phase5/P05.04-tests.txt).
+  gateway, ui and orchestrator in the cluster run images built from this branch.
+- Not done: `POST /discover` answers 503 until P07.03 adds the orchestrator route (API-004 stays `in_progress`);
+  M1 has no separate chat screen (M01-001 unchanged). The Skeptic does not run until M8 serves `/objections`.
+- Merge only after the primary session's smoke test PR 256 is in `dev`. Its owner also has root `README.md`, which
+  still says the verdict is `FIXTURE DATA`.
+- Next: P05 gate, then P07.03; P06.01 drafting when the model quota allows.
+
+## Earlier: P06.01 training data so far (2026-11-29)
 - 150 examples (54 gpt-oss-120b, 96 gpt-oss-20b) from 35 of 79 ideas, in `jobs/finetune/data`.
   [Numbers](../evidence/phase6/dataset-trial.txt).
 - `draft --model` names another allowed model; only ideas drafted wholly by gpt-oss-120b can be held out for checking.

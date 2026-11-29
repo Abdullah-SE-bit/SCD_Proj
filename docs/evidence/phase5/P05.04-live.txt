@@ -1,0 +1,61 @@
+P05.04 live check, 2026-11-29, kind cluster idea-validator, through the ingress and the UI's /api proxy.
+gateway, ui and orchestrator were rebuilt from commit 55504da; the other modules were already deployed.
+One real Validate run with the deployed model (a throw-away account; no password or token is printed), then a
+what-if that changed only the goal. This is one run: it shows the path works, it measures no quality.
+
+Seen: events arrived while the run worked (not all at the end); calls and spend grew with it; the card named the
+missing evidence and gave no GO or NO-GO (the score in the answer is not shown by the UI for this verdict); the
+what-if made version 2 and reused the earlier search and scores with no new model call; without a login 401, another
+student 404.
+Also seen, outside this task: the Skeptic did not run (M8 has no /objections route yet); the learning scorer answered
+0 on one piece of evidence; the evidence search found only 1 source for this idea.
+
+Output of the check:
+register 201
+save profile 200
+POST /validate 200 ['run_id']
+  content type: text/event-stream
+  +   0.1s state=intake calls=0 model_calls=0 tokens=0
+  +   1.2s state=evidence calls=1 model_calls=0 tokens=0
+  +  14.1s state=scorers calls=4 model_calls=0 tokens=0
+  +  21.7s state=scorers calls=10 model_calls=4 tokens=6085
+  +  24.9s state=scorers calls=12 model_calls=5 tokens=7929
+  +  35.7s state=scorers calls=13 model_calls=6 tokens=9599
+  +  45.4s state=card calls=21 model_calls=7 tokens=11189
+  +  46.5s state=done calls=23 model_calls=7 tokens=11189
+  verdict INSUFFICIENT_EVIDENCE score 62.353 confidence 0.527 STABLE {'runs': 0, 'flipped': 0}
+  reasons ['only 1 independent sources on 1 platforms; needs 3 on 2', 'not scored for lack of evidence: demand_pain']
+  gates {'evidence': 'fail: only 1 independent sources on 1 platforms; needs 3 on 2', 'feasibility': 'pass: estimated 50 hours fit the 240 available', 'risk': 'pass: no legal or safety blocker found', 'duplicate': 'pass: no blocking duplicate'}
+  competition: 4 cites 1, with web link 1, model openai/gpt-oss-120b
+  differentiation: 2 cites 1, with web link 1, model openai/gpt-oss-120b
+  feasibility: 5 cites 1, with web link 1, model openai/gpt-oss-120b
+  risk: 5 cites 1, with web link 1, model openai/gpt-oss-120b
+  learning: 0 cites 1, with web link 1, model openai/gpt-oss-120b
+  abstained [{'dimension': 'demand_pain', 'reason': 'None of the provided evidence mentions a problem or demand for a tool that finds broken links in course websites, so there is no basis to assess demand pain.'}]
+  challenge accepted 0 dropped 0 notes ['the skeptic did not run']
+  idea version 1 saved True reused []
+  llm_call tools chat openai/gpt-oss-120b 1250 None
+  llm_call tools chat openai/gpt-oss-120b 1519 None
+  llm_call tools chat openai/gpt-oss-120b 1686 None
+  llm_call tools chat openai/gpt-oss-120b 1630 None
+  llm_call tools chat openai/gpt-oss-120b 1844 None
+  llm_call tools chat openai/gpt-oss-120b 1670 None
+  llm_call tools chat openai/gpt-oss-120b 1590 None
+POST /ideas/{id}/whatif (goal) 200 ['run_id']
+  content type: text/event-stream
+  +   0.1s state=intake calls=0 model_calls=0 tokens=0
+  +   1.1s state=done calls=11 model_calls=0 tokens=0
+  verdict INSUFFICIENT_EVIDENCE score 65.556 confidence 0.527 STABLE {'runs': 0, 'flipped': 0}
+  reasons ['only 1 independent sources on 1 platforms; needs 3 on 2', 'not scored for lack of evidence: demand_pain']
+  gates {'evidence': 'fail: only 1 independent sources on 1 platforms; needs 3 on 2', 'feasibility': 'pass: estimated 50 hours fit the 240 available', 'risk': 'pass: no legal or safety blocker found', 'duplicate': 'pass: no blocking duplicate'}
+  competition: 4 cites 1, with web link 1, model openai/gpt-oss-120b
+  differentiation: 2 cites 1, with web link 1, model openai/gpt-oss-120b
+  feasibility: 5 cites 1, with web link 1, model openai/gpt-oss-120b
+  risk: 5 cites 1, with web link 1, model openai/gpt-oss-120b
+  learning: 0 cites 1, with web link 1, model openai/gpt-oss-120b
+  abstained [{'dimension': 'demand_pain', 'reason': 'None of the provided evidence mentions a problem or demand for a tool that finds broken links in course websites, so there is no basis to assess demand pain.'}]
+  challenge accepted 0 dropped 0 notes ['the skeptic did not run']
+  idea version 2 saved True reused ['rail', 'evidence', 'scorers']
+versions 200 [1, 2]
+run without login 401
+another student reading the run 404

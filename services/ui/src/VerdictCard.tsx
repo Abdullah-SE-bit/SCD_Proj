@@ -1,7 +1,12 @@
 // Displays one verdict exactly as the API sent it. No verdict logic lives here.
-import { DIMENSIONS, title, type Verdict } from "./verdict";
+import { DIMENSIONS, type Evidence, type Missing, title, type Verdict } from "./verdict";
 
-const GATES = { evidence: "Evidence", feasibility: "Feasibility", risk: "Risk", duplicate: "Duplicate" } as const;
+const GATES = {
+  evidence: "Evidence",
+  feasibility: "Feasibility",
+  risk: "Risk",
+  duplicate: "Duplicate",
+} as const;
 
 function stability({ stability, sensitivity: { flipped, runs } }: Verdict) {
   return stability === "STABLE"
@@ -26,16 +31,32 @@ function ScoreScale({ score, thresholds: { T_no, T_go } }: Verdict) {
   );
 }
 
-export function VerdictCard({ verdict, label }: { verdict: Verdict; label?: string }) {
+export const evidenceName = ({ source, quote }: Evidence) =>
+  `${source}: ${quote.length > 100 ? `${quote.slice(0, 100)}...` : quote}`;
+
+// the addresses come from scraped pages, so only web addresses become links
+function Cited({ id, item }: { id: string; item?: Evidence }) {
+  if (!item) return <small>{id}</small>;
+  return (
+    <small>
+      {/^https?:\/\//i.test(item.url) ? (
+        <a href={item.url} target="_blank" rel="noreferrer">
+          {evidenceName(item)}
+        </a>
+      ) : (
+        evidenceName(item)
+      )}
+    </small>
+  );
+}
+
+type Props = { verdict: Verdict; evidence?: Evidence[]; missing?: Missing[] };
+
+export function VerdictCard({ verdict, evidence = [], missing = [] }: Props) {
   const abstained = verdict.verdict === "INSUFFICIENT_EVIDENCE";
   const weakest = verdict.weakest_dimension && DIMENSIONS[verdict.weakest_dimension];
   return (
     <article className="card" aria-label="Verdict card">
-      {label && (
-        <p role="note" className="fixture">
-          {label}. These are sample values; your idea was not evaluated.
-        </p>
-      )}
       <h2 className={verdict.verdict}>{title(verdict.verdict)}</h2>
       {abstained ? (
         <p>There was not enough evidence to give a score.</p>
@@ -46,12 +67,27 @@ export function VerdictCard({ verdict, label }: { verdict: Verdict; label?: stri
         </>
       )}
       <p>Confidence: {Math.round(verdict.confidence * 100)}%</p>
+      {verdict.reasons?.map((reason) => (
+        <p key={reason}>{reason}</p>
+      ))}
+
+      {missing.length > 0 && (
+        <>
+          <h3>Missing evidence</h3>
+          <ul>
+            {missing.map((m) => (
+              <li key={m.dimension}>{`${DIMENSIONS[m.dimension]}: ${m.reason}`}</li>
+            ))}
+          </ul>
+        </>
+      )}
 
       <h3 id="gates">Gates</h3>
       <ul className="gates" aria-labelledby="gates">
         {(Object.keys(GATES) as (keyof typeof GATES)[]).map((gate) => (
           <li key={gate} className={verdict.gates[gate]}>
             {GATES[gate]}: {verdict.gates[gate]}
+            {verdict.gate_reasons?.[gate] && <small>{verdict.gate_reasons[gate]}</small>}
           </li>
         ))}
       </ul>
@@ -73,7 +109,9 @@ export function VerdictCard({ verdict, label }: { verdict: Verdict; label?: stri
                   <th scope="row">
                     {DIMENSIONS[s.dimension]}
                     <small>{s.reason}</small>
-                    <small>Evidence: {s.evidence_ids.join(", ")}</small>
+                    {s.evidence_ids.map((id) => (
+                      <Cited key={id} id={id} item={evidence.find((item) => item.evidence_id === id)} />
+                    ))}
                   </th>
                   <td>{s.score} of 5</td>
                   <td>{verdict.weights[s.dimension]}%</td>
@@ -87,6 +125,17 @@ export function VerdictCard({ verdict, label }: { verdict: Verdict; label?: stri
         <p>
           Weakest dimension: {weakest}. Score floor: {verdict.thresholds.floor}.
         </p>
+      )}
+
+      {verdict.flips && verdict.flips.length > 0 && (
+        <>
+          <h3>Checks that changed the verdict</h3>
+          <ul>
+            {verdict.flips.map((flip) => (
+              <li key={flip.change}>{`${flip.change}: ${flip.verdict}, score ${flip.score}`}</li>
+            ))}
+          </ul>
+        </>
       )}
 
       {verdict.what_would_make_go.length > 0 && (

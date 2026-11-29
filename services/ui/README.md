@@ -1,8 +1,12 @@
 # services/ui (M1)
 
-Web interface: React and TypeScript, built with Vite, served by unprivileged nginx. Pages: check an idea (fixture verdict), sign in or create an
-account, edit the profile, and history with versions and a two-idea comparison. The login token is kept for the
-browser tab only. No live progress or approval prompt yet.
+Web interface: React and TypeScript, built with Vite, served by unprivileged nginx. Pages: sign in or create an
+account, check an idea, edit the profile, and history with versions and a two-idea comparison. The login token is
+kept for the browser tab only. Discover has no screen yet (P07.03).
+
+Checking an idea shows the run live (step, calls, spend, the questions and approvals it waits for) and then the
+verdict card with gates, scores, evidence links, missing evidence, the challenge outcome, and forms to challenge a
+score or try a change. The UI shows what the API sends and computes no verdict.
 
 ## API address at run time
 The app calls only `/api/...` on its own origin. nginx forwards `/api/` to `API_URL`, read when the container

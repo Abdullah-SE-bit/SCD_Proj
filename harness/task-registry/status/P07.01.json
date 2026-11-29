@@ -3,6 +3,7 @@
  "pr": "https://github.com/Abdullah-SE-bit/SCD_Proj/pull/240",
  "evidence": [
   "docs/evidence/phase7/niche-map.txt",
-  "services/analyst/test_analyst.py"
+  "services/analyst/test_analyst.py",
+  "docs/evidence/phase7/niche-map-embeddings.txt"
  ]
 }

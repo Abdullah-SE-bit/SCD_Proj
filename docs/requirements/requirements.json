@@ -1152,7 +1152,8 @@
    "status": "implemented",
    "evidence": [
     "docs/evidence/phase7/niche-map.txt",
-    "services/analyst/test_analyst.py"
+    "services/analyst/test_analyst.py",
+    "docs/evidence/phase7/niche-map-embeddings.txt"
    ]
   },
   {
@@ -1170,7 +1171,8 @@
    "status": "in_progress",
    "evidence": [
     "docs/evidence/phase7/niche-map.txt",
-    "services/analyst/test_analyst.py"
+    "services/analyst/test_analyst.py",
+    "docs/evidence/phase7/niche-map-embeddings.txt"
    ]
   },
   {

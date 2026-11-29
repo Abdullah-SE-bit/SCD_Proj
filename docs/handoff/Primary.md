@@ -91,3 +91,13 @@
 - Not done: Skeptic (P07.02) and critic (P05.03) are not built; gateway, live progress and card screen are P05.04;
   Discover (M03-001) is P07.03; cluster images are older than this code.
 - Deviation to report: the clarifying check runs after scoring, because M11 needs scores to simulate (AMB-12).
+
+## P05.02 (https://github.com/Abdullah-SE-bit/SCD_Proj/pull/241)
+- Done: Validate runs in `services/orchestrator` (routes in its README). All 20 harness checks passed locally.
+- Real run (orchestrator, validators, scorer and verdict from this branch; cluster knowledge base and M5 `/llm` with
+  `openai/gpt-oss-120b`): two runs ended `INSUFFICIENT_EVIDENCE` after 14.1 s and 24.1 s, with three and two of six
+  dimensions scored. The provider answers 429 (retry after a few seconds) when calls arrive together, so the rest
+  abstained. Fix next in `services/tools` (P04.01). Evidence: `docs/evidence/phase5/P05.02-real-run.txt`.
+- Not done: Skeptic (P07.02) and critic (P05.03) are not built; gateway, live progress and card screen are P05.04;
+  Discover (M03-001) is P07.03; cluster images are older than this code.
+- Deviation to report: the clarifying check runs after scoring, because M11 needs scores to simulate (AMB-12).

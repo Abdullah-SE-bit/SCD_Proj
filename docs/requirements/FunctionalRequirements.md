@@ -32,14 +32,14 @@ Generated from `docs/requirements/requirements.json`. Do not edit by hand. 130 r
 
 | ID | Source | Level | Requirement | Acceptance | Verify by | Status |
 |---|---|---|---|---|---|---|
-| USR-004 | Desc p2 §2 U4 | mandatory | U4: Approve or decline an expensive deep search. Done when the system states the cost and waits before going over budget. | Run pauses with stated cost; approve and decline both work. | e2e | unimplemented |
-| USR-005 | Desc p2 §2 U5 | mandatory | U5: Submit own idea (Validate) and answer clarifying questions. Done when only questions that change the result are asked, then a verdict card is shown. | Only result-changing questions are asked; card appears. | e2e | unimplemented |
+| USR-004 | Desc p2 §2 U4 | mandatory | U4: Approve or decline an expensive deep search. Done when the system states the cost and waits before going over budget. | Run pauses with stated cost; approve and decline both work. | e2e | in_progress |
+| USR-005 | Desc p2 §2 U5 | mandatory | U5: Submit own idea (Validate) and answer clarifying questions. Done when only questions that change the result are asked, then a verdict card is shown. | Only result-changing questions are asked; card appears. | e2e | in_progress |
 | DSC-004 | Desc p3 §3.1 Fig.2 | mandatory | Survivors go through the Validate workflow (M9 to M11); result is ranked ideas with verdict cards. | Each ranked idea has a card produced by Validate. | e2e | unimplemented |
-| VAL-001 | Desc p3 §3.2 Fig.3 | mandatory | Validate intake takes idea plus profile and clarifies if needed. | Intake asks only when needed. | test | unimplemented |
-| VAL-002 | Desc p3 §3.2 Fig.3 | mandatory | Evidence step retrieves cards and scouts on demand (M6, M4, M5). | Thin evidence triggers on-demand scouting within budget. | test | unimplemented |
-| VAL-005 | Desc p3 §3.2 Fig.3 | mandatory | Order: verdict, then challenge (Skeptic objects, critic checks claims), then stability (sensitivity and what-would-make-GO), then card with trace and cost recorded. | Trace shows the order and cost. | test | unimplemented |
-| M03-001 | Desc p3 §4 | mandatory | Supervisor runs Discover and Validate as testable state machines. | State transitions unit-tested. | unit | unimplemented |
-| M03-003 | Desc p3 §4 | mandatory | Stop at budget and ask the user. | Budget exhaustion pauses and asks. | test | unimplemented |
+| VAL-001 | Desc p3 §3.2 Fig.3 | mandatory | Validate intake takes idea plus profile and clarifies if needed. | Intake asks only when needed. | test | implemented |
+| VAL-002 | Desc p3 §3.2 Fig.3 | mandatory | Evidence step retrieves cards and scouts on demand (M6, M4, M5). | Thin evidence triggers on-demand scouting within budget. | test | implemented |
+| VAL-005 | Desc p3 §3.2 Fig.3 | mandatory | Order: verdict, then challenge (Skeptic objects, critic checks claims), then stability (sensitivity and what-would-make-GO), then card with trace and cost recorded. | Trace shows the order and cost. | test | in_progress |
+| M03-001 | Desc p3 §4 | mandatory | Supervisor runs Discover and Validate as testable state machines. | State transitions unit-tested. | unit | in_progress |
+| M03-003 | Desc p3 §4 | mandatory | Stop at budget and ask the user. | Budget exhaustion pauses and asks. | test | implemented |
 
 ## M4
 

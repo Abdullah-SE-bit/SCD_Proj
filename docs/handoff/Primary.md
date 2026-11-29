@@ -82,3 +82,12 @@
 ## P05.06 (https://github.com/Abdullah-SE-bit/SCD_Proj/pull/239)
 - Done: each cap tested; pause with approve and decline; tool-layer hard caps; version registry.
 - Open: the run workflow must use `Budget` (P05.02); caps are unmeasured; evaluation on a new version (P08.02).
+
+## P05.02 (https://github.com/Abdullah-SE-bit/SCD_Proj/pull/241)
+- Done: Validate runs in `services/orchestrator` (routes in its README). All 20 harness checks passed locally.
+- Real run (orchestrator, validators, scorer and verdict from this branch; cluster knowledge base and M5 `/llm` with
+  `openai/gpt-oss-120b`): finished in 14.1 s as `INSUFFICIENT_EVIDENCE`. demand_pain, feasibility and risk were
+  scored; the provider answered 429 (retry after a few seconds) to later calls. Fix next in `services/tools` (P04.01).
+- Not done: Skeptic (P07.02) and critic (P05.03) are not built; gateway, live progress and card screen are P05.04;
+  Discover (M03-001) is P07.03; cluster images are older than this code.
+- Deviation to report: the clarifying check runs after scoring, because M11 needs scores to simulate (AMB-12).

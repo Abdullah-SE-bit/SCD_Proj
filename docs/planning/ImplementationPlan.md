@@ -746,7 +746,7 @@ Demonstrable result: Behaviour tests pass; evaluation Job, dashboard and drift r
 
 Recorded responses: invalid JSON, timeout, empty source, poisoned page.
 
-- Module M13; owner `Demidoga`; reviewer `Abdullah-SE-bit`; complexity M; status not done
+- Module M13; owner `Demidoga`; reviewer `Abdullah-SE-bit`; complexity M; status done
 - Depends on: P05
 - Requirements: OPS-009
 - File scope: `eval/agent-behaviour/**`, `tests/**`

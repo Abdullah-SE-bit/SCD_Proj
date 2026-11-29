@@ -78,3 +78,7 @@
 ## P05.05 (https://github.com/Abdullah-SE-bit/SCD_Proj/pull/237)
 - Done: trace API, client in every service, replay of verdict decisions, local demonstration.
 - Open: cluster wiring (`TRACE_URL`, `TRACE_DIR` with a volume); orchestrator records and replayers (P05.02).
+
+## P05.06 (https://github.com/Abdullah-SE-bit/SCD_Proj/pull/239)
+- Done: each cap tested; pause with approve and decline; tool-layer hard caps; version registry.
+- Open: the run workflow must use `Budget` (P05.02); caps are unmeasured; evaluation on a new version (P08.02).

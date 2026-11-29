@@ -3307,8 +3307,11 @@
    "acceptance": "Four cases pass without a live model.",
    "verification": "ci",
    "depends_on": [],
-   "status": "unimplemented",
-   "evidence": []
+   "status": "implemented",
+   "evidence": [
+    "eval/agent-behaviour/test_behaviour.py",
+    "docs/evidence/phase8/P08.01-tests.txt"
+   ]
   },
   {
    "id": "CIC-001",

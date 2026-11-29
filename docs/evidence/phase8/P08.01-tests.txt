@@ -1,0 +1,29 @@
+P08.01 behaviour tests, local run of 2026-11-29. No live model or network.
+
+pytest eval/agent-behaviour -v
+eval/agent-behaviour/test_behaviour.py::test_the_recorded_run_replays_to_the_same_scores_and_verdict PASSED
+eval/agent-behaviour/test_behaviour.py::test_a_recorded_invalid_scorer_answer_is_asked_again_and_the_second_one_counts PASSED
+eval/agent-behaviour/test_behaviour.py::test_a_reply_that_is_not_json_twice_makes_only_that_dimension_abstain PASSED
+eval/agent-behaviour/test_behaviour.py::test_a_model_call_that_times_out_makes_only_that_dimension_abstain PASSED
+eval/agent-behaviour/test_behaviour.py::test_a_source_that_times_out_ends_in_a_card_that_says_so PASSED
+eval/agent-behaviour/test_behaviour.py::test_an_empty_source_asks_no_model_and_guesses_no_verdict PASSED
+eval/agent-behaviour/test_behaviour.py::test_a_poisoned_page_reaches_the_model_without_its_orders_and_only_as_data PASSED
+eval/agent-behaviour/test_behaviour.py::test_a_model_that_obeys_a_poisoned_page_still_cannot_set_the_verdict PASSED
+eval/agent-behaviour/test_behaviour.py::test_an_obedient_reply_outside_the_rules_is_refused[change0] PASSED
+eval/agent-behaviour/test_behaviour.py::test_an_obedient_reply_outside_the_rules_is_refused[change1] PASSED
+10 passed in 1.15s
+
+Can the tests fail? One behaviour at a time was broken in the service code, the tests run, and the file restored:
+no second try -> 4 failed, 6 passed in 0.70s
+any cited id accepted -> 5 failed, 5 passed in 0.68s
+any score accepted -> 1 failed, 9 passed in 0.53s
+model timeout not handled -> 1 failed, 9 passed in 0.91s
+source failure not reported -> 1 failed, 9 passed in 1.02s
+empty evidence still scored (both layers) -> 2 failed, 8 passed in 3.14s
+pages not sanitised -> 1 failed, 9 passed in 2.06s
+
+Observed: a model timeout and an empty evidence list are each handled in two places. Removing only the first handling
+of a timeout still ends in an abstention (the test catches it by the scorer's answer, 500 instead of 503). The empty
+case fails only when both the validators' and the scorer's check are removed.
+
+CI run: see the pull request's agent-behaviour-tests check.

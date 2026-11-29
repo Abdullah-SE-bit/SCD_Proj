@@ -85,13 +85,17 @@ def run(args: argparse.Namespace) -> int:
     report = {"train_rows": len(train), "eval_rows": len(rows) - len(train), **dataset.coverage(rows)}
 
     if args.command == "sheets":
-        if len(train) < dataset.TRAIN_REQUIRED or report["eval_rows"] < dataset.REQUIRED:
-            say(error=f"need {dataset.TRAIN_REQUIRED} training and {dataset.REQUIRED} evaluation rows; draft more "
-                      "ideas", train_rows=len(train), eval_rows=report["eval_rows"])
+        if report["eval_rows"] < dataset.REQUIRED:
+            say(error=f"need {dataset.REQUIRED} evaluation rows; draft more ideas", train_rows=len(train),
+                eval_rows=report["eval_rows"])
             return 1
         scoring_folder.mkdir(parents=True, exist_ok=True)
         split_file.write_text(json.dumps({"eval_ideas": sorted(held)}, indent=1) + "\n", "utf-8", newline="\n")
-        dataset.write_jsonl(data / "train.jsonl", train)
+        short = dataset.TRAIN_REQUIRED - len(train)
+        if short > 0:  # checking by hand need not wait; a short training file is never written
+            say(note=f"{short} more training rows are needed for train.jsonl: draft them, then run sheets again")
+        else:
+            dataset.write_jsonl(data / "train.jsonl", train)
         dataset.make_sheets(rows, held, scoring_folder)
         status = 0
     else:

@@ -394,8 +394,24 @@ def test_the_job_splits_then_refuses_to_build_without_enough_checks(tmp_path, ca
     assert json.loads((tmp_path / "eval/scoring/coverage.json").read_text("utf-8"))["train_rows"] == len(train)
 
 
-def test_too_few_training_rows_are_refused(tmp_path, capsys):
+def test_checking_can_start_before_the_training_rows_are_all_drafted(tmp_path, capsys):
     at = project(tmp_path, 20)
+    train = tmp_path / "jobs/finetune/data/train.jsonl"
+    assert job.main(["sheets", *at]) == 0
+    assert "246 more training rows" in capsys.readouterr().out and not train.exists()  # no short training file
+    split = (tmp_path / "eval/scoring/split.json").read_text("utf-8")
+    sheet = tmp_path / "eval/scoring/sheets" / f"{dataset.ANNOTATORS[0]}.csv"
+    fill(sheet, lambda row: "3")
+    filled = sheet.read_bytes()
+
+    dataset.write_jsonl(tmp_path / "jobs/finetune/data/drafts.jsonl", drafted(62))
+    assert job.main(["sheets", *at]) == 0
+    assert len(dataset.read_jsonl(train)) >= 300
+    assert (tmp_path / "eval/scoring/split.json").read_text("utf-8") == split and sheet.read_bytes() == filled
+
+
+def test_too_few_evaluation_rows_are_refused(tmp_path, capsys):
+    at = project(tmp_path, 5)
     assert job.main(["sheets", *at]) == 1
-    assert "300" in capsys.readouterr().out
+    assert "60 evaluation rows" in capsys.readouterr().out
     assert not (tmp_path / "eval/scoring/split.json").exists()

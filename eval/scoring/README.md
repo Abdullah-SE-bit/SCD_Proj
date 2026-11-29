@@ -31,11 +31,14 @@ python -m scd_finetune.job draft
 The job stops when it has used 250,000 tokens in a UTC day (`--tokens`, counted in `jobs/finetune/data/usage.jsonl`),
 when the tool layer's budget is used up, or when the model asks it to wait more than 90 seconds. Run the same command
 later: it continues where it stopped. Do not raise or reset the tool layer's budgets to get further.
-When there are at least 300 training and 60 evaluation rows:
+When there are at least 60 evaluation rows (aim for 66, so that a few can be skipped):
 
 ```powershell
 python -m scd_finetune.job sheets
 ```
+
+This fixes which ideas are held out and writes the two sheets, so checking can start. `data/train.jsonl` is written
+only once there are 300 training rows: draft the rest later and run `sheets` again. Filled sheets are kept.
 
 ## 2. Check by hand (the two members only)
 

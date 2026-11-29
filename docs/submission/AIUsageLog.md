@@ -56,5 +56,6 @@ Columns required by Guide 11.2. Record what really happened; humans fill "What y
 | 2026-11-29 | Claude Code | Record P04.04 done after its merge and passing checks | no content edits by humans; the owner chose two record pull requests | the Phase 4 gate needs its tasks done |
 | 2026-11-29 | Claude Code | Record P04.05 done after its merge and passing checks | no content edits by humans; the owner chose two record pull requests | the Phase 4 gate needs its tasks done |
 | 2026-11-29 | Claude Code | P04 gate: run the cluster demonstration and egress test, record the gate and its limits | no content edits by humans; the owner asked for the gate | phase gate |
+| 2026-11-29 | Claude Code | P05.05: tracing, trace client, replay | no content edits by humans | every step must be traceable and replayable |
 
 Human decisions so far: see `docs/requirements/ApprovedDecisions.md`.

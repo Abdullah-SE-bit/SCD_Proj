@@ -188,17 +188,17 @@ Generated from `docs/requirements/requirements.json`. Do not edit by hand. 130 r
 
 | ID | Source | Level | Requirement | Acceptance | Verify by | Status |
 |---|---|---|---|---|---|---|
-| M13-001 | Desc p4 §4 | mandatory | Tracing per run. | Run trace retrievable by id. | test | unimplemented |
+| M13-001 | Desc p4 §4 | mandatory | Tracing per run. | Run trace retrievable by id. | test | implemented |
 | M13-002 | Desc p4 §4 | mandatory | Budgets. | Budget limits enforced. | test | unimplemented |
 | M13-003 | Desc p4 §4 | mandatory | Prompt and rubric registry. | Versions recorded per verdict. | test | unimplemented |
 | M13-004 | Desc p4 §4 | mandatory | Evaluation harness. | Harness runs and stores results. | eval | unimplemented |
 | M13-005 | Desc p4 §4 | mandatory | Drift reports. | Report generated after ingestion. | test | unimplemented |
 | M13-006 | Desc p4 §4 | mandatory | Dashboard. | Dashboard shows required metrics. | demo | unimplemented |
 | DBS-003 | Guide p1 §2 Fig.1 | mandatory | Files on volumes: traces/*.jsonl, prompts/ and rubrics/ versioned in git, eval/results/*.json; Redis only holds cache entries with TTL. | Layout implemented; Redis TTL set. | inspection | in_progress |
-| SCH-006 | Guide p2 §2.3 | mandatory | Trace record per step with run_id, step_id, parent_step, agent, kind, tool, input, output, tokens, cost_usd, latency_ms, retries, model, cache_hit, error, ts. | Schema contains all fields. | contract | unimplemented |
-| API-012 | Guide p3 §3 | mandatory | M13 POST /trace and GET /runs/{id}/trace write and read traces. | Contract test. | contract | unimplemented |
-| OPS-001 | Guide p4 §7 | mandatory | Every agent step, tool call and model call writes a trace record under one run id. | Completeness test. | test | unimplemented |
-| OPS-002 | Guide p4 §7 | mandatory | A replay command re-runs a stored run using recorded tool results. | Replay reproduces decisions. | test | unimplemented |
+| SCH-006 | Guide p2 §2.3 | mandatory | Trace record per step with run_id, step_id, parent_step, agent, kind, tool, input, output, tokens, cost_usd, latency_ms, retries, model, cache_hit, error, ts. | Schema contains all fields. | contract | implemented |
+| API-012 | Guide p3 §3 | mandatory | M13 POST /trace and GET /runs/{id}/trace write and read traces. | Contract test. | contract | implemented |
+| OPS-001 | Guide p4 §7 | mandatory | Every agent step, tool call and model call writes a trace record under one run id. | Completeness test. | test | in_progress |
+| OPS-002 | Guide p4 §7 | mandatory | A replay command re-runs a stored run using recorded tool results. | Replay reproduces decisions. | test | in_progress |
 | OPS-003 | Guide p4 §7 | mandatory | Caps on tokens, pages, steps and cost per run enforced in orchestrator and tool layer; over budget stops or asks. | Each cap tested. | test | unimplemented |
 | OPS-004 | Guide p5 §7 | mandatory | Prompts and rubrics are versioned files; each verdict records versions; a change means a new version and a new evaluation. | Version bump triggers evaluation. | ci | unimplemented |
 | OPS-005 | Guide p5 §7 | mandatory | Evaluation harness scores verdicts on labelled ideas (agreement, confusion matrix) and checks tools used, evidence cited, budget kept, injection resisted. | Report includes all checks. | eval | unimplemented |

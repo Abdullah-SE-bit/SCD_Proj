@@ -370,6 +370,33 @@ def test_skip_leaves_a_row_out(tmp_path):
     assert dataset.collect(rows, held, tmp_path) == ([], [])
 
 
+def test_labelling_shows_blank_rows_and_saves_only_what_the_member_types(tmp_path):
+    sheets(tmp_path, drafted(30))
+    path = tmp_path / "sheets" / f"{dataset.ANNOTATORS[0]}.csv"
+    total, typed, shown = len(read(path)), iter(["seven", "", " 3.5 ", "SKIP", "q"]), []
+    left = dataset.label(path, ask=lambda prompt: next(typed), show=shown.append, today="2026-12-01")
+    first, second, third = read(path)[:3]
+    assert (first["your_score"], first["date"], second["your_score"]) == ("3.5", "2026-12-01", "skip")
+    assert third["your_score"] == "" and third["date"] == "" and left == total - 2
+    text = " ".join(shown)
+    assert first["idea"] in text and "card_0#c0" in text and dataset.EVAL_MODEL not in text
+
+    asked = []
+    dataset.label(path, ask=lambda prompt: asked.append(prompt) or "q", show=shown.append, today="2026-12-02")
+    assert len(asked) == 1 and read(path)[0] == first  # resumes at the first blank row, keeps the others
+
+
+def test_the_job_labels_the_sheet_of_the_member_named(tmp_path, monkeypatch, capsys):
+    at = project(tmp_path, 62)
+    assert job.main(["sheets", *at]) == 0
+    answers = iter(["2", "q"])
+    monkeypatch.setattr("builtins.input", lambda prompt: next(answers))
+    assert job.main(["label", "--member", dataset.ANNOTATORS[1], *at]) == 0
+    mine, other = (read(tmp_path / "eval/scoring/sheets" / f"{n}.csv") for n in reversed(dataset.ANNOTATORS))
+    assert mine[0]["your_score"] == "2" and not any(row["your_score"] for row in other)
+    assert job.main(["label", *at]) == 1 and "--member" in capsys.readouterr().out
+
+
 # --- the job ------------------------------------------------------------------------------------------------------
 
 def project(tmp_path, count):

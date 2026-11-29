@@ -3,6 +3,7 @@
     ideas    draft project ideas from knowledge base cards
     draft    label every idea on the six dimensions with the hosted model (resumes where it stopped)
     sheets   split by idea, write train.jsonl and one blank checking sheet per member
+    label    ask one member for each blank score of their sheet, one row at a time (--member)
     check    report what the members have filled in and where they disagree
     build    write eval.jsonl from the checked sheets
 
@@ -14,11 +15,12 @@ import json
 import os
 import sys
 from collections.abc import Sequence
+from datetime import date
 from pathlib import Path
 
 from scd_finetune import dataset, draft
 
-COMMANDS = ("ideas", "draft", "sheets", "check", "build")
+COMMANDS = ("ideas", "draft", "sheets", "label", "check", "build")
 
 
 def say(**fields: object) -> None:
@@ -34,11 +36,19 @@ def parse(argv: Sequence[str]) -> argparse.Namespace:
     parser.add_argument("--ideas", type=int, default=75, help="how many ideas to hold before stopping")
     parser.add_argument("--tokens", type=int, default=250_000, help="the most this job uses of the model in a UTC day")
     parser.add_argument("--model", help="a model M5 allows, instead of its configured one")
+    parser.add_argument("--member", choices=dataset.ANNOTATORS, help="whose sheet label fills: your own")
     return parser.parse_args(argv)
 
 
 def run(args: argparse.Namespace) -> int:
     data, scoring_folder = args.root / "jobs/finetune/data", args.root / "eval/scoring"
+    if args.command == "label":  # reads the member's sheet only: the drafts stay unseen
+        if not args.member:
+            say(error=f"say whose sheet: --member {' or --member '.join(dataset.ANNOTATORS)}")
+            return 1
+        left = dataset.label(scoring_folder / "sheets" / f"{args.member}.csv", input, print, date.today().isoformat())
+        say(member=args.member, still_blank=left)
+        return 0
     labelled = json.loads((args.root / "eval/verdict/ideas.json").read_text("utf-8"))
     excluded = [item["idea"] for item in labelled["items"]]  # no file, no run (FT-003)
 

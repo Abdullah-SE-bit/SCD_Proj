@@ -1,6 +1,7 @@
 # eval/scoring: the scoring dataset and the hand-checked set
 
-Status: the pipeline exists; no dataset has been produced and no row has been checked.
+Status: 67 evaluation rows are in the two sheets, waiting to be checked; none is checked yet. 105 of the 300
+training rows are drafted.
 
 ## 1. Draft (needs the cluster with a hosted model key)
 
@@ -42,12 +43,16 @@ only once there are 300 training rows: draft the rest later and run `sheets` aga
 
 ## 2. Check by hand (the two members only)
 
-Each member opens their own file in `sheets/` and, for every row:
+Each member runs this from the repository root with their own name (`Abdullah-SE-bit` or `Demidoga`):
 
-1. Read `idea`, `profile`, `anchors`, `rules`, `features` and `evidence`.
-2. Type a score from 0 to 5 in `your_score` (halves such as 3.5 are allowed). Type `skip` if the evidence says
-   nothing about this dimension.
-3. Type the date. Save as CSV.
+```powershell
+$env:PYTHONPATH="jobs/finetune"; python -m scd_finetune.job label --member Demidoga
+```
+
+It shows one row at a time: `idea`, `profile`, `anchors`, `rules`, `features` and `evidence`. Read them, then type a
+score from 0 to 5 (halves such as 3.5 are allowed), or `skip` if the evidence says nothing about this dimension. Every
+answer is saved at once with the date. Type `q` to stop; the same command continues at the first blank row. To change
+an answer, edit `your_score` in your file in `sheets/` (in Excel save it as **CSV UTF-8**).
 
 Score on your own: do not look at `jobs/finetune/data/drafts.jsonl` or the other member's sheet. No AI may fill these
 cells. Ten rows appear in both sheets to measure agreement.

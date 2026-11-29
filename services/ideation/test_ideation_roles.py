@@ -82,7 +82,7 @@ def test_the_other_services_are_asked_at_their_routes():
     service, sent = others((200, {"niches": NICHES}), (200, [{"evidence_id": "e"}]),
                            (200, {"results": [{"claim_id": "a", "supported": True},
                                               {"claim_id": "b", "supported": False}]}))
-    assert service.niches("r") == NICHES and service.search("q" * 900, "r") == [{"evidence_id": "e"}]
+    assert service.niches("r") == {"niches": NICHES} and service.search("q" * 900, "r") == [{"evidence_id": "e"}]
     assert service.supported([], [], "r") == {"a"}
     assert [(m, u) for m, u, _ in sent] == [("GET", "http://analyst/niches"), ("POST", "http://kb/search"),
                                             ("POST", "http://critic/check")]

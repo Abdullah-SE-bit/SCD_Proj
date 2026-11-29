@@ -47,9 +47,9 @@ class Others:
             raise Unavailable(f"{name} answered {status}")
         return answer
 
-    def niches(self, run_id: str) -> list[dict[str, Any]]:
-        answer = self.call("niches", None, run_id, "GET")
-        return list(answer["niches"])
+    def niches(self, run_id: str) -> dict[str, Any]:
+        """M7's niche map: `as_of` and `niches`."""
+        return dict(self.call("niches", None, run_id, "GET"))
 
     def search(self, text: str, run_id: str) -> list[dict[str, str]]:
         return list(self.call("search", {"query": text[:500]}, run_id))

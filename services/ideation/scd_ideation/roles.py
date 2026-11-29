@@ -33,6 +33,24 @@ SKEPTIC = (
 )
 
 
+CHALLENGER = (
+    "You are the Skeptic. Another model scored a student's idea from 0 to 5 on several dimensions. Argue that a score "
+    "is too high, using only the evidence given. " + DATA +
+    'Reply with one JSON object: {"objections": [{"dimension": a scored dimension, "text": one sentence, '
+    '"evidence_ids": [...]}]}. Raise nothing you cannot tie to evidence; an empty list is a fine answer.'
+)
+
+
+def doubts(answer: Any, dimensions: set[str], known: set[str]) -> list[dict[str, Any]]:
+    """The Skeptic's objections to a Validate run's scores (the critic still has to accept each one)."""
+    found = []
+    for item in listed(answer, "objections"):
+        text, used = short(item.get("text"), MAX_POINT), cited(item.get("evidence_ids"), known)
+        if item.get("dimension") in dimensions and text and used:
+            found.append({"dimension": item["dimension"], "text": text, "evidence_ids": used})
+    return found[:10]
+
+
 def listed(answer: Any, name: str) -> list[dict[str, Any]]:
     found = answer.get(name) if isinstance(answer, dict) else None
     if not isinstance(found, list):

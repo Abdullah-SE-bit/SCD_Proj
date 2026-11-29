@@ -6,6 +6,7 @@ Nothing here chooses a score. A blank or unreadable cell is reported, never fill
 import csv
 import hashlib
 import json
+from collections.abc import Callable
 from pathlib import Path
 from typing import Any
 
@@ -150,6 +151,32 @@ def typed(text: str) -> float | str | None:
     if not 0 <= value <= 5 or value * 2 != int(value * 2):
         raise ValueError(text)
     return value
+
+
+def label(path: Path, ask: Callable[[str], str], show: Callable[[str], object], today: str) -> int:
+    """Shows a member each blank row of their sheet and saves what they type. Returns how many are still blank."""
+    sheet = read_csv(path)
+    if not sheet:
+        raise FileNotFoundError(f"no sheet at {path}: run sheets first")
+    blank = [row for row in sheet.values() if not (row.get("your_score") or "").strip()]
+    for number, row in enumerate(blank, 1):
+        show(f"===== row {number} of {len(blank)} still blank: {row['dimension']} =====")
+        for name in ("idea", "profile", "anchors", "rules", "features", "evidence"):
+            show(f"--- {name} ---")
+            show(row[name])
+        while True:
+            text = ask("Score 0 to 5 (halves allowed), skip, or q to stop: ").strip().lower()
+            if text == "q":
+                return len(blank) - number + 1
+            try:
+                if typed(text) is not None:
+                    break
+            except ValueError:
+                pass
+            show("Type a number from 0 to 5 such as 3 or 3.5, or skip.")
+        row["your_score"], row["date"] = text, today
+        write_csv(path, SHEET, list(sheet.values()))  # after every row: stopping loses nothing
+    return 0
 
 
 def entries(folder: Path) -> tuple[dict[str, dict[str, float | str | None]], list[str]]:

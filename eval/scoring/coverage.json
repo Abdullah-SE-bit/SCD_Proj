@@ -1,0 +1,65 @@
+{
+ "train_rows": 105,
+ "eval_rows": 67,
+ "counts": {
+  "demand_pain": [
+   16,
+   1,
+   6,
+   2,
+   0,
+   0
+  ],
+  "competition": [
+   0,
+   2,
+   5,
+   4,
+   2,
+   18
+  ],
+  "differentiation": [
+   4,
+   6,
+   3,
+   9,
+   0,
+   0
+  ],
+  "feasibility": [
+   0,
+   1,
+   4,
+   8,
+   16,
+   12
+  ],
+  "risk": [
+   0,
+   0,
+   2,
+   2,
+   1,
+   16
+  ],
+  "learning": [
+   7,
+   4,
+   17,
+   3,
+   1,
+   0
+  ]
+ },
+ "missing": [
+  "demand_pain 4",
+  "demand_pain 5",
+  "competition 0",
+  "differentiation 4",
+  "differentiation 5",
+  "feasibility 0",
+  "risk 0",
+  "risk 1",
+  "learning 5"
+ ]
+}

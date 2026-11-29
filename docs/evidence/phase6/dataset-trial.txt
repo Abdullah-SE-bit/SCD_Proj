@@ -81,3 +81,16 @@ Second run of 2026-11-29, about 14:00 UTC (PR from feat/P06.01-draft-data-2)
   the day (the ledger counts this job only; the app's own runs that day are not in it). Leakage test passed.
   Evaluation split as it stands: 13 ideas, 57 rows (60 required, 66 aimed at); 105 rows left for training (200
   needed).
+
+Third run of 2026-11-29, about 17:01 to 17:11 UTC (openai/gpt-oss-120b only)
+  10 more examples (ideas ft045, ft046 and four of ft047's six prompts). It stopped by itself: "the model route asks to
+  wait 424 s", and after that wait it was refused again at once (415 s).
+  Now 172 examples (68 gpt-oss-120b, 104 gpt-oss-20b) from 41 of 79 ideas, 72 abstentions. Ledger 377,010 tokens for
+  the day. Leakage test passed.
+  `sheets`: 16 ideas held out, 67 evaluation rows, written to eval/scoring/split.json. Two blank sheets: 39 rows for
+  Abdullah-SE-bit and 38 for Demidoga, 10 of them shared. `check` reports every row blank: none is checked.
+  ft047's two missing prompts (risk, learning) are not in the sheets; if drafted later they are neither checked nor
+  used for training.
+  Training: 105 of 300 rows, so data/train.jsonl is not written (195 more needed).
+  Draft score levels with no example: demand_pain 4 and 5, competition 0, differentiation 4 and 5, feasibility 0,
+  risk 0 and 1, learning 5 (eval/scoring/coverage.json).

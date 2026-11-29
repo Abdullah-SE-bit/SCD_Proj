@@ -587,8 +587,10 @@
    "acceptance": "Trace shows overlapping scorer execution.",
    "verification": "test",
    "depends_on": [],
-   "status": "unimplemented",
-   "evidence": []
+   "status": "in_progress",
+   "evidence": [
+    "services/validators/test_validators.py"
+   ]
   },
   {
    "id": "VAL-004",
@@ -602,8 +604,11 @@
    "acceptance": "Features are deterministic functions of retrieved data.",
    "verification": "unit",
    "depends_on": [],
-   "status": "unimplemented",
-   "evidence": []
+   "status": "implemented",
+   "evidence": [
+    "docs/evidence/phase5/scorers.txt",
+    "services/validators/test_validators.py"
+   ]
   },
   {
    "id": "VAL-005",
@@ -1203,8 +1208,11 @@
    "acceptance": "Four scorers exist and run concurrently.",
    "verification": "test",
    "depends_on": [],
-   "status": "unimplemented",
-   "evidence": []
+   "status": "implemented",
+   "evidence": [
+    "docs/evidence/phase5/scorers.txt",
+    "services/validators/test_validators.py"
+   ]
   },
   {
    "id": "M09-002",
@@ -1218,8 +1226,10 @@
    "acceptance": "Separate rubric, tool list and schema each.",
    "verification": "inspection",
    "depends_on": [],
-   "status": "unimplemented",
-   "evidence": []
+   "status": "in_progress",
+   "evidence": [
+    "services/validators/test_validators.py"
+   ]
   },
   {
    "id": "M09-003",
@@ -1233,8 +1243,11 @@
    "acceptance": "Score records include features.",
    "verification": "test",
    "depends_on": [],
-   "status": "unimplemented",
-   "evidence": []
+   "status": "implemented",
+   "evidence": [
+    "docs/evidence/phase5/scorers.txt",
+    "services/validators/test_validators.py"
+   ]
   },
   {
    "id": "M09-004",
@@ -1248,8 +1261,12 @@
    "acceptance": "Score without evidence is rejected as abstention.",
    "verification": "unit",
    "depends_on": [],
-   "status": "unimplemented",
-   "evidence": []
+   "status": "implemented",
+   "evidence": [
+    "docs/evidence/phase5/scorers.txt",
+    "services/validators/test_validators.py",
+    "services/scorer/test_scorer.py"
+   ]
   },
   {
    "id": "M10-001",
@@ -1721,8 +1738,10 @@
    "acceptance": "Score record has features, model and rubric version.",
    "verification": "test",
    "depends_on": [],
-   "status": "unimplemented",
-   "evidence": []
+   "status": "in_progress",
+   "evidence": [
+    "services/scorer/test_scorer.py"
+   ]
   },
   {
    "id": "GAT-001",
@@ -2320,8 +2339,11 @@
    "acceptance": "Schema contains all fields.",
    "verification": "contract",
    "depends_on": [],
-   "status": "unimplemented",
-   "evidence": []
+   "status": "implemented",
+   "evidence": [
+    "docs/evidence/phase5/scorers.txt",
+    "services/scorer/test_scorer.py"
+   ]
   },
   {
    "id": "SCH-005",
@@ -2502,8 +2524,11 @@
    "acceptance": "Contract test.",
    "verification": "contract",
    "depends_on": [],
-   "status": "unimplemented",
-   "evidence": []
+   "status": "implemented",
+   "evidence": [
+    "docs/evidence/phase5/scorers.txt",
+    "services/scorer/test_scorer.py"
+   ]
   },
   {
    "id": "API-010",

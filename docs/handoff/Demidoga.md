@@ -1,6 +1,16 @@
 # Handoff: secondary (Demidoga)
 
-## Current: P04 gate (2026-11-29)
+## Current: P05.01 features and four scorers (2026-11-29)
+- Branch `feat/P05.01-scorers`. Status: `in_review`. [Evidence](../evidence/phase5/scorers.txt).
+- `POST /scores` (validators) computes the features, runs four scorers in parallel and turns a score without retrieved
+  evidence into an abstention. `POST /score` (scorer) asks the hosted model through M5, retries once, else abstains.
+- Not verified: no live model call. Every model reply in the tests is a hand-written stand-in. It needs
+  `HOSTED_LLM_BASE_URL`, `HOSTED_LLM_API_KEY` and `HOSTED_LLM_MODEL` in the account owner's `.env`.
+- Open: M09-002 (no separate output schema file per scorer; `contracts/` is outside this task), VAL-003 (needs the
+  P05.05 trace), DIM-003 (fine-tuned model, P06). Features are word-list heuristics; four of them are always null.
+- Next: the live call once a key exists; then P07.01.
+
+## Earlier: P04 gate (2026-11-29)
 - [#236](https://github.com/Abdullah-SE-bit/SCD_Proj/pull/236). Status: `done`.
 - [Demonstration](../evidence/phase4/gate-demo.txt) on the cluster, code of `dev` `cec9be1`
   ([script](../evidence/phase4/gate-demo.py)): 2,662 cards from three sources, a second ingestion adds none, 49 search

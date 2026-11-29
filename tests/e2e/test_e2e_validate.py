@@ -159,3 +159,12 @@ def test_without_evidence_the_card_names_what_is_missing_and_guesses_no_verdict(
     assert card["verdict"]["verdict"] == "INSUFFICIENT_EVIDENCE" and card["verdict"]["scores"] == []
     assert card["verdict"]["reasons"] and all(item["reason"] for item in card["abstained"])
     assert len(card["abstained"]) >= 4
+
+
+def test_a_change_cannot_give_the_new_run_another_owner(student):
+    run_id = student.call("POST", "/validate", {"idea": IDEA})["run_id"]
+    idea_id = student.watch(run_id)["card"]["idea"]["idea_id"]
+    wanted = {"run_id": run_id, "profile": {"user_id": "u_someone_else", "goal": "startup"}}
+    new = student.call("POST", f"/ideas/{idea_id}/whatif", wanted)["run_id"]
+    assert student.watch(new)["state"] == "done"  # another student's run would answer 404
+    assert student.world.flows.get(new).user_id == student.world.flows.get(run_id).user_id

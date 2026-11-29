@@ -18,8 +18,12 @@ MAX_EFFORT = 100_000.0
 
 # What the Verdict Engine reads from a record's features besides the computed numbers.
 FACTS = {
-    "feasibility": ("effort_hours", "Add effort_hours: your estimate of the total hours this student needs to build "
-                                    "it, as a number. It is required."),
+    "feasibility": ("effort_hours", "The evidence will rarely state hours, skills or compute, and it need not: judge "
+                                    "the effort yourself from the idea, the computed features and what the supplied "
+                                    "items show about comparable projects or products, and cite the items you compared "
+                                    "with. Abstain only if no supplied item is about a comparable project, product or "
+                                    "technique. Add effort_hours: your estimate of the total hours this student needs "
+                                    "to build it, as a number. It is required."),
     "risk": ("blocker", "Add blocker: a short text naming a legal or safety reason that stops the project, only if the "
                         "evidence shows one; otherwise null."),
     "differentiation": ("duplicate_product", "Add duplicate_product: the name of a product in the evidence that "

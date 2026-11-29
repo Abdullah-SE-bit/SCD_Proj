@@ -324,7 +324,7 @@ spec:
           livenessProbe: { httpGet: { path: /health, port: 8000 }, periodSeconds: 10, initialDelaySeconds: 5 }
           resources:
             requests: { cpu: 10m, memory: 32Mi }
-            limits: { cpu: 250m, memory: 128Mi }
+            limits: { cpu: "1", memory: 128Mi }   # clustering 2,662 cards: 131 s at 1 CPU, 592 s at 250m
           securityContext:
             allowPrivilegeEscalation: false
             capabilities: { drop: [ALL] }

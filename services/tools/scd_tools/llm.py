@@ -2,14 +2,19 @@
 
 The provider is OpenAI-compatible (Groq free tier by default). Every call is counted against a budget per run and per
 day, reserved before the call so parallel callers cannot overshoot. The answer is untrusted data for the caller.
+When the provider's rate limit refuses a call and says how long to wait, M5 waits and asks again, a bounded number of
+times, so callers that arrive together are not turned away.
 
 ponytail: budgets are in memory (one replica, reset on restart); persist them if M5 is scaled or restarted often.
 """
 
 import datetime
 import json
+import math
 import os
 import threading
+import time
+from collections.abc import Callable
 from typing import Any
 from urllib.parse import urlsplit
 
@@ -22,6 +27,8 @@ CONFIG = runs.load()
 RUN_CAP, DAY_CAP = CONFIG["hard"]["tokens"], CONFIG["per_day"]["tokens"]
 PRICE = CONFIG["price_usd_per_1k_tokens"]
 ROLES = ("system", "user", "assistant")
+# One call's waits for the provider's rate limit. The scorer gives M5 60 seconds, so the waits stay below that.
+MAX_TRIES, MAX_WAIT_SECONDS = 6, 40.0
 
 
 class Invalid(ValueError):
@@ -37,9 +44,18 @@ class OverBudget(Exception):
 
 
 class ProviderError(Exception):
-    def __init__(self, message: str, retry_after: str | None = None) -> None:
+    def __init__(self, message: str, retry_after: str | None = None, status: int | None = None) -> None:
         super().__init__(message)
-        self.retry_after = retry_after
+        self.retry_after, self.status = retry_after, status
+
+
+def pause_for(error: ProviderError) -> float | None:
+    """Seconds to wait before asking again, only for a rate limit that names them."""
+    try:
+        seconds = float(error.retry_after or "")
+    except ValueError:
+        return None
+    return max(seconds, 1.0) if error.status == 429 and math.isfinite(seconds) and seconds >= 0 else None
 
 
 class Budget:
@@ -92,8 +108,9 @@ def check_request(body: dict[str, Any]) -> dict[str, Any]:
 class Proxy:
     def __init__(self, send: Any = transport.send, resolver: policy.Resolver = policy.resolve,
                  env: dict[str, str] | None = None, budget: Budget | None = None,
-                 caps: runs.RunCaps | None = None, price: dict[str, float] | None = None) -> None:
-        self.send, self.resolver = send, resolver
+                 caps: runs.RunCaps | None = None, price: dict[str, float] | None = None,
+                 sleep: Callable[[float], None] = time.sleep) -> None:
+        self.send, self.resolver, self.sleep = send, resolver, sleep
         self.env = os.environ if env is None else env
         self.budget = budget or Budget(RUN_CAP, DAY_CAP)
         self.caps = caps or runs.RunCaps(CONFIG["hard"]["pages"], CONFIG["hard"]["cost_usd"])
@@ -118,8 +135,8 @@ class Proxy:
         self.budget.reserve(run_id, reserved)
         used = 0
         try:
-            answer = self._call(str(base.hostname), base.path.rstrip("/") + "/chat/completions", key,
-                                {"model": model, **request})
+            answer = self._patiently(str(base.hostname), base.path.rstrip("/") + "/chat/completions", key,
+                                     {"model": model, **request})
             content = answer["choices"][0]["message"]["content"]
             usage = answer.get("usage") or {}
             used = int(usage.get("total_tokens") or reserved)  # unknown usage is charged in full
@@ -134,6 +151,19 @@ class Proxy:
         return {"content": content, "model": answer.get("model", model), "usage": usage, "cost_usd": round(cost, 6),
                 "run_tokens_used": total, "run_tokens_cap": self.budget.run_cap}
 
+    def _patiently(self, host: str, path: str, key: str, payload: dict[str, Any]) -> dict[str, Any]:
+        waited = 0.0
+        for _ in range(MAX_TRIES - 1):
+            try:
+                return self._call(host, path, key, payload)
+            except ProviderError as error:
+                pause = pause_for(error)
+                if pause is None or waited + pause > MAX_WAIT_SECONDS:
+                    raise
+                self.sleep(pause)
+                waited += pause
+        return self._call(host, path, key, payload)
+
     def _call(self, host: str, path: str, key: str, payload: dict[str, Any]) -> dict[str, Any]:
         headers = {"Authorization": f"Bearer {key}", "Content-Type": "application/json",
                    "Accept-Encoding": "identity", "User-Agent": "idea-validator-course-project/0.1"}
@@ -143,5 +173,5 @@ class Proxy:
         except ConnectionError as error:
             raise ProviderError(str(error)) from None
         if reply.status != 200:  # the provider's body is not passed on: it may echo the request
-            raise ProviderError(f"the provider answered {reply.status}", reply.headers.get("retry-after"))
+            raise ProviderError(f"the provider answered {reply.status}", reply.headers.get("retry-after"), reply.status)
         return json.loads(reply.body)

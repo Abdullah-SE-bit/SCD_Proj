@@ -73,7 +73,46 @@ def test_the_daily_budget_covers_all_runs_and_resets_next_day():
     model.complete(BODY, "run-2")
 
 
-@pytest.mark.parametrize("reply", [ok("{}", status=429, **{"retry-after": "7"}), ok("{}", status=500),
+def limited(seconds="7"):
+    return ok("{}", status=429, **{"retry-after": seconds})
+
+
+def patient(*replies):
+    network, waits = Network(*replies), []
+    model = llm.Proxy(network.send, network.resolve, ENV, llm.Budget(10_000, 10_000), sleep=waits.append)
+    return model, network, waits
+
+
+def test_a_rate_limit_is_waited_out_and_charged_once():
+    model, network, waits = patient(limited("3"), limited("0.2"), answer(80))
+    assert model.complete(BODY, "run-1")["content"] == "hello"
+    assert waits == [3.0, 1.0] and len(network.calls) == 3 and model.budget.day_used == 80
+
+
+def test_the_waits_are_bounded_in_time():
+    model, network, waits = patient(*[limited("15") for _ in range(9)])
+    with pytest.raises(llm.ProviderError, match="429") as refused:
+        model.complete(BODY, "run-1")
+    assert waits == [15.0, 15.0] and len(network.calls) == 3 and refused.value.retry_after == "15"
+
+
+def test_the_waits_are_bounded_in_number():
+    model, network, waits = patient(*[limited("1") for _ in range(20)])
+    with pytest.raises(llm.ProviderError):
+        model.complete(BODY, "run-1")
+    assert len(network.calls) == llm.MAX_TRIES and len(waits) == llm.MAX_TRIES - 1
+
+
+@pytest.mark.parametrize("reply", [limited("3600"), limited("soon"), limited("-1"), limited("inf"),
+                                   ok("{}", status=429), ok("{}", status=500, **{"retry-after": "1"})])
+def test_other_refusals_are_not_repeated(reply):
+    model, network, waits = patient(reply, answer())
+    with pytest.raises(llm.ProviderError):
+        model.complete(BODY, "run-1")
+    assert waits == [] and len(network.calls) == 1
+
+
+@pytest.mark.parametrize("reply", [limited("3600"), ok("{}", status=500),
                                    ConnectionError("api.groq.com: TimeoutError")])
 def test_a_failed_call_is_reported_and_not_charged(reply):
     model, _ = proxy(reply)

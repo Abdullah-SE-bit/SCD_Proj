@@ -120,6 +120,9 @@
   scorer's `duplicate_product` is not yet checked against the evidence (CMN-004, services/validators or scorer).
 - Deviation to report: the budget approval gate (M12-004) is in the orchestrator, which holds the run's budget.
 
+## P05.06 follow-up: daily token cap raised to 600,000
+- The owner approved 600,000 tokens a day (all models together) on 2026-11-29. Per-run caps are unchanged.
+- The count is in M5's memory: it starts again when the tools pod restarts, so batch jobs keep their own ledger.
 ## P05.02 follow-up: input rail at intake
 - Done: intake checks the idea, title and claims with M12 `/input`; refused input ends the run with the reason, and an unreachable rail ends it too.
 - Run once in the cluster (`docs/evidence/phase5/live-cluster-run-3.txt`): the critic received the input checks and the run passed them. Three of six model calls were refused (429, retry after 316 to 426 s), most likely the daily quota of `openai/gpt-oss-120b`, so the new feasibility instruction (PR 248) is still not seen working in the cluster.

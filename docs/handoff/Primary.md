@@ -119,3 +119,7 @@
 - Not done: the orchestrator calls `/input` in a follow-up; the gateway and screen for Challenge are P05.04; a
   scorer's `duplicate_product` is not yet checked against the evidence (CMN-004, services/validators or scorer).
 - Deviation to report: the budget approval gate (M12-004) is in the orchestrator, which holds the run's budget.
+
+## P05.06 follow-up: daily token cap raised to 600,000
+- The owner approved 600,000 tokens a day (all models together) on 2026-11-29. Per-run caps are unchanged.
+- The count is in M5's memory: it starts again when the tools pod restarts, so batch jobs keep their own ledger.

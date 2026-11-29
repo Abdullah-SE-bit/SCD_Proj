@@ -20,8 +20,8 @@ Generated. Source requirement → module → phase → task → test → evidenc
 | USR-001 | Description p2 | M2 | P07 | P07.03 | e2e | none yet | unimplemented |
 | USR-002 | Description p2 | M8 | P07 | P07.03 | e2e | none yet | unimplemented |
 | USR-003 | Description p2 | M1 | P05 | P05.04 | e2e | none yet | unimplemented |
-| USR-004 | Description p2 | M3 | P05 | P05.02 | e2e | none yet | unimplemented |
-| USR-005 | Description p2 | M3 | P05 | P05.02 | e2e | none yet | unimplemented |
+| USR-004 | Description p2 | M3 | P05 | P05.02 | e2e | none yet | in_progress |
+| USR-005 | Description p2 | M3 | P05 | P05.02 | e2e | none yet | in_progress |
 | USR-006 | Description p2 | M1 | P05 | P05.04 | component | none yet | unimplemented |
 | USR-007 | Description p2 | M11 | P05 | P05.04 | e2e | none yet | unimplemented |
 | USR-008 | Description p2 | M12 | P05 | P05.03 | e2e | none yet | unimplemented |
@@ -29,9 +29,9 @@ Generated. Source requirement → module → phase → task → test → evidenc
 | USR-010 | Description p2 | M1 | P05 | P05.04 | e2e | none yet | unimplemented |
 | USR-011 | Description p2 | M11 | P03, P07 | P03.02, P07 | test | services/verdict/test_verdict_suggest.py | implemented |
 | ARC-001 | Description p2 | M1 | P01 | P01.03 | test | none yet | in_progress |
-| ARC-002 | Description p2 | M3 | P05 | P05.02 | inspection | none yet | unimplemented |
+| ARC-002 | Description p2 | M3 | P05 | P05.02 | inspection | none yet | in_progress |
 | ARC-003 | Description p2 | M6 | P04 | P04.04 | inspection | none yet | in_progress |
-| ARC-004 | Description p2 | M11 | P05 | P05.02 | inspection | none yet | unimplemented |
+| ARC-004 | Description p2 | M11 | P05 | P05.02 | inspection | none yet | in_progress |
 | ARC-005 | Description p2 | M10 | P06 | P06.02 | inspection | none yet | unimplemented |
 | ARC-006 | Description p2 | M13 | P05 | P05.05 | test | none yet | in_progress |
 | ARC-007 | Description p2 | M5 | P04 | P04.01 | infra-test | docs/evidence/phase4-egress.txt | implemented |
@@ -39,12 +39,12 @@ Generated. Source requirement → module → phase → task → test → evidenc
 | DSC-002 | Description p3 | M8 | P07 | P07.02 | test | none yet | unimplemented |
 | DSC-003 | Description p3 | M8 | P07 | P07.02 | test | none yet | unimplemented |
 | DSC-004 | Description p3 | M3 | P07 | P07.03 | e2e | none yet | unimplemented |
-| VAL-001 | Description p3 | M3 | P05 | P05.02 | test | none yet | unimplemented |
-| VAL-002 | Description p3 | M3 | P05 | P05.02 | test | none yet | unimplemented |
+| VAL-001 | Description p3 | M3 | P05 | P05.02 | test | services/orchestrator/scd_orchestrator/intake.py, services/orchestrator/test_orchestrator_intake.py | implemented |
+| VAL-002 | Description p3 | M3 | P05 | P05.02 | test | services/orchestrator/scd_orchestrator/evidence.py, services/orchestrator/test_orchestrator_evidence.py | implemented |
 | VAL-003 | Description p3 | M9 | P05 | P05.01 | test | docs/evidence/phase5/scorers.txt, services/validators/test_validators.py | implemented |
 | VAL-004 | Description p3 | M7 | P05 | P05.01 | unit | docs/evidence/phase5/scorers.txt, services/validators/test_validators.py | implemented |
-| VAL-005 | Description p3 | M3 | P05 | P05.02 | test | none yet | unimplemented |
-| VAL-006 | Description p3 | M11 | P05 | P05.02, P05 | test | none yet | unimplemented |
+| VAL-005 | Description p3 | M3 | P05 | P05.02 | test | none yet | in_progress |
+| VAL-006 | Description p3 | M11 | P05 | P05.02, P05 | test | services/orchestrator/scd_orchestrator/steps.py, services/orchestrator/test_orchestrator_validate.py | implemented |
 | M01-001 | Description p3 | M1 | P02 | P02.04 | e2e | none yet | in_progress |
 | M01-002 | Description p3 | M1 | P01 | P01.03 | test | docs/evidence/phase1/ui-runtime-api.txt, services/ui/nginx/default.conf.template | implemented |
 | M01-003 | Description p3 | M1 | P02 | P02.02 | test | docs/evidence/phase2/accounts-http.txt, services/gateway/test_gateway_auth.py | implemented |
@@ -54,11 +54,11 @@ Generated. Source requirement → module → phase → task → test → evidenc
 | M02-003 | Description p3 | M2 | P02 | P02.03 | unit | services/profile/test_profile_cache.py | implemented |
 | M02-004 | Description p3 | M2 | P02 | P02.03 | test | services/profile/test_profile_cache.py, services/gateway/test_gateway_history.py | implemented |
 | M02-005 | Description p3 | M2 | P02 | P02.01 | inspection | none yet | in_progress |
-| M03-001 | Description p3 | M3 | P05 | P05.02 | unit | none yet | unimplemented |
-| M03-002 | Description p3 | M3 | P05 | P05.02 | test | none yet | unimplemented |
-| M03-003 | Description p3 | M3 | P05 | P05.02 | test | none yet | unimplemented |
-| M03-004 | Description p3 | M3 | P05 | P05.02 | test | none yet | unimplemented |
-| M03-005 | Description p3 | M3 | P05 | P05.02 | test | none yet | unimplemented |
+| M03-001 | Description p3 | M3 | P05 | P05.02 | unit | none yet | in_progress |
+| M03-002 | Description p3 | M3 | P05 | P05.02 | test | services/orchestrator/scd_orchestrator/clients.py, services/orchestrator/test_orchestrator_scorers.py | implemented |
+| M03-003 | Description p3 | M3 | P05 | P05.02 | test | services/orchestrator/scd_orchestrator/flow.py, services/orchestrator/test_orchestrator_approval.py | implemented |
+| M03-004 | Description p3 | M3 | P05 | P05.02 | test | services/orchestrator/scd_orchestrator/flow.py, services/orchestrator/test_orchestrator_validate.py | implemented |
+| M03-005 | Description p3 | M3 | P05 | P05.02 | test | services/orchestrator/scd_orchestrator/machine.py, services/orchestrator/test_orchestrator_machine.py | implemented |
 | M04-001 | Description p3 | M4 | P04 | P04.02 | integration | docs/evidence/phase4-scouts.txt | implemented |
 | M04-002 | Description p3 | M4 | P04 | P04.02 | demo | docs/evidence/phase4/gate-demo.txt, docs/evidence/phase4-scouts.txt | implemented |
 | M04-003 | Description p3 | M4 | P04 | P04.02 | test | docs/evidence/phase4-scouts.txt, services/scouts/test_scouts_run.py | implemented |
@@ -233,7 +233,7 @@ Generated. Source requirement → module → phase → task → test → evidenc
 | DDR-001 | Guide p8 | M14 | P00, P10 | P00.01, P10.03 | inspection | none yet | unimplemented |
 | LOG-001 | Guide p8 | M14 | P00 | P00.04 | ci | none yet | unimplemented |
 | LOG-002 | Guide p8 | M14 | P10 | P10.04 | inspection | none yet | unimplemented |
-| CMN-001 | Guide p8 | M3 | P05 | P05.02 | test | none yet | unimplemented |
+| CMN-001 | Guide p8 | M3 | P05 | P05.02 | test | none yet | in_progress |
 | CMN-002 | Guide p8 | M2 | P02 | P02.03 | unit | services/profile/test_profile_cache.py | implemented |
 | CMN-003 | Guide p8 | M11 | P03 | P03.01 | test | services/verdict/test_verdict_flow.py, tests/unit/test_verdict_contract.py | implemented |
 | CMN-004 | Guide p8 | M12 | P05 | P05.03 | test | none yet | unimplemented |

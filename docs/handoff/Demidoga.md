@@ -1,6 +1,13 @@
 # Handoff: secondary (Demidoga)
 
-## Current: P05.04 gateway runs, live progress and verdict card (2026-11-29)
+## Current: P05.04 recorded done (2026-11-29)
+- PR 258 is in `dev`; the cluster runs `dev` 9f6057b; [smoke test and a real run](../evidence/phase5/P05.04-merged.txt).
+- The provider refused two scorer calls on quota (429) in that run; the app showed it and abstained.
+- Still open elsewhere: API-004 (Discover, P07.03), the Skeptic's `/objections` (P07.02, primary session). A failed
+  change run leaves an idea version without a verdict in history (the idea is recorded at intake).
+- Next: P05 gate (claimable now), P07.03; P06.01 drafting when the model quota allows.
+
+## Earlier: P05.04 gateway runs, live progress and verdict card (2026-11-29)
 - Gateway: run routes of API-004 and API-005 with login and ownership, and `GET /runs/{id}/events` (server-sent
   events). The sample routes are gone. UI: live run, questions, approval, verdict card, challenge and what-if.
 - [Real run on the cluster](../evidence/phase5/P05.04-live.txt); [tests](../evidence/phase5/P05.04-tests.txt).

@@ -526,7 +526,7 @@ Claim check, injection defence, input rail, challenge handling.
 
 SSE stream, approvals, card, insufficient evidence view.
 
-- Module M1; owner `Demidoga`; reviewer `Abdullah-SE-bit`; complexity L; status not done
+- Module M1; owner `Demidoga`; reviewer `Abdullah-SE-bit`; complexity L; status done
 - Depends on: P05.02, P05.01, P05.03
 - Requirements: USR-003, USR-006, USR-010, GEN-003, API-004, API-005, USR-007
 - File scope: `services/gateway/**`, `services/ui/**`, `tests/**`

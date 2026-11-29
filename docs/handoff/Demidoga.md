@@ -1,6 +1,16 @@
 # Handoff: secondary (Demidoga)
 
-## Current: P07.03 Discover (2026-11-29, about 16:50 UTC)
+## Current: P06.01 hand-check sheets ready (2026-11-29, about 17:20 UTC)
+- 67 evaluation rows are in `eval/scoring/sheets` (39 and 38, 10 shared); 60 checked rows are needed. Each member runs,
+  from the repository root:
+  `$env:PYTHONPATH="jobs/finetune"; python -m scd_finetune.job label --member <your name>`
+  then `python -m scd_finetune.job check`. [How](../../eval/scoring/README.md). No AI may fill the sheets or read one
+  member's scores to the other.
+- `label` is new, and `sheets` no longer waits for the training rows. [Numbers](../evidence/phase6/dataset-trial.txt).
+- Still needed: both members' checks; 195 more training rows (then `sheets` again to write `train.jsonl`). Use
+  `--model openai/gpt-oss-20b` or the default when the quota allows. Nine score levels have no draft example yet.
+
+## Earlier: P07.03 Discover (2026-11-29, about 16:50 UTC)
 - `POST /discover` runs request → debate (M8) → Validate of each survivor, one at a time → ranked list. The web app has
   a "Find ideas" tab with the list and a button that opens each card.
 - [Tests](../evidence/phase7/P07.03-tests.txt); [list](../evidence/phase7/P07.03-ideas-fixture.png) and

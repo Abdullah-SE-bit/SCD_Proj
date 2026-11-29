@@ -3,6 +3,7 @@
  "pr": "https://github.com/Abdullah-SE-bit/SCD_Proj/pull/244",
  "evidence": [
   "docs/evidence/phase6/dataset-trial.txt",
-  "jobs/finetune/test_finetune.py"
+  "jobs/finetune/test_finetune.py",
+  "eval/scoring/README.md"
  ]
 }

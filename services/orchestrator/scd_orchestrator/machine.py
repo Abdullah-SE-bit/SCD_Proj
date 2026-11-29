@@ -1,4 +1,5 @@
-"""The Validate state machine (M03-001, M03-005, Description Figure 3). Steps do the work; this file moves a run.
+"""The state machines of Validate (M03-001, M03-005, Description Figure 3) and Discover (DSC-001, Figure 2). Steps do
+the work; this file moves a run.
 
 A step takes the run and returns the next state. Every move is checked against ALLOWED and traced. A run waits in
 `clarify` and `await_approval` until the student answers. Runs are held in memory.
@@ -29,6 +30,10 @@ ALLOWED = {
     "challenge": ("stability",),
     "stability": ("card",),
     "card": ("done",),
+    # Discover: M8 runs its own rounds inside `debate`
+    "request": ("debate",),
+    "debate": ("validations",),
+    "validations": ("done",),
 }
 KEPT = 500  # ponytail: runs live in this one replica's memory; a restart forgets them. Redis when it has to survive.
 
@@ -38,12 +43,12 @@ class Failed(Exception):
 
 
 class Run:
-    def __init__(self, user_id: str, request: dict[str, Any], budget: Budget) -> None:
+    def __init__(self, user_id: str, request: dict[str, Any], budget: Budget, state: str = "intake") -> None:
         self.run_id = uuid.uuid4().hex
         self.user_id = user_id
         self.request = request
         self.budget = budget
-        self.state = "intake"
+        self.state = state
         self.events: list[dict[str, Any]] = []
         self.out: dict[str, Any] = {}
         self.cache: dict[str, tuple[str, Any]] = {}
@@ -70,7 +75,7 @@ class Run:
     def view(self) -> dict[str, Any]:
         return {"run_id": self.run_id, "user_id": self.user_id, "state": self.state, "question": self.question,
                 "events": list(self.events), "reused": list(self.reused), "error": self.error,
-                "usage": self.budget.state(), "card": self.out.get("card")}
+                "usage": self.budget.state(), "card": self.out.get("card"), "discover": self.out.get("discover")}
 
 
 Step = Callable[[Run], str]

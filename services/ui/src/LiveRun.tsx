@@ -4,6 +4,9 @@ import type { Question, RunView } from "./api";
 
 const STEPS: Record<string, string> = {
   intake: "The critic is checking your input",
+  request: "The critic is checking your input",
+  debate: "The agents are debating ideas",
+  validations: "Checking each surviving idea",
   evidence: "Searching for evidence",
   scorers: "The scorers are scoring your idea",
   verdict: "The verdict engine is deciding",

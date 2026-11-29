@@ -1,6 +1,8 @@
-"""M3 orchestrator: the Validate run over HTTP. These routes are internal; the gateway authenticates students.
+"""M3 orchestrator: the Validate and Discover runs over HTTP. These routes are internal; the gateway authenticates
+students.
 
-POST /runs starts a run, GET /runs/{id} shows it, POST /runs/{id}/answer, /approve and /change continue it.
+POST /runs starts a Validate run and POST /discover a Discover run; GET /runs/{id} shows either, and POST
+/runs/{id}/answer, /approve and /change continue one.
 """
 
 import os
@@ -11,6 +13,7 @@ from typing import Any
 from scd_orchestrator import intake
 from scd_orchestrator.base import Request, Service
 from scd_orchestrator.clients import Client
+from scd_orchestrator.discover import Discover
 from scd_orchestrator.flow import Busy, Conflict, Flows, Missing
 from scd_orchestrator.machine import Run, Runs
 from scd_orchestrator.steps import Services, Validate
@@ -34,7 +37,13 @@ to = Services(
     profile=client("PROFILE_URL", "profile", 10, 0),
 )
 pool = ThreadPoolExecutor(8)  # eight runs work at once; the others wait their turn
-flows = Flows(Validate(to, Tracer("orchestrator")).machine(), Runs(), pool.submit)
+tracer = Tracer("orchestrator")
+validate = Validate(to, tracer)
+machine = validate.machine()
+flows = Flows(machine, Runs(), pool.submit)
+# a debate waits for the model's rate limit, for many minutes; a repeat would spend the quota again
+ideation = client("IDEATION_URL", "ideation", 1800, 0)
+machine.steps |= Discover(validate, ideation, flows.check, tracer).steps()
 
 
 def api(method: str, path: str, status: int) -> Callable[[Callable[[Request], Run]], None]:
@@ -59,6 +68,11 @@ def api(method: str, path: str, status: int) -> Callable[[Callable[[Request], Ru
 @api("POST", "/runs", 202)
 def start(request: Request) -> Run:
     return flows.start(request["body"])
+
+
+@api("POST", "/discover", 202)
+def discover(request: Request) -> Run:
+    return flows.discover(request["body"])
 
 
 @api("GET", "/runs/{id}", 200)

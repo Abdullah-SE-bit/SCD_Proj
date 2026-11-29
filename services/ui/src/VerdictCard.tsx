@@ -35,7 +35,7 @@ export const evidenceName = ({ source, quote }: Evidence) =>
   `${source}: ${quote.length > 100 ? `${quote.slice(0, 100)}...` : quote}`;
 
 // the addresses come from scraped pages, so only web addresses become links
-function Cited({ id, item }: { id: string; item?: Evidence }) {
+export function Cited({ id, item }: { id: string; item?: Evidence }) {
   if (!item) return <small>{id}</small>;
   return (
     <small>

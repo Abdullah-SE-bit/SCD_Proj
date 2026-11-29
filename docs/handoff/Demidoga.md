@@ -1,6 +1,17 @@
 # Handoff: secondary (Demidoga)
 
-## Current: P08.01 recorded done; P07.03 claimed (2026-11-29, about 16:30 UTC)
+## Current: P07.03 Discover (2026-11-29, about 16:50 UTC)
+- `POST /discover` runs request → debate (M8) → Validate of each survivor, one at a time → ranked list. The web app has
+  a "Find ideas" tab with the list and a button that opens each card.
+- [Tests](../evidence/phase7/P07.03-tests.txt); [list](../evidence/phase7/P07.03-ideas-fixture.png) and
+  [card](../evidence/phase7/P07.03-card-fixture.png) screenshots of test fixtures.
+- Not done: no live search (needs a redeploy, coordinate with the primary session, and model quota). GEN-002 and
+  USR-001 stay `in_progress` for that: show a gap-derived idea live, and that a changed profile changes the result.
+- Outside this task's files: the gateway's docstring and README still say `/discover` answers 503; the route forwards
+  now. The gateway accepts a niche up to 200 characters, the orchestrator and M8 up to 100.
+- Next: record done after merge; P07 gate and later tasks wait on P06.01 to P06.04.
+
+## Earlier: P08.01 recorded done; P07.03 claimed (2026-11-29, about 16:30 UTC)
 - PR 262 is in `dev` with green checks. [Merge and CI run](../evidence/phase8/P08.01-merged.txt).
 - P07.03 is claimed: M3 Discover route over M8 `POST /debate` (merged in PR 263) and the results screen.
 - P08.02 and the P08 gate still wait on P09.01 (human labels) and P07.

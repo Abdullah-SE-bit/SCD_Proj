@@ -112,6 +112,7 @@ spec:
           imagePullPolicy: IfNotPresent
           ports: [{ containerPort: 8000 }]
           env:
+            - { name: TRACE_URL, valueFrom: { configMapKeyRef: { name: app-config, key: TRACE_URL } } }
             - { name: POSTGRES_HOST, value: postgres }
             - { name: POSTGRES_USER, valueFrom: { configMapKeyRef: { name: app-config, key: POSTGRES_USER } } }
             - { name: POSTGRES_DB, valueFrom: { configMapKeyRef: { name: app-config, key: POSTGRES_DB } } }
@@ -152,6 +153,8 @@ spec:
           image: services-orchestrator:dev
           imagePullPolicy: IfNotPresent
           ports: [{ containerPort: 8000 }]
+          env:
+            - { name: TRACE_URL, valueFrom: { configMapKeyRef: { name: app-config, key: TRACE_URL } } }
           readinessProbe: { httpGet: { path: /ready, port: 8000 }, periodSeconds: 5 }
           livenessProbe: { httpGet: { path: /health, port: 8000 }, periodSeconds: 10, initialDelaySeconds: 5 }
           resources:
@@ -188,6 +191,7 @@ spec:
           imagePullPolicy: IfNotPresent
           ports: [{ containerPort: 8000 }]
           env:
+            - { name: TRACE_URL, valueFrom: { configMapKeyRef: { name: app-config, key: TRACE_URL } } }
             - { name: HOSTED_LLM_API_KEY, valueFrom: { secretKeyRef: { name: api-keys, key: HOSTED_LLM_API_KEY, optional: true } } }
             - { name: HOSTED_LLM_BASE_URL, valueFrom: { secretKeyRef: { name: api-keys, key: HOSTED_LLM_BASE_URL, optional: true } } }
             - { name: HOSTED_LLM_MODEL, valueFrom: { secretKeyRef: { name: api-keys, key: HOSTED_LLM_MODEL, optional: true } } }
@@ -228,6 +232,8 @@ spec:
           image: services-scouts:dev
           imagePullPolicy: IfNotPresent
           ports: [{ containerPort: 8000 }]
+          env:
+            - { name: TRACE_URL, valueFrom: { configMapKeyRef: { name: app-config, key: TRACE_URL } } }
           readinessProbe: { httpGet: { path: /ready, port: 8000 }, periodSeconds: 5 }
           livenessProbe: { httpGet: { path: /health, port: 8000 }, periodSeconds: 10, initialDelaySeconds: 5 }
           resources:
@@ -265,6 +271,7 @@ spec:
           imagePullPolicy: IfNotPresent
           ports: [{ containerPort: 8000 }]
           env:
+            - { name: TRACE_URL, valueFrom: { configMapKeyRef: { name: app-config, key: TRACE_URL } } }
             - { name: POSTGRES_HOST, value: postgres }
             - { name: POSTGRES_USER, valueFrom: { configMapKeyRef: { name: app-config, key: POSTGRES_USER } } }
             - { name: POSTGRES_DB, valueFrom: { configMapKeyRef: { name: app-config, key: POSTGRES_DB } } }
@@ -307,11 +314,17 @@ spec:
           image: services-analyst:dev
           imagePullPolicy: IfNotPresent
           ports: [{ containerPort: 8000 }]
+          env:
+            - { name: POSTGRES_HOST, value: postgres }
+            - { name: POSTGRES_USER, valueFrom: { configMapKeyRef: { name: app-config, key: POSTGRES_USER } } }
+            - { name: POSTGRES_DB, valueFrom: { configMapKeyRef: { name: app-config, key: POSTGRES_DB } } }
+            - { name: POSTGRES_PASSWORD, valueFrom: { secretKeyRef: { name: db-secret, key: POSTGRES_PASSWORD } } }
+            - { name: TRACE_URL, valueFrom: { configMapKeyRef: { name: app-config, key: TRACE_URL } } }
           readinessProbe: { httpGet: { path: /ready, port: 8000 }, periodSeconds: 5 }
           livenessProbe: { httpGet: { path: /health, port: 8000 }, periodSeconds: 10, initialDelaySeconds: 5 }
           resources:
             requests: { cpu: 10m, memory: 32Mi }
-            limits: { cpu: 250m, memory: 128Mi }
+            limits: { cpu: "1", memory: 128Mi }   # clustering 2,662 cards: 131 s at 1 CPU, 592 s at 250m
           securityContext:
             allowPrivilegeEscalation: false
             capabilities: { drop: [ALL] }
@@ -377,6 +390,8 @@ spec:
           image: services-validators:dev
           imagePullPolicy: IfNotPresent
           ports: [{ containerPort: 8000 }]
+          env:
+            - { name: TRACE_URL, valueFrom: { configMapKeyRef: { name: app-config, key: TRACE_URL } } }
           readinessProbe: { httpGet: { path: /ready, port: 8000 }, periodSeconds: 5 }
           livenessProbe: { httpGet: { path: /health, port: 8000 }, periodSeconds: 10, initialDelaySeconds: 5 }
           resources:
@@ -515,12 +530,15 @@ spec:
     spec:
       automountServiceAccountToken: false
       enableServiceLinks: false
-      securityContext: { runAsNonRoot: true, runAsUser: 10001, runAsGroup: 10001, seccompProfile: { type: RuntimeDefault } }
+      securityContext: { runAsNonRoot: true, runAsUser: 10001, runAsGroup: 10001, fsGroup: 10001, seccompProfile: { type: RuntimeDefault } }
       containers:
         - name: agentops
           image: services-agentops:dev
           imagePullPolicy: IfNotPresent
           ports: [{ containerPort: 8000 }]
+          env:
+            - { name: TRACE_DIR, value: /traces }
+          volumeMounts: [{ name: traces, mountPath: /traces }]
           readinessProbe: { httpGet: { path: /ready, port: 8000 }, periodSeconds: 5 }
           livenessProbe: { httpGet: { path: /health, port: 8000 }, periodSeconds: 10, initialDelaySeconds: 5 }
           resources:
@@ -530,6 +548,8 @@ spec:
             allowPrivilegeEscalation: false
             capabilities: { drop: [ALL] }
             readOnlyRootFilesystem: true
+      volumes:
+        - { name: traces, persistentVolumeClaim: { claimName: agentops-traces } }
 ---
 apiVersion: v1
 kind: Service
@@ -537,3 +557,10 @@ metadata: { name: agentops, namespace: idea-validator, labels: { app: agentops }
 spec:
   selector: { app: agentops }
   ports: [{ port: 8000, targetPort: 8000 }]
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata: { name: agentops-traces, namespace: idea-validator, labels: { app: agentops } }
+spec:
+  accessModes: [ReadWriteOnce]
+  resources: { requests: { storage: 1Gi } }

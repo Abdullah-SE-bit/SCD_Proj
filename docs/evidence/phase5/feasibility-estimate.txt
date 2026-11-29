@@ -1,0 +1,28 @@
+P05.01: feasibility abstentions, 2026-11-29, kind-idea-validator, model openai/gpt-oss-120b through M5.
+
+Observed by the primary session in a Validate run (dev 1eacf4e plus its two fix branches): all 6 model calls answered
+200, the model abstained on feasibility ("evidence gives no information about the time, skill requirements or
+compute"), so there was no effort_hours and the verdict was INSUFFICIENT_EVIDENCE.
+
+Old and new instruction on the same three prompts, built by the scorer's own code (idea ids from the P06.01 trial):
+
+  idea   evidence   old score   new score
+  ft002  6 items    2           3
+  ft003  8 items    4           4
+  ft006  6 items    2           1
+
+  new instruction, ft002 with cards about bread recipes instead: abstain ("None of the supplied evidence describes a
+  comparable ... project").
+
+Reading: the observed abstention was not reproduced; the old instruction also answered these three. The new one
+answered all three, citing supplied cards, and still abstained when no card was comparable. Whether it removes the
+observed abstention has to be seen in a Validate run after a redeploy. Single samples: scores can vary between calls.
+
+Later the same day:
+
+- The idea of the primary session's run ("An AI tool that screens job candidates and schedules interviews for small
+  businesses", 10 cards, no skill gap, 288 hours) sent once with the OLD instruction: the model scored it (5, with an
+  effort estimate, 2,174 tokens). The abstention was again not reproduced. The new instruction was not tried on it:
+  the provider asked for a long wait before the next call.
+- The P06.01 batch drafted with the NEW instruction: 12 feasibility prompts, 12 scores, 0 abstentions, over scores
+  1 to 5. No batch with the old instruction of the same ideas exists to compare against.

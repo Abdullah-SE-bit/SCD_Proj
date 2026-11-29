@@ -8,3 +8,4 @@ data:
   POSTGRES_DB: idea_validator
   REDIS_URL: "redis://redis:6379/0"
   VECTOR_STORE_URL: "http://qdrant:6333"
+  TRACE_URL: "http://agentops:8000"

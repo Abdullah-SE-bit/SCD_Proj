@@ -1,0 +1,30 @@
+Live Validate run inside the kind cluster, 2026-11-29. orchestrator, critic, scorer and validators built from
+fix/P05.02-input-rail at 41f922a (dev 499320f plus the input rail); tools from branch image 8bcd0ee; model
+openai/gpt-oss-120b through M5 while a drafting job used openai/gpt-oss-20b. One run; no quality claim.
+
+test student 201
+start 202
+run f8384344d85d4b3fa426bdb534753bb4 state done error None seconds 10.3
+verdict INSUFFICIENT_EVIDENCE STABLE score 70.0 confidence 0.514
+gates {'evidence': 'pass', 'feasibility': 'fail', 'risk': 'pass', 'duplicate': 'fail'}
+reasons ['no build effort estimate', 'not scored for lack of evidence: differentiation, feasibility']
+  demand_pain 4 0.85 cites 3 {}
+  competition 2 0.7 cites 3 {}
+  risk 5 0.8 cites 2 {}
+abstained [('differentiation', 'the scoring model is unavailable'), ('feasibility', 'the scoring model is unavailable'), ('learning', 'the scoring model is unavailable')]
+challenge notes ['the skeptic did not run']
+evidence 10 search {'scouted': [], 'problems': [], 'search_declined': False} saved True usage {'tokens': 0.0, 'pages': 0.0, 'steps': 7.0, 'cost_usd': 0.0}
+history (200, {'ideas': [{'idea_id': 'idea_3cb71b7f4f3a43599fa5f65731cd9f5f', 'title': 'An AI tool that screens job candidates and schedules interviews for small busine', 'source': 'own', 'versions': 1, 'latest_version': 1, 'verdict': {'verdict': 'INSUFFICIENT_EVIDENCE', 'score': 70.0, 'confidence': 0.514, 'stability': 'STABLE', 'weakest_dimension': 'competition'}}]})
+trace 22 {'orchestrator:tool_call:transition': 7, 'kb:tool_call:search': 1, 'orchestrator:tool_call:evidence': 1, 'tools:llm_call:chat': 6, 'validators:tool_call:risk': 1, 'validators:tool_call:competition': 1, 'validators:tool_call:demand_pain': 1, 'validators:tool_call:feasibility': 1, 'orchestrator:decision:verdict': 1, 'orchestrator:tool_call:challenge': 1, 'orchestrator:tool_call:card': 1}
+analyst 200 (2662, 36)
+
+Model calls of this run, from its stored trace:
+09:56:20.599 latency_ms 3123.2 tokens in 1385 out 596 error None retry_after None
+09:56:21.022 latency_ms 3448.3 tokens in 1407 out 355 error None retry_after None
+09:56:21.090 latency_ms 3199.7 tokens in 0 out 0 error the provider answered 429 retry_after 426
+09:56:21.189 latency_ms 576.6 tokens in 0 out 0 error the provider answered 429 retry_after 395
+09:56:21.458 latency_ms 3665.2 tokens in 1376 out 543 error None retry_after None
+09:56:21.498 latency_ms 379.5 tokens in 0 out 0 error the provider answered 429 retry_after 316
+tokens in these calls: 5662
+input check requests seen by the critic:
+2

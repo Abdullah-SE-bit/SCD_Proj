@@ -18,8 +18,8 @@ The checked score differs from the AI draft on 45 of the 65 rows.
   Against the drafts: Abdullah-SE-bit 38 scores, 9 equal, 24 within 1 point, mean difference 1.16.
                       Demidoga        37 scores, 11 equal, 21 within 1 point, mean difference 1.23.
 Agreement on the 10 shared rows: 10 equal, 10 within 1 point.
-  Read this with care: both sheets are in one folder, and this record does not establish that each member scored the
-  shared rows without seeing the other's. Report it as agreement between independent raters only if the members confirm
-  that.
+  The sheets are in one folder, so the files cannot show whether the members scored separately. Asked about the shared
+  rows, the project owner answered on 2026-11-29: "Yes, separately". That statement is the only support for calling it
+  agreement between independent raters.
 
 Not done: 105 of 300 training rows are drafted, so data/train.jsonl does not exist and P06.01 is not finished.

@@ -3,8 +3,7 @@
 ## Current: P06.01 evaluation rows checked (2026-11-29, about 18:10 UTC)
 - Both members filled their sheets; `eval/scoring/eval.jsonl` has 65 checked rows (60 required).
   [Record](../evidence/phase6/hand-check.txt).
-- The 10 shared rows agree exactly. Do not report that as independent agreement until the members confirm they scored
-  without seeing each other's sheet.
+- The 10 shared rows agree exactly. The project owner states that the members scored them separately.
 - Still needed for P06.01: 195 more training rows (draft when the model quota allows, then `sheets` writes
   `train.jsonl`; filled sheets are kept). Nine score levels have no draft example (`eval/scoring/coverage.json`).
 - Then P06.02: training on a free GPU.

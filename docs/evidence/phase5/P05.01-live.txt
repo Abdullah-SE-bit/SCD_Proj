@@ -1,0 +1,24 @@
+P05.01: checks before recording the task done, 2026-11-29, kind-idea-validator. Images: validators and scorer
+41f922a (origin/dev with pull requests 248 and 251's branch). Model: openai/gpt-oss-120b through M5.
+
+Acceptance "Evidence-free score abstains":
+- 10:25:13 UTC, validators POST /scores with an empty evidence list: HTTP 200, no scores, all six dimensions abstain
+  with "no evidence was retrieved".
+- Tests: test_without_evidence_it_abstains_and_asks_no_model (scorer), test_no_evidence_means_every_scorer_abstains_
+  without_asking (validators), test_no_evidence_gives_insufficient_evidence (tests/unit/test_scoring_flow.py).
+
+Verify command `pytest services/validators -q`: 36 passed. `pytest services/scorer tests/unit/test_scoring_flow.py`:
+40 passed. CI run: all checks of https://github.com/Abdullah-SE-bit/SCD_Proj/pull/248 passed.
+
+One live scoring request, about 10:20 UTC: kb /search returned 10 cards (github, hackernews, producthunt) for "An AI
+tool that screens job candidates and schedules interviews for small businesses", sent to POST /scores (HTTP 200 in
+4.8 s) with an invented profile (python, react, 288 hours).
+- feasibility: score 5, confidence 0.9, 1 cited card, effort_hours 150, feasibility@v1. This is the idea on which the
+  model abstained in live-cluster-run-2000.txt, and the first time the new instruction was seen answering it live.
+- The other five dimensions abstained with "the scoring model is unavailable": the scorer logged 503 for them. The
+  provider was refusing gpt-oss-120b for long waits that day (daily quota, an inference).
+
+Earlier live runs with several dimensions scored by the model: live-cluster-run.txt, live-cluster-run-2000.txt.
+
+Not shown here: a live run with all dimensions answered after the changes of 248; score quality (no human labels yet);
+the fine-tuned model (P06).

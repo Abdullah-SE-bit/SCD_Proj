@@ -1,0 +1,88 @@
+# P04 gate demonstration, 2026-11-29T04:28:44+05:00
+origin/dev cec9be1; images:
+  kb services-kb:7e42f3e
+  scouts services-scouts:7e42f3e
+  tools services-tools:7e42f3e
+
+## Cards (M6I-003: at least 1,500 from at least 3 sources)
+by source {'github': '1000', 'hackernews': '667', 'producthunt': '995'}; cards 2662; distinct addresses 2662; indexed chunks 2743
+OK: 2662 cards from 3 sources
+
+## Ingestion again adds nothing (M6I-002)
+{"job": "ingestion", "status": "completed", "read": 2679, "unreadable": 0, "added": 0, "dropped": 2679, "indexed": 0, "cards": {"github": 1000, "hackernews": 667, "producthunt": 995}, "snapshot_cards": 2662}
+OK: no card was added
+
+## Search with citations and filters (M06-001, M06-003, M06-004, ETH-004)
+GET /coverage 200 {"cards": 2662, "chunks": 2743, "by_source": {"github": 1000, "hackernews": 667, "producthunt": 995}, "published": {"oldest": "2008-03-10", "newest": "2026-11-28"}, "last_retrieved": "2026-11-28T19:30:34+00:00", "niches": 3093, "cards_without_niche": 667}
+POST /search {"query": "tool that helps students plan study time"} 200, 10 items
+  card_ca86dbfa21b24e62#c0 github https://github.com/ericl574/ai-student-toolkit
+  card_8f3b96b989c15d5f#c0 github https://github.com/abinjoyal/Study-Planner
+  card_2ff77bb8cf827218#c0 github https://github.com/MihisaraNet/StudyNova
+OK: every result cites a stored card with the same address
+POST /search {"query": "tool that helps students plan study time", "filters": {"source": "github"}} 200, 10 items
+  card_ca86dbfa21b24e62#c0 github https://github.com/ericl574/ai-student-toolkit
+  card_8f3b96b989c15d5f#c0 github https://github.com/abinjoyal/Study-Planner
+  card_2ff77bb8cf827218#c0 github https://github.com/MihisaraNet/StudyNova
+OK: every result cites a stored card with the same address
+OK: only github results
+POST /search {"query": "tool that helps students plan study time", "filters": {"source": "hackernews"}} 200, 10 items
+  card_a473640e43d3f5f1#c0 hackernews https://alexedwards.net/blog/an-overview-of-go-tooling-v2
+  card_b93cbaad68379ef9#c3 hackernews https://news.ycombinator.com/item?id=50647440
+  card_0ad55d3915064f0c#c0 hackernews https://github.com/rronkus/dupfinder
+OK: every result cites a stored card with the same address
+OK: only hackernews results
+POST /search {"query": "tool that helps students plan study time", "filters": {"source": "producthunt"}} 200, 10 items
+  card_bcad19eb1fbdbc47#c0 producthunt https://producthunt.com/products/gauth-ai-course
+  card_fdc03cb44ac35007#c0 producthunt https://producthunt.com/products/lingoken/launches/lingoken
+  card_bd963722023c4fb2#c0 producthunt https://producthunt.com/products/flourish-daily
+OK: every result cites a stored card with the same address
+OK: only producthunt results
+POST /search {"query": "find broken links", "filters": {"date_from": "2025-01-01", "date_to": "2025-12-31"}} 200, 9 items
+  card_716cf9e2237ac9db#c0 github https://github.com/asgeirtj/system_prompts_leaks
+  card_7523c26229679742#c0 github https://github.com/YishenTu/claudian
+  card_7b8c03226078a96e#c0 github https://github.com/Visual-Studio-Coder/Recap
+OK: every result cites a stored card with the same address
+49 cited results checked
+
+## Retrieval quality (M06-006)
+OK: the live search returns the recorded results for 20 of 20 queries
+$ python eval/retrieval/retrieval_eval.py
+words_only         recall@5 0.0642  MRR 0.7326
+vectors_only       recall@5 0.0427  MRR 0.4704
+hybrid             recall@5 0.0782  MRR 0.6054
+vectors_reranked   recall@5 0.0647  MRR 0.5750
+hybrid_reranked    recall@5 0.0980  MRR 0.6958
+best possible recall@5: 0.2563
+not below the baseline
+OK: scores are not below the baseline
+
+## Scouts on demand (M04-002)
+POST /scout {"source": "github", "limit": 3, "query": "study planner"} 200, items 3, error None
+OK: on-demand scouting returned items
+
+## Scouts on a schedule (M04-002)
+deployed CronJob scouts: schedule '0 1 * * *'
+temporary copy scouts-schedule-check: every minute, limit 3, scratch volume
+OK: the CronJob controller created a job on schedule
+job scouts-schedule-check-29931811, created 2026-11-28T23:31:00Z
+{"ts": 1795908669.216, "job": "scouts", "source": "hackernews", "items": 3, "error": null}
+{"ts": 1795908698.158, "job": "scouts", "source": "github", "items": 3, "error": null}
+{"ts": 1795908698.998, "job": "scouts", "source": "producthunt", "items": 3, "error": null}
+OK: every source returned items
+NAME        SCHEDULE    TIMEZONE   SUSPEND   ACTIVE   LAST SCHEDULE   AGE
+scouts      0 1 * * *   <none>     False     0        <none>          11h
+ingestion   0 3 * * *   <none>     False     0        <none>          15h
+
+P04 gate demonstration passed
+
+## Network rules (M05-003)
+$ KUBE_CONTEXT=kind-idea-validator sh scripts/netpol_test.sh   (2026-11-29T04:31:49+05:00)
+OK: M5 pod (app=tools) reaches the internet (HTTP 200)
+OK: a pod reaches another pod in the namespace (HTTP 404)
+OK: UI (app=ui) reaches the API (app=gateway) (HTTP 404)
+OK: non-M5 pods resolve DNS
+OK: non-M5 pod cannot reach the internet (timed out)
+OK: UI cannot reach the internet (timed out)
+OK: UI cannot reach any other service (timed out)
+PASS: network policies enforced in namespace idea-validator
+exit 0

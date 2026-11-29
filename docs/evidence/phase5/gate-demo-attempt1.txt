@@ -1,0 +1,27 @@
+# P05 gate demonstration, 2026-11-29T18:12:27+05:00
+images:
+  agentops services-agentops:9f6057b
+  analyst services-analyst:9f6057b
+  critic services-critic:9f6057b
+  gateway services-gateway:9f6057b
+  ideation services-ideation:9f6057b
+  kb services-kb:9f6057b
+  orchestrator services-orchestrator:9f6057b
+  profile services-profile:9f6057b
+  redis redis:7-alpine@sha256:7f7d30b7fdd09467bac58198a1f166dd69789d348d4fe859cccb20e0cf287fbe
+  scorer services-scorer:9f6057b
+  scouts services-scouts:9f6057b
+  tools services-tools:9f6057b
+  ui services-ui:9f6057b
+  validators services-validators:9f6057b
+  verdict services-verdict:9f6057b
+
+OK: a student registers through the ingress
+OK: the student saves a profile
+OK: a Validate run starts for: An AI tool that screens job candidates and schedules interviews for small businesses
+run 0bc7f2c633cc408a94a4abed14d1eb4d
+  +   0.1s state=evidence model_calls=0 tokens=0
+  +   1.1s state=scorers model_calls=0 tokens=0
+  +   3.3s state=failed model_calls=6 tokens=0
+FAIL: the run ends done (state failed, error no scorer could reach the scoring model; try again later)
+exit 1

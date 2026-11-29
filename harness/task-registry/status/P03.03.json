@@ -1,0 +1,8 @@
+{
+ "status": "done",
+ "pr": "https://github.com/Abdullah-SE-bit/SCD_Proj/pull/226",
+ "evidence": [
+  "rubrics/README.md",
+  "docs/evidence/phase3/rubric-tests.txt"
+ ]
+}

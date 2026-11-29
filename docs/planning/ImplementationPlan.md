@@ -126,7 +126,7 @@ Demonstrable result: Browser submits an idea and sees a fixture verdict card ser
 
 kind plus Calico, namespace, default-deny and M5 egress.
 
-- Module M14; owner `Demidoga`; reviewer `Abdullah-SE-bit`; complexity M; status not done
+- Module M14; owner `Demidoga`; reviewer `Abdullah-SE-bit`; complexity M; status done
 - Depends on: P00
 - Requirements: SET-001, NET-001, NET-002, K8S-001, K8S-010
 - File scope: `k8s/**`, `scripts/**`, `docs/**`
@@ -142,7 +142,7 @@ kind plus Calico, namespace, default-deny and M5 egress.
 
 One minimal service per module with /health and /ready, multi-stage non-root Dockerfile, pinned deps.
 
-- Module M14; owner `Abdullah-SE-bit`; reviewer `Demidoga`; complexity L; status not done
+- Module M14; owner `Abdullah-SE-bit`; reviewer `Demidoga`; complexity L; status done
 - Depends on: P00
 - Requirements: API-002, REP-002, M14-004, DKR-001, DKR-002, GEN-006
 - File scope: `services/**`, `jobs/**`, `tests/**`, `requirements*.txt`, `.dockerignore`
@@ -158,7 +158,7 @@ One minimal service per module with /health and /ready, multi-stage non-root Doc
 
 UI to gateway to orchestrator to fixture verdict, API address at runtime.
 
-- Module M1; owner `Demidoga`; reviewer `Abdullah-SE-bit`; complexity M; status not done
+- Module M1; owner `Demidoga`; reviewer `Abdullah-SE-bit`; complexity M; status done
 - Depends on: P00
 - Requirements: ARC-001, M01-002, CMN-005, CMN-008
 - File scope: `services/ui/**`, `services/gateway/**`, `tests/**`
@@ -174,7 +174,7 @@ UI to gateway to orchestrator to fixture verdict, API address at runtime.
 
 Deployments, Services, Ingress, probes, rolling update, compose for dev.
 
-- Module M14; owner `Abdullah-SE-bit`; reviewer `Demidoga`; complexity M; status not done
+- Module M14; owner `Abdullah-SE-bit`; reviewer `Demidoga`; complexity M; status done
 - Depends on: P01.01, P01.02, P01.03
 - Requirements: K8S-002, K8S-007, K8S-008, SET-002, SET-004
 - File scope: `k8s/**`, `docker-compose.yml`, `README.md`, `scripts/**`
@@ -190,7 +190,7 @@ Deployments, Services, Ingress, probes, rolling update, compose for dev.
 
 Jenkins in container, SCM polling, build, push, deploy, smoke, rollback.
 
-- Module M14; owner `Demidoga`; reviewer `Abdullah-SE-bit`; complexity L; status not done
+- Module M14; owner `Demidoga`; reviewer `Abdullah-SE-bit`; complexity L; status done
 - Depends on: P01.04
 - Requirements: M14-003, JNK-001, JNK-002, JNK-003, JNK-004, DKR-003, CIC-001
 - File scope: `Jenkinsfile`, `scripts/**`, `docs/**`
@@ -206,7 +206,7 @@ Jenkins in container, SCM polling, build, push, deploy, smoke, rollback.
 
 All Phase 1 tasks merged and demonstrated.
 
-- Module M14; owner `Abdullah-SE-bit`; reviewer `Demidoga`; complexity S; status not done
+- Module M14; owner `Abdullah-SE-bit`; reviewer `Demidoga`; complexity S; status done
 - Depends on: P00, P01.01, P01.02, P01.03, P01.04, P01.05
 - Requirements: CMN-008
 - File scope: `docs/**`, `harness/task-registry/status/**`
@@ -226,7 +226,7 @@ Demonstrable result: Register, log in, edit profile, see idea history.
 
 Postgres schema and layered M2 backend.
 
-- Module M2; owner `Demidoga`; reviewer `Abdullah-SE-bit`; complexity M; status not done
+- Module M2; owner `Demidoga`; reviewer `Abdullah-SE-bit`; complexity M; status done
 - Depends on: P01
 - Requirements: M02-001, M02-002, M02-005, DBS-001
 - File scope: `services/profile/**`, `contracts/database/**`, `tests/**`
@@ -242,7 +242,7 @@ Postgres schema and layered M2 backend.
 
 Register, login, profile endpoints at the gateway.
 
-- Module M1; owner `Demidoga`; reviewer `Abdullah-SE-bit`; complexity M; status not done
+- Module M1; owner `Demidoga`; reviewer `Abdullah-SE-bit`; complexity M; status done
 - Depends on: P02.01
 - Requirements: M01-003, API-003, SCH-002, SEC-001
 - File scope: `services/gateway/**`, `services/profile/**`, `tests/**`
@@ -258,7 +258,7 @@ Register, login, profile endpoints at the gateway.
 
 Idea versions, compare, Redis cache keyed by profile, rubric, engine and snapshot versions.
 
-- Module M2; owner `Abdullah-SE-bit`; reviewer `Demidoga`; complexity M; status not done
+- Module M2; owner `Abdullah-SE-bit`; reviewer `Demidoga`; complexity M; status done
 - Depends on: P02.01
 - Requirements: USR-009, M02-003, M02-004, CMN-002, API-006, DBS-003
 - File scope: `services/profile/**`, `services/gateway/**`, `tests/**`
@@ -274,7 +274,7 @@ Idea versions, compare, Redis cache keyed by profile, rubric, engine and snapsho
 
 Profile editor, history, comparison with component tests.
 
-- Module M1; owner `Demidoga`; reviewer `Abdullah-SE-bit`; complexity M; status not done
+- Module M1; owner `Demidoga`; reviewer `Abdullah-SE-bit`; complexity M; status done
 - Depends on: P02.02, P02.03
 - Requirements: M01-001, M01-004
 - File scope: `services/ui/**`, `tests/**`
@@ -290,7 +290,7 @@ Profile editor, history, comparison with component tests.
 
 All Phase 2 tasks merged and demonstrated.
 
-- Module M14; owner `Demidoga`; reviewer `Abdullah-SE-bit`; complexity S; status not done
+- Module M14; owner `Demidoga`; reviewer `Abdullah-SE-bit`; complexity S; status done
 - Depends on: P01, P02.01, P02.02, P02.03, P02.04
 - Requirements: IFC-002
 - File scope: `docs/**`, `harness/task-registry/status/**`
@@ -310,7 +310,7 @@ Demonstrable result: POST scores to the engine and get gates, verdict, stability
 
 Pure functions with config from ConfigMap.
 
-- Module M11; owner `Abdullah-SE-bit`; reviewer `Demidoga`; complexity L; status not done
+- Module M11; owner `Abdullah-SE-bit`; reviewer `Demidoga`; complexity L; status done
 - Depends on: P01
 - Requirements: M11-001, M11-002, M11-003, GAT-001, GAT-002, GAT-003, GAT-004, GAT-005, FLW-001, SCR-001, SCR-002, SCR-003, SCR-004, SCR-005, SCR-006, SCH-005, API-010, VER-001, CMN-003
 - File scope: `services/verdict/**`, `config/**`, `tests/**`, `k8s/**`
@@ -326,7 +326,7 @@ Pure functions with config from ConfigMap.
 
 Adjustments, 14-run sensitivity, smallest change search.
 
-- Module M11; owner `Abdullah-SE-bit`; reviewer `Demidoga`; complexity L; status not done
+- Module M11; owner `Abdullah-SE-bit`; reviewer `Demidoga`; complexity L; status done
 - Depends on: P03.01
 - Requirements: M11-004, SCR-007, SCR-008, SCR-009, SCR-010, SCR-011, USR-011
 - File scope: `services/verdict/**`, `tests/**`
@@ -342,7 +342,7 @@ Adjustments, 14-run sensitivity, smallest change search.
 
 Versioned rubric files with anchors and worked examples; students review content.
 
-- Module M9; owner `Demidoga`; reviewer `Abdullah-SE-bit`; complexity M; status not done
+- Module M9; owner `Demidoga`; reviewer `Abdullah-SE-bit`; complexity M; status done
 - Depends on: P01
 - Requirements: RUB-001, DIM-001, DIM-002, VER-002
 - File scope: `rubrics/**`, `contracts/schemas/**`
@@ -358,7 +358,7 @@ Versioned rubric files with anchors and worked examples; students review content
 
 All Phase 3 tasks merged and demonstrated.
 
-- Module M14; owner `Abdullah-SE-bit`; reviewer `Demidoga`; complexity S; status not done
+- Module M14; owner `Abdullah-SE-bit`; reviewer `Demidoga`; complexity S; status done
 - Depends on: P01, P03.01, P03.02, P03.03
 - Requirements: CIC-002
 - File scope: `docs/**`, `harness/task-registry/status/**`
@@ -378,7 +378,7 @@ Demonstrable result: Search 1,500+ real cards with citations and measured retrie
 
 Allow-list, robots.txt, rate limit, cache, sanitiser, egress.
 
-- Module M5; owner `Abdullah-SE-bit`; reviewer `Demidoga`; complexity L; status not done
+- Module M5; owner `Abdullah-SE-bit`; reviewer `Demidoga`; complexity L; status done
 - Depends on: P01
 - Requirements: M05-001, M05-002, M05-003, API-007, DAT-001, ETH-001, ETH-002, ARC-007, NET-003
 - File scope: `services/tools/**`, `k8s/**`, `tests/**`, `config/**`
@@ -394,7 +394,7 @@ Allow-list, robots.txt, rate limit, cache, sanitiser, egress.
 
 Connectors, CronJob and on-demand, failure handling.
 
-- Module M4; owner `Abdullah-SE-bit`; reviewer `Demidoga`; complexity M; status not done
+- Module M4; owner `Abdullah-SE-bit`; reviewer `Demidoga`; complexity M; status done
 - Depends on: P04.01
 - Requirements: M04-001, M04-002, M04-003, K8S-003
 - File scope: `services/scouts/**`, `jobs/ingestion/**`, `k8s/**`, `tests/**`
@@ -410,7 +410,7 @@ Connectors, CronJob and on-demand, failure handling.
 
 Dedupe, chunk, embed, index, snapshot.
 
-- Module M6i; owner `Demidoga`; reviewer `Abdullah-SE-bit`; complexity L; status not done
+- Module M6i; owner `Demidoga`; reviewer `Abdullah-SE-bit`; complexity L; status done
 - Depends on: P04.02
 - Requirements: M6I-001, M6I-002, M6I-003, ETH-003, ETH-006, SCH-001, DBS-002
 - File scope: `jobs/ingestion/**`, `services/kb/**`, `tests/**`, `docs/**`
@@ -426,7 +426,7 @@ Dedupe, chunk, embed, index, snapshot.
 
 Search API with filters, citations, freshness.
 
-- Module M6; owner `Demidoga`; reviewer `Abdullah-SE-bit`; complexity L; status not done
+- Module M6; owner `Demidoga`; reviewer `Abdullah-SE-bit`; complexity L; status done
 - Depends on: P04.03
 - Requirements: M06-001, M06-002, M06-003, M06-004, M06-005, API-008, SCH-003, ARC-003, ETH-004
 - File scope: `services/kb/**`, `tests/**`
@@ -442,7 +442,7 @@ Search API with filters, citations, freshness.
 
 Students hand-write 20+ queries with relevant cards; baseline stored.
 
-- Module M6; owner `Demidoga`; reviewer `Abdullah-SE-bit`; complexity M; status not done
+- Module M6; owner `Demidoga`; reviewer `Abdullah-SE-bit`; complexity M; status done
 - Depends on: P04.04
 - Requirements: M06-006, CIC-003, CMN-006
 - File scope: `eval/retrieval/**`, `harness/**`, `.github/**`
@@ -458,7 +458,7 @@ Students hand-write 20+ queries with relevant cards; baseline stored.
 
 All Phase 4 tasks merged and demonstrated.
 
-- Module M14; owner `Demidoga`; reviewer `Abdullah-SE-bit`; complexity S; status not done
+- Module M14; owner `Demidoga`; reviewer `Abdullah-SE-bit`; complexity S; status done
 - Depends on: P03, P04.01, P04.02, P04.03, P04.04, P04.05
 - Requirements: M6I-003
 - File scope: `docs/**`, `harness/task-registry/status/**`
@@ -478,7 +478,7 @@ Demonstrable result: Validate a real idea with live progress and evidence-linked
 
 Parallel scorers, schemas, abstention; hosted model behind interface.
 
-- Module M9; owner `Demidoga`; reviewer `Abdullah-SE-bit`; complexity L; status not done
+- Module M9; owner `Demidoga`; reviewer `Abdullah-SE-bit`; complexity L; status done
 - Depends on: P04
 - Requirements: M09-001, M09-002, M09-003, M09-004, VAL-003, VAL-004, DIM-003, SCH-004, API-009
 - File scope: `services/validators/**`, `services/scorer/**`, `rubrics/**`, `tests/**`
@@ -494,7 +494,7 @@ Parallel scorers, schemas, abstention; hosted model behind interface.
 
 Intake, clarify, evidence, scorers, verdict, challenge, stability, card; retries, budgets, approval.
 
-- Module M3; owner `Abdullah-SE-bit`; reviewer `Demidoga`; complexity L; status not done
+- Module M3; owner `Abdullah-SE-bit`; reviewer `Demidoga`; complexity L; status done
 - Depends on: P04, P05.05, P05.06
 - Requirements: M03-001, M03-002, M03-003, M03-004, M03-005, VAL-001, VAL-002, VAL-005, VAL-006, USR-004, USR-005, ARC-002, ARC-004, CMN-001
 - File scope: `services/orchestrator/**`, `tests/**`
@@ -510,7 +510,7 @@ Intake, clarify, evidence, scorers, verdict, challenge, stability, card; retries
 
 Claim check, injection defence, input rail, challenge handling.
 
-- Module M12; owner `Abdullah-SE-bit`; reviewer `Demidoga`; complexity M; status not done
+- Module M12; owner `Abdullah-SE-bit`; reviewer `Demidoga`; complexity M; status done
 - Depends on: P04
 - Requirements: M12-001, M12-002, M12-003, M12-004, API-011, USR-008, ETH-005, CMN-004
 - File scope: `services/critic/**`, `tests/**`
@@ -526,7 +526,7 @@ Claim check, injection defence, input rail, challenge handling.
 
 SSE stream, approvals, card, insufficient evidence view.
 
-- Module M1; owner `Demidoga`; reviewer `Abdullah-SE-bit`; complexity L; status not done
+- Module M1; owner `Demidoga`; reviewer `Abdullah-SE-bit`; complexity L; status done
 - Depends on: P05.02, P05.01, P05.03
 - Requirements: USR-003, USR-006, USR-010, GEN-003, API-004, API-005, USR-007
 - File scope: `services/gateway/**`, `services/ui/**`, `tests/**`
@@ -542,7 +542,7 @@ SSE stream, approvals, card, insufficient evidence view.
 
 Trace APIs, JSON lines, replay.
 
-- Module M13; owner `Abdullah-SE-bit`; reviewer `Demidoga`; complexity M; status not done
+- Module M13; owner `Abdullah-SE-bit`; reviewer `Demidoga`; complexity M; status done
 - Depends on: P04
 - Requirements: M13-001, OPS-001, OPS-002, API-012, SCH-006, ARC-006, K8S-009
 - File scope: `services/agentops/**`, `services/**`, `tests/**`
@@ -558,7 +558,7 @@ Trace APIs, JSON lines, replay.
 
 Caps for tokens, pages, steps, cost; prompt and rubric registry.
 
-- Module M13; owner `Abdullah-SE-bit`; reviewer `Demidoga`; complexity M; status not done
+- Module M13; owner `Abdullah-SE-bit`; reviewer `Demidoga`; complexity M; status done
 - Depends on: P05.05
 - Requirements: M13-002, M13-003, OPS-003, OPS-004
 - File scope: `services/agentops/**`, `services/orchestrator/**`, `services/tools/**`, `config/**`, `tests/**`
@@ -574,7 +574,7 @@ Caps for tokens, pages, steps, cost; prompt and rubric registry.
 
 All Phase 5 tasks merged and demonstrated.
 
-- Module M14; owner `Abdullah-SE-bit`; reviewer `Demidoga`; complexity S; status not done
+- Module M14; owner `Abdullah-SE-bit`; reviewer `Demidoga`; complexity S; status done
 - Depends on: P04, P05.01, P05.02, P05.03, P05.04, P05.05, P05.06
 - Requirements: VAL-006
 - File scope: `docs/**`, `harness/task-registry/status/**`
@@ -678,7 +678,7 @@ Demonstrable result: Discover returns ranked gap-based ideas with cards.
 
 Clustering, naming, monthly series, rising/flat/saturated, gaps.
 
-- Module M7; owner `Demidoga`; reviewer `Abdullah-SE-bit`; complexity L; status not done
+- Module M7; owner `Demidoga`; reviewer `Abdullah-SE-bit`; complexity L; status done
 - Depends on: P04
 - Requirements: M07-001, M07-002, GEN-001
 - File scope: `services/analyst/**`, `tests/**`

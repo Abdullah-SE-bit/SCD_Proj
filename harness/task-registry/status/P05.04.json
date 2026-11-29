@@ -1,0 +1,12 @@
+{
+ "status": "done",
+ "pr": "https://github.com/Abdullah-SE-bit/SCD_Proj/pull/258",
+ "evidence": [
+  "docs/evidence/phase5/P05.04-live.txt",
+  "docs/evidence/phase5/P05.04-tests.txt",
+  "docs/evidence/phase5/P05.04-card-fixture.png",
+  "docs/evidence/phase5/P05.04-approval-fixture.png",
+  "tests/e2e/test_e2e_validate.py",
+  "docs/evidence/phase5/P05.04-merged.txt"
+ ]
+}

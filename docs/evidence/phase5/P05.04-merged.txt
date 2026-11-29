@@ -1,0 +1,57 @@
+P05.04 after the merge, 2026-11-29, kind cluster idea-validator redeployed from dev 9f6057b (PR 258) with
+scripts/deploy.sh; every module image carries that tag and every replica is ready.
+
+--- scripts/smoke_test.sh
+OK: every workload is ready
+OK: 14 services answer /health and /ready
+OK: postgres, redis and qdrant answer
+OK: ingress serves the UI
+OK: UI to gateway through the ingress answers
+OK: register, log in, profile, history and cache metrics through the ingress
+OK: knowledge base search answers: [{"evidence_id": "card_8f3b96b989c15d5f#c0", "card_id": "card_8f3b96b989c15d5f",
+PASS: smoke test
+
+--- One real Validate run through the ingress, then a what-if changing only the goal (throw-away account)
+Seen: the stream showed calls and spend growing; the card named three dimensions it could not score. The model
+provider answered 429 (quota) to two scorer calls, shown as failed calls and "the scoring model is unavailable". The
+what-if asked those scorers again, was refused every time and ended "failed" with that message; its idea version 2
+stays in history without a verdict. A what-if that finished with version 2 and no new model call was seen before the
+merge (P05.04-live.txt). A first attempt of this check stopped in the check script while printing (Windows text
+encoding), after its run had finished.
+
+register 201
+save profile 200
+POST /validate 200 ['run_id']
+  content type: text/event-stream
+  +   0.0s state=intake calls=0 model_calls=0 tokens=0
+  +   1.1s state=evidence calls=1 model_calls=0 tokens=0
+  +   2.2s state=scorers calls=4 model_calls=0 tokens=0
+  +   3.3s state=scorers calls=6 model_calls=1 tokens=1250
+  +   4.4s state=scorers calls=7 model_calls=2 tokens=2936
+  +  17.2s state=scorers calls=9 model_calls=3 tokens=4615
+  +  30.1s state=scorers calls=12 model_calls=5 tokens=6154
+  +  31.2s state=done calls=22 model_calls=6 tokens=6154
+  verdict INSUFFICIENT_EVIDENCE score 63.333 confidence 0.334 STABLE {'runs': 0, 'flipped': 0}
+  reasons ['only 1 independent sources on 1 platforms; needs 3 on 2', 'not scored for lack of evidence: demand_pain, differentiation, risk']
+  gates {'evidence': 'fail: only 1 independent sources on 1 platforms; needs 3 on 2', 'feasibility': 'pass: estimated 50 hours fit the 240 available', 'risk': 'fail: risk was not scored', 'duplicate': 'fail: differentiation was not scored'}
+  competition: 3 cites 1, with web link 1, model openai/gpt-oss-120b
+  feasibility: 5 cites 1, with web link 1, model openai/gpt-oss-120b
+  learning: 1 cites 1, with web link 1, model openai/gpt-oss-120b
+  abstained [{'dimension': 'demand_pain', 'reason': 'None of the provided evidence mentions a problem or demand for a tool that finds broken links in course websites, so there is no basis to assess demand pain.'}, {'dimension': 'differentiation', 'reason': 'the scoring model is unavailable'}, {'dimension': 'risk', 'reason': 'the scoring model is unavailable'}]
+  challenge accepted 0 dropped 0 notes ['the skeptic did not run']
+  idea version 1 saved True reused []
+  llm_call tools chat openai/gpt-oss-120b 1250 None
+  llm_call tools chat openai/gpt-oss-120b 1686 None
+  llm_call tools chat openai/gpt-oss-120b 1679 None
+  llm_call tools chat None 0 the provider answered 429
+  llm_call tools chat openai/gpt-oss-120b 1539 None
+  llm_call tools chat None 0 the provider answered 429
+POST /ideas/{id}/whatif (goal) 200 ['run_id']
+  content type: text/event-stream
+  +   0.0s state=intake calls=0 model_calls=0 tokens=0
+  +   1.1s state=scorers calls=3 model_calls=0 tokens=0
+  +   2.2s state=failed calls=14 model_calls=6 tokens=0
+  question: None error: no scorer could reach the scoring model; try again later
+versions 200 [1, 2]
+run without login 401
+another student reading the run 404

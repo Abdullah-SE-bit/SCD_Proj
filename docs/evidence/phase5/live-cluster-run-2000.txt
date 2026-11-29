@@ -1,0 +1,30 @@
+Live Validate run inside the kind cluster, 2026-11-29. Images 07fc5ea = origin/dev 1eacf4e (scorer max_tokens 2000)
+plus fix/P04.01-rate-limit and fix/P01.04-service-wiring. Model: openai/gpt-oss-120b through M5. One run with no
+other model traffic from the project sessions; no quality claim.
+
+test student 201
+start 202
+run 385334fba3a743bea9b22815e82df1fc state done error None seconds 34.3
+verdict INSUFFICIENT_EVIDENCE STABLE score 49.333 confidence 0.737
+gates {'evidence': 'pass', 'feasibility': 'fail', 'risk': 'pass', 'duplicate': 'pass'}
+reasons ['no build effort estimate', 'not scored for lack of evidence: feasibility']
+  demand_pain 4 0.9 cites 3 {}
+  competition 2 0.78 cites 3 {}
+  differentiation 3 0.78 cites 2 {}
+  risk 5 0.9 cites 1 {}
+  learning 0 0.9 cites 2 {}
+abstained [('feasibility', "The provided evidence describes existing AI hiring tools but gives no information about the time, skill requirements, or compute resources needed for the student's specific project, so the feasibility cannot be judged from the evidence.")]
+challenge notes ['the skeptic did not run']
+evidence 10 search {'scouted': [], 'problems': [], 'search_declined': False} saved True usage {'tokens': 0.0, 'pages': 0.0, 'steps': 7.0, 'cost_usd': 0.0}
+history (200, {'ideas': [{'idea_id': 'idea_5d417b8cd731451e9ec2aaa8b933b886', 'title': 'An AI tool that screens job candidates and schedules interviews for small busine', 'source': 'own', 'versions': 1, 'latest_version': 1, 'verdict': {'verdict': 'INSUFFICIENT_EVIDENCE', 'score': 49.333, 'confidence': 0.737, 'stability': 'STABLE', 'weakest_dimension': 'learning'}}]})
+trace 22 {'orchestrator:tool_call:transition': 7, 'kb:tool_call:search': 1, 'orchestrator:tool_call:evidence': 1, 'tools:llm_call:chat': 6, 'validators:tool_call:demand_pain': 1, 'validators:tool_call:competition': 1, 'validators:tool_call:risk': 1, 'validators:tool_call:feasibility': 1, 'orchestrator:decision:verdict': 1, 'orchestrator:tool_call:challenge': 1, 'orchestrator:tool_call:card': 1}
+analyst 200 (2662, 36)
+
+Model calls of this run, from its stored trace:
+08:53:51.103 latency_ms 3019.4 tokens in 1385 out 609 error None retry_after None
+08:53:52.143 latency_ms 3799.8 tokens in 1376 out 576 error None retry_after None
+08:53:52.297 latency_ms 3995.1 tokens in 1424 out 566 error None retry_after None
+08:53:53.217 latency_ms 2099.9 tokens in 1416 out 651 error None retry_after None
+08:53:59.372 latency_ms 11128.4 tokens in 1407 out 409 error None retry_after None
+08:54:09.749 latency_ms 16139.3 tokens in 1373 out 557 error None retry_after None
+tokens in these calls: 11749

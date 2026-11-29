@@ -11,3 +11,134 @@
 - Correction: the P00.01 record cited the #16 approval, which did not review that task; it now cites #8.
 - Correction: the P00.04 record now cites the #15 approval of the harness fixes instead of the one-line #17.
 - Owner removed the authorization label requirement.
+
+## P01.02 (https://github.com/Abdullah-SE-bit/SCD_Proj/pull/166)
+- Done: 12 service and 3 job skeletons, one image each; probes and image rules tested.
+- Not done: `gateway` and `ui` (P01.03); readiness has no dependencies yet; module requirements are not audited.
+- Decision: standard-library services (`services/README.md`); decision record due with the P01 gate.
+- The harness replan was dropped: the existing registry stays; issues follow it.
+- Next: P01.04 once P01.01, P01.02 and P01.03 are merged.
+
+## P01.04 (https://github.com/Abdullah-SE-bit/SCD_Proj/pull/209)
+- Done: everything deploys with `scripts/deploy.sh`; smoke test passes and fails when a service is removed; compose
+  data stores, gateway and UI start. Recorded `in_review`.
+- Not done: measured requests and limits, `rollout undo` demonstration, second-machine walkthrough.
+- Cluster `idea-validator` is running; namespace `ingress` holds Traefik.
+- Open question to the owner: `CLAUDE.md` still asks for a label on `done` records.
+- Next: P01.05 (secondary), then the P01 gate.
+
+## P01 gate
+- Demonstrated on `dev` c808e99: smoke test, network policies, browser card (`docs/evidence/screenshots/p01-gate-verdict-card.png`), Jenkins build 5.
+- P01.01 to P01.05 recorded `done`. The browser showed fixture data only; nothing is evaluated yet.
+- Open: nightly evaluation, measured resources, rollback demonstration on `dev`, second-machine walkthrough.
+- Jenkins is stopped. Next: Phase 2 (P02.01) and Phase 3 (P03.01, P03.03).
+
+## P03.01 (https://github.com/Abdullah-SE-bit/SCD_Proj/pull/214)
+- Done: gates, score, confidence, thresholds, floor, abstention, `/verdict`, rules ConfigMap shown live.
+- Not done: sensitivity, challenge, what-if (P03.02). Gate facts wait for the scorers (P05.01).
+
+## P04.01 (https://github.com/Abdullah-SE-bit/SCD_Proj/pull/215)
+- Done: `/fetch` and `/llm`; egress proven on the cluster.
+- Not done: no live model call (needs the API key and model name in `.env`, then `scripts/load_secrets.sh`).
+
+## P03.02 (https://github.com/Abdullah-SE-bit/SCD_Proj/pull/217)
+- Done: challenge adjustments, sensitivity, suggestions, `/whatif`; worked example reproduced.
+- Open: AMB-24 (flip count) for the instructor; applying a suggestion arrives with the run workflow.
+
+## P04.02 (https://github.com/Abdullah-SE-bit/SCD_Proj/pull/219)
+- Done: three connectors, on demand and CronJob; live run 679 Hacker News and 1000 GitHub items.
+- Open: Product Hunt needs `PRODUCT_HUNT_TOKEN` in `.env`, then `scripts/load_secrets.sh` and one more run. Recorded
+  `in_review` until then. Deployment wiring for profile database settings and the gateway signing key is still open.
+
+## P02.03 (https://github.com/Abdullah-SE-bit/SCD_Proj/pull/220)
+- Done: history, versions, comparison, cache with visible hits.
+- Open: cluster wiring for profile database, Redis, migrations and gateway signing key (no unblocked task covers
+  `k8s/`); not run against real Redis or PostgreSQL.
+
+## Cluster wiring fix (https://github.com/Abdullah-SE-bit/SCD_Proj/pull/224)
+- Accounts, profile, history, cache and search work on the cluster (`docs/evidence/P01.04-wiring.txt`).
+- The notes in the profile, kb and ingestion READMEs saying `k8s/` passes no settings are now out of date.
+- The scheduled ingestion CronJob has not been run on its own.
+
+## P03 gate (https://github.com/Abdullah-SE-bit/SCD_Proj/pull/228)
+- Demonstrated on the cluster (`docs/evidence/phase3/gate-demo.txt`). Both members reviewed rubric version 1 (#226).
+- Open: AMB-24 for the instructor. Next for this account: P09.01.
+
+## P04.02 done (https://github.com/Abdullah-SE-bit/SCD_Proj/pull/230)
+- All three sources fetched through M5.
+
+## Secrets script fix (https://github.com/Abdullah-SE-bit/SCD_Proj/pull/229)
+- Fixed the Windows path. Incident: a test overwrote the cluster secret `api-keys` with a dummy
+  `PRODUCT_HUNT_TOKEN`; reload with `sh scripts/load_secrets.sh` before restarting `tools`.
+
+## P09.01 started (https://github.com/Abdullah-SE-bit/SCD_Proj/pull/231)
+- Ready for the members: `eval/verdict/README.md`. The task waits for both sheets and the settled set.
+- The cluster secret `api-keys` was restored by the Demidoga session after the test accident noted above.
+
+## P05.05 (https://github.com/Abdullah-SE-bit/SCD_Proj/pull/237)
+- Done: trace API, client in every service, replay of verdict decisions, local demonstration.
+- Open: cluster wiring (`TRACE_URL`, `TRACE_DIR` with a volume); orchestrator records and replayers (P05.02).
+
+## P05.06 (https://github.com/Abdullah-SE-bit/SCD_Proj/pull/239)
+- Done: each cap tested; pause with approve and decline; tool-layer hard caps; version registry.
+- Open: the run workflow must use `Budget` (P05.02); caps are unmeasured; evaluation on a new version (P08.02).
+
+## P05.02 (https://github.com/Abdullah-SE-bit/SCD_Proj/pull/241)
+- Done: Validate runs in `services/orchestrator` (routes in its README). All 20 harness checks passed locally.
+- Real run (orchestrator, validators, scorer and verdict from this branch; cluster knowledge base and M5 `/llm` with
+  `openai/gpt-oss-120b`): finished in 14.1 s as `INSUFFICIENT_EVIDENCE`. demand_pain, feasibility and risk were
+  scored; the provider answered 429 (retry after a few seconds) to later calls. Fix next in `services/tools` (P04.01).
+- Not done: Skeptic (P07.02) and critic (P05.03) are not built; gateway, live progress and card screen are P05.04;
+  Discover (M03-001) is P07.03; cluster images are older than this code.
+- Deviation to report: the clarifying check runs after scoring, because M11 needs scores to simulate (AMB-12).
+
+## P05.02 (https://github.com/Abdullah-SE-bit/SCD_Proj/pull/241)
+- Done: Validate runs in `services/orchestrator` (routes in its README). All 20 harness checks passed locally.
+- Real run (orchestrator, validators, scorer and verdict from this branch; cluster knowledge base and M5 `/llm` with
+  `openai/gpt-oss-120b`): two runs ended `INSUFFICIENT_EVIDENCE` after 14.1 s and 24.1 s, with three and two of six
+  dimensions scored. The provider answers 429 (retry after a few seconds) when calls arrive together, so the rest
+  abstained. Fix next in `services/tools` (P04.01). Evidence: `docs/evidence/phase5/P05.02-real-run.txt`.
+- Not done: Skeptic (P07.02) and critic (P05.03) are not built; gateway, live progress and card screen are P05.04;
+  Discover (M03-001) is P07.03; cluster images are older than this code.
+- Deviation to report: the clarifying check runs after scoring, because M11 needs scores to simulate (AMB-12).
+
+## P04.01 follow-up: wait out the provider rate limit
+- Done: `services/tools` waits as long as the provider asks, at most 40 s and 6 tries per call, then answers 502 with `retry_after`.
+- Live (cluster, 600-token replies, before PR 243): one run scored 6 of 6; a run a minute later scored 4 of 6, two calls still refused after about 40 s. Evidence: `docs/evidence/phase5/live-cluster-run.txt`.
+- Not measured yet: the same with the 2,000-token replies of PR 243, which reserve more of the free tier's per-minute quota.
+
+## P01.04 follow-up: analyst database, tracing and trace storage
+- Done: the analyst gets `POSTGRES_*` and one CPU; tools, scouts, kb, analyst, profile, validators and orchestrator get `TRACE_URL`; agentops keeps traces on the `agentops-traces` volume.
+- Live: `GET /niches` answered 200 (2662 cards, 36 niches); a run stored 22 trace records and its verdict replayed to the same answer (`docs/evidence/phase5/live-cluster-run.txt`).
+- With the 2,000-token scorer replies, one run made six model calls, all answered, 11,749 tokens, 34.3 s; feasibility abstained by the model's choice, so the verdict was `INSUFFICIENT_EVIDENCE` (`docs/evidence/phase5/live-cluster-run-2000.txt`).
+
+## P05.03 (https://github.com/Abdullah-SE-bit/SCD_Proj/pull/247)
+- Done: `services/critic` serves `/check`, `/challenge` and `/input` (routes in its README).
+- Real call (`docs/evidence/phase5/P05.03-real-check.txt`): a stated claim was supported, an unrelated one was not,
+  and a claim carrying instructions was refused without the model.
+- Not done: the orchestrator calls `/input` in a follow-up; the gateway and screen for Challenge are P05.04; a
+  scorer's `duplicate_product` is not yet checked against the evidence (CMN-004, services/validators or scorer).
+- Deviation to report: the budget approval gate (M12-004) is in the orchestrator, which holds the run's budget.
+
+## P05.06 follow-up: daily token cap raised to 600,000
+- The owner approved 600,000 tokens a day (all models together) on 2026-11-29. Per-run caps are unchanged.
+- The count is in M5's memory: it starts again when the tools pod restarts, so batch jobs keep their own ledger.
+## P05.02 follow-up: input rail at intake
+- Done: intake checks the idea, title and claims with M12 `/input`; refused input ends the run with the reason, and an unreachable rail ends it too.
+- Run once in the cluster (`docs/evidence/phase5/live-cluster-run-3.txt`): the critic received the input checks and the run passed them. Three of six model calls were refused (429, retry after 316 to 426 s), most likely the daily quota of `openai/gpt-oss-120b`, so the new feasibility instruction (PR 248) is still not seen working in the cluster.
+## P04.01 follow-up: three allowed Groq models
+- Done: `/llm` takes an optional `model` (`openai/gpt-oss-120b`, `openai/gpt-oss-20b`, `qwen/qwen3.8-27b`); without it the configured model answers. In a first test a few minutes earlier all three answered; in the recorded one the two gpt-oss models answered and qwen was refused (429, no `retry_after`) (`docs/evidence/phase5/three-models.txt`). Do not rely on qwen.
+- Not shown: that their daily quotas are independent. Groq's limits page lists limits per model; the drafting run will show it.
+- Unchanged: the project's own cap of 400,000 tokens a day covers all models together. Raising it needs the owner.
+- Dataset drafting: record which model wrote each example and keep `openai/gpt-oss-120b` for the examples to be hand-checked. qwen is a preview model on Groq.
+
+## P01.04 follow-up: smoke test no longer needs the fixture routes
+- Done: `scripts/smoke_test.sh` checks `GET /api/health` through the ingress; `SMOKE_EXPECT` still makes a failing run. Passing and failing output: `docs/evidence/phase5/smoke-health.txt`.
+- README still describes the fixture verdict; update it when P05.04 is merged.
+
+## P05 (https://github.com/Abdullah-SE-bit/SCD_Proj/pull/260)
+- Done: Phase 5 demonstrated (`docs/evidence/phase5/gate-demo.txt`): six of six dimensions scored with cited evidence,
+  verdict NO-GO from M11, history saved, decision replayed to the same answer.
+- The run used `openai/gpt-oss-20b` (set on the tools deployment, then restored); `openai/gpt-oss-120b` was over its
+  quota (`gate-demo-attempt1.txt`).
+- Open: the Skeptic does not run until P07.02 adds `/objections`.

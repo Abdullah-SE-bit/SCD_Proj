@@ -13,7 +13,7 @@
    "acceptance": "Niche map with trend series is built from collected public-source cards.",
    "verification": "e2e",
    "depends_on": [],
-   "status": "unimplemented",
+   "status": "in_progress",
    "evidence": []
   },
   {
@@ -43,8 +43,13 @@
    "acceptance": "Verdict card shows verdict, evidence, what-would-change and stability.",
    "verification": "e2e",
    "depends_on": [],
-   "status": "unimplemented",
-   "evidence": []
+   "status": "implemented",
+   "evidence": [
+    "services/ui/src/VerdictCard.test.tsx",
+    "tests/e2e/test_e2e_validate.py",
+    "docs/evidence/phase5/P05.04-live.txt",
+    "docs/evidence/phase5/P05.04-merged.txt"
+   ]
   },
   {
    "id": "GEN-004",
@@ -88,7 +93,7 @@
    "acceptance": "Every module has its own container running in the cluster.",
    "verification": "demo",
    "depends_on": [],
-   "status": "unimplemented",
+   "status": "in_progress",
    "evidence": []
   },
   {
@@ -163,8 +168,11 @@
    "acceptance": "Every source has a recorded permission basis; robots.txt and rate limits enforced by M5.",
    "verification": "test",
    "depends_on": [],
-   "status": "unimplemented",
-   "evidence": []
+   "status": "implemented",
+   "evidence": [
+    "services/tools/scd_tools/sources.json",
+    "services/tools/test_tools_politeness.py"
+   ]
   },
   {
    "id": "SEC-001",
@@ -178,7 +186,7 @@
    "acceptance": "Stored cards contain only public idea data.",
    "verification": "inspection",
    "depends_on": [],
-   "status": "unimplemented",
+   "status": "in_progress",
    "evidence": []
   },
   {
@@ -240,8 +248,14 @@
    "acceptance": "Live stream shows agent, tool calls, spend during a run.",
    "verification": "e2e",
    "depends_on": [],
-   "status": "unimplemented",
-   "evidence": []
+   "status": "implemented",
+   "evidence": [
+    "services/gateway/test_gateway_runs.py",
+    "services/ui/src/App.test.tsx",
+    "tests/e2e/test_e2e_validate.py",
+    "docs/evidence/phase5/P05.04-live.txt",
+    "docs/evidence/phase5/P05.04-merged.txt"
+   ]
   },
   {
    "id": "USR-004",
@@ -255,7 +269,7 @@
    "acceptance": "Run pauses with stated cost; approve and decline both work.",
    "verification": "e2e",
    "depends_on": [],
-   "status": "unimplemented",
+   "status": "in_progress",
    "evidence": []
   },
   {
@@ -270,7 +284,7 @@
    "acceptance": "Only result-changing questions are asked; card appears.",
    "verification": "e2e",
    "depends_on": [],
-   "status": "unimplemented",
+   "status": "in_progress",
    "evidence": []
   },
   {
@@ -287,8 +301,14 @@
    "depends_on": [
     "SCH-005"
    ],
-   "status": "unimplemented",
-   "evidence": []
+   "status": "implemented",
+   "evidence": [
+    "services/ui/src/VerdictCard.test.tsx",
+    "tests/e2e/test_e2e_validate.py",
+    "docs/evidence/phase5/P05.04-live.txt",
+    "docs/evidence/phase5/P05.04-card-fixture.png",
+    "docs/evidence/phase5/P05.04-merged.txt"
+   ]
   },
   {
    "id": "USR-007",
@@ -304,8 +324,12 @@
    "depends_on": [
     "SCR-010"
    ],
-   "status": "unimplemented",
-   "evidence": []
+   "status": "implemented",
+   "evidence": [
+    "services/ui/src/App.test.tsx",
+    "tests/e2e/test_e2e_validate.py",
+    "docs/evidence/phase5/P05.04-live.txt"
+   ]
   },
   {
    "id": "USR-008",
@@ -319,7 +343,7 @@
    "acceptance": "Challenged claim is defended or removed with reason.",
    "verification": "e2e",
    "depends_on": [],
-   "status": "unimplemented",
+   "status": "in_progress",
    "evidence": []
   },
   {
@@ -334,8 +358,12 @@
    "acceptance": "History, versions and six-dimension comparison shown.",
    "verification": "e2e",
    "depends_on": [],
-   "status": "unimplemented",
-   "evidence": []
+   "status": "implemented",
+   "evidence": [
+    "services/profile/test_profile_history.py",
+    "services/profile/test_profile_compare.py",
+    "services/gateway/test_gateway_history.py"
+   ]
   },
   {
    "id": "USR-010",
@@ -349,8 +377,11 @@
    "acceptance": "Card names missing evidence and shows no guessed verdict.",
    "verification": "e2e",
    "depends_on": [],
-   "status": "unimplemented",
-   "evidence": []
+   "status": "implemented",
+   "evidence": [
+    "services/ui/src/VerdictCard.test.tsx",
+    "tests/e2e/test_e2e_validate.py"
+   ]
   },
   {
    "id": "USR-011",
@@ -364,8 +395,10 @@
    "acceptance": "Test with two profiles yields differing verdicts for a large idea.",
    "verification": "test",
    "depends_on": [],
-   "status": "unimplemented",
-   "evidence": []
+   "status": "implemented",
+   "evidence": [
+    "services/verdict/test_verdict_suggest.py"
+   ]
   },
   {
    "id": "ARC-001",
@@ -379,7 +412,7 @@
    "acceptance": "Browser only calls M1.",
    "verification": "test",
    "depends_on": [],
-   "status": "unimplemented",
+   "status": "in_progress",
    "evidence": []
   },
   {
@@ -394,7 +427,7 @@
    "acceptance": "Call graph matches diagram or deviation is documented.",
    "verification": "inspection",
    "depends_on": [],
-   "status": "unimplemented",
+   "status": "in_progress",
    "evidence": []
   },
   {
@@ -409,7 +442,7 @@
    "acceptance": "Data paths implemented as drawn.",
    "verification": "inspection",
    "depends_on": [],
-   "status": "unimplemented",
+   "status": "in_progress",
    "evidence": []
   },
   {
@@ -424,7 +457,7 @@
    "acceptance": "Scores flow to M11; verdict passes critic/guardrail path.",
    "verification": "inspection",
    "depends_on": [],
-   "status": "unimplemented",
+   "status": "in_progress",
    "evidence": []
   },
   {
@@ -454,7 +487,7 @@
    "acceptance": "Traces from every module appear under a run id.",
    "verification": "test",
    "depends_on": [],
-   "status": "unimplemented",
+   "status": "in_progress",
    "evidence": []
   },
   {
@@ -469,8 +502,10 @@
    "acceptance": "NetworkPolicy test proves only M5 egress.",
    "verification": "infra-test",
    "depends_on": [],
-   "status": "unimplemented",
-   "evidence": []
+   "status": "implemented",
+   "evidence": [
+    "docs/evidence/phase4-egress.txt"
+   ]
   },
   {
    "id": "DSC-001",
@@ -546,8 +581,11 @@
    "acceptance": "Intake asks only when needed.",
    "verification": "test",
    "depends_on": [],
-   "status": "unimplemented",
-   "evidence": []
+   "status": "implemented",
+   "evidence": [
+    "services/orchestrator/scd_orchestrator/intake.py",
+    "services/orchestrator/test_orchestrator_intake.py"
+   ]
   },
   {
    "id": "VAL-002",
@@ -561,8 +599,11 @@
    "acceptance": "Thin evidence triggers on-demand scouting within budget.",
    "verification": "test",
    "depends_on": [],
-   "status": "unimplemented",
-   "evidence": []
+   "status": "implemented",
+   "evidence": [
+    "services/orchestrator/scd_orchestrator/evidence.py",
+    "services/orchestrator/test_orchestrator_evidence.py"
+   ]
   },
   {
    "id": "VAL-003",
@@ -576,8 +617,12 @@
    "acceptance": "Trace shows overlapping scorer execution.",
    "verification": "test",
    "depends_on": [],
-   "status": "unimplemented",
-   "evidence": []
+   "status": "implemented",
+   "evidence": [
+    "docs/evidence/phase5/scorers.txt",
+    "services/validators/test_validators.py",
+    "docs/evidence/phase5/P05.01-live.txt"
+   ]
   },
   {
    "id": "VAL-004",
@@ -591,8 +636,12 @@
    "acceptance": "Features are deterministic functions of retrieved data.",
    "verification": "unit",
    "depends_on": [],
-   "status": "unimplemented",
-   "evidence": []
+   "status": "implemented",
+   "evidence": [
+    "docs/evidence/phase5/scorers.txt",
+    "services/validators/test_validators.py",
+    "docs/evidence/phase5/P05.01-live.txt"
+   ]
   },
   {
    "id": "VAL-005",
@@ -606,7 +655,7 @@
    "acceptance": "Trace shows the order and cost.",
    "verification": "test",
    "depends_on": [],
-   "status": "unimplemented",
+   "status": "in_progress",
    "evidence": []
   },
   {
@@ -621,8 +670,11 @@
    "acceptance": "No model output can set a verdict.",
    "verification": "test",
    "depends_on": [],
-   "status": "unimplemented",
-   "evidence": []
+   "status": "implemented",
+   "evidence": [
+    "services/orchestrator/scd_orchestrator/steps.py",
+    "services/orchestrator/test_orchestrator_validate.py"
+   ]
   },
   {
    "id": "M01-001",
@@ -636,7 +688,7 @@
    "acceptance": "All listed views exist behind M1.",
    "verification": "e2e",
    "depends_on": [],
-   "status": "unimplemented",
+   "status": "in_progress",
    "evidence": []
   },
   {
@@ -651,8 +703,11 @@
    "acceptance": "Same image runs against two API addresses.",
    "verification": "test",
    "depends_on": [],
-   "status": "unimplemented",
-   "evidence": []
+   "status": "implemented",
+   "evidence": [
+    "docs/evidence/phase1/ui-runtime-api.txt",
+    "services/ui/nginx/default.conf.template"
+   ]
   },
   {
    "id": "M01-003",
@@ -666,8 +721,11 @@
    "acceptance": "Unauthenticated, over-limit and invalid requests rejected.",
    "verification": "test",
    "depends_on": [],
-   "status": "unimplemented",
-   "evidence": []
+   "status": "implemented",
+   "evidence": [
+    "docs/evidence/phase2/accounts-http.txt",
+    "services/gateway/test_gateway_auth.py"
+   ]
   },
   {
    "id": "M01-004",
@@ -681,8 +739,11 @@
    "acceptance": "UI component tests run in CI.",
    "verification": "ci",
    "depends_on": [],
-   "status": "unimplemented",
-   "evidence": []
+   "status": "implemented",
+   "evidence": [
+    "services/ui/src/App.test.tsx",
+    "services/ui/src/VerdictCard.test.tsx"
+   ]
   },
   {
    "id": "M02-001",
@@ -696,7 +757,7 @@
    "acceptance": "Data persisted in Postgres; cache in Redis.",
    "verification": "integration",
    "depends_on": [],
-   "status": "unimplemented",
+   "status": "in_progress",
    "evidence": []
   },
   {
@@ -711,8 +772,10 @@
    "acceptance": "Fresh database migrates to head.",
    "verification": "integration",
    "depends_on": [],
-   "status": "unimplemented",
-   "evidence": []
+   "status": "implemented",
+   "evidence": [
+    "docs/evidence/phase2/m2-migrations.txt"
+   ]
   },
   {
    "id": "M02-003",
@@ -726,8 +789,10 @@
    "acceptance": "Changing either version misses cache.",
    "verification": "unit",
    "depends_on": [],
-   "status": "unimplemented",
-   "evidence": []
+   "status": "implemented",
+   "evidence": [
+    "services/profile/test_profile_cache.py"
+   ]
   },
   {
    "id": "M02-004",
@@ -741,8 +806,11 @@
    "acceptance": "Hits shown in trace and metrics.",
    "verification": "test",
    "depends_on": [],
-   "status": "unimplemented",
-   "evidence": []
+   "status": "implemented",
+   "evidence": [
+    "services/profile/test_profile_cache.py",
+    "services/gateway/test_gateway_history.py"
+   ]
   },
   {
    "id": "M02-005",
@@ -756,7 +824,7 @@
    "acceptance": "Layering enforced by structure and review.",
    "verification": "inspection",
    "depends_on": [],
-   "status": "unimplemented",
+   "status": "in_progress",
    "evidence": []
   },
   {
@@ -771,7 +839,7 @@
    "acceptance": "State transitions unit-tested.",
    "verification": "unit",
    "depends_on": [],
-   "status": "unimplemented",
+   "status": "in_progress",
    "evidence": []
   },
   {
@@ -786,8 +854,11 @@
    "acceptance": "Retry and timeout tests pass.",
    "verification": "test",
    "depends_on": [],
-   "status": "unimplemented",
-   "evidence": []
+   "status": "implemented",
+   "evidence": [
+    "services/orchestrator/scd_orchestrator/clients.py",
+    "services/orchestrator/test_orchestrator_scorers.py"
+   ]
   },
   {
    "id": "M03-003",
@@ -801,8 +872,11 @@
    "acceptance": "Budget exhaustion pauses and asks.",
    "verification": "test",
    "depends_on": [],
-   "status": "unimplemented",
-   "evidence": []
+   "status": "implemented",
+   "evidence": [
+    "services/orchestrator/scd_orchestrator/flow.py",
+    "services/orchestrator/test_orchestrator_approval.py"
+   ]
   },
   {
    "id": "M03-004",
@@ -816,8 +890,11 @@
    "acceptance": "A what-if re-run skips unaffected steps.",
    "verification": "test",
    "depends_on": [],
-   "status": "unimplemented",
-   "evidence": []
+   "status": "implemented",
+   "evidence": [
+    "services/orchestrator/scd_orchestrator/flow.py",
+    "services/orchestrator/test_orchestrator_validate.py"
+   ]
   },
   {
    "id": "M03-005",
@@ -831,8 +908,11 @@
    "acceptance": "Decision records present in trace.",
    "verification": "test",
    "depends_on": [],
-   "status": "unimplemented",
-   "evidence": []
+   "status": "implemented",
+   "evidence": [
+    "services/orchestrator/scd_orchestrator/machine.py",
+    "services/orchestrator/test_orchestrator_machine.py"
+   ]
   },
   {
    "id": "M04-001",
@@ -846,8 +926,10 @@
    "acceptance": "Three connectors produce cards.",
    "verification": "integration",
    "depends_on": [],
-   "status": "unimplemented",
-   "evidence": []
+   "status": "implemented",
+   "evidence": [
+    "docs/evidence/phase4-scouts.txt"
+   ]
   },
   {
    "id": "M04-002",
@@ -861,8 +943,11 @@
    "acceptance": "Both triggers demonstrated.",
    "verification": "demo",
    "depends_on": [],
-   "status": "unimplemented",
-   "evidence": []
+   "status": "implemented",
+   "evidence": [
+    "docs/evidence/phase4/gate-demo.txt",
+    "docs/evidence/phase4-scouts.txt"
+   ]
   },
   {
    "id": "M04-003",
@@ -876,8 +961,11 @@
    "acceptance": "Rate limit and failure tests pass.",
    "verification": "test",
    "depends_on": [],
-   "status": "unimplemented",
-   "evidence": []
+   "status": "implemented",
+   "evidence": [
+    "docs/evidence/phase4-scouts.txt",
+    "services/scouts/test_scouts_run.py"
+   ]
   },
   {
    "id": "M05-001",
@@ -891,8 +979,11 @@
    "acceptance": "Disallowed domain or robots path refused; cache used.",
    "verification": "test",
    "depends_on": [],
-   "status": "unimplemented",
-   "evidence": []
+   "status": "implemented",
+   "evidence": [
+    "services/tools/test_tools_fetch.py",
+    "services/tools/test_tools_politeness.py"
+   ]
   },
   {
    "id": "M05-002",
@@ -906,8 +997,10 @@
    "acceptance": "Poisoned page test passes.",
    "verification": "security-test",
    "depends_on": [],
-   "status": "unimplemented",
-   "evidence": []
+   "status": "implemented",
+   "evidence": [
+    "tests/security/test_poisoned_page.py"
+   ]
   },
   {
    "id": "M05-003",
@@ -921,8 +1014,10 @@
    "acceptance": "Non-M5 pod egress fails; M5 egress works.",
    "verification": "infra-test",
    "depends_on": [],
-   "status": "unimplemented",
-   "evidence": []
+   "status": "implemented",
+   "evidence": [
+    "docs/evidence/phase4-egress.txt"
+   ]
   },
   {
    "id": "M06-001",
@@ -936,8 +1031,11 @@
    "acceptance": "Every evidence id resolves to a card.",
    "verification": "test",
    "depends_on": [],
-   "status": "unimplemented",
-   "evidence": []
+   "status": "implemented",
+   "evidence": [
+    "docs/evidence/phase4/search.txt",
+    "services/kb/test_kb_search.py"
+   ]
   },
   {
    "id": "M06-002",
@@ -951,8 +1049,12 @@
    "acceptance": "Hybrid plus rerank pipeline evaluated.",
    "verification": "eval",
    "depends_on": [],
-   "status": "unimplemented",
-   "evidence": []
+   "status": "implemented",
+   "evidence": [
+    "docs/evidence/phase4/retrieval.txt",
+    "eval/retrieval/test_retrieval_gate.py",
+    "eval/retrieval/results.json"
+   ]
   },
   {
    "id": "M06-003",
@@ -966,8 +1068,11 @@
    "acceptance": "Each filter tested.",
    "verification": "test",
    "depends_on": [],
-   "status": "unimplemented",
-   "evidence": []
+   "status": "implemented",
+   "evidence": [
+    "docs/evidence/phase4/search.txt",
+    "services/kb/test_kb_search.py"
+   ]
   },
   {
    "id": "M06-004",
@@ -981,8 +1086,11 @@
    "acceptance": "Results carry card ids.",
    "verification": "test",
    "depends_on": [],
-   "status": "unimplemented",
-   "evidence": []
+   "status": "implemented",
+   "evidence": [
+    "docs/evidence/phase4/search.txt",
+    "services/kb/test_kb_search.py"
+   ]
   },
   {
    "id": "M06-005",
@@ -996,8 +1104,11 @@
    "acceptance": "Freshness and coverage reported.",
    "verification": "test",
    "depends_on": [],
-   "status": "unimplemented",
-   "evidence": []
+   "status": "implemented",
+   "evidence": [
+    "docs/evidence/phase4/search.txt",
+    "services/kb/test_kb_search.py"
+   ]
   },
   {
    "id": "M06-006",
@@ -1011,8 +1122,13 @@
    "acceptance": ">=20 human-written queries with results.",
    "verification": "eval",
    "depends_on": [],
-   "status": "unimplemented",
-   "evidence": []
+   "status": "implemented",
+   "evidence": [
+    "docs/evidence/phase4/retrieval.txt",
+    "eval/retrieval/test_retrieval_gate.py",
+    "eval/retrieval/queries.jsonl",
+    "eval/retrieval/results.json"
+   ]
   },
   {
    "id": "M6I-001",
@@ -1026,8 +1142,11 @@
    "acceptance": "Pipeline stages tested.",
    "verification": "integration",
    "depends_on": [],
-   "status": "unimplemented",
-   "evidence": []
+   "status": "implemented",
+   "evidence": [
+    "docs/evidence/phase4/ingestion-counts.txt",
+    "jobs/ingestion/test_ingestion_job.py"
+   ]
   },
   {
    "id": "M6I-002",
@@ -1041,8 +1160,10 @@
    "acceptance": "Re-run adds zero duplicates.",
    "verification": "test",
    "depends_on": [],
-   "status": "unimplemented",
-   "evidence": []
+   "status": "implemented",
+   "evidence": [
+    "docs/evidence/phase4/ingestion-counts.txt"
+   ]
   },
   {
    "id": "M6I-003",
@@ -1058,8 +1179,10 @@
    "depends_on": [
     "M04-001"
    ],
-   "status": "unimplemented",
-   "evidence": []
+   "status": "implemented",
+   "evidence": [
+    "docs/evidence/phase4/ingestion-three-sources.txt"
+   ]
   },
   {
    "id": "M07-001",
@@ -1073,8 +1196,13 @@
    "acceptance": "Niches labelled rising/flat/saturated with gaps.",
    "verification": "test",
    "depends_on": [],
-   "status": "unimplemented",
-   "evidence": []
+   "status": "implemented",
+   "evidence": [
+    "docs/evidence/phase7/niche-map.txt",
+    "services/analyst/test_analyst.py",
+    "docs/evidence/phase7/niche-map-embeddings.txt",
+    "docs/evidence/phase7/P07.01-live.txt"
+   ]
   },
   {
    "id": "M07-002",
@@ -1088,8 +1216,12 @@
    "acceptance": "Outputs consumed by M8 and M9.",
    "verification": "integration",
    "depends_on": [],
-   "status": "unimplemented",
-   "evidence": []
+   "status": "in_progress",
+   "evidence": [
+    "docs/evidence/phase7/niche-map.txt",
+    "services/analyst/test_analyst.py",
+    "docs/evidence/phase7/niche-map-embeddings.txt"
+   ]
   },
   {
    "id": "M08-001",
@@ -1133,8 +1265,12 @@
    "acceptance": "Four scorers exist and run concurrently.",
    "verification": "test",
    "depends_on": [],
-   "status": "unimplemented",
-   "evidence": []
+   "status": "implemented",
+   "evidence": [
+    "docs/evidence/phase5/scorers.txt",
+    "services/validators/test_validators.py",
+    "docs/evidence/phase5/P05.01-live.txt"
+   ]
   },
   {
    "id": "M09-002",
@@ -1148,8 +1284,10 @@
    "acceptance": "Separate rubric, tool list and schema each.",
    "verification": "inspection",
    "depends_on": [],
-   "status": "unimplemented",
-   "evidence": []
+   "status": "in_progress",
+   "evidence": [
+    "services/validators/test_validators.py"
+   ]
   },
   {
    "id": "M09-003",
@@ -1163,8 +1301,12 @@
    "acceptance": "Score records include features.",
    "verification": "test",
    "depends_on": [],
-   "status": "unimplemented",
-   "evidence": []
+   "status": "implemented",
+   "evidence": [
+    "docs/evidence/phase5/scorers.txt",
+    "services/validators/test_validators.py",
+    "docs/evidence/phase5/P05.01-live.txt"
+   ]
   },
   {
    "id": "M09-004",
@@ -1178,8 +1320,13 @@
    "acceptance": "Score without evidence is rejected as abstention.",
    "verification": "unit",
    "depends_on": [],
-   "status": "unimplemented",
-   "evidence": []
+   "status": "implemented",
+   "evidence": [
+    "docs/evidence/phase5/scorers.txt",
+    "services/validators/test_validators.py",
+    "services/scorer/test_scorer.py",
+    "docs/evidence/phase5/P05.01-live.txt"
+   ]
   },
   {
    "id": "M10-001",
@@ -1208,8 +1355,11 @@
    "acceptance": "Training set count >=300.",
    "verification": "measurement",
    "depends_on": [],
-   "status": "unimplemented",
-   "evidence": []
+   "status": "in_progress",
+   "evidence": [
+    "docs/evidence/phase6/dataset-trial.txt",
+    "jobs/finetune/test_finetune.py"
+   ]
   },
   {
    "id": "M10-003",
@@ -1223,8 +1373,11 @@
    "acceptance": ">=60 marked human-checked with annotator.",
    "verification": "measurement",
    "depends_on": [],
-   "status": "unimplemented",
-   "evidence": []
+   "status": "in_progress",
+   "evidence": [
+    "docs/evidence/phase6/dataset-trial.txt",
+    "jobs/finetune/test_finetune.py"
+   ]
   },
   {
    "id": "M10-004",
@@ -1285,8 +1438,11 @@
    "acceptance": "No model dependency in M11.",
    "verification": "inspection",
    "depends_on": [],
-   "status": "unimplemented",
-   "evidence": []
+   "status": "implemented",
+   "evidence": [
+    "services/verdict/test_verdict_flow.py",
+    "tests/unit/test_verdict_contract.py"
+   ]
   },
   {
    "id": "M11-002",
@@ -1300,8 +1456,11 @@
    "acceptance": "Determinism test passes.",
    "verification": "unit",
    "depends_on": [],
-   "status": "unimplemented",
-   "evidence": []
+   "status": "implemented",
+   "evidence": [
+    "services/verdict/test_verdict_flow.py",
+    "tests/unit/test_verdict_contract.py"
+   ]
   },
   {
    "id": "M11-003",
@@ -1315,8 +1474,11 @@
    "acceptance": "Changing ConfigMap changes thresholds without rebuild.",
    "verification": "infra-test",
    "depends_on": [],
-   "status": "unimplemented",
-   "evidence": []
+   "status": "implemented",
+   "evidence": [
+    "docs/evidence/P03.01-configmap.txt",
+    "tests/unit/test_verdict_contract.py"
+   ]
   },
   {
    "id": "M11-004",
@@ -1330,8 +1492,13 @@
    "acceptance": "Tests enumerate each case and pass.",
    "verification": "ci",
    "depends_on": [],
-   "status": "unimplemented",
-   "evidence": []
+   "status": "implemented",
+   "evidence": [
+    "services/verdict/test_verdict_sensitivity.py",
+    "services/verdict/test_verdict_suggest.py",
+    "services/verdict/test_verdict_challenge.py",
+    "tests/unit/test_verdict_whatif.py"
+   ]
   },
   {
    "id": "M12-001",
@@ -1345,8 +1512,11 @@
    "acceptance": "Unsupported claim rejected.",
    "verification": "test",
    "depends_on": [],
-   "status": "unimplemented",
-   "evidence": []
+   "status": "implemented",
+   "evidence": [
+    "services/critic/scd_critic/claims.py",
+    "services/critic/test_critic_check.py"
+   ]
   },
   {
    "id": "M12-002",
@@ -1360,8 +1530,11 @@
    "acceptance": "Injection fixtures have no effect.",
    "verification": "security-test",
    "depends_on": [],
-   "status": "unimplemented",
-   "evidence": []
+   "status": "implemented",
+   "evidence": [
+    "services/critic/scd_critic/guard.py",
+    "tests/security/test_critic_guards.py"
+   ]
   },
   {
    "id": "M12-003",
@@ -1375,7 +1548,7 @@
    "acceptance": "Disallowed input blocked.",
    "verification": "security-test",
    "depends_on": [],
-   "status": "unimplemented",
+   "status": "in_progress",
    "evidence": []
   },
   {
@@ -1390,8 +1563,11 @@
    "acceptance": "Over-budget action waits for approval.",
    "verification": "test",
    "depends_on": [],
-   "status": "unimplemented",
-   "evidence": []
+   "status": "implemented",
+   "evidence": [
+    "services/orchestrator/scd_orchestrator/flow.py",
+    "tests/integration/test_challenge_and_approval.py"
+   ]
   },
   {
    "id": "M13-001",
@@ -1405,8 +1581,11 @@
    "acceptance": "Run trace retrievable by id.",
    "verification": "test",
    "depends_on": [],
-   "status": "unimplemented",
-   "evidence": []
+   "status": "implemented",
+   "evidence": [
+    "services/agentops/test_agentops_trace.py",
+    "docs/evidence/phase5/replay.txt"
+   ]
   },
   {
    "id": "M13-002",
@@ -1420,7 +1599,7 @@
    "acceptance": "Budget limits enforced.",
    "verification": "test",
    "depends_on": [],
-   "status": "unimplemented",
+   "status": "in_progress",
    "evidence": []
   },
   {
@@ -1435,8 +1614,11 @@
    "acceptance": "Versions recorded per verdict.",
    "verification": "test",
    "depends_on": [],
-   "status": "unimplemented",
-   "evidence": []
+   "status": "implemented",
+   "evidence": [
+    "services/agentops/test_agentops_registry.py",
+    "config/registry.json"
+   ]
   },
   {
    "id": "M13-004",
@@ -1527,8 +1709,10 @@
    "acceptance": "Jenkins deploys merged code.",
    "verification": "demo",
    "depends_on": [],
-   "status": "unimplemented",
-   "evidence": []
+   "status": "implemented",
+   "evidence": [
+    "docs/evidence/phase1/jenkins-dev-run.txt"
+   ]
   },
   {
    "id": "M14-004",
@@ -1542,8 +1726,11 @@
    "acceptance": "Image list covers every module.",
    "verification": "inspection",
    "depends_on": [],
-   "status": "unimplemented",
-   "evidence": []
+   "status": "implemented",
+   "evidence": [
+    "tests/unit/test_images.py",
+    "docs/evidence/phase1/cluster-state.txt"
+   ]
   },
   {
    "id": "M14-005",
@@ -1572,7 +1759,7 @@
    "acceptance": "UI wording and code satisfy this.",
    "verification": "inspection",
    "depends_on": [],
-   "status": "unimplemented",
+   "status": "in_progress",
    "evidence": []
   },
   {
@@ -1587,7 +1774,7 @@
    "acceptance": "Schema requires both.",
    "verification": "contract",
    "depends_on": [],
-   "status": "unimplemented",
+   "status": "in_progress",
    "evidence": []
   },
   {
@@ -1602,7 +1789,7 @@
    "acceptance": "Schema bounds enforced.",
    "verification": "contract",
    "depends_on": [],
-   "status": "unimplemented",
+   "status": "in_progress",
    "evidence": []
   },
   {
@@ -1617,7 +1804,7 @@
    "acceptance": "All six produced; each rubric's anchor 5 matches the stated meaning.",
    "verification": "inspection",
    "depends_on": [],
-   "status": "unimplemented",
+   "status": "in_progress",
    "evidence": []
   },
   {
@@ -1632,8 +1819,10 @@
    "acceptance": "Score record has features, model and rubric version.",
    "verification": "test",
    "depends_on": [],
-   "status": "unimplemented",
-   "evidence": []
+   "status": "in_progress",
+   "evidence": [
+    "services/scorer/test_scorer.py"
+   ]
   },
   {
    "id": "GAT-001",
@@ -1647,8 +1836,10 @@
    "acceptance": "Gate precedence tests.",
    "verification": "unit",
    "depends_on": [],
-   "status": "unimplemented",
-   "evidence": []
+   "status": "implemented",
+   "evidence": [
+    "services/verdict/test_verdict_flow.py"
+   ]
   },
   {
    "id": "GAT-002",
@@ -1662,8 +1853,10 @@
    "acceptance": "Edge tests 2/3 sources and 1/2 platforms.",
    "verification": "unit",
    "depends_on": [],
-   "status": "unimplemented",
-   "evidence": []
+   "status": "implemented",
+   "evidence": [
+    "services/verdict/test_verdict_gates.py"
+   ]
   },
   {
    "id": "GAT-003",
@@ -1677,8 +1870,10 @@
    "acceptance": "Edge test; gap stated.",
    "verification": "unit",
    "depends_on": [],
-   "status": "unimplemented",
-   "evidence": []
+   "status": "implemented",
+   "evidence": [
+    "services/verdict/test_verdict_gates.py"
+   ]
   },
   {
    "id": "GAT-004",
@@ -1692,8 +1887,10 @@
    "acceptance": "Blocker named.",
    "verification": "unit",
    "depends_on": [],
-   "status": "unimplemented",
-   "evidence": []
+   "status": "implemented",
+   "evidence": [
+    "services/verdict/test_verdict_gates.py"
+   ]
   },
   {
    "id": "GAT-005",
@@ -1707,8 +1904,10 @@
    "acceptance": "Edge tests at differentiation 3.",
    "verification": "unit",
    "depends_on": [],
-   "status": "unimplemented",
-   "evidence": []
+   "status": "implemented",
+   "evidence": [
+    "services/verdict/test_verdict_gates.py"
+   ]
   },
   {
    "id": "FLW-001",
@@ -1722,8 +1921,11 @@
    "acceptance": "Order covered by tests.",
    "verification": "unit",
    "depends_on": [],
-   "status": "unimplemented",
-   "evidence": []
+   "status": "implemented",
+   "evidence": [
+    "services/verdict/test_verdict_sensitivity.py",
+    "services/verdict/test_verdict_flow.py"
+   ]
   },
   {
    "id": "SCR-001",
@@ -1737,8 +1939,10 @@
    "acceptance": "Worked example reproduces 70.5.",
    "verification": "unit",
    "depends_on": [],
-   "status": "unimplemented",
-   "evidence": []
+   "status": "implemented",
+   "evidence": [
+    "services/verdict/test_verdict_scoring.py"
+   ]
   },
   {
    "id": "SCR-002",
@@ -1752,8 +1956,11 @@
    "acceptance": "ConfigMap holds presets; changes have a decision record.",
    "verification": "inspection",
    "depends_on": [],
-   "status": "unimplemented",
-   "evidence": []
+   "status": "implemented",
+   "evidence": [
+    "config/verdict.defaults.json",
+    "tests/unit/test_verdict_contract.py"
+   ]
   },
   {
    "id": "SCR-003",
@@ -1767,8 +1974,11 @@
    "acceptance": "Floor and threshold edge tests.",
    "verification": "unit",
    "depends_on": [],
-   "status": "unimplemented",
-   "evidence": []
+   "status": "implemented",
+   "evidence": [
+    "services/verdict/test_verdict_scoring.py",
+    "services/verdict/test_verdict_flow.py"
+   ]
   },
   {
    "id": "SCR-004",
@@ -1782,8 +1992,11 @@
    "acceptance": "Edge tests at T_no and T_go.",
    "verification": "unit",
    "depends_on": [],
-   "status": "unimplemented",
-   "evidence": []
+   "status": "implemented",
+   "evidence": [
+    "services/verdict/test_verdict_scoring.py",
+    "services/verdict/test_verdict_flow.py"
+   ]
   },
   {
    "id": "SCR-005",
@@ -1797,8 +2010,11 @@
    "acceptance": "Defaults in config.",
    "verification": "unit",
    "depends_on": [],
-   "status": "unimplemented",
-   "evidence": []
+   "status": "implemented",
+   "evidence": [
+    "config/verdict.defaults.json",
+    "tests/unit/test_verdict_contract.py"
+   ]
   },
   {
    "id": "SCR-006",
@@ -1812,8 +2028,11 @@
    "acceptance": "Formula and 0.5 edge tested.",
    "verification": "unit",
    "depends_on": [],
-   "status": "unimplemented",
-   "evidence": []
+   "status": "implemented",
+   "evidence": [
+    "services/verdict/test_verdict_scoring.py",
+    "services/verdict/test_verdict_flow.py"
+   ]
   },
   {
    "id": "SCR-007",
@@ -1827,8 +2046,11 @@
    "acceptance": "Adjustment and cap tests.",
    "verification": "unit",
    "depends_on": [],
-   "status": "unimplemented",
-   "evidence": []
+   "status": "implemented",
+   "evidence": [
+    "services/verdict/test_verdict_challenge.py",
+    "tests/unit/test_verdict_whatif.py"
+   ]
   },
   {
    "id": "SCR-008",
@@ -1842,8 +2064,10 @@
    "acceptance": "Run enumeration tested.",
    "verification": "unit",
    "depends_on": [],
-   "status": "unimplemented",
-   "evidence": []
+   "status": "implemented",
+   "evidence": [
+    "services/verdict/test_verdict_sensitivity.py"
+   ]
   },
   {
    "id": "SCR-009",
@@ -1859,8 +2083,11 @@
    "depends_on": [
     "SCR-008"
    ],
-   "status": "unimplemented",
-   "evidence": []
+   "status": "implemented",
+   "evidence": [
+    "services/verdict/test_verdict_sensitivity.py",
+    "tests/unit/test_verdict_whatif.py"
+   ]
   },
   {
    "id": "SCR-010",
@@ -1876,7 +2103,7 @@
    "depends_on": [
     "SCR-004"
    ],
-   "status": "unimplemented",
+   "status": "in_progress",
    "evidence": []
   },
   {
@@ -1891,8 +2118,11 @@
    "acceptance": "Fixtures with the stated inputs reproduce the four numbers and the stated flip.",
    "verification": "unit",
    "depends_on": [],
-   "status": "unimplemented",
-   "evidence": []
+   "status": "implemented",
+   "evidence": [
+    "services/verdict/test_verdict_sensitivity.py",
+    "tests/unit/test_verdict_whatif.py"
+   ]
   },
   {
    "id": "SUB-001",
@@ -2088,8 +2318,11 @@
    "acceptance": "Migrations include listed entities and fields.",
    "verification": "integration",
    "depends_on": [],
-   "status": "unimplemented",
-   "evidence": []
+   "status": "implemented",
+   "evidence": [
+    "docs/evidence/phase2/m2-migrations.txt",
+    "contracts/database/entities.md"
+   ]
   },
   {
    "id": "DBS-002",
@@ -2103,7 +2336,7 @@
    "acceptance": "Schema includes entities and links.",
    "verification": "integration",
    "depends_on": [],
-   "status": "unimplemented",
+   "status": "in_progress",
    "evidence": []
   },
   {
@@ -2118,7 +2351,7 @@
    "acceptance": "Layout implemented; Redis TTL set.",
    "verification": "inspection",
    "depends_on": [],
-   "status": "unimplemented",
+   "status": "in_progress",
    "evidence": []
   },
   {
@@ -2133,8 +2366,11 @@
    "acceptance": "Schema contains all fields.",
    "verification": "contract",
    "depends_on": [],
-   "status": "unimplemented",
-   "evidence": []
+   "status": "implemented",
+   "evidence": [
+    "jobs/ingestion/test_ingestion_cards.py",
+    "docs/evidence/phase4/ingestion-counts.txt"
+   ]
   },
   {
    "id": "SCH-002",
@@ -2148,8 +2384,11 @@
    "acceptance": "Schema contains all fields and enums.",
    "verification": "contract",
    "depends_on": [],
-   "status": "unimplemented",
-   "evidence": []
+   "status": "implemented",
+   "evidence": [
+    "services/profile/test_profile_records.py",
+    "docs/evidence/phase2/accounts-http.txt"
+   ]
   },
   {
    "id": "SCH-003",
@@ -2163,8 +2402,11 @@
    "acceptance": "Schema contains all fields.",
    "verification": "contract",
    "depends_on": [],
-   "status": "unimplemented",
-   "evidence": []
+   "status": "implemented",
+   "evidence": [
+    "docs/evidence/phase4/search.txt",
+    "services/kb/test_kb_search.py"
+   ]
   },
   {
    "id": "SCH-004",
@@ -2178,8 +2420,12 @@
    "acceptance": "Schema contains all fields.",
    "verification": "contract",
    "depends_on": [],
-   "status": "unimplemented",
-   "evidence": []
+   "status": "implemented",
+   "evidence": [
+    "docs/evidence/phase5/scorers.txt",
+    "services/scorer/test_scorer.py",
+    "docs/evidence/phase5/P05.01-live.txt"
+   ]
   },
   {
    "id": "SCH-005",
@@ -2193,8 +2439,10 @@
    "acceptance": "Schema contains all fields.",
    "verification": "contract",
    "depends_on": [],
-   "status": "unimplemented",
-   "evidence": []
+   "status": "implemented",
+   "evidence": [
+    "tests/unit/test_verdict_contract.py"
+   ]
   },
   {
    "id": "SCH-006",
@@ -2208,8 +2456,11 @@
    "acceptance": "Schema contains all fields.",
    "verification": "contract",
    "depends_on": [],
-   "status": "unimplemented",
-   "evidence": []
+   "status": "implemented",
+   "evidence": [
+    "services/agentops/test_agentops_trace.py",
+    "tests/unit/test_trace.py"
+   ]
   },
   {
    "id": "API-001",
@@ -2238,8 +2489,11 @@
    "acceptance": "Both endpoints on every service.",
    "verification": "test",
    "depends_on": [],
-   "status": "unimplemented",
-   "evidence": []
+   "status": "implemented",
+   "evidence": [
+    "tests/unit/test_services.py",
+    "docs/evidence/phase1/smoke-test.txt"
+   ]
   },
   {
    "id": "API-003",
@@ -2253,8 +2507,11 @@
    "acceptance": "Endpoints exist.",
    "verification": "contract",
    "depends_on": [],
-   "status": "unimplemented",
-   "evidence": []
+   "status": "implemented",
+   "evidence": [
+    "docs/evidence/phase2/accounts-http.txt",
+    "tests/integration/test_accounts_over_http.py"
+   ]
   },
   {
    "id": "API-004",
@@ -2268,8 +2525,12 @@
    "acceptance": "Endpoints exist; stream works.",
    "verification": "contract",
    "depends_on": [],
-   "status": "unimplemented",
-   "evidence": []
+   "status": "in_progress",
+   "evidence": [
+    "services/gateway/test_gateway_runs.py",
+    "tests/e2e/test_e2e_validate.py",
+    "docs/evidence/phase5/P05.04-live.txt"
+   ]
   },
   {
    "id": "API-005",
@@ -2283,8 +2544,11 @@
    "acceptance": "Endpoints exist.",
    "verification": "contract",
    "depends_on": [],
-   "status": "unimplemented",
-   "evidence": []
+   "status": "implemented",
+   "evidence": [
+    "services/gateway/test_gateway_runs.py",
+    "tests/e2e/test_e2e_validate.py"
+   ]
   },
   {
    "id": "API-006",
@@ -2298,8 +2562,10 @@
    "acceptance": "Endpoints exist.",
    "verification": "contract",
    "depends_on": [],
-   "status": "unimplemented",
-   "evidence": []
+   "status": "implemented",
+   "evidence": [
+    "services/gateway/test_gateway_history.py"
+   ]
   },
   {
    "id": "API-007",
@@ -2313,8 +2579,12 @@
    "acceptance": "Behaviour tested.",
    "verification": "test",
    "depends_on": [],
-   "status": "unimplemented",
-   "evidence": []
+   "status": "implemented",
+   "evidence": [
+    "services/tools/test_tools_fetch.py",
+    "services/tools/test_tools_politeness.py",
+    "tests/security/test_poisoned_page.py"
+   ]
   },
   {
    "id": "API-008",
@@ -2328,8 +2598,11 @@
    "acceptance": "Contract test.",
    "verification": "contract",
    "depends_on": [],
-   "status": "unimplemented",
-   "evidence": []
+   "status": "implemented",
+   "evidence": [
+    "docs/evidence/phase4/search.txt",
+    "services/kb/test_kb_search.py"
+   ]
   },
   {
    "id": "API-009",
@@ -2343,8 +2616,12 @@
    "acceptance": "Contract test.",
    "verification": "contract",
    "depends_on": [],
-   "status": "unimplemented",
-   "evidence": []
+   "status": "implemented",
+   "evidence": [
+    "docs/evidence/phase5/scorers.txt",
+    "services/scorer/test_scorer.py",
+    "docs/evidence/phase5/P05.01-live.txt"
+   ]
   },
   {
    "id": "API-010",
@@ -2358,8 +2635,11 @@
    "acceptance": "Contract test.",
    "verification": "contract",
    "depends_on": [],
-   "status": "unimplemented",
-   "evidence": []
+   "status": "implemented",
+   "evidence": [
+    "tests/unit/test_verdict_whatif.py",
+    "tests/unit/test_verdict_contract.py"
+   ]
   },
   {
    "id": "API-011",
@@ -2373,8 +2653,11 @@
    "acceptance": "Contract test.",
    "verification": "contract",
    "depends_on": [],
-   "status": "unimplemented",
-   "evidence": []
+   "status": "implemented",
+   "evidence": [
+    "services/critic/scd_critic/app.py",
+    "services/critic/test_critic_check.py"
+   ]
   },
   {
    "id": "API-012",
@@ -2388,8 +2671,10 @@
    "acceptance": "Contract test.",
    "verification": "contract",
    "depends_on": [],
-   "status": "unimplemented",
-   "evidence": []
+   "status": "implemented",
+   "evidence": [
+    "services/agentops/test_agentops_trace.py"
+   ]
   },
   {
    "id": "REP-001",
@@ -2418,8 +2703,11 @@
    "acceptance": "Dockerfile per module.",
    "verification": "ci",
    "depends_on": [],
-   "status": "unimplemented",
-   "evidence": []
+   "status": "implemented",
+   "evidence": [
+    "tests/unit/test_images.py",
+    "docs/evidence/phase1/cluster-state.txt"
+   ]
   },
   {
    "id": "GIT-001",
@@ -2495,8 +2783,10 @@
    "acceptance": "Enforcement proven.",
    "verification": "infra-test",
    "depends_on": [],
-   "status": "unimplemented",
-   "evidence": []
+   "status": "implemented",
+   "evidence": [
+    "docs/evidence/phase1/netpol-test.txt"
+   ]
   },
   {
    "id": "SET-002",
@@ -2510,8 +2800,11 @@
    "acceptance": "Compose brings up dependencies.",
    "verification": "demo",
    "depends_on": [],
-   "status": "unimplemented",
-   "evidence": []
+   "status": "implemented",
+   "evidence": [
+    "docker-compose.yml",
+    "docs/evidence/phase1/compose-check.txt"
+   ]
   },
   {
    "id": "SET-003",
@@ -2525,7 +2818,7 @@
    "acceptance": "Example file has no values.",
    "verification": "ci",
    "depends_on": [],
-   "status": "unimplemented",
+   "status": "in_progress",
    "evidence": []
   },
   {
@@ -2540,7 +2833,7 @@
    "acceptance": "Fresh-machine walkthrough succeeds.",
    "verification": "demo",
    "depends_on": [],
-   "status": "unimplemented",
+   "status": "in_progress",
    "evidence": []
   },
   {
@@ -2555,8 +2848,11 @@
    "acceptance": ">=6 distinct images, one per module.",
    "verification": "ci",
    "depends_on": [],
-   "status": "unimplemented",
-   "evidence": []
+   "status": "implemented",
+   "evidence": [
+    "tests/unit/test_images.py",
+    "docs/evidence/P01.02-probes.txt"
+   ]
   },
   {
    "id": "DKR-002",
@@ -2570,7 +2866,7 @@
    "acceptance": "Static checks pass.",
    "verification": "ci",
    "depends_on": [],
-   "status": "unimplemented",
+   "status": "in_progress",
    "evidence": []
   },
   {
@@ -2585,8 +2881,11 @@
    "acceptance": "Tags use SHA; scan job passes.",
    "verification": "ci",
    "depends_on": [],
-   "status": "unimplemented",
-   "evidence": []
+   "status": "implemented",
+   "evidence": [
+    "docs/evidence/phase1/jenkins-runs.txt",
+    ".github/workflows/pr-checks.yml"
+   ]
   },
   {
    "id": "ETH-001",
@@ -2600,8 +2899,10 @@
    "acceptance": "Source register with basis.",
    "verification": "inspection",
    "depends_on": [],
-   "status": "unimplemented",
-   "evidence": []
+   "status": "implemented",
+   "evidence": [
+    "services/tools/scd_tools/sources.json"
+   ]
   },
   {
    "id": "ETH-002",
@@ -2615,8 +2916,11 @@
    "acceptance": "Tests for each.",
    "verification": "test",
    "depends_on": [],
-   "status": "unimplemented",
-   "evidence": []
+   "status": "implemented",
+   "evidence": [
+    "services/tools/test_tools_politeness.py",
+    "services/tools/test_tools_fetch.py"
+   ]
   },
   {
    "id": "ETH-003",
@@ -2630,7 +2934,7 @@
    "acceptance": "Field review.",
    "verification": "inspection",
    "depends_on": [],
-   "status": "unimplemented",
+   "status": "in_progress",
    "evidence": []
   },
   {
@@ -2645,7 +2949,7 @@
    "acceptance": "Links present.",
    "verification": "e2e",
    "depends_on": [],
-   "status": "unimplemented",
+   "status": "in_progress",
    "evidence": []
   },
   {
@@ -2660,8 +2964,11 @@
    "acceptance": "Poisoned page test.",
    "verification": "security-test",
    "depends_on": [],
-   "status": "unimplemented",
-   "evidence": []
+   "status": "implemented",
+   "evidence": [
+    "services/critic/scd_critic/guard.py",
+    "tests/security/test_critic_guards.py"
+   ]
   },
   {
    "id": "ETH-006",
@@ -2675,8 +2982,11 @@
    "acceptance": "Restore from snapshot works offline.",
    "verification": "test",
    "depends_on": [],
-   "status": "unimplemented",
-   "evidence": []
+   "status": "implemented",
+   "evidence": [
+    "docs/evidence/phase4/ingestion-counts.txt",
+    "jobs/ingestion/test_ingestion_job.py"
+   ]
   },
   {
    "id": "FT-001",
@@ -2693,8 +3003,11 @@
     "M6I-003",
     "RUB-001"
    ],
-   "status": "unimplemented",
-   "evidence": []
+   "status": "in_progress",
+   "evidence": [
+    "docs/evidence/phase6/dataset-trial.txt",
+    "jobs/finetune/test_finetune.py"
+   ]
   },
   {
    "id": "FT-002",
@@ -2710,8 +3023,11 @@
    "depends_on": [
     "FT-001"
    ],
-   "status": "unimplemented",
-   "evidence": []
+   "status": "in_progress",
+   "evidence": [
+    "docs/evidence/phase6/dataset-trial.txt",
+    "jobs/finetune/test_finetune.py"
+   ]
   },
   {
    "id": "FT-003",
@@ -2725,8 +3041,11 @@
    "acceptance": "Leakage test passes.",
    "verification": "test",
    "depends_on": [],
-   "status": "unimplemented",
-   "evidence": []
+   "status": "in_progress",
+   "evidence": [
+    "docs/evidence/phase6/dataset-trial.txt",
+    "jobs/finetune/test_finetune.py"
+   ]
   },
   {
    "id": "FT-004",
@@ -2740,8 +3059,11 @@
    "acceptance": "Dataset validates.",
    "verification": "contract",
    "depends_on": [],
-   "status": "unimplemented",
-   "evidence": []
+   "status": "in_progress",
+   "evidence": [
+    "docs/evidence/phase6/dataset-trial.txt",
+    "jobs/finetune/test_finetune.py"
+   ]
   },
   {
    "id": "FT-005",
@@ -2863,7 +3185,7 @@
    "acceptance": "Completeness test.",
    "verification": "test",
    "depends_on": [],
-   "status": "unimplemented",
+   "status": "in_progress",
    "evidence": []
   },
   {
@@ -2878,7 +3200,7 @@
    "acceptance": "Replay reproduces decisions.",
    "verification": "test",
    "depends_on": [],
-   "status": "unimplemented",
+   "status": "in_progress",
    "evidence": []
   },
   {
@@ -2893,7 +3215,7 @@
    "acceptance": "Each cap tested.",
    "verification": "test",
    "depends_on": [],
-   "status": "unimplemented",
+   "status": "in_progress",
    "evidence": []
   },
   {
@@ -2908,7 +3230,7 @@
    "acceptance": "Version bump triggers evaluation.",
    "verification": "ci",
    "depends_on": [],
-   "status": "unimplemented",
+   "status": "in_progress",
    "evidence": []
   },
   {
@@ -3000,7 +3322,7 @@
    "acceptance": "Flow demonstrated.",
    "verification": "demo",
    "depends_on": [],
-   "status": "unimplemented",
+   "status": "in_progress",
    "evidence": []
   },
   {
@@ -3015,8 +3337,11 @@
    "acceptance": "Jobs run.",
    "verification": "ci",
    "depends_on": [],
-   "status": "unimplemented",
-   "evidence": []
+   "status": "implemented",
+   "evidence": [
+    ".github/workflows/pr-checks.yml",
+    "docs/evidence/phase3/gate-demo.txt"
+   ]
   },
   {
    "id": "CIC-003",
@@ -3032,8 +3357,12 @@
    "depends_on": [
     "M06-006"
    ],
-   "status": "unimplemented",
-   "evidence": []
+   "status": "implemented",
+   "evidence": [
+    "docs/evidence/phase4/retrieval.txt",
+    "eval/retrieval/test_retrieval_gate.py",
+    "eval/retrieval/baseline.json"
+   ]
   },
   {
    "id": "CIC-004",
@@ -3092,7 +3421,7 @@
    "acceptance": "All stages run.",
    "verification": "demo",
    "depends_on": [],
-   "status": "unimplemented",
+   "status": "in_progress",
    "evidence": []
   },
   {
@@ -3107,8 +3436,11 @@
    "acceptance": "Failing run shown; rollback shown.",
    "verification": "demo",
    "depends_on": [],
-   "status": "unimplemented",
-   "evidence": []
+   "status": "implemented",
+   "evidence": [
+    "docs/evidence/phase1/jenkins-runs.txt",
+    "docs/evidence/screenshots/jenkins-fail.png"
+   ]
   },
   {
    "id": "JNK-003",
@@ -3122,8 +3454,11 @@
    "acceptance": "No credential in repo.",
    "verification": "inspection",
    "depends_on": [],
-   "status": "unimplemented",
-   "evidence": []
+   "status": "implemented",
+   "evidence": [
+    "docs/evidence/phase1/jenkins-runs.txt",
+    "scripts/jenkins_up.sh"
+   ]
   },
   {
    "id": "JNK-004",
@@ -3137,8 +3472,11 @@
    "acceptance": "Trigger configured.",
    "verification": "inspection",
    "depends_on": [],
-   "status": "unimplemented",
-   "evidence": []
+   "status": "implemented",
+   "evidence": [
+    "docs/evidence/phase1/jenkins-runs.txt",
+    "Jenkinsfile"
+   ]
   },
   {
    "id": "K8S-001",
@@ -3152,8 +3490,11 @@
    "acceptance": "Objects present.",
    "verification": "infra-test",
    "depends_on": [],
-   "status": "unimplemented",
-   "evidence": []
+   "status": "implemented",
+   "evidence": [
+    "docs/evidence/phase1/cluster-state.txt",
+    "docs/evidence/phase1/smoke-test.txt"
+   ]
   },
   {
    "id": "K8S-002",
@@ -3167,8 +3508,11 @@
    "acceptance": "Each listed module deployed.",
    "verification": "infra-test",
    "depends_on": [],
-   "status": "unimplemented",
-   "evidence": []
+   "status": "implemented",
+   "evidence": [
+    "docs/evidence/phase1/cluster-state.txt",
+    "docs/evidence/phase1/smoke-test.txt"
+   ]
   },
   {
    "id": "K8S-003",
@@ -3182,7 +3526,7 @@
    "acceptance": "Objects run.",
    "verification": "infra-test",
    "depends_on": [],
-   "status": "unimplemented",
+   "status": "in_progress",
    "evidence": []
   },
   {
@@ -3242,7 +3586,7 @@
    "acceptance": "Zero-unavailable update and rollback.",
    "verification": "demo",
    "depends_on": [],
-   "status": "unimplemented",
+   "status": "in_progress",
    "evidence": []
   },
   {
@@ -3257,7 +3601,7 @@
    "acceptance": "Manifest policy passes.",
    "verification": "ci",
    "depends_on": [],
-   "status": "unimplemented",
+   "status": "in_progress",
    "evidence": []
   },
   {
@@ -3272,7 +3616,7 @@
    "acceptance": "Observable in cluster.",
    "verification": "demo",
    "depends_on": [],
-   "status": "unimplemented",
+   "status": "in_progress",
    "evidence": []
   },
   {
@@ -3287,8 +3631,10 @@
    "acceptance": "NetworkPolicy blocks UI to other services.",
    "verification": "infra-test",
    "depends_on": [],
-   "status": "unimplemented",
-   "evidence": []
+   "status": "implemented",
+   "evidence": [
+    "docs/evidence/phase1/netpol-test.txt"
+   ]
   },
   {
    "id": "NET-001",
@@ -3302,8 +3648,10 @@
    "acceptance": "Policies applied and tested.",
    "verification": "infra-test",
    "depends_on": [],
-   "status": "unimplemented",
-   "evidence": []
+   "status": "implemented",
+   "evidence": [
+    "docs/evidence/phase1/netpol-test.txt"
+   ]
   },
   {
    "id": "NET-002",
@@ -3317,8 +3665,10 @@
    "acceptance": "Enforcement proven.",
    "verification": "infra-test",
    "depends_on": [],
-   "status": "unimplemented",
-   "evidence": []
+   "status": "implemented",
+   "evidence": [
+    "docs/evidence/phase1/netpol-test.txt"
+   ]
   },
   {
    "id": "NET-003",
@@ -3335,8 +3685,10 @@
     "NET-001",
     "NET-002"
    ],
-   "status": "unimplemented",
-   "evidence": []
+   "status": "implemented",
+   "evidence": [
+    "docs/evidence/phase4-egress.txt"
+   ]
   },
   {
    "id": "TUN-001",
@@ -3431,8 +3783,11 @@
    "acceptance": "Six rubric files validate.",
    "verification": "contract",
    "depends_on": [],
-   "status": "unimplemented",
-   "evidence": []
+   "status": "implemented",
+   "evidence": [
+    "docs/evidence/phase3/rubric-tests.txt",
+    "rubrics/test_rubrics.py"
+   ]
   },
   {
    "id": "DDR-001",
@@ -3491,7 +3846,7 @@
    "acceptance": "Limits configured.",
    "verification": "test",
    "depends_on": [],
-   "status": "unimplemented",
+   "status": "in_progress",
    "evidence": []
   },
   {
@@ -3506,8 +3861,10 @@
    "acceptance": "Same as M02-003.",
    "verification": "unit",
    "depends_on": [],
-   "status": "unimplemented",
-   "evidence": []
+   "status": "implemented",
+   "evidence": [
+    "services/profile/test_profile_cache.py"
+   ]
   },
   {
    "id": "CMN-003",
@@ -3521,8 +3878,11 @@
    "acceptance": "Only M11 writes verdicts.",
    "verification": "test",
    "depends_on": [],
-   "status": "unimplemented",
-   "evidence": []
+   "status": "implemented",
+   "evidence": [
+    "services/verdict/test_verdict_flow.py",
+    "tests/unit/test_verdict_contract.py"
+   ]
   },
   {
    "id": "CMN-004",
@@ -3536,7 +3896,7 @@
    "acceptance": "Validation rejects both.",
    "verification": "test",
    "depends_on": [],
-   "status": "unimplemented",
+   "status": "in_progress",
    "evidence": []
   },
   {
@@ -3551,8 +3911,11 @@
    "acceptance": "Static check and NetworkPolicy.",
    "verification": "ci",
    "depends_on": [],
-   "status": "unimplemented",
-   "evidence": []
+   "status": "implemented",
+   "evidence": [
+    "tests/unit/test_no_local_addresses.py",
+    "docs/evidence/phase1/ui-runtime-api.txt"
+   ]
   },
   {
    "id": "CMN-006",
@@ -3566,8 +3929,12 @@
    "acceptance": "Eval and chunk tests.",
    "verification": "test",
    "depends_on": [],
-   "status": "unimplemented",
-   "evidence": []
+   "status": "implemented",
+   "evidence": [
+    "docs/evidence/phase4/retrieval.txt",
+    "eval/retrieval/test_retrieval_gate.py",
+    "jobs/ingestion/test_ingestion_index.py"
+   ]
   },
   {
    "id": "CMN-007",
@@ -3596,8 +3963,12 @@
    "acceptance": "Walking skeleton in Phase 1.",
    "verification": "demo",
    "depends_on": [],
-   "status": "unimplemented",
-   "evidence": []
+   "status": "implemented",
+   "evidence": [
+    "docs/evidence/phase1/gate-demo.txt",
+    "docs/evidence/screenshots/p01-gate-verdict-card.png",
+    "docs/evidence/phase1/jenkins-dev-run.txt"
+   ]
   }
  ]
 }

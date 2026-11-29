@@ -1,0 +1,27 @@
+# Temporary pod used to run M7 on the cluster's cards for docs/evidence/phase7/niche-map.txt; deleted afterwards.
+# The analyst Deployment has no database settings yet, so this pod passes the same ones the kb Deployment uses.
+apiVersion: v1
+kind: Pod
+metadata: { name: analyst-p0701, namespace: idea-validator, labels: { app: analyst-p0701 } }
+spec:
+  restartPolicy: Never
+  automountServiceAccountToken: false
+  enableServiceLinks: false
+  securityContext: { runAsNonRoot: true, runAsUser: 10001, runAsGroup: 10001, seccompProfile: { type: RuntimeDefault } }
+  containers:
+    - name: analyst
+      image: scd-analyst:p0701
+      imagePullPolicy: Never
+      env:
+        - { name: POSTGRES_HOST, value: postgres }
+        - { name: POSTGRES_USER, valueFrom: { configMapKeyRef: { name: app-config, key: POSTGRES_USER } } }
+        - { name: POSTGRES_DB, valueFrom: { configMapKeyRef: { name: app-config, key: POSTGRES_DB } } }
+        - { name: POSTGRES_PASSWORD, valueFrom: { secretKeyRef: { name: db-secret, key: POSTGRES_PASSWORD } } }
+      readinessProbe: { httpGet: { path: /ready, port: 8000 }, periodSeconds: 2 }
+      resources:
+        requests: { cpu: 10m, memory: 32Mi }
+        limits: { cpu: 250m, memory: 128Mi }
+      securityContext:
+        allowPrivilegeEscalation: false
+        capabilities: { drop: [ALL] }
+        readOnlyRootFilesystem: true

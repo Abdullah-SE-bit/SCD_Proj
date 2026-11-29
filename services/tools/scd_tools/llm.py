@@ -1,0 +1,184 @@
+"""POST /llm: the hosted model through M5, so the key stays here and no other module needs the internet.
+
+The provider is OpenAI-compatible (Groq free tier by default). Every call is counted against a budget per run and per
+day, reserved before the call so parallel callers cannot overshoot. The answer is untrusted data for the caller.
+When the provider's rate limit refuses a call and says how long to wait, M5 waits and asks again, a bounded number of
+times, so callers that arrive together are not turned away.
+
+ponytail: budgets are in memory (one replica, reset on restart); persist them if M5 is scaled or restarted often.
+"""
+
+import datetime
+import json
+import math
+import os
+import threading
+import time
+from collections.abc import Callable
+from typing import Any
+from urllib.parse import urlsplit
+
+from scd_tools import policy, runs, transport
+
+DEFAULT_BASE = "https://api.groq.com/openai/v1"
+PROVIDERS = ("api.groq.com",)
+MAX_OUTPUT, MAX_PROMPT_CHARS = 2048, 60_000
+CONFIG = runs.load()
+RUN_CAP, DAY_CAP = CONFIG["hard"]["tokens"], CONFIG["per_day"]["tokens"]
+PRICE = CONFIG["price_usd_per_1k_tokens"]
+ROLES = ("system", "user", "assistant")
+# A caller may name one of these instead of the configured model. Groq lists daily limits per model (2026-11-29).
+# qwen is a preview model there. The project's own daily budget covers all models together.
+MODELS = ("openai/gpt-oss-120b", "openai/gpt-oss-20b", "qwen/qwen3.8-27b")
+# One call's waits for the provider's rate limit. The scorer gives M5 60 seconds, so the waits stay below that.
+MAX_TRIES, MAX_WAIT_SECONDS = 6, 40.0
+
+
+class Invalid(ValueError):
+    pass
+
+
+class Unavailable(Exception):
+    """No provider is configured."""
+
+
+class OverBudget(Exception):
+    pass
+
+
+class ProviderError(Exception):
+    def __init__(self, message: str, retry_after: str | None = None, status: int | None = None) -> None:
+        super().__init__(message)
+        self.retry_after, self.status = retry_after, status
+
+
+def pause_for(error: ProviderError) -> float | None:
+    """Seconds to wait before asking again, only for a rate limit that names them."""
+    try:
+        seconds = float(error.retry_after or "")
+    except ValueError:
+        return None
+    return max(seconds, 1.0) if error.status == 429 and math.isfinite(seconds) and seconds >= 0 else None
+
+
+class Budget:
+    def __init__(self, run_cap: int, day_cap: int, today: Any = None) -> None:
+        self.run_cap, self.day_cap = run_cap, day_cap
+        self.today = today or (lambda: datetime.datetime.now(datetime.UTC).date())
+        self.day, self.day_used = self.today(), 0
+        self.runs: dict[str, int] = {}
+        self.lock = threading.Lock()
+
+    def reserve(self, run_id: str, tokens: int) -> None:
+        with self.lock:
+            if self.today() != self.day:
+                self.day, self.day_used, self.runs = self.today(), 0, {}
+            if self.runs.get(run_id, 0) + tokens > self.run_cap:
+                raise OverBudget(f"run token budget of {self.run_cap} would be exceeded")
+            if self.day_used + tokens > self.day_cap:
+                raise OverBudget(f"daily token budget of {self.day_cap} would be exceeded")
+            self.runs[run_id] = self.runs.get(run_id, 0) + tokens
+            self.day_used += tokens
+
+    def settle(self, run_id: str, reserved: int, used: int) -> int:
+        """Replace a reservation with what the call really used."""
+        with self.lock:
+            self.runs[run_id] = max(0, self.runs.get(run_id, 0) - reserved + used)
+            self.day_used = max(0, self.day_used - reserved + used)
+            return self.runs[run_id]
+
+
+def check_request(body: dict[str, Any]) -> dict[str, Any]:
+    messages = body.get("messages")
+    if not isinstance(messages, list) or not 1 <= len(messages) <= 50 or not all(
+            isinstance(m, dict) and m.get("role") in ROLES and isinstance(m.get("content"), str) for m in messages):
+        raise Invalid("messages must be a list of role and content")
+    if sum(len(m["content"]) for m in messages) > MAX_PROMPT_CHARS:
+        raise Invalid(f"messages exceed {MAX_PROMPT_CHARS} characters")
+    max_tokens = body.get("max_tokens", 512)
+    if isinstance(max_tokens, bool) or not isinstance(max_tokens, int) or not 1 <= max_tokens <= MAX_OUTPUT:
+        raise Invalid(f"max_tokens must be 1 to {MAX_OUTPUT}")
+    temperature = body.get("temperature", 0)
+    if isinstance(temperature, bool) or not isinstance(temperature, (int, float)) or not 0 <= temperature <= 2:
+        raise Invalid("temperature must be 0 to 2")
+    request: dict[str, Any] = {"messages": [{"role": m["role"], "content": m["content"]} for m in messages],
+                               "max_tokens": max_tokens, "temperature": temperature}
+    if body.get("json") is True:
+        request["response_format"] = {"type": "json_object"}
+    if body.get("model") is not None:
+        if body["model"] not in MODELS:
+            raise Invalid(f"model must be one of {', '.join(MODELS)}")
+        request["model"] = body["model"]
+    return request
+
+
+class Proxy:
+    def __init__(self, send: Any = transport.send, resolver: policy.Resolver = policy.resolve,
+                 env: dict[str, str] | None = None, budget: Budget | None = None,
+                 caps: runs.RunCaps | None = None, price: dict[str, float] | None = None,
+                 sleep: Callable[[float], None] = time.sleep) -> None:
+        self.send, self.resolver, self.sleep = send, resolver, sleep
+        self.env = os.environ if env is None else env
+        self.budget = budget or Budget(RUN_CAP, DAY_CAP)
+        self.caps = caps or runs.RunCaps(CONFIG["hard"]["pages"], CONFIG["hard"]["cost_usd"])
+        self.price = price or PRICE
+
+    def complete(self, body: dict[str, Any], run_id: str) -> dict[str, Any]:
+        request = check_request(body)
+        run_id = body["run_id"] if isinstance(body.get("run_id"), str) and body["run_id"] else run_id
+        key, model = self.env.get("HOSTED_LLM_API_KEY", ""), self.env.get("HOSTED_LLM_MODEL", "")
+        base = urlsplit(self.env.get("HOSTED_LLM_BASE_URL") or DEFAULT_BASE)
+        if not key or not model:
+            raise Unavailable("the hosted model is not configured (API key and model name)")
+        if base.scheme != "https" or base.hostname not in PROVIDERS:
+            raise Unavailable("the hosted model address is not an allowed provider")
+        reserved = sum(len(m["content"]) for m in request["messages"]) // 3 + request["max_tokens"]
+        output_price = request["max_tokens"] * self.price["output"] / 1000
+        prompt_price = (reserved - request["max_tokens"]) * self.price["input"] / 1000
+        try:
+            self.caps.check(run_id, "cost_usd", prompt_price + output_price)
+        except runs.Exhausted as error:
+            raise OverBudget(str(error)) from None
+        self.budget.reserve(run_id, reserved)
+        used = 0
+        try:
+            answer = self._patiently(str(base.hostname), base.path.rstrip("/") + "/chat/completions", key,
+                                     {"model": model, **request})
+            content = answer["choices"][0]["message"]["content"]
+            usage = answer.get("usage") or {}
+            used = int(usage.get("total_tokens") or reserved)  # unknown usage is charged in full
+        except (KeyError, IndexError, TypeError, ValueError):
+            used = reserved
+            raise ProviderError("the provider answer was not understood") from None
+        finally:
+            total = self.budget.settle(run_id, reserved, used)
+        cost = (int(usage.get("prompt_tokens") or 0) * self.price["input"]
+                + int(usage.get("completion_tokens") or 0) * self.price["output"]) / 1000
+        self.caps.add(run_id, "cost_usd", cost)
+        return {"content": content, "model": answer.get("model", model), "usage": usage, "cost_usd": round(cost, 6),
+                "run_tokens_used": total, "run_tokens_cap": self.budget.run_cap}
+
+    def _patiently(self, host: str, path: str, key: str, payload: dict[str, Any]) -> dict[str, Any]:
+        waited = 0.0
+        for _ in range(MAX_TRIES - 1):
+            try:
+                return self._call(host, path, key, payload)
+            except ProviderError as error:
+                pause = pause_for(error)
+                if pause is None or waited + pause > MAX_WAIT_SECONDS:
+                    raise
+                self.sleep(pause)
+                waited += pause
+        return self._call(host, path, key, payload)
+
+    def _call(self, host: str, path: str, key: str, payload: dict[str, Any]) -> dict[str, Any]:
+        headers = {"Authorization": f"Bearer {key}", "Content-Type": "application/json",
+                   "Accept-Encoding": "identity", "User-Agent": "idea-validator-course-project/0.1"}
+        try:
+            address = policy.public_address(host, self.resolver)
+            reply = self.send("POST", host, address, path, headers, json.dumps(payload).encode(), 60, 2_000_000)
+        except ConnectionError as error:
+            raise ProviderError(str(error)) from None
+        if reply.status != 200:  # the provider's body is not passed on: it may echo the request
+            raise ProviderError(f"the provider answered {reply.status}", reply.headers.get("retry-after"), reply.status)
+        return json.loads(reply.body)

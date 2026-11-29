@@ -1,3 +1,5 @@
 # tests/e2e
 
-Planned browser end-to-end tests. Empty until the code exists. Harness tests are in `harness/tests`; schema checks run in `contract-tests`.
+A whole student journey over HTTP through the real services, with model, search and critic replies as fixtures
+(`test_e2e_validate.py`). Run with `python -m pytest tests/e2e`. No browser is driven here; the screens have
+component tests in `services/ui`. Harness tests are in `harness/tests`; schema checks run in `contract-tests`.

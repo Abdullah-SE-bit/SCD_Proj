@@ -1,6 +1,276 @@
 # Handoff: secondary (Demidoga)
 
-- Current task: P00.06 independent review. Review finished; task **not recorded done** (see "To record `done`").
+## Current: P05.04 recorded done (2026-11-29)
+- PR 258 is in `dev`; the cluster runs `dev` 9f6057b; [smoke test and a real run](../evidence/phase5/P05.04-merged.txt).
+- The provider refused two scorer calls on quota (429) in that run; the app showed it and abstained.
+- Still open elsewhere: API-004 (Discover, P07.03), the Skeptic's `/objections` (P07.02, primary session). A failed
+  change run leaves an idea version without a verdict in history (the idea is recorded at intake).
+- Next: P05 gate (claimable now), P07.03; P06.01 drafting when the model quota allows.
+
+## Earlier: P05.04 gateway runs, live progress and verdict card (2026-11-29)
+- Gateway: run routes of API-004 and API-005 with login and ownership, and `GET /runs/{id}/events` (server-sent
+  events). The sample routes are gone. UI: live run, questions, approval, verdict card, challenge and what-if.
+- [Real run on the cluster](../evidence/phase5/P05.04-live.txt); [tests](../evidence/phase5/P05.04-tests.txt).
+  gateway, ui and orchestrator in the cluster run images built from this branch.
+- Not done: `POST /discover` answers 503 until P07.03 adds the orchestrator route (API-004 stays `in_progress`);
+  M1 has no separate chat screen (M01-001 unchanged). The Skeptic does not run until M8 serves `/objections`.
+- Merge only after the primary session's smoke test PR 256 is in `dev`. Its owner also has root `README.md`, which
+  still says the verdict is `FIXTURE DATA`.
+- Next: P05 gate, then P07.03; P06.01 drafting when the model quota allows.
+
+## Earlier: P06.01 training data so far (2026-11-29)
+- 150 examples (54 gpt-oss-120b, 96 gpt-oss-20b) from 35 of 79 ideas, in `jobs/finetune/data`.
+  [Numbers](../evidence/phase6/dataset-trial.txt).
+- `draft --model` names another allowed model; only ideas drafted wholly by gpt-oss-120b can be held out for checking.
+- Both models refused with long waits today. Next: first about 13 more 120b rows on new ideas
+  (`draft --tokens <cap>` without `--model`), then training rows on 20b; about 430,000 tokens in all (estimate).
+- Then `sheets`, and the two members check 60+ rows by hand. No AI may fill those cells.
+
+## Earlier: P07.01 recorded done (2026-11-29)
+- [Checks before recording](../evidence/phase7/P07.01-live.txt): the deployed analyst rebuilt the map from 2,791
+  cards (36 niches, 250 s) with monthly series and gaps. GEN-001 is `in_progress` and lists no
+  evidence: the protected harness test `test_premature_completion` fails when the first requirement has any. The live
+  check above covers it; record it there once the test is changed with authorisation.
+- Still open: M07-002 stays `in_progress` until M8 and M9 consume the map. Trend series use GitHub cards only.
+- Next: P05.04 (gateway, live progress, verdict card).
+
+## Earlier: P05.01 recorded done (2026-11-29)
+- [Checks before recording](../evidence/phase5/P05.01-live.txt): evidence-free request abstains live; feasibility
+  answered live with the new instruction; the other five were refused by the model quota in that request.
+- Still open elsewhere: M09-002 (per-scorer tool list) and DIM-003 (fine-tuned model, P06) stay `in_progress`.
+- Next: P05.04 (gateway, live progress, verdict card).
+
+## Earlier: P06.01 first batch (2026-11-29)
+- 54 examples from 13 of 79 ideas, committed on `feat/P06.01-draft-data` with the token ledger.
+  [Numbers](../evidence/phase6/dataset-trial.txt). Run `draft` from that branch; it resumes.
+- Blocked by the model quota: about 550,000 more tokens are estimated, and the provider asked for a long wait near
+  200,000 tokens in the day. The owner decides: a paid tier, another approved provider, or more days than the deadline
+  allows. Budgets and caps were not raised or reset.
+- Finding: the model abstains on risk often (8 of 12). Not changed.
+- Open the pull request after the P05.01 feasibility fix is merged (the branch holds that scorer change too).
+
+## Earlier: P05.01 feasibility estimate (2026-11-29)
+- A Validate run seen by the primary session got no verdict: the model abstained on feasibility because no card stated
+  hours or skills. The instruction now asks it to estimate from comparable projects and to abstain only without one.
+  [Three live samples](../evidence/phase5/feasibility-estimate.txt); the observed abstention was not reproduced.
+- Also: a `duplicate_product` that no cited card names is now dropped (CMN-004, suggested by the primary session), so
+  it cannot close the duplicate gate. All 7 names in the drafted batch were on a cited card.
+- Open: check one Validate run after the next redeploy. `jobs/finetune` holds a copy of this prompt; its next pull
+  request carries the new one.
+
+## Earlier: P06.01 dataset pipeline (2026-11-29)
+- [#244](https://github.com/Abdullah-SE-bit/SCD_Proj/pull/244). Status: `in_review` for the pipeline; the dataset and the hand check are not done. [How to draft and check](../../eval/scoring/README.md),
+  [method and limits](../../jobs/finetune/README.md), [trial](../evidence/phase6/dataset-trial.txt).
+- Done: ideas, drafting, split by idea, leakage test, coverage, blind check sheets, build of the checked set.
+- Not done: the full draft (about 450 requests, estimated 900,000 tokens against the 400,000 daily cap, so three days
+  at this cap; the project is due about 2026-12-01), and the hand check of 60+ rows by the two members. No AI may fill
+  those cells.
+- Choices to confirm: 300 training rows plus 60 separate evaluation rows (AMB-14 recommendation); members score without
+  seeing the draft (annotation plan); 66+ evaluation rows, 10 shared, so each member scores about 38.
+
+## Earlier: P05.01 room for the model's answer (2026-11-29)
+- The scorer allowed 600 tokens per answer. The configured model reasons first, so the provider refused many requests
+  with 400. Measured: [answer length](../evidence/phase5/answer-length.txt). Now 2,000.
+- Open: measure the scorer again after the next redeploy; then P05.01 can be recorded as done.
+- A score can now use about 2,000 tokens or more: six per Validate run against the 30,000 token cap and the 400,000
+  daily cap in `services/tools/scd_tools/budgets.json` (M5, the primary's).
+
+## Earlier: P07.01 niches from stored embeddings (2026-11-29)
+- [#242](https://github.com/Abdullah-SE-bit/SCD_Proj/pull/242). Status: `in_review`. [Niche map](../evidence/phase7/niche-map-embeddings.txt),
+  [method and limits](../../services/analyst/README.md). Replaces the topic grouping merged in #240. Asked for by the
+  primary session, which relayed an owner instruction: no compute-driven shortcuts, GPU work on Kaggle.
+- 2,662 cards into 36 k-means clusters of the stored embeddings, none left out: 4 rising, 5 flat, 1 saturated, 26
+  unknown (only GitHub has trend history). 131 s with one CPU, 592.6 s with the manifest's 250m.
+- Open: the analyst Deployment needs database settings and more CPU than 250m (manifests are the primary's). Names of
+  Hacker News heavy clusters are one repeated word and often poor; naming them with the hosted model would be better.
+- Word-list stand-ins still owned here: the validators' features (`services/validators/scd_validators/features.py`:
+  complaint, gap, skill, platform, data, legal and safety lists, shared-word similarity) and the analyst's gap
+  phrases. An embedding would do better for similarity, but no service offers an embedding endpoint yet.
+- P05.01: the primary session reports a Groq key working in the cluster and 429s on simultaneous calls, which it is
+  fixing in M5; the live verification here waits for that and a redeploy.
+
+## Earlier: P07.01 niche and trend analyst (2026-11-29)
+- [#240](https://github.com/Abdullah-SE-bit/SCD_Proj/pull/240). Status: `in_review`. [Niche map from the cluster's cards](../evidence/phase7/niche-map.txt),
+  [method and limits](../../services/analyst/README.md).
+- 96 niches from 2,662 cards (688 in none): 4 rising, 3 flat, 89 unknown, none saturated. Only GitHub has the history
+  a trend needs; `saturated` is shown by tests only.
+- Open: M07-002 (M8 and M9 do not read the output yet). The analyst Deployment has no database settings, so it
+  answers 503 in the cluster; the demonstration used a temporary pod, since deleted. Its three tables remain in the
+  cluster database. No `analyst.json` contract and no decision record (both outside this task's files).
+- GEN-001 is met by the niche map but stays `unimplemented` in the registry: the harness test
+  `test_premature_completion` requires the first requirement (GEN-001) to have no evidence, so recording it fails
+  `harness-tests`. Fixing the test is a protected change for the owner.
+- Next: those manifest settings, then P07.01 can be recorded done.
+
+## Earlier: P05.01 features and four scorers (2026-11-29)
+- [#238](https://github.com/Abdullah-SE-bit/SCD_Proj/pull/238). Merged as `881958e` with 21 checks passing. Status: `in_review`. [Evidence](../evidence/phase5/scorers.txt).
+- `POST /scores` (validators) computes the features, runs four scorers in parallel and turns a score without retrieved
+  evidence into an abstention. `POST /score` (scorer) asks the hosted model through M5, retries once, else abstains.
+- Not verified: no live model call. Every model reply in the tests is a hand-written stand-in. It needs
+  `HOSTED_LLM_BASE_URL`, `HOSTED_LLM_API_KEY` and `HOSTED_LLM_MODEL` in the account owner's `.env`.
+- Each scorer's run is traced when `TRACE_URL` is set; the manifests do not set it for these two services.
+- Open: M09-002 (no separate output schema file per scorer; `contracts/` is outside this task), DIM-003
+  (fine-tuned model, P06). Features are word-list heuristics; four of them are always null.
+- Local `docker-build` of all images was stopped as too slow; only these two images were built here.
+- Next: the live call once a key exists; then P07.01.
+
+## Earlier: P04 gate (2026-11-29)
+- [#236](https://github.com/Abdullah-SE-bit/SCD_Proj/pull/236). Status: `done`.
+- [Demonstration](../evidence/phase4/gate-demo.txt) on the cluster, code of `dev` `cec9be1`
+  ([script](../evidence/phase4/gate-demo.py)): 2,662 cards from three sources, a second ingestion adds none, 49 search
+  results cite stored cards, the live search matches the recording for 20 of 20 queries, scouts run on demand and from
+  a CronJob, only M5 reaches the internet.
+- [Limits](KnownLimitations.md). M04-002 is now `implemented`.
+- Next: the primary session may claim P05.05; P05.01 is this account's next task.
+
+## Earlier: P04.05 recorded done (2026-11-29)
+- [#233](https://github.com/Abdullah-SE-bit/SCD_Proj/pull/233) is merged with 21 checks passing, including the
+  retrieval gate and its seeded regressions. Status: `done`.
+- Next: the P04 gate.
+
+## Earlier: P04.04 recorded done (2026-11-29)
+- [#222](https://github.com/Abdullah-SE-bit/SCD_Proj/pull/222) is merged with 21 checks passing; filters and card ids
+  are tested in CI. Status: `done`.
+- Next: record P04.05 done, then the P04 gate (the account owner chose two record pull requests).
+
+## Earlier: P04.05 retrieval evaluation and gate (2026-11-29)
+- [#233](https://github.com/Abdullah-SE-bit/SCD_Proj/pull/233). Status: `in_review`.
+- [Scores and seeded regression](../evidence/phase4/retrieval.txt), [how to run](../../eval/retrieval/README.md).
+- The service's search (hybrid, reranked): recall@5 0.0980 (best possible 0.2563), MRR 0.6958 on 20 queries. Word
+  search alone has a higher MRR (0.7326). `q03` and `q19` find no relevant card.
+- 20 queries saved with `eval/retrieval/label.py`, 10 under each member's name. The account owner confirmed
+  (2026-11-29) that each member wrote their own and picked its cards. AI wrote and changed none.
+- The gate replays a recording, so it covers the search code, not the models or the live stores.
+- Next: the P04 gate, then P05.01.
+
+## Earlier: load_secrets.sh rewritten (2026-11-29, P01.01 scope)
+- Values go to kubectl on standard input only; existing keys are kept; key names are read back.
+- Run `sh scripts/load_secrets.sh` from the clone that holds `.env`, or set `ENV_FILE`.
+- Tested in a throw-away namespace with dummy values (special characters, kept keys, failures, no temporary file)
+  and with a stand-in kubectl on Alpine and Debian. Not tried on macOS.
+- Then run with the real file: `api-keys` holds `PRODUCT_HUNT_TOKEN`, `tools` restarted, a Product Hunt scout
+  through the cluster returned items with no error.
+
+## Earlier: P04.03 third source (2026-11-29)
+- [2,662 cards from three sources](../evidence/phase4/ingestion-three-sources.txt): GitHub 1000, Product Hunt 995,
+  Hacker News 667; all indexed (2,743 chunks). P04.03 `done`.
+- The Product Hunt token is in the cluster secret `api-keys` (loaded from the `SCD_Proj` clone's `.env`).
+- `scripts/load_secrets.sh` fails in Git Bash because kubectl cannot read its temporary `/tmp` path; running it with
+  `TMPDIR` set to a `C:/...` folder works. The script is not in this task's hands; reported to the primary session.
+- Next: P04.05, which waits for the hand-written queries.
+
+## Earlier: P03.03 student review recorded (2026-11-29)
+- [#226](https://github.com/Abdullah-SE-bit/SCD_Proj/pull/226). Both members reviewed rubric version 1 and asked for no changes ([table](../../rubrics/README.md)). The files are
+  unchanged since the review. Status: `done`. This was the last open task of Phase 3.
+- Next: the primary session records the P03 gate. P04.05 waits for 20 hand-written queries
+  (`python eval/retrieval/label.py [name]`, being added on `feat/P04.05-retrieval-eval`).
+- Product Hunt: the `.env` file is in the `SCD_Proj` clone; the token still has to be loaded and the data collected.
+
+## Earlier: P02 gate recorded with a stated limit (2026-11-28)
+- [Demonstration](../evidence/phase2/gate-demo.txt) on the cluster at `dev` `7e42f3e` ([script](../evidence/phase2/gate-demo.py)).
+- Holds as a user action: register, log in (wrong password refused), save and edit the profile, history page answers.
+- **Limit:** history has content only because records were written to the profile service by hand. No public
+  route saves an idea; the Validate flow (P05) must. Show history again with a user-saved idea then.
+- Recorded `done` on the account owner's decision (A-10).
+- P02.04 merged as #223 (`5091cd7`). The cluster is no longer in use by this session.
+
+## Earlier: P02.04 profile and history screens (2026-11-28)
+- [#223](https://github.com/Abdullah-SE-bit/SCD_Proj/pull/223) from `feat/P02.04-screens`. Status: `done`.
+- [Profile](../evidence/screenshots/ui-profile.png), [history and comparison](../evidence/screenshots/ui-history-compare.png)
+  (fixture ideas seeded through the profile service; no public route creates ideas yet).
+- P04.04 merged as [#222](https://github.com/Abdullah-SE-bit/SCD_Proj/pull/222), `in_review`.
+- Waiting: **P04.05** for 20 or more hand-written queries (human). **P02 gate** for the cluster to get database
+  settings, migrations and the signing key (`k8s/`, not this account's scope). **P05.01** for the P04 gate.
+- Next: report to the primary session.
+
+## Earlier: P04.04 hybrid search and reranking (2026-11-28)
+- [#222](https://github.com/Abdullah-SE-bit/SCD_Proj/pull/222) from `feat/P04.04-retrieval`. Status: `in_review` (P04.03 is in review).
+- Done: `POST /search`, `GET /coverage`; [searches on the cluster](../evidence/phase4/search.txt).
+- **Open, deployment:** the `kb` Deployment needs database settings (as in
+  [kb-pod.yaml](../evidence/phase4/kb-pod.yaml)) and about 1.5 GiB.
+- **For P04.05:** `Search.query(text, filters, hybrid=..., reranked=...)` measures each step. It needs 20 or more
+  hand-written queries with relevant card ids (human work, H2).
+- **For P05.01:** call `POST /search`; each item's `evidence_id` is what a score cites.
+- Merged as #222 (`83a3e78`).
+
+## Earlier: P04.03 ingestion (2026-11-28)
+- [#221](https://github.com/Abdullah-SE-bit/SCD_Proj/pull/221) from `feat/P04.03-ingestion`. Status: `in_review`.
+- Done: 1,667 cards (GitHub 1000, Hacker News 667), 1,748 chunks indexed, snapshot on volume `raw-items`
+  (`snapshot/cards.jsonl`), rerun adds nothing, restore into an empty database;
+  [counts](../evidence/phase4/ingestion-counts.txt).
+- **Open:** the third source (M6I-003). Product Hunt needs a working token; then one scouts run and a re-ingest.
+- **Open, deployment:** the `ingestion` CronJob passes no database settings, volume, snapshot path or memory
+  (1 GiB limit used), and `k8s/` still expects the old small image. Apply `ingestion-job.yaml` to run it.
+- **For P04.04:** collection `chunks` (384, cosine), payload `chunk_id, card_id, text, date, source, niche, url`;
+  cards as JSON in table `cards.document`; embed queries with `scd_ingestion/embed.py`'s model.
+- Merged as #221 (`3f195c9`).
+- Messages: primary session, 2026-11-28: cluster and `raw-items` are this session's until it says it is done.
+
+## Earlier: P02.02 accounts, limits and profile API (2026-11-28)
+- [#218](https://github.com/Abdullah-SE-bit/SCD_Proj/pull/218) from `feat/P02.02-auth`. Status: `done`.
+- Done: register, login, tokens, rate limits, validation, profile read and update;
+  [evidence](../evidence/phase2/accounts-http.txt). Settings and limits: `services/gateway/README.md`.
+- **Open, deployment:** the cluster and compose pass no database settings to `profile`, no `JWT_SIGNING_KEY` to the
+  gateway, and nothing runs the migration, so account routes answer 503 there.
+- **For P02.04:** `POST /auth/login` returns a token; send it as `Authorization: Bearer`. Once the UI signs in,
+  `/validate` can require it (the smoke test must then log in).
+- Merged as #218 (`7207f49`).
+
+## Earlier: P02.01 migrations and repositories (2026-11-28)
+- [#216](https://github.com/Abdullah-SE-bit/SCD_Proj/pull/216) from `feat/P02.01-migrations`. Status: `done`.
+- Done: M2 tables, `python -m scd_profile.migrate`, repositories and services;
+  [evidence](../evidence/phase2/m2-migrations.txt).
+- **For P02.03:** build on `scd_profile/repositories.py` (`versions_of`, `verdicts_of`, `scores_of`) and
+  `ProfileService`. Tests get a migrated database from `services/profile/conftest.py`.
+- **Open, deployment:** `k8s/apps.yaml` and compose pass no database settings to `profile` and nothing runs the
+  migration in the cluster (outside this task's scope).
+- Merged as #216 (`419158c`).
+
+## Earlier: P03.03 rubrics (2026-11-28)
+- [#213](https://github.com/Abdullah-SE-bit/SCD_Proj/pull/213) from `feat/P03.03-rubrics`. Status: `in_review`.
+- Done: six version 1 rubrics in `rubrics/` (JSON) with a validation test;
+  [test output](../evidence/phase3/rubric-tests.txt).
+- **Open, human:** both members review anchors and examples and record it in `rubrics/README.md`. The P03 gate needs
+  this task `done`.
+- **Open, code:** CI does not run `rubrics/test_rubrics.py`. A test under `tests/` or a scorer test (P05.01) can.
+- Worked examples are invented illustrations: do not use them as training or evaluation data.
+- Merged as #213 (`6e61537`).
+- Messages: primary session, 2026-11-28: P01 gate merged; order P03.03, P02.01, P02.02, P02.04, P04.03 to P05.01.
+
+## Earlier: P01.05 Jenkins delivery (2026-11-28)
+- [#211](https://github.com/Abdullah-SE-bit/SCD_Proj/pull/211) from `feat/P01.05-jenkins-pipeline`. Status: `in_review`. It replaces #210, where
+  gitleaks read plugin version pins as API keys (false positives; pins moved to `plugins.yaml`).
+  The scan reads every branch, so it kept failing until the owner deleted the #210 branch (2026-11-28).
+  A fourth build, on that branch's last commit with the final setup script and pinned plugins, passed.
+- Start: `sh scripts/jenkins_up.sh` (after `cluster_up.sh`); stop: `docker stop scd-jenkins scd-registry`.
+  See [CI/CD](../devops/CICDArchitecture.md).
+- Evidence: [three builds](../evidence/phase1/jenkins-runs.txt) (green; deliberate failure with rollback; started by
+  polling), [stage view](../evidence/screenshots/jenkins-green.png), [rollback](../evidence/screenshots/jenkins-fail.png).
+- Not done: builds shown are of the task branch, not of merged code; nightly evaluation (P08.02); GHCR (needs the
+  owner's token); rollback leaves ConfigMaps, replica counts and the CronJob image.
+- The cluster now runs images from the local registry, so `scd-registry` must be running when pods are recreated on a
+  node that has not cached them. `scripts/deploy.sh` still works without it.
+- Merged as #211 (`c808e99`); the P01 gate recorded it `done`.
+- Messages: primary session released the cluster for this task (2026-11-28).
+
+## Earlier: P01.03 thin UI and gateway path
+- Merged as [#208](https://github.com/Abdullah-SE-bit/SCD_Proj/pull/208) (`3191a00`), recorded `in_review`.
+- Evidence: [one image, two API addresses](../evidence/phase1/ui-runtime-api.txt),
+  [screenshot](../evidence/screenshots/ui-fixture-card.png). The gateway does not call the orchestrator yet.
+- gateway: port 8000, `PORT` optional. ui: port 8080, `API_URL` required, read at start by nginx.
+
+## Earlier: P01.01 cluster with enforced NetworkPolicy
+- Merged as [#189](https://github.com/Abdullah-SE-bit/SCD_Proj/pull/189) (`afd1bf8`), recorded `in_review`.
+- `scripts/cluster_up.sh`, `scripts/netpol_test.sh`;
+  [test output](../evidence/phase1/netpol-test.txt). Not shown: real M5 or UI workloads, ingress rules.
+- Label pods `app: <module>`. The cluster maps no host ports (`extraPortMappings` is needed for Ingress from the host).
+  Run-time downloads outside M5 are blocked.
+- This PC: the `idea-validator` cluster was left running; the kubectl context is `kind-idea-validator`.
+
+## Earlier: P00.06 independent review
+Kept because `status/P00.06.json` cites this file. The statements below describe the state at that time.
+
+- Task: P00.06 independent review. Review finished; task **not recorded done** (see "To record `done`").
 - State (2026-11-28): [#8](https://github.com/Abdullah-SE-bit/SCD_Proj/pull/8)
   [approved](https://github.com/Abdullah-SE-bit/SCD_Proj/pull/8#pullrequestreview-6094108280) at `b5d038a` and merged
   into `main` as `08cb1c3` (merge commit, no admin override). `main` files equal the approved head.
@@ -11,7 +281,7 @@
   analysis, wrote the review text and submitted it (and the merge). The reviews do not claim a line-by-line human
   review.
 
-## Reviews of the fix pull requests (all merged into `dev`)
+### Reviews of the fix pull requests (all merged into `dev`)
 | PR | Decision and head |
 |---|---|
 | #12 | [changes requested](https://github.com/Abdullah-SE-bit/SCD_Proj/pull/12#pullrequestreview-6093453303) `7089562`; [approved](https://github.com/Abdullah-SE-bit/SCD_Proj/pull/12#pullrequestreview-6093631448) `dcedbbe` |
@@ -24,14 +294,14 @@
 AI-usage log conflict resolved on that side. GitHub shows its approval of `f361fcb` as dismissed before the merge,
 and no later approval.
 
-## Close-out defect: fixed
+### Close-out defect: fixed
 Recording `done` regenerates `ImplementationPlan.md`, which was outside the scope of the P00.04, P00.05 and P00.06
 branches, so those records and the gate could not pass. This corrected the #16 review, which tested only P00.02;
 the #15 reviews missed it. [#17](https://github.com/Abdullah-SE-bit/SCD_Proj/pull/17) fixes it:
 [approved](https://github.com/Abdullah-SE-bit/SCD_Proj/pull/17#pullrequestreview-6094241289) at `a71a8b6`, merged into
 `dev` as `6cb5e5c`. On that head and on a simulated closed Phase 0, `scd.py all` passed 20/20.
 
-## To record `done` (simulated end to end)
+### To record `done` (simulated end to end)
 - One pull request per task, opened by its owner, one at a time (parallel ones conflict), then the `P00` gate, which
   needs P00.01-P00.06 already `done` on `dev`.
 - Each carries `status/<ID>.json` (`done`, `pr`, `evidence`, `reviewed_by` not the owner, `review`), the owner's
@@ -40,18 +310,13 @@ the #15 reviews missed it. [#17](https://github.com/Abdullah-SE-bit/SCD_Proj/pul
 - P00.06 needs a review by `Abdullah-SE-bit` of this account's work. The one on #11 is dismissed.
 - Promote the gate record to `main` before any application code reaches `dev`, or that promotion fails.
 
-## Open
+### Open then
 - `DefinitionOfDone.md` still says a phase gate pull request sets `done`.
 - Low findings: [ReviewResponses](ReviewResponses.md).
 - During the #12 review a rollback test wrongly called the real `kubectl` (`rollout undo` and `scale` for
   `model-server`, context `minikube`). Every call failed to connect; nothing changed. The test was rerun with a
   fake `kubectl` and no reachable cluster.
 
-## Next
-- The primary reviews the pull request carrying this record; that review can serve as the P00.06 `review` link.
-- Then the task records and the `P00` gate, then a promotion into `main`.
-- No application work until the `P00` status record is on `dev` and promoted.
-
-## Messages
+### Messages (P00.06)
 - Processed: `20261128-primary-001` to `20261128-primary-009`.
 - Sent: `20261128-secondary-001` to `20261128-secondary-010`.

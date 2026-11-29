@@ -1,0 +1,36 @@
+# P04.05: retrieval quality, 2026-11-29. Cluster image services-kb:7e42f3e (search code unchanged on dev since).
+# queries.jsonl sha256 0d31ac38003f1ed1676ae3f2347e25960f617c83951008b9aca179055a9c6d4c
+
+$ python eval/retrieval/record.py
+recorded 2662 cards, 2743 chunks, 20 queries from services-kb:7e42f3e
+
+$ python eval/retrieval/retrieval_eval.py
+words_only         recall@5 0.0642  MRR 0.7326
+vectors_only       recall@5 0.0427  MRR 0.4704
+hybrid             recall@5 0.0782  MRR 0.6054
+vectors_reranked   recall@5 0.0647  MRR 0.5750
+hybrid_reranked    recall@5 0.0980  MRR 0.6958
+best possible recall@5: 0.2563
+not below the baseline
+exit 0
+
+$ python -m pytest eval/retrieval -q   (includes: replay equals the live results for all 20 queries)
+..........                                                               [100%]
+10 passed in 16.79s
+exit 0
+
+# Seeded regression in a copy of the source: the reranker's order reversed in services/kb/scd_kb/search.py
+75c75
+<             order = sorted(range(len(candidates)), key=lambda i: (-scores[i], i))
+---
+>             order = sorted(range(len(candidates)), key=lambda i: (scores[i], i))
+$ python <copy>/eval/retrieval/retrieval_eval.py
+words_only         recall@5 0.0642  MRR 0.7326
+vectors_only       recall@5 0.0427  MRR 0.4704
+hybrid             recall@5 0.0782  MRR 0.6054
+vectors_reranked   recall@5 0.0121  MRR 0.1171
+hybrid_reranked    recall@5 0.0099  MRR 0.1134
+best possible recall@5: 0.2563
+recall_at_5 0.0099 is below the baseline 0.098
+mrr 0.1134 is below the baseline 0.6958
+exit 1

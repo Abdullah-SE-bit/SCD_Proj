@@ -34,7 +34,7 @@ PROFILES = (
 )
 SHOWN = (2, 4, 6, 8)  # evidence items per idea, in turn: some ideas get thin evidence, and the prompts cost less
 PER_TOPIC, MIN_IDEA, MAX_IDEA, ATTEMPTS = 10, 15, 300, 8
-MAX_TOKENS, IDEA_TOKENS = 600, 2000  # a score is asked as the scorer asks it; ten ideas need more room
+MAX_TOKENS, IDEA_TOKENS = 2000, 2000  # a reasoning model spends most of the limit before its answer starts
 IDEA_PROMPT = (
     f"Write {PER_TOPIC} different project ideas a university student might propose about the topic, one sentence each. "
     "Make them varied, because they will be scored: some that nearly copy a product on the cards, some with a clear "

@@ -129,6 +129,7 @@ def test_the_answer_length_asked_for_is_sent():
     for length in ({}, {"max_tokens": draft.IDEA_TOKENS}):
         draft.hosted("http://tools:8000", send, **length)([{"role": "user", "content": "x"}], "run")
     assert sent == [draft.MAX_TOKENS, draft.IDEA_TOKENS]
+    assert 1500 <= draft.MAX_TOKENS <= 2048  # 600 was too few for a reasoning model; 2048 is what M5 accepts
 
 
 # --- ideas --------------------------------------------------------------------------------------------------------

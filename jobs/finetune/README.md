@@ -16,7 +16,8 @@ it can do and exits 0.
 ## Method
 
 - Ideas: the hosted model writes ideas from knowledge base cards about a fixed list of topics, asked to vary them so
-  that low and high scores both occur. Each idea gets one of five invented student profiles.
+  that low and high scores both occur. Ideas whose wording judges them (such as "niche") are dropped. Each idea gets
+  one of five invented student profiles.
 - Examples: for each idea and dimension, the retrieved evidence (2, 4, 6 or 8 items), the computed features and the
   rubric make the same two messages the scorer sends. The third message is the hosted model's answer, kept only if
   the scorer's own reader accepts it. `scoring.py`, `features.py` and `rubrics/` are copies of the services' files;

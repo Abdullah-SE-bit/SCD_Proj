@@ -181,6 +181,15 @@ def test_new_ideas_leave_out_labelled_and_repeated_ones():
     assert found[0]["idea_id"] == "ft002" and found[0]["profile"] in draft.PROFILES
 
 
+def test_an_idea_that_states_its_own_verdict_is_left_out():
+    """Seen on the cluster: such wording would hand the scorer the answer."""
+    offered = ["A niche app that schedules Tai Chi sessions for students",
+               "A wearable that tracks stress in dorms, potentially violating privacy",
+               "A privacy-focused tool that finds secrets in code repositories"]
+    found = draft.new_ideas("health", EVIDENCE, lambda m, r: (json.dumps({"ideas": offered}), "m"), [], [])
+    assert [row["idea"] for row in found] == offered[2:]
+
+
 def test_an_unreadable_idea_reply_gives_no_ideas():
     assert draft.new_ideas("education", EVIDENCE, lambda m, r: ("not json", "m"), [], []) == []
 

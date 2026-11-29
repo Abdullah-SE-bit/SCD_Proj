@@ -1,12 +1,121 @@
-"""M10t finetune job. Skeleton only; behaviour arrives with P06.01."""
+"""M10t dataset job (P06.01). Without a command it says what it can do and exits 0.
 
+    ideas    draft project ideas from knowledge base cards
+    draft    label every idea on the six dimensions with the hosted model (resumes where it stopped)
+    sheets   split by idea, write train.jsonl and one blank checking sheet per member
+    check    report what the members have filled in and where they disagree
+    build    write eval.jsonl from the checked sheets
+
+Run from the repository root with PYTHONPATH=jobs/finetune. See jobs/finetune/README.md.
+"""
+
+import argparse
 import json
+import os
+import sys
+from collections.abc import Sequence
+from pathlib import Path
+
+from scd_finetune import dataset, draft
+
+COMMANDS = ("ideas", "draft", "sheets", "check", "build")
 
 
-def main() -> int:
-    print(json.dumps({"job": "finetune", "status": "skeleton", "message": "nothing to do yet"}))
-    return 0
+def say(**fields: object) -> None:
+    print(json.dumps({"job": "finetune", **fields}))
+
+
+def parse(argv: Sequence[str]) -> argparse.Namespace:
+    parser = argparse.ArgumentParser(prog="scd_finetune.job")
+    parser.add_argument("command", choices=COMMANDS)
+    parser.add_argument("--root", type=Path, default=Path("."), help="repository root")
+    parser.add_argument("--kb", default=os.environ.get("KB_URL") or "http://kb:8000")
+    parser.add_argument("--tools", default=os.environ.get("TOOLS_URL") or "http://tools:8000")
+    parser.add_argument("--ideas", type=int, default=75, help="how many ideas to hold before stopping")
+    return parser.parse_args(argv)
+
+
+def run(args: argparse.Namespace) -> int:
+    data, scoring_folder = args.root / "jobs/finetune/data", args.root / "eval/scoring"
+    labelled = json.loads((args.root / "eval/verdict/ideas.json").read_text("utf-8"))
+    excluded = [item["idea"] for item in labelled["items"]]  # no file, no run (FT-003)
+
+    if args.command == "ideas":
+        search, ask = draft.searcher(args.kb), draft.hosted(args.tools)
+        path = data / "ideas.jsonl"
+        known = dataset.read_jsonl(path)
+        while len(known) < args.ideas:
+            before = len(known)
+            for topic in draft.TOPICS:
+                if len(known) >= args.ideas:
+                    break
+                for row in draft.new_ideas(topic, search(topic), ask, excluded, known):
+                    draft.append(path, row)
+                    known.append(row)
+            if len(known) == before:
+                break  # the model has nothing new to offer
+        say(ideas=len(known))
+        return 0 if len(known) >= args.ideas else 1
+
+    drafts = data / "drafts.jsonl"
+    if args.command == "draft":
+        draft.draft_all(dataset.read_jsonl(data / "ideas.jsonl"), draft.searcher(args.kb), draft.hosted(args.tools),
+                        drafts)
+        rows = dataset.read_jsonl(drafts)
+        say(rows=len(rows), **dataset.coverage(rows))
+        return 0
+
+    rows = dataset.read_jsonl(drafts)
+    split_file = scoring_folder / "split.json"
+    recorded = json.loads(split_file.read_text("utf-8"))["eval_ideas"] if split_file.is_file() else None
+    if recorded is None and args.command != "sheets":
+        say(error="no split yet: run sheets first")
+        return 1
+    held = set(recorded) if recorded is not None else dataset.split(rows)  # once recorded it never moves
+    dataset.check_leakage(rows, held, excluded)
+    train = [row for row in rows if row["idea_id"] not in held]
+    report = {"train_rows": len(train), "eval_rows": len(rows) - len(train), **dataset.coverage(rows)}
+
+    if args.command == "sheets":
+        if len(train) < dataset.TRAIN_REQUIRED or report["eval_rows"] < dataset.REQUIRED:
+            say(error=f"need {dataset.TRAIN_REQUIRED} training and {dataset.REQUIRED} evaluation rows; draft more "
+                      "ideas", train_rows=len(train), eval_rows=report["eval_rows"])
+            return 1
+        scoring_folder.mkdir(parents=True, exist_ok=True)
+        split_file.write_text(json.dumps({"eval_ideas": sorted(held)}, indent=1) + "\n", "utf-8", newline="\n")
+        dataset.write_jsonl(data / "train.jsonl", train)
+        dataset.make_sheets(rows, held, scoring_folder)
+        status = 0
+    else:
+        checked, problems = dataset.collect(rows, held, scoring_folder)
+        report |= {"checked_rows": len(checked), "agreement": dataset.agreement(scoring_folder)}
+        status = 1 if problems or len(checked) < dataset.REQUIRED else 0
+        say(checked_rows=len(checked), required=dataset.REQUIRED, problems=problems)
+        if args.command == "check":
+            if any("disagree" in p for p in problems):
+                say(settle=str(dataset.make_resolve_sheet(rows, held, scoring_folder)))
+            return status
+        if status:
+            return status
+        dataset.write_jsonl(scoring_folder / "eval.jsonl", checked)
+
+    (scoring_folder / "coverage.json").write_text(json.dumps(report, indent=1) + "\n", "utf-8", newline="\n")
+    say(**report)
+    return status
+
+
+def main(argv: Sequence[str] = ()) -> int:
+    if not argv:
+        say(status="idle", commands=COMMANDS)
+        return 0
+    try:
+        return run(parse(argv))
+    except draft.Stopped as why:
+        say(stopped=str(why), next="progress is saved; run the same command again")
+    except (dataset.Leakage, OSError, ValueError, KeyError) as error:
+        say(error=f"{type(error).__name__}: {error}")
+    return 1
 
 
 if __name__ == "__main__":
-    raise SystemExit(main())
+    raise SystemExit(main(sys.argv[1:]))

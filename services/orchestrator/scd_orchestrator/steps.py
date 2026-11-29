@@ -42,15 +42,14 @@ class Validate:
 
     def intake(self, run: Run) -> str:
         """Pass the student's texts through the input rail, then record the idea in their history."""
-        self.rail(run)
+        typed = [("idea", run.request["text"]), ("claim", run.request["title"])]
+        self.rail(run, typed + [("claim", item["text"]) for item in run.request["objections"]])
         if "idea" not in run.out:  # a run that comes back from a question keeps its idea
             run.out["idea"] = self.record(run)
         return "evidence"
 
-    def rail(self, run: Run) -> None:
+    def rail(self, run: Run, typed: list[tuple[str, str]]) -> None:
         """M12 sees everything the student typed before any other module uses it (M12-003). No check, no run."""
-        typed = [("idea", run.request["text"]), ("claim", run.request["title"])]
-        typed += [("claim", item["text"]) for item in run.request["objections"]]
 
         def ask() -> list[str]:
             reasons: list[str] = []
@@ -75,7 +74,7 @@ class Validate:
                 path = f"{base}/{request['idea_id']}/versions"
                 status, answer = self.to.profile(path, {"text": request["text"]}, run.run_id)
             else:
-                body = {"title": request["title"], "text": request["text"], "source": "own"}
+                body = {"title": request["title"], "text": request["text"], "source": request.get("source", "own")}
                 status, answer = self.to.profile(base, body, run.run_id)
         except Unavailable:
             status, answer = 503, {}

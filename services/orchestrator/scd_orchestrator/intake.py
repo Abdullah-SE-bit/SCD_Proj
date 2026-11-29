@@ -1,4 +1,4 @@
-"""What a Validate run is given, and the only questions it may ask (VAL-001, USR-005, AMB-12).
+"""What a run is given; for a Validate run, and the only questions it may ask (VAL-001, USR-005, AMB-12).
 
 The question set is fixed: the profile values the Verdict Engine reads. A missing one is assumed while evidence and
 scores are collected; then the engine is run with every plausible answer, and the value is asked for only if the
@@ -11,6 +11,7 @@ from collections.abc import Callable
 from typing import Any
 
 MAX_IDEA, MAX_TITLE, MAX_NAMES, MAX_OBJECTIONS = 2000, 200, 50, 10
+MAX_NICHE = 100  # M8's limit
 ID = re.compile(r"[A-Za-z0-9_-]{1,80}")
 DIMENSIONS = ("demand_pain", "competition", "differentiation", "feasibility", "risk", "learning")
 GOALS = ("startup", "portfolio", "course_project")
@@ -101,6 +102,15 @@ def request(body: dict[str, Any]) -> tuple[dict[str, Any], dict[str, Any]]:
 
 def missing(given: dict[str, Any]) -> list[str]:
     return [field for field in QUESTIONS if field not in given]
+
+
+def discover(body: dict[str, Any]) -> tuple[dict[str, Any], dict[str, Any]]:
+    """(request, profile) from the body of POST /discover. M8 needs the whole profile, so nothing is asked later."""
+    given = profile(body.get("profile"))
+    if missing(given):
+        raise Refused(f"save these in your profile first: {', '.join(missing(given))}")
+    niche = body.get("niche")
+    return {"niche": None if niche is None else text_of(niche, "niche", MAX_NICHE)}, given
 
 
 def completed(given: dict[str, Any]) -> dict[str, Any]:

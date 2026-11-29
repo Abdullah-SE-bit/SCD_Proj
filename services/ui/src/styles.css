@@ -29,9 +29,6 @@ button:disabled { background: #6b7690; cursor: not-allowed; }
 [role="alert"] { color: var(--fail); font-weight: 600; }
 .card { padding: 1.25rem; background: #fff; border: 1px solid var(--line); border-radius: 6px; }
 .card h2 { margin: 0; font-size: 2.5rem; line-height: 1.15; }
-.card h2.GO { color: var(--pass); }
-.card h2.NO-GO { color: var(--fail); }
-.card h2.PIVOT, .card h2.INSUFFICIENT_EVIDENCE { color: #7a4f00; }
 h2 { margin: 1.5rem 0 0.5rem; font-size: 1.3rem; line-height: 1.25; }
 h3 { margin: 1.75rem 0 0.5rem; font-size: 1.05rem; }
 figure { margin: 1rem 0; }
@@ -59,6 +56,17 @@ input:not([type="checkbox"]), select {
 .ideas { padding: 0; list-style: none; }
 .ideas li { display: grid; gap: 0.35rem; justify-items: start; padding: 0.75rem 0; border-top: 1px solid var(--line); }
 .gates li small { display: block; font-weight: 400; }
+.ranked { padding-left: 1.5rem; }
+.ranked > li { padding: 0.25rem 0 1rem; border-top: 1px solid var(--line); }
+.ranked > li::marker { font-size: 1.3rem; font-weight: 700; }
+.ranked h3 { margin-top: 0.75rem; }
+.ranked h4 { margin: 0.75rem 0 0.25rem; font-size: 1rem; }
+.ranked ul { margin: 0; padding-left: 1.1rem; overflow-wrap: anywhere; }
+.ranked ul small { display: block; }
+.ranked > li > button { margin-top: 0.75rem; }
+.GO { color: var(--pass); }
+.NO-GO { color: var(--fail); }
+.PIVOT, .INSUFFICIENT_EVIDENCE { color: #7a4f00; }
 .choice { display: flex; gap: 0.5rem; align-items: baseline; font-weight: 400; overflow-wrap: anywhere; }
 fieldset { box-sizing: border-box; width: 100%; margin: 0; border: 1px solid var(--line); border-radius: 4px; }
 legend { font-weight: 600; }

@@ -47,6 +47,31 @@ export type Call = {
   error: string | null;
 };
 
+export type Point = { text: string; evidence_ids: string[] };
+
+export type Found = {
+  title: string;
+  text: string;
+  niche: string;
+  effort_hours: number;
+  gaps: Evidence[];
+  complaints: Point[];
+  missing_features: Point[];
+  objections: Point[];
+  run_id: string | null;
+  state: string;
+  error: string | null;
+  verdict: { verdict: Verdict["verdict"]; score: number; reason: string } | null;
+};
+
+// the ideas of a search, in the order the API ranked them once it is complete
+export type Discovery = {
+  complete: boolean;
+  dropped: { title: string; round: number; why: string }[];
+  evidence: Evidence[];
+  ideas: Found[];
+};
+
 export type RunView = {
   run_id: string;
   state: string;
@@ -56,6 +81,7 @@ export type RunView = {
   error: string | null;
   usage: { caps: { pages: number }; used: { pages: number } };
   card: Card | null;
+  discover?: Discovery | null;
   calls: Call[] | null;
   spend: { tokens: number; cost_usd: number; model_calls: number } | null;
 };

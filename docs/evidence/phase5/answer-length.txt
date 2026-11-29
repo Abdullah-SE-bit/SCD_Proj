@@ -16,4 +16,8 @@ M5 (POST tools /llm, model openai/gpt-oss-120b, json mode, temperature 0), with 
 Reading: the answer needed 1,123 tokens, 1,039 of them reasoning, so it cannot fit in 600. The tool layer does not
 pass the provider's error text on, so the cause of the 400 is inferred from this comparison.
 
-Change: the scorer asks for at most 2,000 tokens. Not yet measured after the change on the redeployed scorer.
+3. The same 2 ideas x 6 dimensions again with max_tokens 2000, same route: 12 of 12 requests answered 200, none
+   refused, no rate-limit wait; 10 scores, and 2 where the model itself abstained. About one minute.
+
+Change: the scorer asks for at most 2,000 tokens. The trial used the dataset job with that limit; the scorer itself
+has not been measured after the change, which needs a redeploy.

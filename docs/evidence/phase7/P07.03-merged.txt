@@ -1,0 +1,7 @@
+P07.03 after the merge
+PR 266 (head bacf171) merged into dev on 2026-11-29 17:11:49 UTC (merge 97847a6); all 21 checks ended successfully
+or skipped. CI run (ci-gate):
+https://github.com/Abdullah-SE-bit/SCD_Proj/actions/runs/46287148238/job/141423912366
+The cluster was redeployed from the same code (667d399) and its smoke test passed (primary session's record,
+docs/evidence/phase5/redeploy-smoke.txt).
+No live search for ideas has been run: the hosted model's quota was used up. GEN-002 and USR-001 stay in_progress.

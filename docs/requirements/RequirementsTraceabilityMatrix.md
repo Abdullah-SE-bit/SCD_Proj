@@ -4,7 +4,7 @@ Generated. Source requirement → module → phase → task → test → evidenc
 
 | Requirement | Source | Module | Phase | Tasks | Test | Evidence | Status |
 |---|---|---|---|---|---|---|---|
-| GEN-001 | Description p1 | M7 | P07 | P07.01 | e2e | docs/evidence/phase7/niche-map.txt, services/analyst/test_analyst.py | implemented |
+| GEN-001 | Description p1 | M7 | P07 | P07.01 | e2e | none yet | unimplemented |
 | GEN-002 | Description p1 | M8 | P07 | P07.03 | e2e | none yet | unimplemented |
 | GEN-003 | Description p1 | M11 | P05 | P05.04 | e2e | none yet | unimplemented |
 | GEN-004 | Description p1 | M14 | P10 | P10 | demo | none yet | unimplemented |

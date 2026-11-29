@@ -8,6 +8,9 @@
 - Open: M07-002 (M8 and M9 do not read the output yet). The analyst Deployment has no database settings, so it
   answers 503 in the cluster; the demonstration used a temporary pod, since deleted. Its three tables remain in the
   cluster database. No `analyst.json` contract and no decision record (both outside this task's files).
+- GEN-001 is met by the niche map but stays `unimplemented` in the registry: the harness test
+  `test_premature_completion` requires the first requirement (GEN-001) to have no evidence, so recording it fails
+  `harness-tests`. Fixing the test is a protected change for the owner.
 - Next: those manifest settings, then P07.01 can be recorded done.
 
 ## Earlier: P05.01 features and four scorers (2026-11-29)

@@ -1,0 +1,249 @@
+{
+ "about": "Recorded, not written by hand: parts of the M13 trace of one live Validate run on the project's own cluster, 2026-11-29, hosted model openai/gpt-oss-20b. The idea is a test idea; the evidence is public text from the knowledge base. The student id is replaced.",
+ "run_id": "7bfb687399754eb58d749e2c9a927101",
+ "idea": "An AI tool that screens job candidates and schedules interviews for small businesses",
+ "profile": {
+  "user_id": "u1",
+  "skills": [
+   "python",
+   "react"
+  ],
+  "interests": [
+   "machine learning"
+  ],
+  "compute": "laptop",
+  "hours_per_week": 12.0,
+  "weeks_available": 12,
+  "team_size": 2,
+  "goal": "portfolio"
+ },
+ "evidence": [
+  {
+   "evidence_id": "card_1025194687566220#c0",
+   "card_id": "card_1025194687566220",
+   "quote": "Hirekal. Screen candidates with structured video interviews Hirekal helps recruiting teams and agencies streamline candidate screening with asynchronous video interviews. Create structured interviews, collect candidate responses on their own schedule, and review submissions without the back-and-forth of scheduling calls. Collaborate with your team, review transcripts and communication scores, and share candidate presentations with stakeholders to make screening more efficient and consistent.",
+   "source": "producthunt",
+   "url": "https://producthunt.com/products/hirekal",
+   "retrieved_at": "2026-11-28T19:30:34+00:00"
+  },
+  {
+   "evidence_id": "card_ea8e94f0364cb686#c0",
+   "card_id": "card_ea8e94f0364cb686",
+   "quote": "he-yufeng/FindJobs-Agent. LLM-powered toolkit for skill analysis, AI interviews, resume scoring, and job structuring. Automates professional skill taxonomy and interview processes with adaptive difficulty.",
+   "source": "github",
+   "url": "https://github.com/he-yufeng/FindJobs-Agent",
+   "retrieved_at": "2026-11-28T12:27:46+00:00"
+  },
+  {
+   "evidence_id": "card_708876349c232a6c#c0",
+   "card_id": "card_708876349c232a6c",
+   "quote": "ai-job-search-dev/ai-job-search. The job search that runs on your machine. AI job application framework built on Claude Code: evaluate postings, tailor CVs, write cover letters, prep interviews. Fork it and own it.",
+   "source": "github",
+   "url": "https://github.com/ai-job-search-dev/ai-job-search",
+   "retrieved_at": "2026-11-28T12:27:46+00:00"
+  },
+  {
+   "evidence_id": "card_49ec30a6dae680f2#c0",
+   "card_id": "card_49ec30a6dae680f2",
+   "quote": "Vanira. Voice, video & multimodal AI agent infrastructure Vanira is infrastructure for real-time voice, video and multimodal AI agents. Agents talk to people, see what they show on camera or screen, and get work done: video KYC, claims checks, AI interviews, onboarding and support. Developers build with our SDKs and APIs; enterprises can run the full stack on-premise, fine-tuned models included. Inbound Pilot, our AI receptionist for small businesses, runs on Vanira.",
+   "source": "producthunt",
+   "url": "https://producthunt.com/products/vanira",
+   "retrieved_at": "2026-11-28T19:30:27+00:00"
+  },
+  {
+   "evidence_id": "card_e138dff6804336b3#c0",
+   "card_id": "card_e138dff6804336b3",
+   "quote": "HiringNow. AI job agent that finds & apply for jobs before anyone else. HiringNow checks 247,000+ company career sites every 5 minutes, so you see new jobs before they hit the big boards. It matches each job to your profile, tailors your resume and cover letter, and applies on the employer's own site, only with your approval. Every application gets a receipt in your job tracker. Also: resume builder and mock interviews. Free plan with 10 auto-applies.",
+   "source": "producthunt",
+   "url": "https://producthunt.com/products/hiringnow/launches/hiringnow-3",
+   "retrieved_at": "2026-11-28T19:29:42+00:00"
+  },
+  {
+   "evidence_id": "card_5b00c6970f97eaca#c0",
+   "card_id": "card_5b00c6970f97eaca",
+   "quote": "Tilen – Scheduling API and MCP Server for AI Agents",
+   "source": "hackernews",
+   "url": "https://tilen.cc",
+   "retrieved_at": "2026-11-28T12:16:23+00:00"
+  },
+  {
+   "evidence_id": "card_bb9a7497c136f753#c0",
+   "card_id": "card_bb9a7497c136f753",
+   "quote": "career-ops-hq/career-ops. Open-source AI job search agent and job finder: scan job boards, score each job 1-5 against your CV before you apply, tailor an ATS-friendly resume and cover letter, get interview prep and an application tracker. It helps you fill in each application; you press Submit. Runs locally in Codex, OpenCode and other AI CLIs, or as a Claude Code plugin.",
+   "source": "github",
+   "url": "https://github.com/career-ops-hq/career-ops",
+   "retrieved_at": "2026-11-28T12:27:46+00:00"
+  },
+  {
+   "evidence_id": "card_041cfe49c28d9796#c0",
+   "card_id": "card_041cfe49c28d9796",
+   "quote": "magicapple123/ResumeForge. 简历通ResumeForge: a professional resume editor with a local AI workbench — fine-grained layout and typography control, a fact ledger that blocks fabrication, multi-format export, plus job tracking, mock interviews, an application desk and job-search analytics. No account, data stays on your machine.",
+   "source": "github",
+   "url": "https://github.com/magicapple123/ResumeForge",
+   "retrieved_at": "2026-11-28T12:27:46+00:00"
+  },
+  {
+   "evidence_id": "card_bc8a5e429d91e0df#c0",
+   "card_id": "card_bc8a5e429d91e0df",
+   "quote": "feder-cr/Jobs_Applier_AI_Agent. AIHawk: AI job application bot, automated job search, job hunting, auto-apply to resume-matching jobs while you sleep.",
+   "source": "github",
+   "url": "https://github.com/feder-cr/Jobs_Applier_AI_Agent",
+   "retrieved_at": "2026-11-28T12:26:43+00:00"
+  },
+  {
+   "evidence_id": "card_a30471ccc440531d#c0",
+   "card_id": "card_a30471ccc440531d",
+   "quote": "FelixNg1022/JobMatch-AI. AI-powered job matching agent using CoreSpeed's Zypher framework. Analyzes JD-resume fit, finds matching jobs, and provides actionable insights.",
+   "source": "github",
+   "url": "https://github.com/FelixNg1022/JobMatch-AI",
+   "retrieved_at": "2026-11-28T12:27:46+00:00"
+  }
+ ],
+ "calls": [
+  {
+   "dimension": "risk",
+   "answer": {
+    "content": "{\"score\":5,\"confidence\":0.8,\"evidence_ids\":[\"card_1025194687566220#c0\"],\"reason\":\"The evidence shows analogous AI screening tools operating without any stated legal or privacy concerns, indicating no inherent risk.\",\"blocker\":null}",
+    "model": "openai/gpt-oss-20b",
+    "usage": {
+     "queue_time": 0.245481913,
+     "prompt_tokens": 1407,
+     "prompt_time": 0.097205936,
+     "completion_tokens": 593,
+     "completion_time": 0.624408312,
+     "total_tokens": 2000,
+     "total_time": 0.721614248,
+     "completion_tokens_details": {
+      "reasoning_tokens": 528
+     }
+    }
+   }
+  },
+  {
+   "dimension": "competition",
+   "answer": {
+    "content": "{\"score\":2,\"confidence\":0.75,\"evidence_ids\":[\"card_1025194687566220#c0\",\"card_49ec30a6dae680f2#c0\",\"card_ea8e94f0364cb686#c0\"],\"reason\":\"The evidence lists at least two strong direct competitors—Hirekal and Vanira—both offering AI‑powered candidate screening and interview solutions, indicating a competitive niche with a few dominant players.\"}",
+    "model": "openai/gpt-oss-20b",
+    "usage": {
+     "queue_time": 0.306984942,
+     "prompt_tokens": 1385,
+     "prompt_time": 0.086587479,
+     "completion_tokens": 616,
+     "completion_time": 0.637532921,
+     "total_tokens": 2001,
+     "total_time": 0.7241204,
+     "completion_tokens_details": {
+      "reasoning_tokens": 509
+     }
+    }
+   }
+  },
+  {
+   "dimension": "demand_pain",
+   "answer": {
+    "content": "{\"score\":4,\"confidence\":0.8,\"evidence_ids\":[\"card_1025194687566220#c0\",\"card_49ec30a6dae680f2#c0\",\"card_e138dff6804336b3#c0\",\"card_5b00c6970f97eaca#c0\"],\"reason\":\"Multiple independent product‑hunt posts and a HackerNews mention highlight tools that solve candidate screening and interview scheduling, indicating a recurring pain for small businesses, but no evidence of growth in the last six months.\"}",
+    "model": "openai/gpt-oss-20b",
+    "usage": {
+     "queue_time": 0.374800716,
+     "prompt_tokens": 1376,
+     "prompt_time": 0.0738118,
+     "completion_tokens": 890,
+     "completion_time": 0.943787906,
+     "total_tokens": 2266,
+     "total_time": 1.017599706,
+     "completion_tokens_details": {
+      "reasoning_tokens": 765
+     }
+    }
+   }
+  },
+  {
+   "dimension": "differentiation",
+   "answer": {
+    "content": "{\"score\":3,\"confidence\":0.6,\"evidence_ids\":[\"card_5b00c6970f97eaca\",\"card_1025194687566220#c0\"],\"reason\":\"The idea adds interview scheduling to existing candidate screening tools, a real difference that matters to small businesses, but no user cards show a missing gap. The presence of a similar product (Hirekal) means the duplicate gate is passed, requiring at least a level‑3 score.\",\"duplicate_product\":\"Hirekal\"}",
+    "model": "openai/gpt-oss-20b",
+    "usage": {
+     "queue_time": 0.338516299,
+     "prompt_tokens": 1416,
+     "prompt_time": 0.090128107,
+     "completion_tokens": 1324,
+     "completion_time": 1.445158295,
+     "total_tokens": 2740,
+     "total_time": 1.535286402,
+     "completion_tokens_details": {
+      "reasoning_tokens": 1211
+     }
+    }
+   }
+  },
+  {
+   "dimension": "differentiation",
+   "answer": {
+    "content": "{\"score\":1,\"confidence\":0.8,\"evidence_ids\":[\"card_1025194687566220#c0\"],\"reason\":\"The idea closely mirrors Hirekal’s structured video interview screening and scheduling workflow, differing only in branding and minor implementation details.\",\"duplicate_product\":\"Hirekal\"}",
+    "model": "openai/gpt-oss-20b",
+    "usage": {
+     "queue_time": 0.245425806,
+     "prompt_tokens": 1449,
+     "prompt_time": 0.0888515,
+     "completion_tokens": 414,
+     "completion_time": 0.4456964,
+     "total_tokens": 1863,
+     "total_time": 0.5345479,
+     "completion_tokens_details": {
+      "reasoning_tokens": 345
+     }
+    }
+   }
+  },
+  {
+   "dimension": "feasibility",
+   "answer": {
+    "content": "{\"score\":5,\"confidence\":0.8,\"evidence_ids\":[\"card_1025194687566220#c0\",\"card_49ec30a6dae680f2#c0\",\"card_5b00c6970f97eaca#c0\"],\"reason\":\"Existing products like Hirekal and Vanira demonstrate that a candidate‑screening and interview‑scheduling AI can be built with the student’s skill set and compute resources; the estimated effort (~180 hrs) is well below two‑thirds of the available 288 hrs.\",\"effort_hours\":180}",
+    "model": "openai/gpt-oss-20b",
+    "usage": {
+     "queue_time": 0.374975518,
+     "prompt_tokens": 1490,
+     "prompt_time": 0.090807326,
+     "completion_tokens": 678,
+     "completion_time": 0.73375966,
+     "total_tokens": 2168,
+     "total_time": 0.824566986,
+     "completion_tokens_details": {
+      "reasoning_tokens": 545
+     }
+    }
+   }
+  },
+  {
+   "dimension": "learning",
+   "answer": {
+    "content": "{\"score\":1,\"confidence\":0.7,\"evidence_ids\":[\"card_1025194687566220#c0\"],\"reason\":\"The idea largely mirrors existing AI screening tools (e.g., Hirekal) and shows no new technologies or skills, so it only repeats what the student likely already knows.\"}",
+    "model": "openai/gpt-oss-20b",
+    "usage": {
+     "queue_time": 0.307084173,
+     "prompt_tokens": 1373,
+     "prompt_time": 0.074393615,
+     "completion_tokens": 634,
+     "completion_time": 0.667161259,
+     "total_tokens": 2007,
+     "total_time": 0.741554874,
+     "completion_tokens_details": {
+      "reasoning_tokens": 560
+     }
+    }
+   }
+  }
+ ],
+ "decided": {
+  "verdict": "NO-GO",
+  "score": 60.0,
+  "scores": {
+   "demand_pain": 4,
+   "competition": 2,
+   "differentiation": 1,
+   "feasibility": 5,
+   "learning": 1,
+   "risk": 5
+  }
+ }
+}

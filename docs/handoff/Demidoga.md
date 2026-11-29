@@ -1,6 +1,13 @@
 # Handoff: secondary (Demidoga)
 
-## Current: P05.04 recorded done (2026-11-29)
+## Current: P08.01 behaviour tests (2026-11-29, about 14:35 UTC)
+- `pytest eval/agent-behaviour -q`: 10 pass without a live model. [Log](../evidence/phase8/P08.01-tests.txt),
+  [what each case shows](../../eval/agent-behaviour/README.md).
+- Replayed from a real trace on gpt-oss-20b, including its one refused reply. Poisoned and cut-off replies are
+  hand-written and marked so.
+- Left: after the merge, record done with the CI run. P08.02 and the P08 gate depend on it and on P07.
+
+## Earlier: P05.04 recorded done (2026-11-29)
 - PR 258 is in `dev`; the cluster runs `dev` 9f6057b; [smoke test and a real run](../evidence/phase5/P05.04-merged.txt).
 - The provider refused two scorer calls on quota (429) in that run; the app showed it and abstained.
 - Still open elsewhere: API-004 (Discover, P07.03), the Skeptic's `/objections` (P07.02, primary session). A failed

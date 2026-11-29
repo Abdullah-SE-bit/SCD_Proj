@@ -80,5 +80,6 @@ Columns required by Guide 11.2. Record what really happened; humans fill "What y
 | 2026-11-29 | Claude Code | P05.04: gateway run routes and live event stream, live run and verdict card screens, component and end-to-end tests, one live check on the local cluster | no edits by humans | interactive Validate (USR-003, USR-006, USR-010, GEN-003, API-004, API-005, USR-007) |
 | 2026-11-29 | Claude Code | P05.04: redeploy the local cluster from dev, run the smoke test and one real run, record the task done | no edits by humans | close P05.04 so the P05 gate can start (no label needed, A-08) |
 | 2026-11-29 | Claude Code | Ran the Phase 5 demonstration on the cluster through the public entry point and recorded the gate | no content edits by humans | P05; one run on the smaller hosted model with the owner's approval, no quality claim |
+| 2026-11-29 | Claude Code | P08.01: behaviour tests that replay one recorded run through the real services for invalid scorer JSON, tool timeout, empty source and poisoned page | no edits by humans | OPS-009; no live model in CI |
 
 Human decisions so far: see `docs/requirements/ApprovedDecisions.md`.

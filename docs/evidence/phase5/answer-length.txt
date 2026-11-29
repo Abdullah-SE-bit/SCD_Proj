@@ -1,0 +1,19 @@
+P05.01: why the hosted model's score answers failed, measured on 2026-11-29 on kind-idea-validator through
+M5 (POST tools /llm, model openai/gpt-oss-120b, json mode, temperature 0), with the scorer's own prompts.
+
+1. Dataset trial run (P06.01), 2 ideas x 6 dimensions, max_tokens 600: the provider answered 400 to 8 attempts
+   (the job logs each as a refused, empty reply), and 5 of the 12 scores got no answer after two attempts.
+
+2. One of those prompts (feasibility, 3,365 characters), sent again with two limits:
+
+   max_tokens 600   -> 502, "the provider answered 400"
+   max_tokens 1500  -> 200
+     usage: prompt_tokens 922, completion_tokens 1123, of them reasoning_tokens 1039, total_tokens 2045
+     content: {"score":1,"confidence":0.75,"evidence_ids":["card_f2abdf3280cefd3c#c0"],"reason":"Similar GitHub
+     projects show the core functionality is doable, but the student only has 24 available hours, which is far
+     less than needed for scraping, model training, and deployment.","effort_hours":80}
+
+Reading: the answer needed 1,123 tokens, 1,039 of them reasoning, so it cannot fit in 600. The tool layer does not
+pass the provider's error text on, so the cause of the 400 is inferred from this comparison.
+
+Change: the scorer asks for at most 2,000 tokens. Not yet measured after the change on the redeployed scorer.

@@ -121,17 +121,22 @@ class Meter:
         if self.used() >= self.cap:
             raise Stopped(f"this job's cap of {self.cap} tokens a day is used ({self.used()}); run again tomorrow")
 
-    def add(self, tokens: int) -> None:
-        append(self.path, {"day": self.today(), "tokens": tokens})
+    def add(self, tokens: int, model: str) -> None:
+        append(self.path, {"day": self.today(), "tokens": tokens, "model": model})
 
 
 def hosted(base: str, send: Send = http_post, sleep: Callable[[float], None] = time.sleep,
-           max_tokens: int = MAX_TOKENS, meter: Meter | None = None) -> scoring.Ask:
-    """The hosted model through M5, which holds the key and the budgets. Waits as long as the provider asks."""
+           max_tokens: int = MAX_TOKENS, meter: Meter | None = None, model: str | None = None) -> scoring.Ask:
+    """The hosted model through M5, which holds the key and the budgets. Waits as long as the provider asks.
+
+    Without a model name M5's configured model answers.
+    """
     url = base.rstrip("/") + "/llm"
 
     def ask(messages: list[dict[str, str]], run_id: str) -> tuple[str, str]:
         body = {"messages": messages, "max_tokens": max_tokens, "temperature": 0, "json": True, "run_id": run_id}
+        if model:
+            body["model"] = model
         for _ in range(ATTEMPTS):
             if meter:
                 meter.check()
@@ -139,7 +144,8 @@ def hosted(base: str, send: Send = http_post, sleep: Callable[[float], None] = t
             if status == 200:
                 if meter:  # unknown use is counted in full, as the tool layer does
                     asked = sum(len(m["content"]) for m in messages) // 3 + max_tokens
-                    meter.add(int((answer.get("usage") or {}).get("total_tokens") or asked))
+                    used = int((answer.get("usage") or {}).get("total_tokens") or asked)
+                    meter.add(used, str(answer.get("model") or ""))
                 return answer["content"], str(answer.get("model") or "")
             if str(answer.get("error", "")).endswith("answered 400"):
                 return "", ""  # this prompt is refused every time: an unusable answer, not a reason to stop

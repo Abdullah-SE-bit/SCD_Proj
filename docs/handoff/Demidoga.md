@@ -1,6 +1,14 @@
 # Handoff: secondary (Demidoga)
 
-## Current: P07.01 recorded done (2026-11-29)
+## Current: P06.01 training data so far (2026-11-29)
+- 150 examples (54 gpt-oss-120b, 96 gpt-oss-20b) from 35 of 79 ideas, in `jobs/finetune/data`.
+  [Numbers](../evidence/phase6/dataset-trial.txt).
+- `draft --model` names another allowed model; only ideas drafted wholly by gpt-oss-120b can be held out for checking.
+- Both models refused with long waits today. Next: first about 13 more 120b rows on new ideas
+  (`draft --tokens <cap>` without `--model`), then training rows on 20b; about 430,000 tokens in all (estimate).
+- Then `sheets`, and the two members check 60+ rows by hand. No AI may fill those cells.
+
+## Earlier: P07.01 recorded done (2026-11-29)
 - [Checks before recording](../evidence/phase7/P07.01-live.txt): the deployed analyst rebuilt the map from 2,791
   cards (36 niches, 250 s) with monthly series and gaps. GEN-001 is `in_progress` and lists no
   evidence: the protected harness test `test_premature_completion` fails when the first requirement has any. The live
@@ -13,6 +21,15 @@
   answered live with the new instruction; the other five were refused by the model quota in that request.
 - Still open elsewhere: M09-002 (per-scorer tool list) and DIM-003 (fine-tuned model, P06) stay `in_progress`.
 - Next: P05.04 (gateway, live progress, verdict card).
+
+## Earlier: P06.01 first batch (2026-11-29)
+- 54 examples from 13 of 79 ideas, committed on `feat/P06.01-draft-data` with the token ledger.
+  [Numbers](../evidence/phase6/dataset-trial.txt). Run `draft` from that branch; it resumes.
+- Blocked by the model quota: about 550,000 more tokens are estimated, and the provider asked for a long wait near
+  200,000 tokens in the day. The owner decides: a paid tier, another approved provider, or more days than the deadline
+  allows. Budgets and caps were not raised or reset.
+- Finding: the model abstains on risk often (8 of 12). Not changed.
+- Open the pull request after the P05.01 feasibility fix is merged (the branch holds that scorer change too).
 
 ## Earlier: P05.01 feasibility estimate (2026-11-29)
 - A Validate run seen by the primary session got no verdict: the model abstained on feasibility because no card stated

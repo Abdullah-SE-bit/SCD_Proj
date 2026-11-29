@@ -1,6 +1,16 @@
 # Handoff: secondary (Demidoga)
 
-## Current: P07.01 niche and trend analyst (2026-11-29)
+## Current: P06.01 dataset pipeline (2026-11-29)
+- Status: `in_progress`. [How to draft and check](../../eval/scoring/README.md),
+  [method and limits](../../jobs/finetune/README.md), [trial](../evidence/phase6/dataset-trial.txt).
+- Done: ideas, drafting, split by idea, leakage test, coverage, blind check sheets, build of the checked set.
+- Not done: the full draft (about 450 requests, estimated 900,000 tokens against the 400,000 daily cap, so three days
+  at this cap; the project is due about 2026-12-01), and the hand check of 60+ rows by the two members. No AI may fill
+  those cells.
+- Choices to confirm: 300 training rows plus 60 separate evaluation rows (AMB-14 recommendation); members score without
+  seeing the draft (annotation plan); 66+ evaluation rows, 10 shared, so each member scores about 38.
+
+## Earlier: P07.01 niche and trend analyst (2026-11-29)
 - [#240](https://github.com/Abdullah-SE-bit/SCD_Proj/pull/240). Status: `in_review`. [Niche map from the cluster's cards](../evidence/phase7/niche-map.txt),
   [method and limits](../../services/analyst/README.md).
 - 96 niches from 2,662 cards (688 in none): 4 rising, 3 flat, 89 unknown, none saturated. Only GitHub has the history

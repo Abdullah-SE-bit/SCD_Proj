@@ -15,6 +15,7 @@ ANNOTATORS = ("Abdullah-SE-bit", "Demidoga")
 TRAIN_REQUIRED, REQUIRED = 300, 60  # M10-002, M10-003; the two sets share no idea (AMB-14)
 EVAL_ROWS, SHARED = 66, 10  # a few spare rows for "skip"; rows both members check, to measure agreement
 SIMILAR = 0.5  # share of two ideas' words in common that makes them one idea
+EVAL_MODEL = "openai/gpt-oss-120b"  # the product's model: only its drafts are held out for people to check
 SHEET = ("item_id", "dimension", "idea", "profile", "features", "evidence", "rules", "anchors", "your_score",
          "date", "note")
 RESOLVE = ("item_id", "dimension", *(f"score_{name}" for name in ANNOTATORS), "resolved_score", "note")
@@ -70,10 +71,14 @@ def hashed(text: str) -> str:
 
 
 def split(rows: list[Row]) -> set[str]:
-    """The ideas held out for evaluation: whole ideas, in hash order, until there are enough rows to check."""
+    """The ideas held out for evaluation: whole ideas, in hash order, until there are enough rows to check.
+
+    An idea with any row drafted by another model than EVAL_MODEL stays in training.
+    """
     held: set[str] = set()
     count = 0
-    for name in sorted({row["idea_id"] for row in rows}, key=hashed):
+    others = {row["idea_id"] for row in rows if row["model"] != EVAL_MODEL}
+    for name in sorted({row["idea_id"] for row in rows} - others, key=hashed):
         if count >= EVAL_ROWS:
             break
         held.add(name)

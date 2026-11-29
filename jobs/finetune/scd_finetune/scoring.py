@@ -18,8 +18,12 @@ MAX_EFFORT = 100_000.0
 
 # What the Verdict Engine reads from a record's features besides the computed numbers.
 FACTS = {
-    "feasibility": ("effort_hours", "Add effort_hours: your estimate of the total hours this student needs to build "
-                                    "it, as a number. It is required."),
+    "feasibility": ("effort_hours", "The evidence will rarely state hours, skills or compute, and it need not: judge "
+                                    "the effort yourself from the idea, the computed features and what the supplied "
+                                    "items show about comparable projects or products, and cite the items you compared "
+                                    "with. Abstain only if no supplied item is about a comparable project, product or "
+                                    "technique. Add effort_hours: your estimate of the total hours this student needs "
+                                    "to build it, as a number. It is required."),
     "risk": ("blocker", "Add blocker: a short text naming a legal or safety reason that stops the project, only if the "
                         "evidence shows one; otherwise null."),
     "differentiation": ("duplicate_product", "Add duplicate_product: the name of a product in the evidence that "
@@ -136,6 +140,13 @@ def score(body: dict[str, Any], ask: Ask, run_id: str) -> dict[str, Any]:
             sent = [*first, {"role": "user", "content": f"The previous reply was refused: {str(error)[:200]}. "
                                                         "Reply again with one valid JSON object."}]
             continue
+        product = facts.get("duplicate_product")
+        if product and not any(product.lower() in item["quote"][:MAX_QUOTE].lower() for item in shown
+                               if item["evidence_id"] in fields["evidence_ids"]):
+            # CMN-004: a product the cited cards do not name must not close the duplicate gate. A reworded name is
+            # dropped too, which only leaves the gate open.
+            log(service="scorer", run_id=run_id, dimension=dimension, dropped=product[:200])
+            del facts["duplicate_product"]
         return {"dimension": dimension, **fields, "features": {**features, **facts},
                 "rubric_version": f"{dimension}@v{rubric['version']}", "model": model or "unknown"}
     raise Abstain("the model gave no valid answer in 2 attempts")

@@ -33,6 +33,7 @@ def parse(argv: Sequence[str]) -> argparse.Namespace:
     parser.add_argument("--tools", default=os.environ.get("TOOLS_URL") or "http://tools:8000")
     parser.add_argument("--ideas", type=int, default=75, help="how many ideas to hold before stopping")
     parser.add_argument("--tokens", type=int, default=250_000, help="the most this job uses of the model in a UTC day")
+    parser.add_argument("--model", help="a model M5 allows, instead of its configured one")
     return parser.parse_args(argv)
 
 
@@ -43,7 +44,8 @@ def run(args: argparse.Namespace) -> int:
 
     meter = draft.Meter(data / "usage.jsonl", args.tokens)
     if args.command == "ideas":
-        search, ask = draft.searcher(args.kb), draft.hosted(args.tools, max_tokens=draft.IDEA_TOKENS, meter=meter)
+        search = draft.searcher(args.kb)
+        ask = draft.hosted(args.tools, max_tokens=draft.IDEA_TOKENS, meter=meter, model=args.model)
         path = data / "ideas.jsonl"
         known = dataset.read_jsonl(path)
         while len(known) < args.ideas:
@@ -66,7 +68,7 @@ def run(args: argparse.Namespace) -> int:
             say(error="copy these into jobs/finetune/scd_finetune before drafting", differ=stale)
             return 1
         draft.draft_all(dataset.read_jsonl(data / "ideas.jsonl"), draft.searcher(args.kb),
-                        draft.hosted(args.tools, meter=meter), drafts)
+                        draft.hosted(args.tools, meter=meter, model=args.model), drafts)
         rows = dataset.read_jsonl(drafts)
         say(rows=len(rows), tokens_today=meter.used(), **dataset.coverage(rows))
         return 0

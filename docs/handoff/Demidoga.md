@@ -1,7 +1,7 @@
 # Handoff: secondary (Demidoga)
 
 ## Current: P07.01 niches from stored embeddings (2026-11-29)
-- Status: `in_review`. [Niche map](../evidence/phase7/niche-map-embeddings.txt),
+- [#242](https://github.com/Abdullah-SE-bit/SCD_Proj/pull/242). Status: `in_review`. [Niche map](../evidence/phase7/niche-map-embeddings.txt),
   [method and limits](../../services/analyst/README.md). Replaces the topic grouping merged in #240. Asked for by the
   primary session, which relayed an owner instruction: no compute-driven shortcuts, GPU work on Kaggle.
 - 2,662 cards into 36 k-means clusters of the stored embeddings, none left out: 4 rising, 5 flat, 1 saturated, 26

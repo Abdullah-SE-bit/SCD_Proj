@@ -1,6 +1,16 @@
 # Handoff: secondary (Demidoga)
 
-## Current: P05.04 recorded done (2026-11-29)
+## Current: P06.01 more training data (2026-11-29, about 14:05 UTC)
+- 162 examples (58 gpt-oss-120b, 104 gpt-oss-20b) from 38 of 79 ideas.
+  [Numbers](../evidence/phase6/dataset-trial.txt).
+- Still needed: at least 3 more evaluation rows (9 for the aim of 66) from gpt-oss-120b on new ideas, and 95 more
+  training rows. Both models asked for waits of 516 s and 617 s; drafting stopped as agreed.
+- Run next: `draft --tokens <cap>` without `--model` first, then `--model openai/gpt-oss-20b`; then `sheets`, then
+  the two members check 60+ rows by hand. No AI may fill those cells.
+- P08.01 preparation: it needs the P05 gate (PR 260). Real recorded model replies and 429 answers can be read from
+  M13 traces of today's runs.
+
+## Earlier: P05.04 recorded done (2026-11-29)
 - PR 258 is in `dev`; the cluster runs `dev` 9f6057b; [smoke test and a real run](../evidence/phase5/P05.04-merged.txt).
 - The provider refused two scorer calls on quota (429) in that run; the app showed it and abstained.
 - Still open elsewhere: API-004 (Discover, P07.03), the Skeptic's `/objections` (P07.02, primary session). A failed

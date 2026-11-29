@@ -1,6 +1,13 @@
 # Handoff: secondary (Demidoga)
 
-## Current: P07.01 niches from stored embeddings (2026-11-29)
+## Current: P05.01 room for the model's answer (2026-11-29)
+- The scorer allowed 600 tokens per answer. The configured model reasons first, so the provider refused many requests
+  with 400. Measured: [answer length](../evidence/phase5/answer-length.txt). Now 2,000.
+- Open: measure the scorer again after the next redeploy; then P05.01 can be recorded as done.
+- A score can now use about 2,000 tokens or more: six per Validate run against the 30,000 token cap and the 400,000
+  daily cap in `services/tools/scd_tools/budgets.json` (M5, the primary's).
+
+## Earlier: P07.01 niches from stored embeddings (2026-11-29)
 - [#242](https://github.com/Abdullah-SE-bit/SCD_Proj/pull/242). Status: `in_review`. [Niche map](../evidence/phase7/niche-map-embeddings.txt),
   [method and limits](../../services/analyst/README.md). Replaces the topic grouping merged in #240. Asked for by the
   primary session, which relayed an owner instruction: no compute-driven shortcuts, GPU work on Kaggle.

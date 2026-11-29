@@ -75,5 +75,7 @@ Columns required by Guide 11.2. Record what really happened; humans fill "What y
 | 2026-11-29 | Claude Code | P05.01: ran the tests and live checks in the cluster and recorded the task done | no content edits by humans | none in this change; the primary session asked for the record |
 | 2026-11-29 | Claude Code | P07.01: ran the tests, rebuilt the niche map on the deployed analyst and recorded the task done | no content edits by humans | none in this change; the primary session asked for the record |
 | 2026-11-29 | Claude Code | Replaced the smoke test's fixture validate and run checks with a gateway health check through the ingress, and ran it passing and failing | no content edits by humans | fix/P01.04; P05.04 removes the unauthenticated fixture routes that Jenkins' smoke test called |
+| 2026-11-29 | Claude Code | P06.01: drafted the first batch with the hosted model (79 ideas, 54 examples) under the token cap agreed with the primary session | no content edits by humans; no label checked yet | none in this batch |
+| 2026-11-29 | Claude Code | P06.01: added the model option and the evaluation-model rule, test first; drafted 96 more examples on openai/gpt-oss-20b (150 in total) under the token caps relayed by the primary session | no content edits by humans; no label checked yet | none in this batch; the primary session relayed the owner's choice of other free models and of a higher daily cap |
 
 Human decisions so far: see `docs/requirements/ApprovedDecisions.md`.

@@ -11,7 +11,7 @@ from scd_finetune import dataset, draft, job, scoring
 ROOT = Path(__file__).resolve().parents[2]
 HERE = Path(__file__).parent
 SCHEMA = json.loads((ROOT / "contracts/schemas/training-example.schema.json").read_text("utf-8"))
-EVIDENCE = [{"evidence_id": f"card_{n}#c0", "card_id": f"card_{n}", "quote": f"Quote {n} about broken links",
+EVIDENCE = [{"evidence_id": f"card_{n}#c0", "card_id": f"card_{n}", "quote": f"Quote {n} about broken links and Linkly",
              "source": "github", "url": f"https://example.org/{n}", "retrieved_at": "2026-11-28T10:00:00+00:00"}
             for n in range(10)]
 VERDICT_IDEA = "A command-line tool that finds unused dependencies in Python projects and proposes removals."
@@ -20,7 +20,7 @@ VERDICT_IDEA = "A command-line tool that finds unused dependencies in Python pro
 def answer(messages, run_id):
     asked = json.loads(messages[1]["content"])
     reply = {"score": 3, "confidence": 0.5, "evidence_ids": [asked["evidence"][0]["evidence_id"]], "reason": "r"}
-    return json.dumps(reply | {"effort_hours": 80, "blocker": None, "duplicate_product": "Linkly"}), "test-model"
+    return json.dumps(reply | {"effort_hours": 80, "blocker": None, "duplicate_product": "Linkly"}), dataset.EVAL_MODEL
 
 
 def idea(n, text=None):
@@ -185,6 +185,27 @@ def test_an_answer_without_usage_is_counted_in_full(tmp_path):
     assert meter.used() == 100 + draft.MAX_TOKENS
 
 
+@pytest.mark.parametrize("model", [None, "openai/gpt-oss-20b"])
+def test_a_named_model_is_sent_and_recorded_with_its_tokens(tmp_path, model):
+    sent = []
+
+    def send(url, body, run_id):
+        sent.append(body.get("model"))
+        return 200, {"content": "{}", "model": model or "configured", "usage": {"total_tokens": 7}}
+
+    meter = draft.Meter(tmp_path / "usage.jsonl", 100, lambda: "2026-11-29")
+    draft.hosted("http://tools:8000", send, meter=meter, model=model)([{"role": "user", "content": "x"}], "run")
+    assert sent == [model]
+    assert dataset.read_jsonl(meter.path) == [{"day": "2026-11-29", "tokens": 7, "model": model or "configured"}]
+
+
+def test_the_job_passes_the_model_it_is_given(tmp_path, monkeypatch):
+    named = []
+    monkeypatch.setattr(draft, "hosted", lambda *a, **options: named.append(options["model"]))
+    job.main(["ideas", *project(tmp_path, 0), "--ideas", "0", "--model", "openai/gpt-oss-20b"])
+    assert named == ["openai/gpt-oss-20b"]
+
+
 # --- ideas --------------------------------------------------------------------------------------------------------
 
 def test_new_ideas_leave_out_labelled_and_repeated_ones():
@@ -220,6 +241,17 @@ def test_the_split_is_by_idea_and_stays_once_recorded():
     inside = [row for row in rows if row["idea_id"] in held]
     assert dataset.EVAL_ROWS <= len(inside) < dataset.EVAL_ROWS + len(scoring.DIMENSIONS)
     assert held == dataset.split(list(reversed(rows)))
+
+
+def test_only_ideas_labelled_wholly_by_the_evaluation_model_are_held_out():
+    """The rows people check come from the model the product uses; other models only add training rows."""
+    rows = drafted(40)
+    for row in rows:
+        if row["idea_id"] < "ft020":
+            row["model"] = "openai/gpt-oss-20b"
+    rows[-1]["model"] = "openai/gpt-oss-20b"  # one row is enough to keep its whole idea in training
+    held = dataset.split(rows)
+    assert held and all("ft020" <= name < "ft039" for name in held)
 
 
 def test_leakage_fails_loudly():
@@ -269,7 +301,7 @@ def test_sheets_are_blank_blind_and_share_ten_rows(tmp_path):
     assert ids[0] | ids[1] == {dataset.item_id(row) for row in rows if row["idea_id"] in held}
     assert min(len(i) for i in ids) >= 30
     assert all(not row["your_score"] for row in first)
-    assert "test-model" not in json.dumps(first) and '"score"' not in json.dumps(first)
+    assert dataset.EVAL_MODEL not in json.dumps(first) and '"score"' not in json.dumps(first)
     assert "card_0#c0" in first[0]["evidence"] and "5:" in first[0]["anchors"]
 
 

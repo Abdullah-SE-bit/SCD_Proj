@@ -11,7 +11,8 @@ The dataset job for the scoring model (P06.01). Training arrives with P06.02. St
 | `build` | the filled sheets | `eval/scoring/eval.jsonl`, `coverage.json` |
 
 How to run it and how to check rows: [eval/scoring](../../eval/scoring/README.md). Without a command the job says what
-it can do and exits 0.
+it can do and exits 0. `ideas` and `draft` take `--model` to name another model M5 allows; every example and every
+ledger line records the model that answered.
 
 ## Method
 
@@ -23,7 +24,8 @@ it can do and exits 0.
   the scorer's own reader accepts it. `scoring.py`, `features.py` and `rubrics/` are copies of the services' files;
   `draft` refuses to run when one differs from the service's file, so a changed prompt is copied first.
 - Split: by idea, never by row. Whole ideas are held out, in hash order, until there are 66 rows. The split is
-  written once and does not move; ideas drafted later go to training.
+  written once and does not move; ideas drafted later go to training. Only ideas whose every example was drafted by
+  `openai/gpt-oss-120b`, the model the product uses, can be held out.
 - Leakage: the run fails if an idea shares half its words with an idea of the verdict set, or with an idea in the
   other split.
 - Labels: training labels are unchecked AI drafts. Evaluation labels are typed by the two members, who do not see the
@@ -31,7 +33,8 @@ it can do and exits 0.
 
 ## Limits
 
-- A model labels the training data: the tuned model learns that model's habits.
+- Models label the training data: the tuned model learns their habits. Training rows may mix two models, which can
+  score the same idea differently.
 - Abstentions are left out, so the tuned model sees no example of abstaining.
 - The leakage test compares words; a reworded idea can pass it.
 - Nothing forces every score level to occur. `coverage.json` lists the missing ones; draft more ideas, never edit

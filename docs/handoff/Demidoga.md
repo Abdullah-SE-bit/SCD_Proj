@@ -1,6 +1,11 @@
 # Handoff: secondary (Demidoga)
 
-## Current: P08.01 behaviour tests (2026-11-29, about 14:35 UTC)
+## Current: P08.01 recorded done; P07.03 claimed (2026-11-29, about 16:30 UTC)
+- PR 262 is in `dev` with green checks. [Merge and CI run](../evidence/phase8/P08.01-merged.txt).
+- P07.03 is claimed: M3 Discover route over M8 `POST /debate` (merged in PR 263) and the results screen.
+- P08.02 and the P08 gate still wait on P09.01 (human labels) and P07.
+
+## Earlier: P08.01 behaviour tests (2026-11-29, about 14:35 UTC)
 - `pytest eval/agent-behaviour -q`: 10 pass without a live model. [Log](../evidence/phase8/P08.01-tests.txt),
   [what each case shows](../../eval/agent-behaviour/README.md).
 - Replayed from a real trace on gpt-oss-20b, including its one refused reply. Poisoned and cut-off replies are

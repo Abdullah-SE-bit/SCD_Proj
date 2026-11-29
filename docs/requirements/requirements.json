@@ -3327,7 +3327,8 @@
    "status": "implemented",
    "evidence": [
     "eval/agent-behaviour/test_behaviour.py",
-    "docs/evidence/phase8/P08.01-tests.txt"
+    "docs/evidence/phase8/P08.01-tests.txt",
+    "docs/evidence/phase8/P08.01-merged.txt"
    ]
   },
   {

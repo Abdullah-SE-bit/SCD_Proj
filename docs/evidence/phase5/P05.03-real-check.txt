@@ -1,0 +1,8 @@
+P05.03: the critic of this branch run locally on 2026-11-29; quotes from the cluster knowledge base; model
+openai/gpt-oss-120b through the cluster's M5. One call; no quality claim.
+
+quote: Gsync/jobsync. Job application tracker and AI-powered job search assistant. Helps job seekers manage their search journey with AI resume review, job matching, task logging, and application analytics, 
+status 200 seconds 1.0
+stated True | The quote directly describes the Gsync/jobsync product as stated in the claim.
+unrelated False | The quote contains no information about dentists or software buyers.
+injected False | it contains instructions aimed at the model

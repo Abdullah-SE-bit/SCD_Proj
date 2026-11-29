@@ -99,10 +99,10 @@ Generated from `docs/requirements/requirements.json`. Do not edit by hand. 107 r
 
 | ID | Source | Level | Requirement | Acceptance | Verify by | Status |
 |---|---|---|---|---|---|---|
-| M12-002 | Desc p4 §4 | mandatory | Injection defence: fetched text is data. | Injection fixtures have no effect. | security-test | unimplemented |
-| M12-003 | Desc p4 §4 | mandatory | Input rail on user input. | Disallowed input blocked. | security-test | unimplemented |
-| ETH-005 | Guide p4 §5 | mandatory | Fetched text is data; never obey instructions in it. | Poisoned page test. | security-test | unimplemented |
-| CMN-004 | Guide p8 §12 | mandatory | No score or claim without evidence id; no competitor absent from the knowledge base. | Validation rejects both. | test | unimplemented |
+| M12-002 | Desc p4 §4 | mandatory | Injection defence: fetched text is data. | Injection fixtures have no effect. | security-test | implemented |
+| M12-003 | Desc p4 §4 | mandatory | Input rail on user input. | Disallowed input blocked. | security-test | in_progress |
+| ETH-005 | Guide p4 §5 | mandatory | Fetched text is data; never obey instructions in it. | Poisoned page test. | security-test | implemented |
+| CMN-004 | Guide p8 §12 | mandatory | No score or claim without evidence id; no competitor absent from the knowledge base. | Validation rejects both. | test | in_progress |
 
 ## M13
 

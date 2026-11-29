@@ -1,7 +1,8 @@
 """Drafts for the fine-tuning set: ideas grounded in knowledge base cards, then one hosted-model label per dimension.
 
-The prompts are the scorer's own (scoring.py, features.py and rubrics/ are copies, a test keeps them equal), so the
-tuned model learns what it will be asked. Every label made here is an unchecked AI draft.
+The prompts are the scorer's own: scoring.py, features.py and rubrics/ are copies, and nothing is drafted when one
+differs from the service's file, so the tuned model learns what it will be asked. Every label made here is an unchecked
+AI draft.
 """
 
 import datetime
@@ -84,6 +85,23 @@ def seconds(text: Any) -> float | None:
         return float(text)
     except (TypeError, ValueError):
         return None
+
+
+def drifted(root: Path) -> list[str]:
+    """The service files the job's copies no longer match (or cannot be compared with)."""
+    here = Path(__file__).parent
+    copies = {"services/scorer/scd_scorer/scoring.py": here / "scoring.py",
+              "services/validators/scd_validators/features.py": here / "features.py",
+              **{f"rubrics/{path.name}": path for path in sorted((here / "rubrics").glob("*.json"))}}
+    found = []
+    for name, copy in copies.items():
+        source = root / name
+        theirs = source.read_text("utf-8") if source.is_file() else None
+        if theirs is not None:
+            theirs = theirs.replace("from scd_scorer.base import log", "from scd_finetune.log import log")
+        if theirs != copy.read_text("utf-8"):
+            found.append(name)
+    return found
 
 
 def utc_day() -> str:

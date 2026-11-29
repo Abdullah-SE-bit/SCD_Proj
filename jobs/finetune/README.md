@@ -21,7 +21,7 @@ it can do and exits 0.
 - Examples: for each idea and dimension, the retrieved evidence (2, 4, 6 or 8 items), the computed features and the
   rubric make the same two messages the scorer sends. The third message is the hosted model's answer, kept only if
   the scorer's own reader accepts it. `scoring.py`, `features.py` and `rubrics/` are copies of the services' files;
-  a test fails when they differ.
+  `draft` refuses to run when one differs from the service's file, so a changed prompt is copied first.
 - Split: by idea, never by row. Whole ideas are held out, in hash order, until there are 66 rows. The split is
   written once and does not move; ideas drafted later go to training.
 - Leakage: the run fails if an idea shares half its words with an idea of the verdict set, or with an idea in the

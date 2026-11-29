@@ -61,6 +61,10 @@ def run(args: argparse.Namespace) -> int:
 
     drafts = data / "drafts.jsonl"
     if args.command == "draft":
+        stale = draft.drifted(args.root)
+        if stale:
+            say(error="copy these into jobs/finetune/scd_finetune before drafting", differ=stale)
+            return 1
         draft.draft_all(dataset.read_jsonl(data / "ideas.jsonl"), draft.searcher(args.kb),
                         draft.hosted(args.tools, meter=meter), drafts)
         rows = dataset.read_jsonl(drafts)

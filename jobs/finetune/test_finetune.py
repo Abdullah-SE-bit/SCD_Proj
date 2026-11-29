@@ -34,14 +34,32 @@ def drafted(count):
 
 # --- the copies that make training prompts the serving prompts ----------------------------------------------------
 
-def test_prompt_and_feature_code_are_the_services_own():
-    service = (ROOT / "services/scorer/scd_scorer/scoring.py").read_text("utf-8")
-    assert (HERE / "scd_finetune/scoring.py").read_text("utf-8") == service.replace(
-        "from scd_scorer.base import log", "from scd_finetune.log import log")
-    features = (ROOT / "services/validators/scd_validators/features.py").read_bytes()
-    assert (HERE / "scd_finetune/features.py").read_bytes() == features
-    for source in sorted((ROOT / "rubrics").glob("*.json")):
-        assert (HERE / "scd_finetune/rubrics" / source.name).read_bytes() == source.read_bytes()
+def services_like_the_copies(root):
+    """A repository whose service files are exactly what the job's copies came from."""
+    scorer = (HERE / "scd_finetune/scoring.py").read_text("utf-8").replace(
+        "from scd_finetune.log import log", "from scd_scorer.base import log")
+    files = {"services/scorer/scd_scorer/scoring.py": scorer.encode(),
+             "services/validators/scd_validators/features.py": (HERE / "scd_finetune/features.py").read_bytes()}
+    for copy in (HERE / "scd_finetune/rubrics").glob("*.json"):
+        files[f"rubrics/{copy.name}"] = copy.read_bytes()
+    for name, content in files.items():
+        (root / name).parent.mkdir(parents=True, exist_ok=True)
+        (root / name).write_bytes(content)
+
+
+def test_the_job_names_every_copy_that_no_longer_matches_its_service(tmp_path):
+    services_like_the_copies(tmp_path)
+    assert draft.drifted(tmp_path) == []
+    scorer = tmp_path / "services/scorer/scd_scorer/scoring.py"
+    scorer.write_bytes(scorer.read_bytes() + b"# a newer prompt\n")
+    (tmp_path / "rubrics/risk.json").unlink()
+    assert draft.drifted(tmp_path) == ["services/scorer/scd_scorer/scoring.py", "rubrics/risk.json"]
+
+
+def test_nothing_is_drafted_with_a_stale_prompt(tmp_path, capsys):
+    at = project(tmp_path, 0)
+    assert job.main(["draft", *at, "--tools", "http://tools:8000", "--kb", "http://kb:8000"]) == 1
+    assert "scoring.py" in capsys.readouterr().out
 
 
 # --- drafting -----------------------------------------------------------------------------------------------------

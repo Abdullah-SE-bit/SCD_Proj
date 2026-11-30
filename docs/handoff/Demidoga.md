@@ -1,6 +1,13 @@
 # Handoff: secondary (Demidoga)
 
-## Current: P06.01 training rows, 118 of 300 (2026-11-30, about 05:30 UTC)
+## Current: P06.01 training rows, 159 of 300 (2026-11-30, about 05:40 UTC)
+- 228 examples in all; [numbers](../evidence/phase6/dataset-trial.txt). The checked set is unchanged (65 rows).
+- 141 more training rows needed. 24 ideas are undrafted (about 100 rows), so add ideas
+  (`ideas --ideas 95 --model openai/gpt-oss-20b`), then `draft`; finally `sheets` writes `train.jsonl` and `build`
+  refreshes `coverage.json`. The job's default cap of 250,000 tokens a UTC day applies.
+- `openai/gpt-oss-120b` is left to the primary session today.
+
+## Earlier: P06.01 training rows, 118 of 300 (2026-11-30, about 05:30 UTC)
 - 187 examples in all; [numbers](../evidence/phase6/dataset-trial.txt). The checked set is unchanged (65 rows).
 - 182 more training rows needed. Drafting goes on with `draft --model openai/gpt-oss-20b`, waiting as long as the
   provider asks; then `sheets` writes `train.jsonl` (filled sheets are kept) and `build` refreshes `coverage.json`.

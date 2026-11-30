@@ -1,0 +1,26 @@
+Run token budget, 2026-11-30, kind cluster, orchestrator at f40f877, model openai/gpt-oss-120b (Groq free tier).
+
+Before: the run view of the earlier live runs showed 0 tokens used (docs/evidence/phase7/P07.02-discover-live.txt).
+
+== One real idea check through the ingress and the gateway after the change
+started 2026-11-30T06:26:58Z register 201
+profile saved 200
+validate 200 {'run_id': '7e731b8289aa4174a1f8c16c18612777'}
+finished 2026-11-30T06:27:19Z state done error None seconds 20.2
+budget {'caps': {'tokens': 30000, 'pages': 40, 'steps': 60, 'cost_usd': 0.25}, 'used': {'tokens': 6717.0, 'pages': 1.0, 'steps': 7.0, 'cost_usd': 0.0}, 'pending': None}
+traced spend {'tokens': 6717, 'cost_usd': 0.0, 'model_calls': 8}
+verdict INSUFFICIENT_EVIDENCE STABLE score 70.909 confidence 0.532
+scores [('demand_pain', 3, 3), ('competition', 5, 2), ('feasibility', 3, 3)]
+abstained [('differentiation', 'the scoring model is unavailable'), ('learning', 'the scoring model is unavailable'), ('risk', 'the scoring model is unavailable')]
+challenge notes ['the skeptic did not run'] accepted 0 dropped 0
+card usage {'tokens': 6717.0, 'pages': 1.0, 'steps': 7.0, 'cost_usd': 0.0}
+
+The run's budget (6717 tokens) equals the model use M13 traced for it. Five of its eight model calls were refused 429
+asking for 693 to 1100 s (the provider's longer-window limit), so three dimensions and the challenge round did not run;
+the verdict is no measure of quality.
+
+Waiting for approval over the token budget is covered by services/orchestrator/test_orchestrator_tokens.py and was not
+triggered on the cluster.
+
+Estimates asked before a step (measured on three idea checks and two debates the same day): scoring 12000, challenge
+4000, debate 18000, each Discover idea check 16000 tokens.

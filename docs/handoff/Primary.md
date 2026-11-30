@@ -158,3 +158,8 @@
 - The first live Discover run failed: the provider answers 400 in JSON mode when max_tokens (reasoning included) cuts the answer off.
 - M5 now repeats such a request once with 4096 output tokens and charges the refused attempt to the run and day budgets.
 - Second live run finished (docs/evidence/phase7/P07.02-discover-live.txt). Open: scorers give up on a rate limit M5 could not wait out, and the orchestrator does not count tokens against its run budget.
+
+## P05.06 follow-up: run token budget (2026-11-30)
+- The orchestrator now reads each run's tokens and cost from M13 after every step and asks for approval before scoring, the challenge round, the debate or Discover's idea checks would pass the run budget.
+- Live: one idea check showed 6717 tokens, equal to the traced use (docs/evidence/phase5/P05.06-run-tokens.txt). The approval pause on tokens is test-covered only.
+- M5's refused, repeated attempts are charged by M5 but not traced, so a run's count can be slightly low.

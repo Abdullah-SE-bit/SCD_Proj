@@ -35,6 +35,7 @@ to = Services(
     skeptic=client("IDEATION_URL", "ideation", 90, 1),
     critic=client("CRITIC_URL", "critic", 60, 1),
     profile=client("PROFILE_URL", "profile", 10, 0),
+    agentops=client("AGENTOPS_URL", "agentops", 10, 0),
 )
 pool = ThreadPoolExecutor(8)  # eight runs work at once; the others wait their turn
 tracer = Tracer("orchestrator")

@@ -167,3 +167,9 @@
 ## P01.04 follow-up: trace address for gateway, scorer and verdict (2026-11-30)
 - gateway, scorer and verdict now get TRACE_URL from app-config, as the other services do. Without it their trace records (P05.05 follow-up) are not sent.
 - No network policy change: calls inside the namespace are already allowed.
+
+## P04.01 follow-up: Google Gemini as a second provider (2026-11-30)
+- M5 sends gemini- and gemma- models to Google with GEMINI_API_KEY and all others to Groq with HOSTED_LLM_API_KEY. A key never goes to the other provider.
+- Not yet tried against Google: no key was available. Check JSON answers, the output limit with thinking models and how a rate limit says how long to wait before relying on it.
+- Google's unpaid terms let it use and review what is sent: use made-up ideas and profiles.
+- jobs/finetune may name gemini-3.1-flash-lite or gemma-4-31b-it once this is deployed.

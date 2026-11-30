@@ -6,7 +6,7 @@ import pytest
 from scd_tools import llm
 from tools_fakes import Network, ok
 
-ENV = {"HOSTED_LLM_API_KEY": "test-key", "HOSTED_LLM_MODEL": "test-model"}
+ENV = {"HOSTED_LLM_API_KEY": "test-key", "HOSTED_LLM_MODEL": "test-model", "GEMINI_API_KEY": "google-key"}
 BODY = {"messages": [{"role": "user", "content": "x" * 300}], "max_tokens": 100}
 
 
@@ -49,6 +49,38 @@ def test_every_model_counts_against_the_same_daily_budget():
                                  {**ENV, "HOSTED_LLM_BASE_URL": "https://evil.example/v1"},
                                  {**ENV, "HOSTED_LLM_BASE_URL": "http://api.groq.com/openai/v1"}])
 def test_unconfigured_or_foreign_provider_sends_nothing(env):
+    model, network = proxy(env=env)
+    with pytest.raises(llm.Unavailable):
+        model.complete(BODY, "run-1")
+    assert network.calls == []
+
+
+GROQ = ("api.groq.com", "/openai/v1/chat/completions", "Bearer test-key")
+GOOGLE = ("generativelanguage.googleapis.com", "/v1beta/openai/chat/completions", "Bearer google-key")
+
+
+def sent(network):
+    call = network.calls[0]
+    return call["host"], call["target"], call["headers"]["Authorization"]
+
+
+@pytest.mark.parametrize("configured, named, expected", [
+    ("gemini-3.5-flash-lite", None, GOOGLE), ("gemma-4-31b-it", None, GOOGLE),
+    ("openai/gpt-oss-120b", "gemini-3.1-flash-lite", GOOGLE), ("gemini-3.5-flash-lite", "openai/gpt-oss-20b", GROQ),
+])
+def test_the_model_decides_which_provider_and_which_key(configured, named, expected):
+    env = {**ENV, "HOSTED_LLM_MODEL": configured, "HOSTED_LLM_BASE_URL": "https://api.groq.com/openai/v1"}
+    model, network = proxy(answer(), env=env)
+    model.complete({**BODY, "model": named}, "run-1")
+    assert sent(network) == expected
+    assert len(network.calls) == 1
+
+
+@pytest.mark.parametrize("env", [
+    {"HOSTED_LLM_API_KEY": "test-key", "HOSTED_LLM_MODEL": "gemini-3.5-flash-lite"},
+    {"GEMINI_API_KEY": "google-key", "HOSTED_LLM_MODEL": "openai/gpt-oss-120b"},
+])
+def test_a_key_is_never_sent_to_the_other_provider(env):
     model, network = proxy(env=env)
     with pytest.raises(llm.Unavailable):
         model.complete(BODY, "run-1")

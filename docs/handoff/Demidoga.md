@@ -1,6 +1,13 @@
 # Handoff: secondary (Demidoga)
 
-## Current: P06.01 recorded done (2026-11-30, about 20:00 UTC)
+## Current: P06.02 Kaggle notebook ready for the owner (2026-11-30, about 20:15 UTC)
+- [Owner steps](../../jobs/finetune/kaggle/README.md): import `jobs/finetune/kaggle/train.ipynb` into Kaggle, run it,
+  download `scorer-q4_k_m.gguf` and `records.zip` into `jobs/finetune/out/`.
+- [What was checked](../evidence/phase6/P06.02-cpu-check.txt): CPU only, with a stand-in model. **Not run on a GPU.**
+- After the run: put settings, loss record, curve and checksum in `docs/evidence/phase6/`, record P06.02, hand the
+  model to P06.03 (primary).
+
+## Earlier: P06.01 recorded done (2026-11-30, about 20:00 UTC)
 - PR 283 is in `dev` with green checks. [Merge and CI run](../evidence/phase6/P06.01-merged.txt).
 - Open: FT-001 (demand_pain 5 and differentiation 4 and 5 have no example), so issues #139 and #140 stay open.
 - Next: P06.02, the Kaggle notebook.

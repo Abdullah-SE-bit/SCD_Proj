@@ -14,6 +14,7 @@ import datetime
 import json
 import math
 import os
+import re
 import threading
 import time
 from collections.abc import Callable
@@ -56,6 +57,16 @@ class ProviderError(Exception):
     def __init__(self, message: str, retry_after: str | None = None, status: int | None = None) -> None:
         super().__init__(message)
         self.retry_after, self.status = retry_after, status
+
+
+def asked_wait(reply: Any) -> str | None:
+    """How long a refusal says to wait: the retry-after header, or for Google a retryDelay in the body, rounded down
+    there, so a second is added. Only this number leaves the body."""
+    header = reply.headers.get("retry-after")
+    if header or reply.status != 429:
+        return header
+    found = re.search(rb'"retryDelay"\s*:\s*"(\d{1,9})(?:\.\d+)?s"', reply.body)
+    return str(int(found[1]) + 1) if found else None
 
 
 def pause_for(error: ProviderError) -> float | None:
@@ -208,5 +219,5 @@ class Proxy:
         except ConnectionError as error:
             raise ProviderError(str(error)) from None
         if reply.status != 200:  # the provider's body is not passed on: it may echo the request
-            raise ProviderError(f"the provider answered {reply.status}", reply.headers.get("retry-after"), reply.status)
+            raise ProviderError(f"the provider answered {reply.status}", asked_wait(reply), reply.status)
         return json.loads(reply.body)

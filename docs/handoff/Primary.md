@@ -167,3 +167,7 @@
 ## P01.04 follow-up: trace address for gateway, scorer and verdict (2026-11-30)
 - gateway, scorer and verdict now get TRACE_URL from app-config, as the other services do. Without it their trace records (P05.05 follow-up) are not sent.
 - No network policy change: calls inside the namespace are already allowed.
+
+## P00.05 follow-up: GEMINI_API_KEY in the key names (2026-11-30)
+- load_secrets.sh copies GEMINI_API_KEY from .env into the cluster secret, and .env.example lists the name.
+- The deployment reads it after the P04.01 Gemini follow-up is merged and applied.

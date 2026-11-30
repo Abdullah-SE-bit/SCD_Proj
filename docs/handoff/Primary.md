@@ -164,6 +164,11 @@
 - Live: one idea check showed 6717 tokens, equal to the traced use (docs/evidence/phase5/P05.06-run-tokens.txt). The approval pause on tokens is test-covered only.
 - M5's refused, repeated attempts are charged by M5 but not traced, so a run's count can be slightly low.
 
+## P05.05 follow-up: traces from every module (2026-11-30)
+- gateway, scorer, verdict, the input rail (allowed inputs too) and profile writes now record under the run id; a test fails if a service records nothing or has no TRACE_URL on the cluster.
+- Live: one Validate run left 39 records from ten services and its replay reproduced the decision (docs/evidence/phase5/P05.05-all-modules-live.txt). Five dimensions abstained because the provider rate limit asked for 10 to 20 minutes.
+- Discover's ideation and analyst records were not part of that run.
+
 ## P01.04 follow-up: trace address for gateway, scorer and verdict (2026-11-30)
 - gateway, scorer and verdict now get TRACE_URL from app-config, as the other services do. Without it their trace records (P05.05 follow-up) are not sent.
 - No network policy change: calls inside the namespace are already allowed.
@@ -171,3 +176,8 @@
 ## P00.05 follow-up: GEMINI_API_KEY in the key names (2026-11-30)
 - load_secrets.sh copies GEMINI_API_KEY from .env into the cluster secret, and .env.example lists the name.
 - The deployment reads it after the P04.01 Gemini follow-up is merged and applied.
+## P04.01 follow-up: Google Gemini as a second provider (2026-11-30)
+- M5 sends gemini- models to Google with GEMINI_API_KEY and all others to Groq with HOSTED_LLM_API_KEY. A key never goes to the other provider.
+- Live: gemini-3.5-flash-lite and gemini-3.1-flash-lite answered valid JSON and one Validate run finished in 20 s (docs/evidence/phase4/P04.01-gemini-live.txt). Gemma did not answer JSON and was left out. Scoring quality and Google's rate-limit reply are untested. The cluster's configured model is unchanged.
+- Google's unpaid terms let it use and review what is sent: use made-up ideas and profiles.
+- jobs/finetune may name gemini-3.1-flash-lite once this is deployed.

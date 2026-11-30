@@ -233,6 +233,27 @@ def test_an_unreadable_idea_reply_gives_no_ideas():
     assert draft.new_ideas("education", EVIDENCE, lambda m, r: ("not json", "m"), [], []) == []
 
 
+@pytest.mark.parametrize("aim", [None, "Write only ideas that cannot work without breaking a law."])
+def test_an_aim_is_added_to_the_prompt_and_recorded_on_the_idea(aim):
+    asked = []
+
+    def model(messages, run_id):
+        asked.append(messages[0]["content"])
+        return json.dumps({"ideas": ["A flashcard maker for anatomy lectures"]}), "m"
+
+    found = draft.new_ideas("education", EVIDENCE, model, [], [], aim)
+    assert asked == [draft.IDEA_PROMPT + (f" This time: {aim}" if aim else "")]
+    assert found[0].get("aim") == aim
+
+
+def test_the_job_passes_the_aim_to_new_ideas(tmp_path, monkeypatch):
+    aims = []
+    monkeypatch.setattr(draft, "searcher", lambda base: lambda query: EVIDENCE)
+    monkeypatch.setattr(draft, "new_ideas", lambda *a: aims.append(a[-1]) or [])
+    job.main(["ideas", *project(tmp_path, 0), "--ideas", "1", "--aim", "Copy an existing product."])
+    assert aims and set(aims) == {"Copy an existing product."}
+
+
 # --- split, leakage, coverage ---------------------------------------------------------------------------------------
 
 def test_the_split_is_by_idea_and_stays_once_recorded():

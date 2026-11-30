@@ -131,3 +131,30 @@ Third run of 2026-11-30, about 18:28 to 18:45 UTC (gemini-3.1-flash-lite and ope
   Now 293 examples (68 gpt-oss-120b, 205 gpt-oss-20b, 20 qwen3.8-27b) from 70 of 89 ideas, 139 abstentions. Leakage
   test passed; `check` reports no problems. Training: 224 of 300 rows (76 more needed). 102 prompts of known ideas
   are not yet asked. Levels with no example: demand_pain 5, differentiation 4 and 5, risk 0.
+
+Fourth run of 2026-11-30, about 19:06 to 19:40 UTC (gemini-3.1-flash-lite and openai/gpt-oss-20b)
+  The job's cap for this UTC day was raised from 250,000 to 350,000 tokens and then to 450,000, both on the project
+  owner's instruction in this session. The tool layer's own caps were not changed.
+  First, ideas aimed at the levels with no example (`ideas --aim`): ft099 to ft102 from gemini-3.1-flash-lite (the
+  complaint most cards repeat; a gap two cards show), ft103 and ft104 from gpt-oss-20b (an idea that cannot work
+  without breaking a law or a service's terms; two Gemini requests for this one timed out).
+  Gemini answered 503 several times and 20b asked for waits; the loop waited and resumed.
+  121 more examples: 118 gemini-3.1-flash-lite, 3 20b. 17 abstentions; their reasons were not recorded. It stopped
+  because every known idea was drafted. Ledger 395,723 tokens for the UTC day (213,397 20b, 41,221 qwen, 141,105
+  Gemini).
+  Now 414 examples (208 gpt-oss-20b, 118 Gemini, 68 gpt-oss-120b, 20 qwen3.8-27b) from 93 of 95 ideas, 156
+  abstentions. `sheets` wrote data/train.jsonl: 345 rows from 77 ideas (206 20b, 118 Gemini, 20 qwen, 1 120b), all
+  six dimensions, all valid against contracts/schemas/training-example.schema.json, no held-out idea among them.
+  Leakage test passed; `check` reports no problems; eval.jsonl unchanged (65 checked rows).
+  Counts of all 414 examples by score 0 to 5:
+    demand_pain       35  1  9  6  1  0
+    competition        2  7 10  8  3 44
+    differentiation   14 12 13 25  0  0
+    feasibility        1  6 10 21 33 22
+    risk               2  1  8  6  5 42
+    learning          14  6 25 14  7  1
+  Levels with no example: demand_pain 5, differentiation 4 and 5. demand_pain 5 asks for growth in the last 6 months,
+  and trend_growth is empty on all 52 demand_pain examples because the feature is not computed. uncovered_gap_count
+  is 0 on all 64 differentiation examples. Aiming helped risk only: the two risk 0 examples are ft103 and ft104. The
+  four ideas aimed at a repeated complaint or a user gap got no demand_pain score above 0 and no differentiation score
+  above 2.

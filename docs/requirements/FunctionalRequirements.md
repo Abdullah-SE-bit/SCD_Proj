@@ -123,7 +123,7 @@ Generated from `docs/requirements/requirements.json`. Do not edit by hand. 130 r
 | ID | Source | Level | Requirement | Acceptance | Verify by | Status |
 |---|---|---|---|---|---|---|
 | M10-001 | Desc p4 §4 | mandatory | Fine-tuned 1B to 3B model (LoRA or QLoRA) in its own container applies the rubrics. | Model size in range; served by own container. | inspection | unimplemented |
-| M10-002 | Desc p4 §4 | mandatory | At least 300 training examples. | Training set count >=300. | measurement | in_progress |
+| M10-002 | Desc p4 §4 | mandatory | At least 300 training examples. | Training set count >=300. | measurement | implemented |
 | M10-003 | Desc p4 §4 | mandatory | At least 60 examples checked by hand. | >=60 marked human-checked with annotator. | measurement | implemented |
 | M10-005 | Desc p4 §4 | mandatory | Comparison of base, fine-tuned and hosted models. | Comparison table from real runs. | eval | unimplemented |
 | API-009 | Guide p3 §3 | mandatory | M10 POST /score takes rubric, idea, evidence and returns dimension score JSON. | Contract test. | contract | implemented |
@@ -136,8 +136,8 @@ Generated from `docs/requirements/requirements.json`. Do not edit by hand. 130 r
 | M10T-001 | Desc p4 §4 | mandatory | Offline pipeline with data, scripts and documented commands in the repository. | A new person can rerun from documented commands. | inspection | unimplemented |
 | FT-001 | Guide p4 §6.1 | mandatory | At least 300 (idea, evidence, dimension) examples from the knowledge base covering all six dimensions and all score levels. | Coverage matrix complete. | measurement | in_progress |
 | FT-002 | Guide p4 §6.1 | mandatory | Hosted model drafts labels with the rubric; at least 60 checked by hand and fixed, marked, and used for evaluation. | Checked flag and evaluation use recorded. | inspection | in_progress |
-| FT-003 | Guide p4 §6.1 | mandatory | Split by idea, not by row (e.g. 80/20); never train on ideas from the labelled verdict set. | Leakage test passes. | test | in_progress |
-| FT-004 | Guide p4 §6.1 | mandatory | One JSON object per line with system, user and assistant messages. | Dataset validates. | contract | in_progress |
+| FT-003 | Guide p4 §6.1 | mandatory | Split by idea, not by row (e.g. 80/20); never train on ideas from the labelled verdict set. | Leakage test passes. | test | implemented |
+| FT-004 | Guide p4 §6.1 | mandatory | One JSON object per line with system, user and assistant messages. | Dataset validates. | contract | implemented |
 | FT-005 | Guide p4 §6.2 | mandatory | Train on a free GPU with LoRA or QLoRA using PEFT and TRL or Unsloth; watch validation loss; record rank, learning rate, epochs, batch size in repo. | Settings and loss recorded. | inspection | unimplemented |
 | FT-009 | Guide p4 §6.3 | mandatory | Run base, fine-tuned and hosted on hand-checked test examples; report MAE and share within 1 point, valid-JSON rate, real-evidence-id share, latency and cost per score. | Table with real measurements. | eval | unimplemented |
 | FT-010 | Guide p4 §6.3 | mandatory | Include one example where fine-tuning did not help and explain why. | Example documented. | inspection | unimplemented |

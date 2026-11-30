@@ -10,7 +10,7 @@ The only module with internet access (NetworkPolicy `allow-tools-internet`).
   instead of the configured one): a hosted model with a token budget per run and per day. Names starting `gemini-`
   go to Google with `GEMINI_API_KEY`; the others go to Groq with `HOSTED_LLM_API_KEY`. 503 when the model's
   key or the model name is missing. A provider rate limit (429 with
-  `retry-after`) is waited out, at most 40 seconds and 6 tries per call; after that 502 with `retry_after`. A
+  `retry-after`, or Google's `retryDelay` in the body) is waited out, at most 40 seconds and 6 tries per call; after that 502 with `retry_after`. A
   `json` request the provider refuses with 400 (an answer cut off by `max_tokens`, which the model's reasoning counts
   towards) is sent once more with 4096; the refused attempt is charged to the budgets in full.
 

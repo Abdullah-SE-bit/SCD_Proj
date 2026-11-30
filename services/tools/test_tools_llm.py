@@ -168,6 +168,39 @@ def test_a_failed_call_is_reported_and_not_charged(reply):
     assert model.budget.day_used == 0
 
 
+def google_limited(delay="15s"):
+    """The shape of a real Google 429, which has no retry-after header (P04.01-gemini-wait evidence)."""
+    details = [{"@type": "type.googleapis.com/google.rpc.Help"},
+               {"@type": "type.googleapis.com/google.rpc.RetryInfo", "retryDelay": delay}]
+    return ok(json.dumps([{"error": {"code": 429, "status": "RESOURCE_EXHAUSTED", "details": details}}]), status=429)
+
+
+def test_googles_wait_in_the_body_is_waited_out_with_a_second_to_spare():
+    """Google rounds the delay down: 15s was sent where its message said 15 point something."""
+    model, network, waits = patient(google_limited("15s"), answer(80))
+    assert model.complete(BODY, "run-1")["content"] == "hello"
+    assert waits == [16.0] and len(network.calls) == 2
+
+
+def test_a_long_google_wait_is_passed_to_the_caller():
+    model, network, waits = patient(google_limited("3600s"))
+    with pytest.raises(llm.ProviderError) as refused:
+        model.complete(BODY, "run-1")
+    assert waits == [] and refused.value.retry_after == "3601"
+
+
+@pytest.mark.parametrize("reply", [
+    google_limited("soon"), ok("[]", status=429), ok("not json", status=429),
+    ok(json.dumps([{"error": {"details": [{"retryDelay": 5}]}}]), status=429),
+    ok(json.dumps([{"error": {"details": [{"retryDelay": "1s"}]}}]), status=500),
+])
+def test_a_google_refusal_without_a_usable_wait_is_not_repeated(reply):
+    model, network, waits = patient(reply, answer())
+    with pytest.raises(llm.ProviderError):
+        model.complete(BODY, "run-1")
+    assert waits == [] and len(network.calls) == 1
+
+
 def refused():
     return ok("{}", status=400)
 

@@ -91,5 +91,6 @@ Columns required by Guide 11.2. Record what really happened; humans fill "What y
 | 2026-11-30 | Claude Code | Fixed M5 so a JSON answer cut off by the output limit is asked once more with a larger allowance (P04.01 follow-up); ran Discover twice on the cluster | no content edits by humans | A live Discover run failed with the provider's 400; unit tests, lint, types and a live replay of the refused request |
 | 2026-11-29 | Claude Code | P07.03: recorded done with the merge and CI run | no edits by humans | close the task; the live search is still to be run |
 | 2026-11-30 | Claude Code | P06.01: drafted 15 more training examples on openai/gpt-oss-20b | no content edits by humans; training labels are unchecked drafts | towards the 300 training rows |
+| 2026-11-30 | Claude Code | P06.01: drafted 41 more training examples on openai/gpt-oss-20b | no content edits by humans; training labels are unchecked drafts | towards the 300 training rows |
 
 Human decisions so far: see `docs/requirements/ApprovedDecisions.md`.

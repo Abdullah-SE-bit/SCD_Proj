@@ -1,9 +1,10 @@
 {
- "status": "in_review",
+ "status": "done",
  "pr": "https://github.com/Abdullah-SE-bit/SCD_Proj/pull/266",
  "evidence": [
   "docs/evidence/phase7/P07.03-tests.txt",
   "docs/evidence/phase7/P07.03-ideas-fixture.png",
-  "docs/evidence/phase7/P07.03-card-fixture.png"
+  "docs/evidence/phase7/P07.03-card-fixture.png",
+  "docs/evidence/phase7/P07.03-merged.txt"
  ]
 }

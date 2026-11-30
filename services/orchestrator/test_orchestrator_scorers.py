@@ -56,7 +56,7 @@ def run_with(profile=PROFILE):
 
 def scorer(*replies):
     call, calls, _ = client(*replies)
-    return steps.Validate(steps.Services(*[call] * 7), Tracer("orchestrator", url="")), calls
+    return steps.Validate(steps.Services(*[call] * 8), Tracer("orchestrator", url="")), calls
 
 
 GOOD = (200, {"scores": [{"dimension": "risk"}], "abstained": [], "timings": []})

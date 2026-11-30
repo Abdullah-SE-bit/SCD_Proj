@@ -12,10 +12,12 @@ from typing import Any
 
 from scd_orchestrator.clients import Client, Unavailable
 from scd_orchestrator.machine import Failed, Run
-from scd_orchestrator.steps import Validate
+from scd_orchestrator.steps import CHALLENGE_TOKENS, SCORING_TOKENS, Validate
 from scd_orchestrator.trace import Tracer
 
 MAX_IDEAS = 5
+# Asked of the budget before the work starts: a debate used 15,064 and 17,571 tokens in two runs.
+DEBATE_TOKENS, CHECK_TOKENS = 18_000, SCORING_TOKENS + CHALLENGE_TOKENS
 ORDER = ("GO", "PIVOT", "NO-GO", "INSUFFICIENT_EVIDENCE")  # judged ideas first, then the ones nobody could judge
 KEPT = ("title", "text", "niche", "effort_hours", "round", "complaints", "missing_features", "objections")
 
@@ -69,6 +71,7 @@ class Discover:
         asked: dict[str, Any] = {"profile": {k: v for k, v in run.request["profile"].items() if k != "user_id"}}
         if run.request["niche"]:
             asked["niche"] = run.request["niche"]
+        run.budget.require({"tokens": DEBATE_TOKENS}, "the idea debate")
         try:
             status, answer = self.ideation("/debate", asked, run.run_id)
         except Unavailable:
@@ -88,6 +91,7 @@ class Discover:
 
     def validations(self, run: Run) -> str:
         ideas = list(run.out["discover"]["ideas"])
+        run.budget.require({"tokens": len(ideas) * CHECK_TOKENS}, f"checking {len(ideas)} ideas")
 
         def show(complete: bool = False) -> None:  # a new object each time: the view is read while this works
             run.out["discover"] = {**run.out["discover"], "ideas": list(ideas), "complete": complete}

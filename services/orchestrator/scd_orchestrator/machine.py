@@ -53,6 +53,7 @@ class Run:
         self.out: dict[str, Any] = {}
         self.cache: dict[str, tuple[str, Any]] = {}
         self.reused: list[str] = []
+        self.metered: dict[str, float] = {}  # the model use of this run that is already counted
         self.question: dict[str, Any] | None = None
         self.declined: set[str] = set()
         self.resume = ""
@@ -82,9 +83,11 @@ Step = Callable[[Run], str]
 
 
 class Machine:
-    def __init__(self, steps: dict[str, Step], tracer: Tracer) -> None:
+    def __init__(self, steps: dict[str, Step], tracer: Tracer,
+                 meter: Callable[[Run], None] = lambda _: None) -> None:
         self.steps = steps
         self.tracer = tracer
+        self.meter = meter  # counts what a step spent on the model, also when the step did not finish
 
     def move(self, run: Run, to: str) -> None:
         source = run.state
@@ -107,7 +110,11 @@ class Machine:
             try:
                 run.budget.require({"steps": 1}, "another step")
                 run.budget.spend({"steps": 1})
-                self.move(run, self.steps[run.state](run))
+                try:
+                    target = self.steps[run.state](run)
+                finally:
+                    self.meter(run)
+                self.move(run, target)
             except OverBudget as asked:
                 run.resume = run.state
                 run.question = {"kind": "approval", **asked.question}

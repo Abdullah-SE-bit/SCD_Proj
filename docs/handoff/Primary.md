@@ -123,9 +123,11 @@
 ## P05.06 follow-up: daily token cap raised to 600,000
 - The owner approved 600,000 tokens a day (all models together) on 2026-11-29. Per-run caps are unchanged.
 - The count is in M5's memory: it starts again when the tools pod restarts, so batch jobs keep their own ledger.
+
 ## P05.02 follow-up: input rail at intake
 - Done: intake checks the idea, title and claims with M12 `/input`; refused input ends the run with the reason, and an unreachable rail ends it too.
 - Run once in the cluster (`docs/evidence/phase5/live-cluster-run-3.txt`): the critic received the input checks and the run passed them. Three of six model calls were refused (429, retry after 316 to 426 s), most likely the daily quota of `openai/gpt-oss-120b`, so the new feasibility instruction (PR 248) is still not seen working in the cluster.
+
 ## P04.01 follow-up: three allowed Groq models
 - Done: `/llm` takes an optional `model` (`openai/gpt-oss-120b`, `openai/gpt-oss-20b`, `qwen/qwen3.8-27b`); without it the configured model answers. In a first test a few minutes earlier all three answered; in the recorded one the two gpt-oss models answered and qwen was refused (429, no `retry_after`) (`docs/evidence/phase5/three-models.txt`). Do not rely on qwen.
 - Not shown: that their daily quotas are independent. Groq's limits page lists limits per model; the drafting run will show it.
@@ -173,8 +175,18 @@
 - gateway, scorer and verdict now get TRACE_URL from app-config, as the other services do. Without it their trace records (P05.05 follow-up) are not sent.
 - No network policy change: calls inside the namespace are already allowed.
 
+## P00.05 follow-up: GEMINI_API_KEY in the key names (2026-11-30)
+- load_secrets.sh copies GEMINI_API_KEY from .env into the cluster secret, and .env.example lists the name.
+- The deployment reads it after the P04.01 Gemini follow-up is merged and applied.
+
 ## P04.01 follow-up: Google Gemini as a second provider (2026-11-30)
 - M5 sends gemini- models to Google with GEMINI_API_KEY and all others to Groq with HOSTED_LLM_API_KEY. A key never goes to the other provider.
 - Live: gemini-3.5-flash-lite and gemini-3.1-flash-lite answered valid JSON and one Validate run finished in 20 s (docs/evidence/phase4/P04.01-gemini-live.txt). Gemma did not answer JSON and was left out. Scoring quality and Google's rate-limit reply are untested. The cluster's configured model is unchanged.
 - Google's unpaid terms let it use and review what is sent: use made-up ideas and profiles.
 - jobs/finetune may name gemini-3.1-flash-lite once this is deployed.
+
+## Model switch to Gemini (2026-11-30)
+- The owner chose gemini-3.5-flash-lite as the app's model. It is a setting in `.env` and the cluster secret, not in the repository; M5's answer confirmed the model after the restart.
+- Drafting names gemini-3.1-flash-lite so the app keeps its own 500 requests a day.
+- Earlier live evidence in this repository was made with Groq models and stays as recorded.
+

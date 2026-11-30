@@ -1,6 +1,20 @@
 # Handoff: secondary (Demidoga)
 
-## Current: P05.01 follow-up, rate-limit wait in the scorer (2026-11-30, about 06:05 UTC)
+## Current: P06.01 training rows, 224 of 300 (2026-11-30, about 18:50 UTC)
+- 293 examples in all; [numbers](../evidence/phase6/dataset-trial.txt). The checked set is unchanged (65 rows).
+- 76 more training rows needed. The job's cap of 250,000 tokens for the UTC day is used; drafting goes on after
+  00:00 UTC. 102 prompts of known ideas are left, so a few more ideas will probably be needed.
+- `gemini-3.1-flash-lite` is accepted by the job as it is, but no kept example comes from it yet.
+- No example scores demand_pain 5, differentiation 4 or 5, or risk 0. Draft more ideas; never edit a label.
+
+## Earlier: P06.01 training rows, 180 of 300 (2026-11-30, about 18:30 UTC)
+- 249 examples in all; [numbers](../evidence/phase6/dataset-trial.txt). The checked set is unchanged (65 rows).
+- 120 more training rows needed. `qwen/qwen3.8-27b` (preview model) added 20; it abstains more than the others.
+- Next: draft on `gemini-3.1-flash-lite`, which the primary session deployed in the tool layer from PR 277 (open
+  when this was written). Finally `sheets` writes `train.jsonl` and `build` refreshes `coverage.json`.
+- `openai/gpt-oss-120b` is left to the primary session today.
+
+## Earlier: P05.01 follow-up, rate-limit wait in the scorer (2026-11-30, about 06:05 UTC)
 - The scorer now waits once, at most 30 s, when the tool layer answers 502 with `retry_after`. Claude wrote it in the
   Abdullah-SE-bit session; task-policy refused that account because P05.01 is this contributor's, and the project owner
   approved opening it from this account after this session reviewed the diff.

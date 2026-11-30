@@ -110,3 +110,24 @@ First run of 2026-11-30, about 05:26 to 05:38 UTC (openai/gpt-oss-20b, training 
   the UTC day. Leakage test passed. Training: 159 of 300 rows (141 more needed). 24 ideas are not yet drafted: at the
   rate so far they give about 100 rows, so more ideas will be needed.
   Prompts that the provider answered 400 before that fix are among the abstentions; they were not recorded separately.
+
+Second run of 2026-11-30, about 06:19 to 07:15 UTC (openai/gpt-oss-20b and qwen/qwen3.8-27b, training rows)
+  qwen/qwen3.8-27b (a preview model at the provider) was used while openai/gpt-oss-20b had a wait. One prompt was
+  tried first (ft062 feasibility, accepted by the scorer's reader, not kept; its tokens are in the ledger).
+  21 more examples: 20 on qwen, 1 on 20b. 25 abstentions: 21 qwen, 4 20b; their reasons were not recorded. The
+  provider answered 429 without a wait to several qwen requests. The run ended when the session was closed.
+  Ten more ideas were added just before (89 in all).
+  Now 249 examples (68 gpt-oss-120b, 161 gpt-oss-20b, 20 qwen3.8-27b) from 60 of 89 ideas, 124 abstentions. Ledger
+  151,098 tokens for the UTC day (109,877 20b, 41,221 qwen). Leakage test passed; `check` reports no problems.
+  Training: 180 of 300 rows (120 more needed). Levels with no example: demand_pain 5, competition 0,
+  differentiation 4 and 5, feasibility 0, risk 0, learning 5.
+
+Third run of 2026-11-30, about 18:28 to 18:45 UTC (gemini-3.1-flash-lite and openai/gpt-oss-20b, training rows)
+  gemini-3.1-flash-lite, newly served by the tool layer (PR 277), was tried for the job: two requests timed out, two
+  tries of one prompt (ft071 competition) were accepted by the scorer's reader and not kept, and the drafting runs got
+  no kept example from it (one abstention). qwen was not used.
+  44 more examples, all openai/gpt-oss-20b. 15 abstentions: 14 20b, 1 Gemini; their reasons were not recorded.
+  It stopped on the job's own cap: 250,555 tokens for the UTC day (205,472 20b, 41,221 qwen, 3,862 Gemini).
+  Now 293 examples (68 gpt-oss-120b, 205 gpt-oss-20b, 20 qwen3.8-27b) from 70 of 89 ideas, 139 abstentions. Leakage
+  test passed; `check` reports no problems. Training: 224 of 300 rows (76 more needed). 102 prompts of known ideas
+  are not yet asked. Levels with no example: demand_pain 5, differentiation 4 and 5, risk 0.

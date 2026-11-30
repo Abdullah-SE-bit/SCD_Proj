@@ -1,0 +1,6 @@
+P09.01 after the merge
+PR 282 (head 9f7636d) merged into dev on 2026-11-30 19:46:55 UTC (merge b9eeb9d) with all 21 checks green.
+CI run of contract-tests on that head (the task's verification command, which checks the verdict-label schema and its
+examples): https://github.com/Abdullah-SE-bit/SCD_Proj/actions/runs/46497227114/job/142125249686
+CI does not validate eval/verdict/labels.jsonl itself; that validation and the leakage check are in
+docs/evidence/phase9/P09.01-labels.txt, run locally.

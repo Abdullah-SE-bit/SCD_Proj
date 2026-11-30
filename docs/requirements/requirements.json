@@ -1391,7 +1391,7 @@
    "acceptance": "Training set count >=300.",
    "verification": "measurement",
    "depends_on": [],
-   "status": "in_progress",
+   "status": "implemented",
    "evidence": [
     "docs/evidence/phase6/dataset-trial.txt",
     "jobs/finetune/test_finetune.py"
@@ -3084,7 +3084,7 @@
    "acceptance": "Leakage test passes.",
    "verification": "test",
    "depends_on": [],
-   "status": "in_progress",
+   "status": "implemented",
    "evidence": [
     "docs/evidence/phase6/dataset-trial.txt",
     "jobs/finetune/test_finetune.py"
@@ -3102,7 +3102,7 @@
    "acceptance": "Dataset validates.",
    "verification": "contract",
    "depends_on": [],
-   "status": "in_progress",
+   "status": "implemented",
    "evidence": [
     "docs/evidence/phase6/dataset-trial.txt",
     "jobs/finetune/test_finetune.py"

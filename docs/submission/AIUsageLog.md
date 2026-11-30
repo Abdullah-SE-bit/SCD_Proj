@@ -104,5 +104,6 @@ Columns required by Guide 11.2. Record what really happened; humans fill "What y
 | 2026-12-01 | Claude Code | P09.01: joint mode in the labelling tool, its tests, decision record DDR-003 and docs | no content edits by humans | TUN-001: the labels were made together and must be recorded that way |
 | 2026-11-30 | Claude Code | P06.01: `ideas --aim` asks for a kind of idea, so missing score levels can be filled by drafting | no content edits by humans | FT-001 asks for all score levels and four have no example; unit tests, lint and types; not yet run on a model |
 | 2026-12-01 | Claude Code | P09.01: recorded done with the merge evidence; TUN-001 and TUN-002 implemented | no content edits by humans | The labelled set is merged and its checks passed |
+| 2026-11-30 | Claude Code (job), gemini-3.1-flash-lite and openai/gpt-oss-20b (ideas and drafts) | P06.01: six aimed ideas and 121 examples; train.jsonl written with 345 rows | no content edits by humans | P06.01 training rows (M10-002); leakage and schema checks pass; training labels are unchecked drafts; the owner raised the day's token cap |
 
 Human decisions so far: see `docs/requirements/ApprovedDecisions.md`.

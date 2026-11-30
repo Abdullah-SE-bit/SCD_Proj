@@ -1,11 +1,12 @@
 {
  "status": "in_review",
- "pr": "https://github.com/Abdullah-SE-bit/SCD_Proj/pull/279",
+ "pr": "https://github.com/Abdullah-SE-bit/SCD_Proj/pull/283",
  "evidence": [
   "docs/evidence/phase6/dataset-trial.txt",
   "jobs/finetune/test_finetune.py",
   "eval/scoring/README.md",
   "eval/scoring/eval.jsonl",
-  "docs/evidence/phase6/hand-check.txt"
+  "docs/evidence/phase6/hand-check.txt",
+  "jobs/finetune/data/train.jsonl"
  ]
 }

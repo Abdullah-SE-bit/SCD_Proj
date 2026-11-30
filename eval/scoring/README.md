@@ -1,7 +1,9 @@
 # eval/scoring: the scoring dataset and the hand-checked set
 
 Status: 65 of the 67 evaluation rows are checked by the two members (`eval.jsonl`,
-[record](../../docs/evidence/phase6/hand-check.txt)). 105 of the 300 training rows are drafted.
+[record](../../docs/evidence/phase6/hand-check.txt)). 345 training rows are in
+`jobs/finetune/data/train.jsonl`; no example scores `demand_pain` 5 or `differentiation` 4 or 5
+([coverage](coverage.json)).
 
 ## 1. Draft (needs the cluster with a hosted model key)
 

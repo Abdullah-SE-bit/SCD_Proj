@@ -36,7 +36,12 @@ prompt, to fill a score level no example has; each such idea records the aim, an
 
 - Models label the training data: the tuned model learns their habits. Training rows mix hosted models (each row
   names its own), which can score the same idea differently. `qwen/qwen3.8-27b` is a preview model at its provider;
-  on 2026-11-30 it abstained on 21 of the 41 prompts it was asked for this job.
+  on 2026-11-30 it abstained on 21 of the 41 prompts it was asked for this job. `gemini-3.1-flash-lite` (Google,
+  through the tool layer, from 2026-11-30) wrote 118 of the 345 training rows and no evaluation row.
+- `demand_pain` 5 asks for growth in the last 6 months, and `trend_growth` is not computed (it is empty on every
+  row), so no example may show that level. `differentiation` 4 and 5 ask for a gap that a card shows users missing;
+  `uncovered_gap_count` was 0 on all of them
+  on 2026-11-30.
 - Abstentions are left out, so the tuned model sees no example of abstaining.
 - The leakage test compares words; a reworded idea can pass it.
 - Nothing forces every score level to occur. `coverage.json` lists the missing ones; draft more ideas, never edit

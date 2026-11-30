@@ -1,6 +1,13 @@
 # Handoff: secondary (Demidoga)
 
-## Current: P06.01 ideas can be aimed at a missing score level (2026-11-30, about 19:05 UTC)
+## Current: P06.01 training set complete, 345 rows (2026-11-30, about 19:45 UTC)
+- `jobs/finetune/data/train.jsonl` holds 345 rows; 65 checked evaluation rows are unchanged.
+  [Numbers](../evidence/phase6/dataset-trial.txt).
+- FT-001 stays `in_progress`: no example scores demand_pain 5 (needs `trend_growth`, which is not computed) or
+  differentiation 4 or 5. Closing that needs a change outside this task or luckier ideas; labels are never edited.
+- Next: record P06.01 done after this merges, then P06.02 (training on Kaggle).
+
+## Earlier: P06.01 ideas can be aimed at a missing score level (2026-11-30, about 19:05 UTC)
 - 224 of 300 training rows are in `dev` (PR 279). 76 more are needed after 00:00 UTC, when the job's daily cap resets.
 - No example scores demand_pain 5, differentiation 4 or 5, or risk 0 (FT-001 asks for all levels). New:
   `ideas --aim "<sentence>"` asks for a kind of idea; the idea records the aim. It has not been run on a model yet.

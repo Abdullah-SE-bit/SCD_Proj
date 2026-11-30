@@ -11,12 +11,21 @@ from collections.abc import Iterable
 from typing import Any
 
 INJECTION = "instructions aimed at the model"
+# the scorer's own reasons; any other reason was written by a model and may repeat what a student typed
+FIXED_REASONS = ("no evidence was retrieved", "the model gave no valid answer in 2 attempts")
 Record = dict[str, Any]
 
 
 def output(record: Record) -> dict[str, Any]:
     value = record.get("output")
     return value if isinstance(value, dict) else {}
+
+
+def fallback(record: Record) -> str:
+    if record["error"]:
+        return str(record["error"])[:200]
+    reason = output(record).get("reason")
+    return reason if reason in FIXED_REASONS else "the model abstained on the evidence"
 
 
 def figures(runs: Iterable[list[Record]]) -> dict[str, Any]:
@@ -38,7 +47,7 @@ def figures(runs: Iterable[list[Record]]) -> dict[str, Any]:
             elif step == ("profile", "verdict_cache"):
                 lookups, hits = lookups + 1, hits + (answer.get("hit") is True)
             elif step == ("scorer", "score") and (answer.get("abstain") is True or record["error"]):
-                fallbacks[str(answer.get("reason") or record["error"])[:200]] += 1
+                fallbacks[fallback(record)] += 1
             elif step == ("orchestrator", "transition"):
                 asked += answer.get("to") == "await_approval"
                 before = record.get("input")

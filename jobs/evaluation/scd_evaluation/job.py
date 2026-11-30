@@ -106,10 +106,10 @@ def render(args: argparse.Namespace, api: harness.Api) -> int:
     status, answer = api("GET", f"{args.agentops}/metrics")
     if status != 200:
         raise OSError(f"the figures could not be read: {status}")
-    reports = (history(api, args.agentops, run_id) for run_id in (EVALUATIONS, DRIFTS))
-    latest = [found[-1] if found else None for found in reports]
+    evaluations, drifts = (history(api, args.agentops, run_id) for run_id in (EVALUATIONS, DRIFTS))
     now = datetime.datetime.now(datetime.UTC).isoformat(timespec="seconds")
-    page = dashboard.page(answer["operations"], *latest, now)
+    page = dashboard.page(answer["operations"], evaluations[-1] if evaluations else None,
+                          drifts[-1] if drifts else None, now)
     if args.out:
         args.out.write_text(page, "utf-8")
     else:

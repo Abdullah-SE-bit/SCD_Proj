@@ -46,9 +46,12 @@ def test_cache_hit_rate_counts_page_fetches_and_verdict_lookups():
 def test_fallbacks_are_scores_that_were_answered_without_a_score():
     run = [step("scorer", "score", output={"abstain": True, "reason": "the model gave no valid answer in 2 attempts"}),
            step("scorer", "score", output={"error": "no model"}, error="no model"),
+           step("scorer", "score", output={"abstain": True, "reason": "Nothing here is about Ann's idea of a tutor."}),
            step("scorer", "score", output={"score": 3})]
+    # what a model wrote about a student's idea is not repeated: the figures hold fixed texts only
     assert figures([run])["fallbacks"] == {
-        "count": 2, "reasons": {"the model gave no valid answer in 2 attempts": 1, "no model": 1}}
+        "count": 3, "reasons": {"the model gave no valid answer in 2 attempts": 1, "no model": 1,
+                                "the model abstained on the evidence": 1}}
 
 
 def test_approvals_are_the_questions_asked_and_the_runs_stopped():

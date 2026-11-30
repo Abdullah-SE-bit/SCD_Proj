@@ -1,0 +1,7 @@
+# Training only (P06.02), installed on the Kaggle GPU. PyTorch is the one Kaggle provides; its version is recorded.
+accelerate==1.16.0
+bitsandbytes==0.50.2
+datasets==5.2.0
+peft==0.22.0
+transformers==5.24.1
+trl==1.19.0

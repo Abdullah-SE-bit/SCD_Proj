@@ -163,3 +163,7 @@
 - The orchestrator now reads each run's tokens and cost from M13 after every step and asks for approval before scoring, the challenge round, the debate or Discover's idea checks would pass the run budget.
 - Live: one idea check showed 6717 tokens, equal to the traced use (docs/evidence/phase5/P05.06-run-tokens.txt). The approval pause on tokens is test-covered only.
 - M5's refused, repeated attempts are charged by M5 but not traced, so a run's count can be slightly low.
+
+## P01.04 follow-up: trace address for gateway, scorer and verdict (2026-11-30)
+- gateway, scorer and verdict now get TRACE_URL from app-config, as the other services do. Without it their trace records (P05.05 follow-up) are not sent.
+- No network policy change: calls inside the namespace are already allowed.

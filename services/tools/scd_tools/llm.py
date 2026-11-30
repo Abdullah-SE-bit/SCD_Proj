@@ -23,6 +23,7 @@ from scd_tools import policy, runs, transport
 DEFAULT_BASE = "https://api.groq.com/openai/v1"
 PROVIDERS = ("api.groq.com",)
 MAX_OUTPUT, MAX_PROMPT_CHARS = 2048, 60_000
+RETRY_OUTPUT = 4096  # the allowance of the one repeat after a cut-off JSON answer; callers still ask for MAX_OUTPUT
 CONFIG = runs.load()
 RUN_CAP, DAY_CAP = CONFIG["hard"]["tokens"], CONFIG["per_day"]["tokens"]
 PRICE = CONFIG["price_usd_per_1k_tokens"]
@@ -132,21 +133,25 @@ class Proxy:
             raise Unavailable("the hosted model is not configured (API key and model name)")
         if base.scheme != "https" or base.hostname not in PROVIDERS:
             raise Unavailable("the hosted model address is not an allowed provider")
-        reserved = sum(len(m["content"]) for m in request["messages"]) // 3 + request["max_tokens"]
-        output_price = request["max_tokens"] * self.price["output"] / 1000
-        prompt_price = (reserved - request["max_tokens"]) * self.price["input"] / 1000
-        try:
-            self.caps.check(run_id, "cost_usd", prompt_price + output_price)
-        except runs.Exhausted as error:
-            raise OverBudget(str(error)) from None
-        self.budget.reserve(run_id, reserved)
+        prompt = sum(len(m["content"]) for m in request["messages"]) // 3
+        reserved = self._reserve(run_id, prompt, request["max_tokens"])
+        host, path = str(base.hostname), base.path.rstrip("/") + "/chat/completions"
+        payload = {"model": model, **request}
         used = 0
         try:
-            answer = self._patiently(str(base.hostname), base.path.rstrip("/") + "/chat/completions", key,
-                                     {"model": model, **request})
+            try:
+                answer = self._patiently(host, path, key, payload)
+            except ProviderError as error:
+                if error.status != 400 or "response_format" not in payload:
+                    raise
+                # In JSON mode the provider answers 400 when the output limit cuts the answer off, and the model's
+                # reasoning counts towards that limit. Asked once more with room for it; the lost answer is charged.
+                used = reserved
+                reserved += self._reserve(run_id, prompt, RETRY_OUTPUT)
+                answer = self._patiently(host, path, key, {**payload, "max_tokens": RETRY_OUTPUT})
             content = answer["choices"][0]["message"]["content"]
             usage = answer.get("usage") or {}
-            used = int(usage.get("total_tokens") or reserved)  # unknown usage is charged in full
+            used += int(usage.get("total_tokens") or reserved - used)  # unknown usage is charged in full
         except (KeyError, IndexError, TypeError, ValueError):
             used = reserved
             raise ProviderError("the provider answer was not understood") from None
@@ -157,6 +162,16 @@ class Proxy:
         self.caps.add(run_id, "cost_usd", cost)
         return {"content": content, "model": answer.get("model", model), "usage": usage, "cost_usd": round(cost, 6),
                 "run_tokens_used": total, "run_tokens_cap": self.budget.run_cap}
+
+    def _reserve(self, run_id: str, prompt: int, output: int) -> int:
+        """Hold the tokens of one request against the run's and the day's budgets, before it is sent."""
+        price = (prompt * self.price["input"] + output * self.price["output"]) / 1000
+        try:
+            self.caps.check(run_id, "cost_usd", price)
+        except runs.Exhausted as error:
+            raise OverBudget(str(error)) from None
+        self.budget.reserve(run_id, prompt + output)
+        return prompt + output
 
     def _patiently(self, host: str, path: str, key: str, payload: dict[str, Any]) -> dict[str, Any]:
         waited = 0.0

@@ -136,6 +136,39 @@ def test_a_failed_call_is_reported_and_not_charged(reply):
     assert model.budget.day_used == 0
 
 
+def refused():
+    return ok("{}", status=400)
+
+
+def test_a_refused_json_answer_is_asked_once_more_with_a_larger_allowance():
+    model, network = proxy(refused(), answer(80), run_cap=100_000, day_cap=100_000)
+    assert model.complete({**BODY, "json": True}, "run-1")["content"] == "hello"
+    sent = [json.loads(call["body"]) for call in network.calls]
+    assert [body.pop("max_tokens") for body in sent] == [100, llm.RETRY_OUTPUT] and sent[0] == sent[1]
+    assert model.budget.day_used == 200 + 80  # the refused answer is charged in full
+
+
+def test_a_second_refusal_is_reported_and_the_first_stays_charged():
+    model, network = proxy(refused(), refused(), answer(), run_cap=100_000, day_cap=100_000)
+    with pytest.raises(llm.ProviderError, match="answered 400$"):
+        model.complete({**BODY, "json": True}, "run-1")
+    assert len(network.calls) == 2 and model.budget.day_used == 200
+
+
+def test_a_refused_text_answer_is_not_repeated():
+    model, network = proxy(refused(), answer())
+    with pytest.raises(llm.ProviderError):
+        model.complete(BODY, "run-1")
+    assert len(network.calls) == 1 and model.budget.day_used == 0
+
+
+def test_the_larger_allowance_needs_budget_before_it_is_sent():
+    model, network = proxy(refused(), answer(), run_cap=1000)
+    with pytest.raises(llm.OverBudget):
+        model.complete({**BODY, "json": True}, "run-1")
+    assert len(network.calls) == 1 and model.budget.day_used == 200
+
+
 def test_an_unreadable_answer_is_charged_in_full():
     model, _ = proxy(ok("not json"))
     with pytest.raises(llm.ProviderError, match="understood"):

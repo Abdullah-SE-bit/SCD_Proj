@@ -92,5 +92,6 @@ Columns required by Guide 11.2. Record what really happened; humans fill "What y
 | 2026-11-29 | Claude Code | P07.03: recorded done with the merge and CI run | no edits by humans | close the task; the live search is still to be run |
 | 2026-11-30 | Claude Code | P06.01: drafted 15 more training examples on openai/gpt-oss-20b | no content edits by humans; training labels are unchecked drafts | towards the 300 training rows |
 | 2026-11-30 | Claude Code | P06.01: drafted 41 more training examples on openai/gpt-oss-20b | no content edits by humans; training labels are unchecked drafts | towards the 300 training rows |
+| 2026-11-30 | Claude Code | P05.01 follow-up: the scorer waits out one short rate limit; written by Claude in the Abdullah-SE-bit session, reviewed and opened by Claude in the Demidoga session | no edits by humans | a rate limit longer than the tool layer's wait left dimensions unscored in a live Discover run; not yet seen working live |
 
 Human decisions so far: see `docs/requirements/ApprovedDecisions.md`.

@@ -168,6 +168,37 @@ def test_a_refusal_by_the_tool_layer_is_unavailable(status):
         model.hosted("http://tools:8000", lambda *a: (status, {"error": "no"}))([], "r")
 
 
+def replies(*answers):
+    sent, waits = list(answers), []
+    ask = model.hosted("http://tools:8000", lambda *a: sent.pop(0), waits.append)
+    return ask, sent, waits
+
+
+def limit(seconds):
+    return 502, {"error": "the provider answered 429", "retry_after": seconds}
+
+
+def test_a_short_rate_limit_is_waited_out_once():
+    ask, _, waits = replies(limit("14"), (200, {"content": "{}", "model": "m"}))
+    assert ask([], "r") == ("{}", "m") and waits == [14.0]
+
+
+def test_a_second_rate_limit_is_unavailable():
+    ask, left, waits = replies(limit("0"), limit("5"), (200, {"content": "{}"}))
+    with pytest.raises(scoring.Unavailable, match="502"):
+        ask([], "r")
+    assert waits == [1.0] and len(left) == 1
+
+
+@pytest.mark.parametrize("answered", [limit("31"), limit("soon"), limit("-1"), limit(None), (502, {}), (502, None),
+                                      (429, {"budget_exceeded": True, "retry_after": "1"})])
+def test_other_refusals_are_not_waited_for(answered):
+    ask, left, waits = replies(answered, (200, {"content": "{}"}))
+    with pytest.raises(scoring.Unavailable):
+        ask([], "r")
+    assert waits == [] and len(left) == 1
+
+
 def test_the_answer_has_room_for_a_reasoning_model():
     """On the cluster, 600 tokens were too few for the configured model: its reasoning counts against the limit
     (docs/evidence/phase5/answer-length.txt)."""

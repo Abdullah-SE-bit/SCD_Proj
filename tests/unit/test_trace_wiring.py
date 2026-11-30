@@ -142,9 +142,7 @@ def test_every_module_service_records_its_work():
 
 def test_every_service_that_records_is_told_where_the_trace_store_is():
     """A tracer without TRACE_URL drops its records, so the cluster manifest has to set it."""
-    documents = (ROOT / "k8s/apps.yaml").read_text("utf-8").split("
----
-")
+    documents = (ROOT / "k8s/apps.yaml").read_text("utf-8").split("\n---\n")
     deployments = {name[1]: text for text in documents
                    if "kind: Deployment" in text and (name := re.search(r"metadata: \{ name: ([a-z-]+),", text))}
     recording = [path.parents[1].name for path in sorted(ROOT.glob("services/*/scd_*/app.py"))

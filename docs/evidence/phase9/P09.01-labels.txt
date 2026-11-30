@@ -1,0 +1,18 @@
+P09.01 evidence: the labelled verdict set (written by a script from the files in this commit)
+
+$ python eval/verdict/labelling.py check   (exit 0)
+labelled together (joint.csv): 24 of 24 complete; no agreement figure
+no typing problems
+
+$ python eval/verdict/labelling.py build   (exit 0)
+labels.jsonl: 24 items; clear_go 8, clear_no_go 5, borderline 8, thin_evidence 3
+note: fewer than 6 items for clear_no_go, thin_evidence; add ideas and label them
+
+schema verdict-label: 24 of 24 records valid
+verdicts: GO 11, INSUFFICIENT_EVIDENCE 3, NO-GO 6, PIVOT 4
+labelling: joint 24
+annotator: Abdullah-SE-bit+Demidoga 24
+labelled on: 2026-11-30 24
+
+leakage (TUN-002): jobs/finetune/data/drafts.jsonl, 293 rows, 70 ideas: none repeats a labelled idea
+leakage (TUN-002): eval/scoring/eval.jsonl, 65 rows, 16 ideas: none repeats a labelled idea

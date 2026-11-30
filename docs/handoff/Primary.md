@@ -198,5 +198,7 @@
 ## P09.01: verdict labels made together (2026-12-01)
 - The owner reported that the two members labelled the 24 verdict ideas together; the two sheets were identical.
 - They are recorded as joint labels, with no agreement figure (docs/decisions/DDR-003-joint-verdict-labels.md).
-- Next: the members fill case_type in eval/verdict/sheets/joint.csv, then `labelling.py build` and a PR with joint.csv
-  and labels.jsonl. P09.01 is not done until then.
+- The members filled the case types; `eval/verdict/labels.jsonl` holds 24 records: clear_go 8, clear_no_go 5,
+  borderline 8, thin_evidence 3 (docs/evidence/phase9/P09.01-labels.txt).
+- All four case types of TUN-001 are present. The project's own aim of 6 per type is not met for clear_no_go and
+  thin_evidence; the owner decides whether to add ideas.

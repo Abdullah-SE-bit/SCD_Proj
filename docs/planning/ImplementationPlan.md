@@ -594,7 +594,7 @@ Demonstrable result: Comparison table of base, tuned and hosted models; scoring 
 
 300+ train examples plus 60+ hand-checked evaluation examples, split by idea.
 
-- Module M10t; owner `Demidoga`; reviewer `Abdullah-SE-bit`; complexity L; status not done
+- Module M10t; owner `Demidoga`; reviewer `Abdullah-SE-bit`; complexity L; status done
 - Depends on: P04, P03
 - Requirements: FT-001, FT-002, FT-003, FT-004, M10-002, M10-003
 - File scope: `jobs/finetune/**`, `eval/scoring/**`, `tests/**`

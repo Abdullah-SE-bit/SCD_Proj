@@ -1,5 +1,5 @@
 {
- "status": "in_review",
+ "status": "done",
  "pr": "https://github.com/Abdullah-SE-bit/SCD_Proj/pull/283",
  "evidence": [
   "docs/evidence/phase6/dataset-trial.txt",
@@ -7,6 +7,7 @@
   "eval/scoring/README.md",
   "eval/scoring/eval.jsonl",
   "docs/evidence/phase6/hand-check.txt",
-  "jobs/finetune/data/train.jsonl"
+  "jobs/finetune/data/train.jsonl",
+  "docs/evidence/phase6/P06.01-merged.txt"
  ]
 }

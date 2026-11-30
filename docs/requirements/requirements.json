@@ -245,7 +245,8 @@
     "tests/e2e/test_e2e_validate.py",
     "services/ui/src/App.test.tsx",
     "docs/evidence/phase7/P07.03-ideas-fixture.png",
-    "docs/evidence/phase7/P07.03-tests.txt"
+    "docs/evidence/phase7/P07.03-tests.txt",
+    "docs/evidence/phase7/P07.03-merged.txt"
    ]
   },
   {
@@ -593,7 +594,8 @@
     "services/orchestrator/scd_orchestrator/discover.py",
     "services/orchestrator/test_orchestrator_discover.py",
     "tests/e2e/test_e2e_validate.py",
-    "docs/evidence/phase7/P07.03-tests.txt"
+    "docs/evidence/phase7/P07.03-tests.txt",
+    "docs/evidence/phase7/P07.03-merged.txt"
    ]
   },
   {
@@ -2567,7 +2569,8 @@
     "tests/e2e/test_e2e_validate.py",
     "docs/evidence/phase5/P05.04-live.txt",
     "services/orchestrator/test_orchestrator_discover.py",
-    "docs/evidence/phase7/P07.03-tests.txt"
+    "docs/evidence/phase7/P07.03-tests.txt",
+    "docs/evidence/phase7/P07.03-merged.txt"
    ]
   },
   {

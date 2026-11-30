@@ -189,6 +189,7 @@
 - Google's 429 has no retry-after header; M5 now reads retryDelay from the body, adds a second and waits as it does for Groq.
 - Live: Discover on gemini-3.5-flash-lite finished in 60 s with all 29 model calls answered (docs/evidence/phase4/P04.01-gemini-wait.txt).
 - Open: the learning dimension often abstains on this model (scorer prompt, P05.01); a daily-limit refusal is untested.
+
 ## Model switch to Gemini (2026-11-30)
 - The owner chose gemini-3.5-flash-lite as the app's model. It is a setting in `.env` and the cluster secret, not in the repository; M5's answer confirmed the model after the restart.
 - Drafting names gemini-3.1-flash-lite so the app keeps its own 500 requests a day.

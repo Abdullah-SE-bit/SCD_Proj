@@ -58,6 +58,7 @@ spec:
           imagePullPolicy: IfNotPresent
           ports: [{ containerPort: 8000 }]
           env:
+            - { name: TRACE_URL, valueFrom: { configMapKeyRef: { name: app-config, key: TRACE_URL } } }
             - { name: JWT_SIGNING_KEY, valueFrom: { secretKeyRef: { name: jwt-secret, key: JWT_SIGNING_KEY } } }
           readinessProbe: { httpGet: { path: /ready, port: 8000 }, periodSeconds: 5 }
           livenessProbe: { httpGet: { path: /health, port: 8000 }, periodSeconds: 10, initialDelaySeconds: 5 }
@@ -429,6 +430,8 @@ spec:
           image: services-scorer:dev
           imagePullPolicy: IfNotPresent
           ports: [{ containerPort: 8000 }]
+          env:
+            - { name: TRACE_URL, valueFrom: { configMapKeyRef: { name: app-config, key: TRACE_URL } } }
           readinessProbe: { httpGet: { path: /ready, port: 8000 }, periodSeconds: 5 }
           livenessProbe: { httpGet: { path: /health, port: 8000 }, periodSeconds: 10, initialDelaySeconds: 5 }
           resources:
@@ -466,6 +469,7 @@ spec:
           imagePullPolicy: IfNotPresent
           ports: [{ containerPort: 8000 }]
           env:
+            - { name: TRACE_URL, valueFrom: { configMapKeyRef: { name: app-config, key: TRACE_URL } } }
             - { name: VERDICT_CONFIG, value: /config/verdict.json }
           volumeMounts: [{ name: config, mountPath: /config, readOnly: true }]
           readinessProbe: { httpGet: { path: /ready, port: 8000 }, periodSeconds: 5 }

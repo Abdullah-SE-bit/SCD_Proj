@@ -64,19 +64,35 @@ class World:
         self.critic = Service(self.check)
         self.profile = Service(self.history)
         self.debate = debate([candidate("Flashcards")])
-        self.ideation = Service(lambda *_: (200, self.debate))
+        self.ideation = Service(self.debated)
+        self.traced: dict[str, list] = {}
+        self.agentops = Service(self.trace)
         self.versions = 0
         tracer = Tracer("orchestrator", url="http://m13", send=lambda _, record: self.sent.append(record))
         self.tracer = tracer
         services = steps.Services(self.kb, self.scouts, self.validators, self.verdict, self.skeptic, self.critic,
-                                  self.profile)
+                                  self.profile, self.agentops)
         self.runs = machine.Runs()
         validate = steps.Validate(services, tracer)
         runner = validate.machine()
         self.flows = flow.Flows(runner, self.runs, lambda work, run: work(run))
         runner.steps |= discover.Discover(validate, self.ideation, self.flows.check, tracer).steps()
 
+    def call(self, run_id):
+        """One model call as M5 traces it."""
+        self.traced.setdefault(run_id, []).append(
+            {"kind": "llm_call", "tokens_in": 1500, "tokens_out": 500, "cost_usd": 0.0})
+
+    def trace(self, path, body, run_id):
+        records = self.traced.get(path.split("/")[2])
+        return (200, records) if records else (404, {"error": "unknown run"})
+
+    def debated(self, path, body, run_id):
+        self.call(run_id)
+        return 200, self.debate
+
     def model(self, body, run_id):
+        self.call(run_id)
         dimension = body["rubric"]["dimension"]
         extra = {"effort_hours": self.effort} if dimension == "feasibility" else {}
         score = self.scores.get(dimension, self.score)

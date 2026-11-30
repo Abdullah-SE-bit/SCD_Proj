@@ -16,7 +16,10 @@ Runs the two flows of `docs/architecture/AgentWorkflows.md`:
 
 - A run waits in `clarify` (only for values that would change the verdict or a gate) or in `await_approval` (the
   question states what the work needs and the limit). It ends as `done`, `stopped` or `failed`.
-- Pages and steps are counted here; M5 enforces its own hard caps on pages, tokens and cost.
+- Pages and steps are counted here, and tokens and cost are read from the run's traces in M13 after each step
+  (`AGENTOPS_URL`, default `http://agentops:8000`). Scoring, the challenge round, the debate and Discover's idea checks
+  state their expected tokens first and wait for approval over the run's budget. M5 enforces its own hard caps on
+  pages, tokens and cost.
 - Intake sends everything the student typed to the critic's input rail (`POST /input`). Refused input ends the run
   with the reason, and so does a rail that cannot be reached.
 - The challenge step calls the Skeptic (M8, `POST /objections`) and the critic (M12, `POST /check`). Until those are

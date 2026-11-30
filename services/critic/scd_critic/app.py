@@ -49,8 +49,8 @@ def check_input(request: Request) -> tuple[int, Any]:
     if not isinstance(text, str) or kind not in guard.LIMITS:
         return 400, {"error": f"send a text and a kind: {' or '.join(guard.LIMITS)}"}
     reasons = guard.rail(text, kind)
-    if reasons:  # the text itself is not recorded: it may hold the personal data that was refused
-        tracer.record(request["run_id"], "tool_call", "input_rail", {"kind": kind}, {"blocked": reasons})
+    # the text itself is not recorded: it may hold the personal data that was refused
+    tracer.record(request["run_id"], "tool_call", "input_rail", {"kind": kind}, {"blocked": reasons})
     return 200, {"allowed": not reasons, "reasons": reasons}
 
 

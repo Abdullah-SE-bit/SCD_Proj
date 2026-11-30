@@ -14,6 +14,7 @@ from scd_gateway.base import Request, log
 from scd_gateway.limits import RateLimiter
 from scd_gateway.query import parameters
 from scd_gateway.stream import Stream, StreamingService
+from scd_gateway.trace import Tracer
 from scd_gateway.upstream import Client, Unavailable
 
 MAX_IDEA, MAX_NICHE = 2000, 200
@@ -28,6 +29,7 @@ profile = Client(os.environ.get("PROFILE_URL") or "http://profile:8000")
 orchestrator = Client(os.environ.get("ORCHESTRATOR_URL") or "http://orchestrator:8000")
 agentops = Client(os.environ.get("AGENTOPS_URL") or "http://agentops:8000")
 limiter = RateLimiter()
+tracer = Tracer("gateway")  # sends only when TRACE_URL is set
 key = os.environ.get("JWT_SIGNING_KEY", "").encode()
 if len(key) < 32:  # never a built-in key: without one, logins end when the process does
     log(service="gateway", event="JWT_SIGNING_KEY missing or shorter than 32 characters; using a temporary key")
@@ -133,10 +135,14 @@ def metrics(request: Request) -> tuple[int, Any]:
 
 def orchestrate(method: str, path: str, body: Any = None) -> tuple[int, Any]:
     try:
-        return orchestrator(method, path, body)
+        status, answer = orchestrator(method, path, body)
     except Unavailable as error:
         log(service="gateway", error=f"orchestrator: {error}")
         return 503, {"error": "runs are unavailable"}
+    if method == "POST" and status < 300:  # a request that starts or moves a run; looking at one is not a step of it
+        tracer.record(answer["run_id"], "tool_call", "run_request", {"path": path},
+                      {"status": status, "state": answer.get("state")})
+    return status, answer
 
 
 def may_start(user: str) -> tuple[int, Any] | None:

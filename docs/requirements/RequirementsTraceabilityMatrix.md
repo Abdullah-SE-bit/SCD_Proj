@@ -83,8 +83,8 @@ Generated. Source requirement → module → phase → task → test → evidenc
 | M09-003 | Description p4 | M9 | P05 | P05.01 | test | docs/evidence/phase5/scorers.txt, services/validators/test_validators.py, docs/evidence/phase5/P05.01-live.txt | implemented |
 | M09-004 | Description p4 | M9 | P05 | P05.01 | unit | docs/evidence/phase5/scorers.txt, services/validators/test_validators.py, services/scorer/test_scorer.py, docs/evidence/phase5/P05.01-live.txt | implemented |
 | M10-001 | Description p4 | M10 | P06 | P06.02 | inspection | none yet | unimplemented |
-| M10-002 | Description p4 | M10 | P06 | P06.01 | measurement | docs/evidence/phase6/dataset-trial.txt, jobs/finetune/test_finetune.py | implemented |
-| M10-003 | Description p4 | M10 | P06 | P06.01 | measurement | docs/evidence/phase6/dataset-trial.txt, jobs/finetune/test_finetune.py, eval/scoring/eval.jsonl, docs/evidence/phase6/hand-check.txt | implemented |
+| M10-002 | Description p4 | M10 | P06 | P06.01 | measurement | docs/evidence/phase6/dataset-trial.txt, jobs/finetune/test_finetune.py, docs/evidence/phase6/P06.01-merged.txt | implemented |
+| M10-003 | Description p4 | M10 | P06 | P06.01 | measurement | docs/evidence/phase6/dataset-trial.txt, jobs/finetune/test_finetune.py, eval/scoring/eval.jsonl, docs/evidence/phase6/hand-check.txt, docs/evidence/phase6/P06.01-merged.txt | implemented |
 | M10-004 | Description p4 | M10 | P06 | P06.03 | test | none yet | unimplemented |
 | M10-005 | Description p4 | M10 | P06 | P06.04 | eval | none yet | unimplemented |
 | M10T-001 | Description p4 | M10t | P06 | P06.02 | inspection | none yet | unimplemented |
@@ -183,8 +183,8 @@ Generated. Source requirement → module → phase → task → test → evidenc
 | ETH-006 | Guide p4 | M6i | P04 | P04.03 | test | docs/evidence/phase4/ingestion-counts.txt, jobs/ingestion/test_ingestion_job.py | implemented |
 | FT-001 | Guide p4 | M10t | P06 | P06.01 | measurement | docs/evidence/phase6/dataset-trial.txt, jobs/finetune/test_finetune.py | in_progress |
 | FT-002 | Guide p4 | M10t | P06 | P06.01 | inspection | docs/evidence/phase6/dataset-trial.txt, jobs/finetune/test_finetune.py, eval/scoring/eval.jsonl, docs/evidence/phase6/hand-check.txt | in_progress |
-| FT-003 | Guide p4 | M10t | P06 | P06.01 | test | docs/evidence/phase6/dataset-trial.txt, jobs/finetune/test_finetune.py | implemented |
-| FT-004 | Guide p4 | M10t | P06 | P06.01 | contract | docs/evidence/phase6/dataset-trial.txt, jobs/finetune/test_finetune.py | implemented |
+| FT-003 | Guide p4 | M10t | P06 | P06.01 | test | docs/evidence/phase6/dataset-trial.txt, jobs/finetune/test_finetune.py, docs/evidence/phase6/P06.01-merged.txt | implemented |
+| FT-004 | Guide p4 | M10t | P06 | P06.01 | contract | docs/evidence/phase6/dataset-trial.txt, jobs/finetune/test_finetune.py, docs/evidence/phase6/P06.01-merged.txt | implemented |
 | FT-005 | Guide p4 | M10t | P06 | P06.02 | inspection | none yet | unimplemented |
 | FT-006 | Guide p4 | M10 | P06 | P06.02 | inspection | none yet | unimplemented |
 | FT-007 | Guide p4 | M10 | P06 | P06.03 | infra-test | none yet | unimplemented |

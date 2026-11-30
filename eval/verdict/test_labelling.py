@@ -67,9 +67,50 @@ def test_building_stops_until_both_have_labelled_and_settled(folder):
         labelling.build(folder)
     assert not (folder / "labels.jsonl").exists()
     fill(resolve, resolved_verdict="PIVOT", case_type="borderline")
-    records = labelling.build(folder)
+    validate(labelling.build(folder))
+
+
+def validate(records):
     schemas = {p.name: json.loads(p.read_text("utf-8")) for p in CONTRACTS.glob("*.json")}
     registry = Registry().with_resources((n, Resource.from_contents(s)) for n, s in schemas.items())
     validator = Draft202012Validator(schemas["verdict-label.schema.json"], registry=registry)
     for record in records:
         validator.validate(record)
+
+
+def test_a_joint_sheet_needs_two_full_sheets_that_say_the_same(folder):
+    first, second = (labelling.sheet_path(folder, name) for name in labelling.ANNOTATORS)
+    fill(first, your_verdict="GO", date="2000-01-01")
+    for verdict in ("", "PIVOT"):
+        fill(second, your_verdict=verdict, date="2000-01-01")
+        with pytest.raises(labelling.Problem):
+            labelling.make_joint_sheet(folder)
+    assert not labelling.joint_path(folder).exists()
+    fill(second, your_verdict="go", date="2000-01-02")
+    joint = labelling.make_joint_sheet(folder)
+    rows = labelling.read_csv(joint)
+    assert len(rows) == 24
+    assert all(row["joint_verdict"] == "GO" and row["case_type"] == "" for row in rows.values())
+    fill(joint, case_type="clear_go")
+    with pytest.raises(labelling.Problem):
+        labelling.make_joint_sheet(folder)
+    assert labelling.read_csv(joint)["v001"]["case_type"] == "clear_go"
+
+
+def test_joint_labels_are_recorded_as_one_joint_label_with_no_agreement_figure(folder, capsys):
+    for name in labelling.ANNOTATORS:
+        fill(labelling.sheet_path(folder, name), your_verdict="NO-GO", date="2000-01-01")
+    joint = labelling.make_joint_sheet(folder)
+    with pytest.raises(labelling.Problem):
+        labelling.build(folder)
+    assert not (folder / "labels.jsonl").exists()
+    fill(joint, case_type="clear_no_go")
+    assert labelling.main(["check"], folder) == 0
+    said = capsys.readouterr().out
+    assert "24 of 24" in said and "no agreement figure" in said
+    records = labelling.build(folder)
+    validate(records)
+    for record in records:
+        assert record["labelling"] == "joint" and record["resolved_verdict"] == "NO-GO"
+        assert record["labels"] == [{"annotator": "Abdullah-SE-bit+Demidoga", "verdict": "NO-GO",
+                                     "at": "2000-01-01"}]

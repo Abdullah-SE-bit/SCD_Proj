@@ -195,3 +195,8 @@
 - Drafting names gemini-3.1-flash-lite so the app keeps its own 500 requests a day.
 - Earlier live evidence in this repository was made with Groq models and stays as recorded.
 
+## P09.01: verdict labels made together (2026-12-01)
+- The owner reported that the two members labelled the 24 verdict ideas together; the two sheets were identical.
+- They are recorded as joint labels, with no agreement figure (docs/decisions/DDR-003-joint-verdict-labels.md).
+- Next: the members fill case_type in eval/verdict/sheets/joint.csv, then `labelling.py build` and a PR with joint.csv
+  and labels.jsonl. P09.01 is not done until then.

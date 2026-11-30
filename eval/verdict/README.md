@@ -19,4 +19,14 @@ measuring the verdict engine. **Never used to train the scoring model.**
 3. `python eval/verdict/labelling.py build` writes `labels.jsonl` and says whether each case type has at least 6
    items. If one is short, add ideas and label them the same way.
 
+## If the two members labelled together
+Used for the current set (`docs/decisions/DDR-003-joint-verdict-labels.md`). Both sheets must be full and give the same
+verdict on every item.
+1. `python eval/verdict/labelling.py joint-sheet` creates `sheets/joint.csv` with those verdicts.
+2. Together, fill `case_type` for every row (the four types above).
+3. `python eval/verdict/labelling.py check`, then `build`. Each record is marked `"labelling": "joint"` and carries one
+   label from both members. There is no agreement figure, and the report must say the labels were made together.
+
+The two per-member sheets stay blank in the repository when this route is used.
+
 Tests (local; CI does not run this directory): `python -m pytest eval/verdict -q`.

@@ -202,3 +202,8 @@
   borderline 8, thin_evidence 3 (docs/evidence/phase9/P09.01-labels.txt).
 - All four case types of TUN-001 are present. The project's own aim of 6 per type is not met for clear_no_go and
   thin_evidence; the owner decides whether to add ideas.
+
+## P09.01 recorded done (2026-12-01)
+- PR 282 is in dev with green checks (docs/evidence/phase9/P09.01-merged.txt).
+- Labels are joint, no agreement figure (DDR-003); 24 ideas: clear_go 8, clear_no_go 5, borderline 8, thin_evidence 3.
+- P08.02 can be claimed. P09.02 and the P09 gate still wait on the P08 gate.

@@ -798,7 +798,7 @@ Demonstrable result: Before and after confusion matrices.
 
 Both students label independently, resolve differences, record annotators.
 
-- Module M11; owner `Abdullah-SE-bit`; reviewer `Demidoga`; complexity L; status not done
+- Module M11; owner `Abdullah-SE-bit`; reviewer `Demidoga`; complexity L; status done
 - Depends on: P03
 - Requirements: TUN-001, TUN-002
 - File scope: `eval/verdict/**`, `docs/**`

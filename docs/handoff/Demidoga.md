@@ -1,6 +1,17 @@
 # Handoff: secondary (Demidoga)
 
-## Current: P06.01 evaluation rows checked (2026-11-29, about 18:10 UTC)
+## Current: P06.01 training rows, 118 of 300 (2026-11-30, about 05:30 UTC)
+- 187 examples in all; [numbers](../evidence/phase6/dataset-trial.txt). The checked set is unchanged (65 rows).
+- 182 more training rows needed. Drafting goes on with `draft --model openai/gpt-oss-20b`, waiting as long as the
+  provider asks; then `sheets` writes `train.jsonl` (filled sheets are kept) and `build` refreshes `coverage.json`.
+- `openai/gpt-oss-120b` is left to the primary session today for its live checks.
+
+## Earlier: P07.03 recorded done (2026-11-29, about 18:30 UTC)
+- PR 266 is in `dev` with green checks. [Merge and CI run](../evidence/phase7/P07.03-merged.txt).
+- Still open: one live search for ideas (GEN-002, USR-001), when the model quota allows.
+- P06.01: 65 checked rows are in `dev` (PR 268); 195 training rows are still to be drafted.
+
+## Earlier: P06.01 evaluation rows checked (2026-11-29, about 18:10 UTC)
 - Both members filled their sheets; `eval/scoring/eval.jsonl` has 65 checked rows (60 required).
   [Record](../evidence/phase6/hand-check.txt).
 - The 10 shared rows agree exactly. The project owner states that the members scored them separately.

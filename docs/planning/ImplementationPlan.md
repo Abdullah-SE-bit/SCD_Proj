@@ -710,7 +710,7 @@ Ideator, Gap Analyst, Skeptic, 3 rounds max.
 
 Survivors validated and ranked.
 
-- Module M3; owner `Demidoga`; reviewer `Abdullah-SE-bit`; complexity M; status not done
+- Module M3; owner `Demidoga`; reviewer `Abdullah-SE-bit`; complexity M; status done
 - Depends on: P07.02
 - Requirements: DSC-004, USR-002, GEN-002, USR-001
 - File scope: `services/orchestrator/**`, `services/ui/**`, `tests/**`

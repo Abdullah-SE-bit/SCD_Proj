@@ -207,3 +207,9 @@
 - PR 282 is in dev with green checks (docs/evidence/phase9/P09.01-merged.txt).
 - Labels are joint, no agreement figure (DDR-003); 24 ideas: clear_go 8, clear_no_go 5, borderline 8, thin_evidence 3.
 - P08.02 can be claimed. P09.02 and the P09 gate still wait on the P08 gate.
+
+## P04.01 follow-up: the daily token count survives restarts (2026-12-01)
+- M5 kept the day count in memory, so each restart gave a new budget; traces showed 623,381 tokens on 2026-11-30 against 600,000.
+- It is now a file on the tools-budget volume (BUDGET_FILE). Live check: docs/evidence/phase4/P04.01-day-budget.txt.
+- A probe file /budget/probe.json is left on that volume; it is not read by M5.
+- Run budgets are still in memory.

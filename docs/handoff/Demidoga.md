@@ -1,6 +1,14 @@
 # Handoff: secondary (Demidoga)
 
-## Current: P06.01 training rows, 159 of 300 (2026-11-30, about 05:40 UTC)
+## Current: P05.01 follow-up, rate-limit wait in the scorer (2026-11-30, about 06:05 UTC)
+- The scorer now waits once, at most 30 s, when the tool layer answers 502 with `retry_after`. Claude wrote it in the
+  Abdullah-SE-bit session; task-policy refused that account because P05.01 is this contributor's, and the project owner
+  approved opening it from this account after this session reviewed the diff.
+- [Evidence](../evidence/phase5/P05.01-rate-limit.txt): unit tests only. It has not been seen working on the cluster.
+- A score that is asked twice can take about 300 s, longer than the validators wait; it is then reported unavailable.
+- P06.01 stays as below: drafting continues after this PR is open.
+
+## Earlier: P06.01 training rows, 159 of 300 (2026-11-30, about 05:40 UTC)
 - 228 examples in all; [numbers](../evidence/phase6/dataset-trial.txt). The checked set is unchanged (65 rows).
 - 141 more training rows needed. 24 ideas are undrafted (about 100 rows), so add ideas
   (`ideas --ideas 95 --model openai/gpt-oss-20b`), then `draft`; finally `sheets` writes `train.jsonl` and `build`

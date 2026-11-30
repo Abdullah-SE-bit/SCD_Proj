@@ -2,6 +2,7 @@
 
 import importlib
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -137,3 +138,15 @@ def test_every_module_service_records_its_work():
                   "tracer.record(" in source.read_text("utf-8")
                   for source in path.parent.glob("*.py") if source.name != "trace.py")]
     assert silent == []
+
+
+def test_every_service_that_records_is_told_where_the_trace_store_is():
+    """A tracer without TRACE_URL drops its records, so the cluster manifest has to set it."""
+    documents = (ROOT / "k8s/apps.yaml").read_text("utf-8").split("
+---
+")
+    deployments = {name[1]: text for text in documents
+                   if "kind: Deployment" in text and (name := re.search(r"metadata: \{ name: ([a-z-]+),", text))}
+    recording = [path.parents[1].name for path in sorted(ROOT.glob("services/*/scd_*/app.py"))
+                 if path.parent.name != "scd_agentops"]
+    assert [name for name in recording if "key: TRACE_URL" not in deployments[name]] == []

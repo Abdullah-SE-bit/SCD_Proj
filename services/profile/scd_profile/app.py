@@ -82,11 +82,18 @@ def write_profile(records: ProfileService, request: Request) -> Answer:
     return 200, records.save_profile(request["params"]["user_id"], request["body"])
 
 
+def saved(request: Request, tool: str, what: dict[str, Any]) -> None:
+    """Which record was written, never its text or its owner."""
+    tracer.record(request["run_id"], "tool_call", tool, None, what)
+
+
 @api("POST", "/users/{user_id}/ideas")
 def add_idea(records: ProfileService, request: Request) -> Answer:
     body = request["body"]
-    return 201, records.create_idea(request["params"]["user_id"], body.get("title"), body.get("text"),
-                                    body.get("source", "own"))
+    made = records.create_idea(request["params"]["user_id"], body.get("title"), body.get("text"),
+                               body.get("source", "own"))
+    saved(request, "save_idea", {"idea_id": made["idea_id"], "version": made["version"]})
+    return 201, made
 
 
 @api("GET", "/users/{user_id}/ideas")
@@ -97,7 +104,9 @@ def list_ideas(records: ProfileService, request: Request) -> Answer:
 @api("POST", "/users/{user_id}/ideas/{idea_id}/versions")
 def add_version(records: ProfileService, request: Request) -> Answer:
     params = request["params"]
-    return 201, records.revise_idea(params["user_id"], params["idea_id"], request["body"].get("text"))
+    made = records.revise_idea(params["user_id"], params["idea_id"], request["body"].get("text"))
+    saved(request, "save_version", {"idea_id": made["idea_id"], "version": made["version"]})
+    return 201, made
 
 
 @api("GET", "/users/{user_id}/ideas/{idea_id}/versions")
@@ -108,8 +117,9 @@ def list_versions(records: ProfileService, request: Request) -> Answer:
 @api("POST", "/users/{user_id}/ideas/{idea_id}/versions/{version}/verdict")
 def add_verdict(records: ProfileService, request: Request) -> Answer:
     params = request["params"]
-    return 201, history.save_verdict(records, params["user_id"], params["idea_id"], params["version"],
-                                     request["body"])
+    made = history.save_verdict(records, params["user_id"], params["idea_id"], params["version"], request["body"])
+    saved(request, "save_verdict", {"idea_id": params["idea_id"], "version": int(params["version"])})
+    return 201, made
 
 
 @api("POST", "/users/{user_id}/compare")

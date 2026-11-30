@@ -12,7 +12,8 @@ from scd_scorer.base import log
 from scd_scorer.scoring import Ask, Unavailable
 
 MAX_TOKENS = 2000  # a reasoning model spends most of it before the answer starts
-# One wait and one repeat: M5's own waits plus this one stay below the 150 s the validators give a score.
+# One wait and one repeat: one question, with M5's own waits, fits the 150 s the validators give a score. A score
+# asked twice (an invalid first reply) can take about 300 s; the validators then report the dimension unavailable.
 MAX_WAIT_SECONDS = 30.0
 Send = Callable[[str, dict[str, Any], str], tuple[int, dict[str, Any]]]
 

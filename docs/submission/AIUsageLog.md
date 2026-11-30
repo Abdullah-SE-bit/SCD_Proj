@@ -101,6 +101,7 @@ Columns required by Guide 11.2. Record what really happened; humans fill "What y
 | 2026-11-30 | Claude Code | Made M5 wait as long as Google asks after a rate limit (P04.01 follow-up) | no content edits by humans | A live Discover run lost scores because the wait is in the reply body, not a header; unit tests, lint, types and a second live run |
 | 2026-11-30 | Claude Code (job), openai/gpt-oss-20b and qwen/qwen3.8-27b (drafts) | P06.01: ten more ideas and 21 training examples (180 of 300) | no content edits by humans | P06.01 training rows; leakage test; training labels are unchecked drafts |
 | 2026-11-30 | Claude Code (job), openai/gpt-oss-20b (drafts) | P06.01: 44 more training examples (224 of 300) | no content edits by humans | P06.01 training rows; leakage test; training labels are unchecked drafts |
+| 2026-12-01 | Claude Code | P09.01: joint mode in the labelling tool, its tests, decision record DDR-003 and docs | no content edits by humans | TUN-001: the labels were made together and must be recorded that way |
 | 2026-11-30 | Claude Code | P06.01: `ideas --aim` asks for a kind of idea, so missing score levels can be filled by drafting | no content edits by humans | FT-001 asks for all score levels and four have no example; unit tests, lint and types; not yet run on a model |
 
 Human decisions so far: see `docs/requirements/ApprovedDecisions.md`.

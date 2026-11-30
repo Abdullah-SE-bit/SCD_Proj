@@ -102,5 +102,6 @@ Columns required by Guide 11.2. Record what really happened; humans fill "What y
 | 2026-11-30 | Claude Code (job), openai/gpt-oss-20b and qwen/qwen3.8-27b (drafts) | P06.01: ten more ideas and 21 training examples (180 of 300) | no content edits by humans | P06.01 training rows; leakage test; training labels are unchecked drafts |
 | 2026-11-30 | Claude Code (job), openai/gpt-oss-20b (drafts) | P06.01: 44 more training examples (224 of 300) | no content edits by humans | P06.01 training rows; leakage test; training labels are unchecked drafts |
 | 2026-11-30 | Claude Code | P06.01: `ideas --aim` asks for a kind of idea, so missing score levels can be filled by drafting | no content edits by humans | FT-001 asks for all score levels and four have no example; unit tests, lint and types; not yet run on a model |
+| 2026-11-30 | Claude Code (job), gemini-3.1-flash-lite and openai/gpt-oss-20b (ideas and drafts) | P06.01: six aimed ideas and 121 examples; train.jsonl written with 345 rows | no content edits by humans | P06.01 training rows (M10-002); leakage and schema checks pass; training labels are unchecked drafts; the owner raised the day's token cap |
 
 Human decisions so far: see `docs/requirements/ApprovedDecisions.md`.

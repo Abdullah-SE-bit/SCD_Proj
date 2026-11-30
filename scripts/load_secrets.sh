@@ -9,7 +9,7 @@ set -eu
 cluster=${1:-idea-validator}
 namespace=${NAMESPACE:-idea-validator}
 secret=api-keys
-names='HOSTED_LLM_BASE_URL HOSTED_LLM_API_KEY HOSTED_LLM_MODEL GITHUB_API_TOKEN PRODUCT_HUNT_TOKEN JWT_SIGNING_KEY'
+names='HOSTED_LLM_BASE_URL HOSTED_LLM_API_KEY HOSTED_LLM_MODEL GEMINI_API_KEY GITHUB_API_TOKEN PRODUCT_HUNT_TOKEN JWT_SIGNING_KEY'
 
 fail() { echo "FAIL: $1" >&2; exit 1; }
 cd "$(dirname "$0")/.."

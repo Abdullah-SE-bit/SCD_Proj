@@ -3768,8 +3768,12 @@
    "acceptance": "Dataset with annotators exists.",
    "verification": "inspection",
    "depends_on": [],
-   "status": "unimplemented",
-   "evidence": []
+   "status": "implemented",
+   "evidence": [
+    "eval/verdict/labels.jsonl",
+    "docs/evidence/phase9/P09.01-labels.txt",
+    "docs/decisions/DDR-003-joint-verdict-labels.md"
+   ]
   },
   {
    "id": "TUN-002",
@@ -3783,8 +3787,11 @@
    "acceptance": "Leakage test passes.",
    "verification": "test",
    "depends_on": [],
-   "status": "unimplemented",
-   "evidence": []
+   "status": "implemented",
+   "evidence": [
+    "jobs/finetune/test_finetune.py",
+    "docs/evidence/phase9/P09.01-labels.txt"
+   ]
   },
   {
    "id": "TUN-003",

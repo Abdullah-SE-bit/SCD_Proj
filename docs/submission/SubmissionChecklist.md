@@ -10,7 +10,7 @@
 | 6 | k8s/ | K8S-001 | P01 | namespace and policies only |
 | 7 | Fine-tuning data and scripts | M10T-001 | P06 | not started |
 | 8 | Rubrics | RUB-001 | P03.03 | not started |
-| 9 | Evaluation sets | TUN-001, M06-006 | P04.05, P09.01 | not started |
+| 9 | Evaluation sets | TUN-001, M06-006 | P04.05, P09.01 | ready: 20 retrieval queries and 24 joint verdict labels |
 | 10 | README that starts the system | SET-004 | P01.04 | not yet possible |
 | 11 | Report PDF, 10 pages max | SUB-003, SUB-004 | P10.03 | not started |
 | 12 | Screenshots | SUB-005..008 | various | see ScreenshotChecklist |

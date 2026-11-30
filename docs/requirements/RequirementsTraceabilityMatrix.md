@@ -224,8 +224,8 @@ Generated. Source requirement → module → phase → task → test → evidenc
 | NET-001 | Guide p7 | M14 | P00, P01 | P00.05, P01.01 | infra-test | docs/evidence/phase1/netpol-test.txt | implemented |
 | NET-002 | Guide p7 | M14 | P01 | P01.01 | infra-test | docs/evidence/phase1/netpol-test.txt | implemented |
 | NET-003 | Guide p7 | M14 | P04 | P04.01 | evidence | docs/evidence/phase4-egress.txt | implemented |
-| TUN-001 | Guide p7 | M11 | P09 | P09.01 | inspection | none yet | unimplemented |
-| TUN-002 | Guide p7 | M11 | P09 | P09.01 | test | none yet | unimplemented |
+| TUN-001 | Guide p7 | M11 | P09 | P09.01 | inspection | eval/verdict/labels.jsonl, docs/evidence/phase9/P09.01-labels.txt, docs/decisions/DDR-003-joint-verdict-labels.md | implemented |
+| TUN-002 | Guide p7 | M11 | P09 | P09.01 | test | jobs/finetune/test_finetune.py, docs/evidence/phase9/P09.01-labels.txt | implemented |
 | TUN-003 | Guide p7 | M11 | P09 | P09.02 | eval | none yet | unimplemented |
 | TUN-004 | Guide p7 | M11 | P09 | P09.02 | eval | none yet | unimplemented |
 | TUN-005 | Guide p7 | M11 | P09 | P09.02 | inspection | none yet | unimplemented |

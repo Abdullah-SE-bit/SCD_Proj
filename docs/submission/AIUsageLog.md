@@ -100,5 +100,6 @@ Columns required by Guide 11.2. Record what really happened; humans fill "What y
 | 2026-11-30 | Claude Code | Added Google Gemini as a second hosted provider in M5 (P04.01 follow-up) | no content edits by humans | Groq's free daily limit cannot finish the remaining work before the deadline; the owner asked to add the provider; unit tests, lint, types, live calls and one live Validate run |
 | 2026-11-30 | Claude Code | Made M5 wait as long as Google asks after a rate limit (P04.01 follow-up) | no content edits by humans | A live Discover run lost scores because the wait is in the reply body, not a header; unit tests, lint, types and a second live run |
 | 2026-11-30 | Claude Code (job), openai/gpt-oss-20b and qwen/qwen3.8-27b (drafts) | P06.01: ten more ideas and 21 training examples (180 of 300) | no content edits by humans | P06.01 training rows; leakage test; training labels are unchecked drafts |
+| 2026-11-30 | Claude Code (job), openai/gpt-oss-20b (drafts) | P06.01: 44 more training examples (224 of 300) | no content edits by humans | P06.01 training rows; leakage test; training labels are unchecked drafts |
 
 Human decisions so far: see `docs/requirements/ApprovedDecisions.md`.

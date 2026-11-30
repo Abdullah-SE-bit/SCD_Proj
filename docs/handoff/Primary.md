@@ -164,6 +164,11 @@
 - Live: one idea check showed 6717 tokens, equal to the traced use (docs/evidence/phase5/P05.06-run-tokens.txt). The approval pause on tokens is test-covered only.
 - M5's refused, repeated attempts are charged by M5 but not traced, so a run's count can be slightly low.
 
+## P05.05 follow-up: traces from every module (2026-11-30)
+- gateway, scorer, verdict, the input rail (allowed inputs too) and profile writes now record under the run id; a test fails if a service records nothing or has no TRACE_URL on the cluster.
+- Live: one Validate run left 39 records from ten services and its replay reproduced the decision (docs/evidence/phase5/P05.05-all-modules-live.txt). Five dimensions abstained because the provider rate limit asked for 10 to 20 minutes.
+- Discover's ideation and analyst records were not part of that run.
+
 ## P01.04 follow-up: trace address for gateway, scorer and verdict (2026-11-30)
 - gateway, scorer and verdict now get TRACE_URL from app-config, as the other services do. Without it their trace records (P05.05 follow-up) are not sent.
 - No network policy change: calls inside the namespace are already allowed.

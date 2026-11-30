@@ -2,13 +2,14 @@
 
 import importlib
 import json
+import re
 import sys
 from pathlib import Path
 
 import pytest
 
 ROOT = Path(__file__).resolve().parents[2]
-for name in ("tools", "kb", "scouts"):
+for name in ("tools", "kb", "scouts", "verdict", "scorer", "gateway", "critic"):
     sys.path.insert(0, str(ROOT / "services" / name))
 
 
@@ -81,3 +82,69 @@ def test_scouting_is_traced_and_the_run_id_travels_to_the_tool_layer(load, monke
     monkeypatch.setattr(app.run, "collect", collect)
     assert post(app, "/scout", {"source": "github"})[0] == 200
     assert seen == ["run-9"] and capture.records[0]["output"]["items"] == [{"title": "x"}]
+
+
+def test_a_verdict_is_traced_by_the_engine(load, monkeypatch):
+    app, capture = load("verdict")
+    decided = {"run_id": "run-7", "idea_id": "i1", "version": 2, "verdict": "GO", "score": 80.0, "stability": "STABLE"}
+    monkeypatch.setattr(app.api, "verdict", lambda body, run: decided)
+    monkeypatch.setattr(app.api, "whatif", lambda body, run: {**decided, "hypothetical": True})
+    assert post(app, "/verdict", {})[0] == 200 and post(app, "/whatif", {})[0] == 200
+    assert [(r["run_id"], r["tool"], r["kind"]) for r in capture.records] == [
+        ("run-7", "verdict", "tool_call"), ("run-9", "whatif", "tool_call")]
+    assert capture.records[0]["output"] == {"verdict": "GO", "score": 80.0, "stability": "STABLE"}
+
+
+@pytest.mark.parametrize(("outcome", "status", "error"), [
+    ({"dimension": "risk", "score": 3}, 200, None), ("Abstain", 422, None), ("Unavailable", 503, "no model")])
+def test_each_score_request_is_traced_by_the_scorer(load, monkeypatch, outcome, status, error):
+    app, capture = load("scorer")
+
+    def score(body, ask, run):
+        if isinstance(outcome, dict):
+            return outcome
+        raise getattr(app.scoring, outcome)("no model")
+
+    monkeypatch.setattr(app.scoring, "score", score)
+    assert post(app, "/score", {"rubric": {"dimension": "risk", "version": 1}})[0] == status
+    (record,) = capture.records
+    assert (record["run_id"], record["tool"], record["kind"], record["error"]) == ("run-9", "score", "tool_call", error)
+    assert record["input"] == {"dimension": "risk", "rubric_version": 1}
+
+
+def test_the_gateway_traces_what_it_asks_of_a_run_but_not_each_look(load, monkeypatch):
+    app, capture = load("gateway")
+    answers = {"POST": (202, {"run_id": "r5", "state": "intake"}), "GET": (200, {"run_id": "r5"})}
+    monkeypatch.setattr(app, "orchestrator", lambda method, path, body=None: answers[method])
+    app.orchestrate("POST", "/runs", {"profile": {"user_id": "u1"}})
+    app.orchestrate("GET", "/runs/r5")
+    (record,) = capture.records
+    assert (record["run_id"], record["tool"]) == ("r5", "run_request")
+    assert record["input"] == {"path": "/runs"} and record["output"] == {"status": 202, "state": "intake"}
+
+
+def test_an_allowed_input_is_traced_without_its_text(load):
+    app, capture = load("critic")
+    post(app, "/input", {"text": "A study planner", "kind": "idea"})
+    (record,) = capture.records
+    assert record["tool"] == "input_rail" and record["output"] == {"blocked": []}
+    assert "planner" not in json.dumps(record)
+
+
+def test_every_module_service_records_its_work():
+    """M13 stores the records and the UI has no server side; every other service writes some (ARC-006)."""
+    silent = [path.parent.name for path in sorted(ROOT.glob("services/*/scd_*/app.py"))
+              if path.parent.name != "scd_agentops" and not any(
+                  "tracer.record(" in source.read_text("utf-8")
+                  for source in path.parent.glob("*.py") if source.name != "trace.py")]
+    assert silent == []
+
+
+def test_every_service_that_records_is_told_where_the_trace_store_is():
+    """A tracer without TRACE_URL drops its records, so the cluster manifest has to set it."""
+    documents = (ROOT / "k8s/apps.yaml").read_text("utf-8").split("\n---\n")
+    deployments = {name[1]: text for text in documents
+                   if "kind: Deployment" in text and (name := re.search(r"metadata: \{ name: ([a-z-]+),", text))}
+    recording = [path.parents[1].name for path in sorted(ROOT.glob("services/*/scd_*/app.py"))
+                 if path.parent.name != "scd_agentops"]
+    assert [name for name in recording if "key: TRACE_URL" not in deployments[name]] == []

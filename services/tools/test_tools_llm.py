@@ -1,6 +1,7 @@
 """POST /llm with recorded-style answers: no network and no real key (budget, validation, secrecy)."""
 
 import json
+import pathlib
 
 import pytest
 from scd_tools import llm
@@ -118,6 +119,83 @@ def test_the_daily_budget_covers_all_runs_and_resets_next_day():
         model.complete(BODY, "run-2")
     days[0] = "tuesday"
     model.complete(BODY, "run-2")
+
+
+def kept(store, day="monday", cap=1000):
+    """A budget as a freshly started process would have it."""
+    return llm.Budget(5000, cap, lambda: day, store=str(store))
+
+
+def test_the_daily_count_survives_a_restart(tmp_path):
+    store = tmp_path / "day.json"
+    first = kept(store)
+    first.reserve("run-1", 800)
+    first.settle("run-1", 800, 900)
+    with pytest.raises(llm.OverBudget, match="daily"):
+        kept(store).reserve("run-2", 200)
+    kept(store).reserve("run-2", 100)
+
+
+def test_a_call_in_flight_at_a_restart_stays_counted(tmp_path):
+    store = tmp_path / "day.json"
+    kept(store).reserve("run-1", 900)
+    with pytest.raises(llm.OverBudget, match="daily"):
+        kept(store).reserve("run-2", 200)
+
+
+def test_a_new_day_starts_the_kept_count_again(tmp_path):
+    store = tmp_path / "day.json"
+    kept(store).reserve("run-1", 900)
+    kept(store, "tuesday").reserve("run-2", 900)
+
+
+def test_two_processes_sharing_the_count_add_up(tmp_path):
+    """The old and new pod both serve during a rolling update."""
+    old, new = kept(tmp_path / "day.json"), kept(tmp_path / "day.json")
+    old.reserve("run-1", 600)
+    with pytest.raises(llm.OverBudget, match="daily"):
+        new.reserve("run-2", 600)
+
+
+@pytest.mark.parametrize("damaged", ["not json", "[]", '{"day": "monday"}', '{"day": "monday", "tokens": "x"}',
+                                     '{"day": "monday", "tokens": -5}'])
+def test_an_unreadable_count_spends_nothing_more_that_day(tmp_path, damaged):
+    store = tmp_path / "day.json"
+    store.write_text(damaged, "utf-8")
+    with pytest.raises(llm.OverBudget, match="daily"):
+        kept(store).reserve("run-1", 1)
+    kept(store, "tuesday").reserve("run-1", 1)
+
+
+def test_a_count_that_cannot_be_saved_refuses_the_call_before_it_is_sent(tmp_path):
+    network = Network(answer())
+    budget = kept(tmp_path / "missing" / "day.json", cap=10_000)
+    with pytest.raises(llm.OverBudget, match="saved"):
+        llm.Proxy(network.send, network.resolve, ENV, budget).complete(BODY, "run-1")
+    assert network.calls == [] and budget.day_used == 0 and budget.runs == {}
+
+
+def test_a_count_that_cannot_be_saved_after_the_call_keeps_the_answer(tmp_path):
+    folder = tmp_path / "count"
+    folder.mkdir()
+    budget = kept(folder / "day.json", cap=10_000)
+    budget.reserve("run-1", 500)
+    (folder / "day.json").unlink()
+    folder.rmdir()
+    assert budget.settle("run-1", 500, 300) == 300 and budget.day_used == 300
+
+
+def test_the_count_file_comes_from_the_setting_and_the_cluster_keeps_it_on_a_volume(tmp_path):
+    network = Network()
+    path = str(tmp_path / "day.json")
+    assert llm.Proxy(network.send, network.resolve, {**ENV, "BUDGET_FILE": path}).budget.store == pathlib.Path(path)
+    assert llm.Proxy(network.send, network.resolve, ENV).budget.store is None
+    manifests = (pathlib.Path(__file__).parents[2] / "k8s" / "apps.yaml").read_text("utf-8")
+    tools = next(d for d in manifests.split("\n---") if "kind: Deployment" in d and "metadata: { name: tools," in d)
+    for needed in ("name: BUDGET_FILE, value: /budget/day.json", "mountPath: /budget", "claimName: tools-budget",
+                   "fsGroup: 10001"):
+        assert needed in tools
+    assert "metadata: { name: tools-budget," in manifests
 
 
 def limited(seconds="7"):

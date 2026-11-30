@@ -7,17 +7,24 @@ data for the caller.
 When the provider's rate limit refuses a call and says how long to wait, M5 waits and asks again, a bounded number of
 times, so callers that arrive together are not turned away.
 
-ponytail: budgets are in memory (one replica, reset on restart); persist them if M5 is scaled or restarted often.
+The day's count is kept in the file BUDGET_FILE names, so a restart does not hand out a new day's budget. Without the
+setting it is in memory only.
+
+ponytail: one JSON file, no lock between processes (one replica; two overlap briefly during a rolling update); run
+budgets stay in memory. Use a shared store if M5 is scaled.
 """
 
+import contextlib
 import datetime
 import json
+import logging
 import math
 import os
 import re
 import threading
 import time
 from collections.abc import Callable
+from pathlib import Path
 from typing import Any
 from urllib.parse import SplitResult, urlsplit
 
@@ -79,8 +86,9 @@ def pause_for(error: ProviderError) -> float | None:
 
 
 class Budget:
-    def __init__(self, run_cap: int, day_cap: int, today: Any = None) -> None:
+    def __init__(self, run_cap: int, day_cap: int, today: Any = None, store: str | None = None) -> None:
         self.run_cap, self.day_cap = run_cap, day_cap
+        self.store = Path(store) if store else None
         self.today = today or (lambda: datetime.datetime.now(datetime.UTC).date())
         self.day, self.day_used = self.today(), 0
         self.runs: dict[str, int] = {}
@@ -90,19 +98,57 @@ class Budget:
         with self.lock:
             if self.today() != self.day:
                 self.day, self.day_used, self.runs = self.today(), 0, {}
+            self._load()
             if self.runs.get(run_id, 0) + tokens > self.run_cap:
                 raise OverBudget(f"run token budget of {self.run_cap} would be exceeded")
             if self.day_used + tokens > self.day_cap:
                 raise OverBudget(f"daily token budget of {self.day_cap} would be exceeded")
-            self.runs[run_id] = self.runs.get(run_id, 0) + tokens
             self.day_used += tokens
+            try:
+                self._save()
+            except OSError:
+                self.day_used -= tokens
+                raise OverBudget("the daily token count cannot be saved") from None
+            self.runs[run_id] = self.runs.get(run_id, 0) + tokens
 
     def settle(self, run_id: str, reserved: int, used: int) -> int:
         """Replace a reservation with what the call really used."""
         with self.lock:
             self.runs[run_id] = max(0, self.runs.get(run_id, 0) - reserved + used)
+            self._load()
             self.day_used = max(0, self.day_used - reserved + used)
+            try:
+                self._save()
+            except OSError:  # the answer is already paid for; the file still counts the reservation
+                logging.getLogger(__name__).error("the daily token count was not saved")
             return self.runs[run_id]
+
+    def _load(self) -> None:
+        """Take the day's count from the file. A file that cannot be read counts as a spent day, then is replaced."""
+        if self.store is None:
+            return
+        try:
+            saved = json.loads(self.store.read_text("utf-8"))
+            day, tokens = str(saved["day"]), int(saved["tokens"])
+            if tokens < 0:
+                raise ValueError("negative count")
+        except FileNotFoundError:
+            return
+        except (OSError, ValueError, KeyError, TypeError):
+            logging.getLogger(__name__).error("the daily token count is unreadable; today counts as spent")
+            self.day_used = self.day_cap
+            with contextlib.suppress(OSError):
+                self._save()
+            return
+        self.day_used = tokens if day == str(self.day) else 0
+
+    def _save(self) -> None:
+        if self.store is None:
+            return
+        new = self.store.with_name(self.store.name + ".new")
+        new.write_text(json.dumps({"day": str(self.day), "tokens": self.day_used}), "utf-8")
+        new.replace(self.store)
+
 
 
 def check_request(body: dict[str, Any]) -> dict[str, Any]:
@@ -136,7 +182,7 @@ class Proxy:
                  sleep: Callable[[float], None] = time.sleep) -> None:
         self.send, self.resolver, self.sleep = send, resolver, sleep
         self.env = os.environ if env is None else env
-        self.budget = budget or Budget(RUN_CAP, DAY_CAP)
+        self.budget = budget or Budget(RUN_CAP, DAY_CAP, store=self.env.get("BUDGET_FILE"))
         self.caps = caps or runs.RunCaps(CONFIG["hard"]["pages"], CONFIG["hard"]["cost_usd"])
         self.price = price or PRICE
 

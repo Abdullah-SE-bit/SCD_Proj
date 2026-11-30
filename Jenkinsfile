@@ -78,7 +78,17 @@ pipeline {
       }
       steps {
         withCredentials([file(credentialsId: 'kubeconfig-test', variable: 'KUBECONFIG')]) {
-          sh './scripts/check_eval.sh "$NAMESPACE"'
+          // the Job exits 1 on a failed check or a result below the baseline, which fails this build
+          sh '''set -eu
+                kubectl -n "$NAMESPACE" create configmap eval-labels --from-file=labels.jsonl=eval/verdict/labels.jsonl \
+                  --dry-run=client -o yaml | kubectl apply -f -
+                job="evaluation-$BUILD_NUMBER"
+                kubectl -n "$NAMESPACE" create job "$job" --from=cronjob/evaluation
+                done_types='{.status.conditions[?(@.status=="True")].type}'
+                until state=$(kubectl -n "$NAMESPACE" get job "$job" -o jsonpath="$done_types") &&
+                      echo "$state" | grep -Eq 'Complete|Failed'; do sleep 20; done
+                kubectl -n "$NAMESPACE" logs "job/$job" --tail=-1
+                echo "$state" | grep -q Complete'''
         }
       }
     }

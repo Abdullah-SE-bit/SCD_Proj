@@ -1,6 +1,15 @@
 # Handoff: secondary (Demidoga)
 
-## Current: P06.02 Kaggle notebook ready for the owner (2026-11-30, about 20:15 UTC)
+## Current: P08.02 evaluation, drift and dashboard built (2026-11-30, about 20:40 UTC)
+- [Live run](../evidence/phase8/P08.02-live-run.txt) on the kind cluster: drift report over 2,791 cards; evaluation of
+  **2 of 24** labelled ideas (agreement 1 of 2, injection probe refused). [Dashboard](../evidence/phase8/P08.02-dashboard.png).
+- P08.02 is **not** recorded done: the nightly run from Jenkins has not been shown, and Jenkins was not running.
+  The verdict shift needs two evaluations; none is accepted as a baseline.
+- Dashboard is an HTML page from the evaluation job, not a web app screen: no remaining task may change the gateway.
+- `scripts/check_eval.sh` is no longer called by the Jenkinsfile and still says it is not implemented (out of scope).
+- P06.02: PR 286 merged; the owner can run the Kaggle notebook. Nothing of it has run on a GPU yet.
+
+## Earlier: P06.02 Kaggle notebook ready for the owner (2026-11-30, about 20:15 UTC)
 - [Owner steps](../../jobs/finetune/kaggle/README.md): import `jobs/finetune/kaggle/train.ipynb` into Kaggle, run it,
   download `scorer-q4_k_m.gguf` and `records.zip` into `jobs/finetune/out/`.
 - [What was checked](../evidence/phase6/P06.02-cpu-check.txt): CPU only, with a stand-in model. **Not run on a GPU.**

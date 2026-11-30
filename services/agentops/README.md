@@ -13,6 +13,8 @@
 
 - `GET /registry` lists the registered prompt and rubric versions (`config/registry.json`); add versions with
   `python -m scd_agentops.registry .`. A test fails when a file differs from its registered version.
+- `GET /metrics` also carries `operations`: cost per verdict, latency per agent, cache hit rate, fallbacks, approvals
+  and blocked injections, computed from the stored traces (OPS-008).
 - Budgets: `config/budgets.json`. The tool layer enforces hard per-run page, cost and token caps; the orchestrator's
   `Budget` pauses a run and asks before it passes the lower caps (the run workflow uses it from P05.02).
 

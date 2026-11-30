@@ -1681,8 +1681,11 @@
    "acceptance": "Harness runs and stores results.",
    "verification": "eval",
    "depends_on": [],
-   "status": "unimplemented",
-   "evidence": []
+   "status": "implemented",
+   "evidence": [
+    "docs/evidence/phase8/P08.02-live-run.txt",
+    "jobs/evaluation/test_evaluation.py"
+   ]
   },
   {
    "id": "M13-005",
@@ -1696,8 +1699,11 @@
    "acceptance": "Report generated after ingestion.",
    "verification": "test",
    "depends_on": [],
-   "status": "unimplemented",
-   "evidence": []
+   "status": "implemented",
+   "evidence": [
+    "docs/evidence/phase8/P08.02-live-run.txt",
+    "jobs/evaluation/test_evaluation.py"
+   ]
   },
   {
    "id": "M13-006",
@@ -1711,8 +1717,11 @@
    "acceptance": "Dashboard shows required metrics.",
    "verification": "demo",
    "depends_on": [],
-   "status": "unimplemented",
-   "evidence": []
+   "status": "implemented",
+   "evidence": [
+    "docs/evidence/phase8/P08.02-dashboard.png",
+    "services/agentops/test_agentops_operations.py"
+   ]
   },
   {
    "id": "M14-001",
@@ -3309,8 +3318,11 @@
    "depends_on": [
     "TUN-001"
    ],
-   "status": "unimplemented",
-   "evidence": []
+   "status": "implemented",
+   "evidence": [
+    "docs/evidence/phase8/P08.02-live-run.txt",
+    "jobs/evaluation/test_evaluation.py"
+   ]
   },
   {
    "id": "OPS-006",
@@ -3324,8 +3336,11 @@
    "acceptance": "Both runs shown.",
    "verification": "demo",
    "depends_on": [],
-   "status": "unimplemented",
-   "evidence": []
+   "status": "in_progress",
+   "evidence": [
+    "docs/evidence/phase8/P08.02-live-run.txt",
+    "Jenkinsfile"
+   ]
   },
   {
    "id": "OPS-007",
@@ -3339,8 +3354,10 @@
    "acceptance": "Drift report generated.",
    "verification": "test",
    "depends_on": [],
-   "status": "unimplemented",
-   "evidence": []
+   "status": "in_progress",
+   "evidence": [
+    "docs/evidence/phase8/P08.02-live-run.txt"
+   ]
   },
   {
    "id": "OPS-008",
@@ -3354,8 +3371,11 @@
    "acceptance": "All six metrics visible.",
    "verification": "demo",
    "depends_on": [],
-   "status": "unimplemented",
-   "evidence": []
+   "status": "implemented",
+   "evidence": [
+    "docs/evidence/phase8/P08.02-dashboard.png",
+    "services/agentops/test_agentops_operations.py"
+   ]
   },
   {
    "id": "OPS-009",

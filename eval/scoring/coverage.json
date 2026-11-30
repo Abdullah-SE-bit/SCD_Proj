@@ -1,28 +1,28 @@
 {
- "train_rows": 118,
+ "train_rows": 159,
  "eval_rows": 69,
  "counts": {
   "demand_pain": [
-   16,
+   18,
    1,
-   7,
-   3,
-   0,
+   8,
+   5,
+   1,
    0
   ],
   "competition": [
    0,
    2,
    6,
-   4,
-   2,
-   19
+   5,
+   3,
+   22
   ],
   "differentiation": [
-   5,
-   7,
-   3,
-   9,
+   6,
+   8,
+   4,
+   12,
    0,
    0
   ],
@@ -30,29 +30,28 @@
    0,
    1,
    4,
-   10,
-   17,
-   13
+   13,
+   22,
+   14
   ],
   "risk": [
    0,
    1,
-   2,
+   3,
    2,
    1,
-   18
+   23
   ],
   "learning": [
-   8,
+   12,
    4,
-   18,
-   3,
+   21,
+   5,
    1,
    0
   ]
  },
  "missing": [
-  "demand_pain 4",
   "demand_pain 5",
   "competition 0",
   "differentiation 4",

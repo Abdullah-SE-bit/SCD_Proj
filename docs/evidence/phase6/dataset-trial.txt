@@ -101,3 +101,12 @@ Fourth run of 2026-11-29, from about 18:27 UTC (openai/gpt-oss-20b, training row
   tokens for the day. Leakage test passed. Held-out rows 69 (65 checked; ft047's two late prompts are in no sheet).
   Training: 118 of 300 rows (182 more needed). Levels with no example: demand_pain 4 and 5, competition 0,
   differentiation 4 and 5, feasibility 0, risk 0, learning 5 (risk 1 now has one).
+
+First run of 2026-11-30, about 05:26 to 05:38 UTC (openai/gpt-oss-20b, training rows)
+  41 more examples, resumed after each wait the provider asked for. It stopped once when the tool layer was restarted
+  with a fix (the connection dropped; nothing was recorded for that prompt) and ended on "the model route asks to wait
+  609 s".
+  Now 228 examples (68 gpt-oss-120b, 160 gpt-oss-20b) from 55 of 79 ideas, 99 abstentions. Ledger 93,366 tokens for
+  the UTC day. Leakage test passed. Training: 159 of 300 rows (141 more needed). 24 ideas are not yet drafted: at the
+  rate so far they give about 100 rows, so more ideas will be needed.
+  Prompts that the provider answered 400 before that fix are among the abstentions; they were not recorded separately.

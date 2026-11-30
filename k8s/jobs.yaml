@@ -1,5 +1,5 @@
 # M6i ingestion on a daily schedule, after the scouts (K8S-003): reads the raw items, fills Postgres and Qdrant.
-# Evaluation and model import schedules arrive with their tasks.
+# Evaluation and drift are below; the model import schedule arrives with its task.
 apiVersion: batch/v1
 kind: CronJob
 metadata: { name: ingestion, namespace: idea-validator, labels: { app: ingestion } }
@@ -87,3 +87,82 @@ spec:
                 capabilities: { drop: [ALL] }
                 readOnlyRootFilesystem: true
           volumes: [{ name: raw-items, persistentVolumeClaim: { claimName: raw-items } }]
+---
+# M13 evaluation on the labelled ideas (OPS-005, OPS-006). Suspended: it uses hosted-model tokens, so Jenkins starts
+# it each night from this template, after creating the ConfigMap eval-labels from eval/verdict/labels.jsonl.
+apiVersion: batch/v1
+kind: CronJob
+metadata: { name: evaluation, namespace: idea-validator, labels: { app: evaluation-job } }
+spec:
+  schedule: "0 2 * * *"
+  suspend: true
+  concurrencyPolicy: Forbid
+  successfulJobsHistoryLimit: 3
+  failedJobsHistoryLimit: 3
+  jobTemplate:
+    spec:
+      backoffLimit: 0
+      activeDeadlineSeconds: 3300
+      template:
+        metadata: { labels: { app: evaluation-job } }
+        spec:
+          restartPolicy: Never
+          automountServiceAccountToken: false
+          enableServiceLinks: false
+          securityContext: { runAsNonRoot: true, runAsUser: 10001, runAsGroup: 10001, fsGroup: 10001, seccompProfile: { type: RuntimeDefault } }
+          containers:
+            - name: evaluation
+              image: jobs-evaluation:dev
+              imagePullPolicy: IfNotPresent
+              command: [python, -m, scd_evaluation.job, verdicts]
+              env:
+                - { name: AGENTOPS_URL, value: "http://agentops:8000" }
+                - { name: ORCHESTRATOR_URL, value: "http://orchestrator:8000" }
+                - { name: LABELS, value: /eval/labels.jsonl }
+              volumeMounts: [{ name: labels, mountPath: /eval, readOnly: true }]
+              resources:
+                requests: { cpu: 10m, memory: 64Mi }
+                limits: { cpu: 500m, memory: 256Mi }
+              securityContext:
+                allowPrivilegeEscalation: false
+                capabilities: { drop: [ALL] }
+                readOnlyRootFilesystem: true
+          volumes: [{ name: labels, configMap: { name: eval-labels, optional: true } }]
+---
+# M13 drift report after the daily ingestion (OPS-007).
+apiVersion: batch/v1
+kind: CronJob
+metadata: { name: drift, namespace: idea-validator, labels: { app: drift-job } }
+spec:
+  schedule: "30 4 * * *"
+  concurrencyPolicy: Forbid
+  successfulJobsHistoryLimit: 3
+  failedJobsHistoryLimit: 3
+  jobTemplate:
+    spec:
+      backoffLimit: 0
+      activeDeadlineSeconds: 600
+      template:
+        metadata: { labels: { app: drift-job } }
+        spec:
+          restartPolicy: Never
+          automountServiceAccountToken: false
+          enableServiceLinks: false
+          securityContext: { runAsNonRoot: true, runAsUser: 10001, runAsGroup: 10001, fsGroup: 10001, seccompProfile: { type: RuntimeDefault } }
+          containers:
+            - name: evaluation
+              image: jobs-evaluation:dev
+              imagePullPolicy: IfNotPresent
+              command: [python, -m, scd_evaluation.job, drift]
+              env:
+                - { name: AGENTOPS_URL, value: "http://agentops:8000" }
+                - { name: SNAPSHOT, value: /data/raw/snapshot/cards.jsonl }
+              volumeMounts: [{ name: raw-items, mountPath: /data/raw, readOnly: true }]
+              resources:
+                requests: { cpu: 10m, memory: 64Mi }
+                limits: { cpu: 500m, memory: 256Mi }
+              securityContext:
+                allowPrivilegeEscalation: false
+                capabilities: { drop: [ALL] }
+                readOnlyRootFilesystem: true
+          volumes: [{ name: raw-items, persistentVolumeClaim: { claimName: raw-items, readOnly: true } }]

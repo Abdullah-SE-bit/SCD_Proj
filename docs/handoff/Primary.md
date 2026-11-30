@@ -174,7 +174,7 @@
 - No network policy change: calls inside the namespace are already allowed.
 
 ## P04.01 follow-up: Google Gemini as a second provider (2026-11-30)
-- M5 sends gemini- and gemma- models to Google with GEMINI_API_KEY and all others to Groq with HOSTED_LLM_API_KEY. A key never goes to the other provider.
-- Not yet tried against Google: no key was available. Check JSON answers, the output limit with thinking models and how a rate limit says how long to wait before relying on it.
+- M5 sends gemini- models to Google with GEMINI_API_KEY and all others to Groq with HOSTED_LLM_API_KEY. A key never goes to the other provider.
+- Live: gemini-3.5-flash-lite and gemini-3.1-flash-lite answered valid JSON and one Validate run finished in 20 s (docs/evidence/phase4/P04.01-gemini-live.txt). Gemma did not answer JSON and was left out. Scoring quality and Google's rate-limit reply are untested. The cluster's configured model is unchanged.
 - Google's unpaid terms let it use and review what is sent: use made-up ideas and profiles.
-- jobs/finetune may name gemini-3.1-flash-lite or gemma-4-31b-it once this is deployed.
+- jobs/finetune may name gemini-3.1-flash-lite once this is deployed.

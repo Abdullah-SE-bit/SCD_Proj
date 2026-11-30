@@ -65,7 +65,7 @@ def sent(network):
 
 
 @pytest.mark.parametrize("configured, named, expected", [
-    ("gemini-3.5-flash-lite", None, GOOGLE), ("gemma-4-31b-it", None, GOOGLE),
+    ("gemini-3.5-flash-lite", None, GOOGLE),
     ("openai/gpt-oss-120b", "gemini-3.1-flash-lite", GOOGLE), ("gemini-3.5-flash-lite", "openai/gpt-oss-20b", GROQ),
 ])
 def test_the_model_decides_which_provider_and_which_key(configured, named, expected):

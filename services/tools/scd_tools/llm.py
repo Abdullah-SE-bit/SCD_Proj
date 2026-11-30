@@ -1,6 +1,6 @@
 """POST /llm: the hosted model through M5, so the key stays here and no other module needs the internet.
 
-Providers are OpenAI-compatible: Groq by default, Google for Gemini and Gemma models. Each has its own key, and
+Providers are OpenAI-compatible: Groq by default, Google for Gemini models. Each has its own key, and
 the model's name decides which is used, so a key is never sent to the other provider. Every call is counted against a
 budget per run and per day, reserved before the call so parallel callers cannot overshoot. The answer is untrusted
 data for the caller.
@@ -25,7 +25,7 @@ from scd_tools import policy, runs, transport
 DEFAULT_BASE = "https://api.groq.com/openai/v1"
 PROVIDERS = ("api.groq.com",)  # the hosts HOSTED_LLM_BASE_URL may name
 GOOGLE_BASE = "https://generativelanguage.googleapis.com/v1beta/openai"  # fixed: no setting redirects this key
-GOOGLE_MODELS = ("gemini-", "gemma-")
+GOOGLE_MODELS = "gemini-"  # name prefix
 MAX_OUTPUT, MAX_PROMPT_CHARS = 2048, 60_000
 RETRY_OUTPUT = 4096  # the allowance of the one repeat after a cut-off JSON answer; callers still ask for MAX_OUTPUT
 CONFIG = runs.load()
@@ -35,7 +35,7 @@ ROLES = ("system", "user", "assistant")
 # A caller may name one of these instead of the configured model. Both providers list limits per model (2026-11-30).
 # qwen is a preview model on Groq. The project's own daily budget covers all models together.
 MODELS = ("openai/gpt-oss-120b", "openai/gpt-oss-20b", "qwen/qwen3.8-27b",
-          "gemini-3.5-flash-lite", "gemini-3.1-flash-lite", "gemma-4-31b-it")
+          "gemini-3.5-flash-lite", "gemini-3.1-flash-lite")
 # One call's waits for the provider's rate limit. The scorer gives M5 60 seconds, so the waits stay below that.
 MAX_TRIES, MAX_WAIT_SECONDS = 6, 40.0
 

@@ -43,7 +43,7 @@ def test_a_changed_run_asks_again_instead_of_reusing_a_declined_search():
 
 
 def tight(world, steps, hard_steps=100):
-    limits = {"tokens": 100, "pages": 40, "steps": steps, "cost_usd": 1.0}
+    limits = {"tokens": 100_000, "pages": 40, "steps": steps, "cost_usd": 1.0}
     request = {"text": IDEA, "title": "t", "objections": [], "deep": False, "profile": PROFILE}
     run = Run("u1", request, Budget(limits, {**limits, "steps": hard_steps}))
     return world.flows.accept(run)

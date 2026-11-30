@@ -153,3 +153,8 @@
 
 ## P01.04 follow-up: README status and tracing for ideation and critic
 - Done: README says what works and what is not built; ideation and critic send traces. Cluster redeployed at 0cd9bbe (dev b9c5968 plus this change) and the smoke test passed (`docs/evidence/phase5/redeploy-smoke.txt`).
+
+## P04.01 follow-up: cut-off JSON answers (2026-11-30)
+- The first live Discover run failed: the provider answers 400 in JSON mode when max_tokens (reasoning included) cuts the answer off.
+- M5 now repeats such a request once with 4096 output tokens and charges the refused attempt to the run and day budgets.
+- Second live run finished (docs/evidence/phase7/P07.02-discover-live.txt). Open: scorers give up on a rate limit M5 could not wait out, and the orchestrator does not count tokens against its run budget.

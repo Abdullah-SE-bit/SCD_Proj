@@ -178,3 +178,8 @@
 - Live: gemini-3.5-flash-lite and gemini-3.1-flash-lite answered valid JSON and one Validate run finished in 20 s (docs/evidence/phase4/P04.01-gemini-live.txt). Gemma did not answer JSON and was left out. Scoring quality and Google's rate-limit reply are untested. The cluster's configured model is unchanged.
 - Google's unpaid terms let it use and review what is sent: use made-up ideas and profiles.
 - jobs/finetune may name gemini-3.1-flash-lite once this is deployed.
+
+## P04.01 follow-up: wait for Google's rate limit (2026-11-30)
+- Google's 429 has no retry-after header; M5 now reads retryDelay from the body, adds a second and waits as it does for Groq.
+- Live: Discover on gemini-3.5-flash-lite finished in 60 s with all 29 model calls answered (docs/evidence/phase4/P04.01-gemini-wait.txt).
+- Open: the learning dimension often abstains on this model (scorer prompt, P05.01); a daily-limit refusal is untested.

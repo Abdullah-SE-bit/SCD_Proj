@@ -1,26 +1,26 @@
 {
- "train_rows": 105,
- "eval_rows": 67,
+ "train_rows": 118,
+ "eval_rows": 69,
  "counts": {
   "demand_pain": [
    16,
    1,
-   6,
-   2,
+   7,
+   3,
    0,
    0
   ],
   "competition": [
    0,
    2,
-   5,
+   6,
    4,
    2,
-   18
+   19
   ],
   "differentiation": [
-   4,
-   6,
+   5,
+   7,
    3,
    9,
    0,
@@ -30,22 +30,22 @@
    0,
    1,
    4,
-   8,
-   16,
-   12
+   10,
+   17,
+   13
   ],
   "risk": [
    0,
-   0,
+   1,
    2,
    2,
    1,
-   16
+   18
   ],
   "learning": [
-   7,
+   8,
    4,
-   17,
+   18,
    3,
    1,
    0
@@ -59,7 +59,6 @@
   "differentiation 5",
   "feasibility 0",
   "risk 0",
-  "risk 1",
   "learning 5"
  ],
  "checked_rows": 65,

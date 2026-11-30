@@ -94,3 +94,10 @@ Third run of 2026-11-29, about 17:01 to 17:11 UTC (openai/gpt-oss-120b only)
   Training: 105 of 300 rows, so data/train.jsonl is not written (195 more needed).
   Draft score levels with no example: demand_pain 4 and 5, competition 0, differentiation 4 and 5, feasibility 0,
   risk 0 and 1, learning 5 (eval/scoring/coverage.json).
+
+Fourth run of 2026-11-29, from about 18:27 UTC (openai/gpt-oss-20b, training rows)
+  Resumed after each wait the provider asked for, up to ten minutes at a time, until the session ended.
+  15 more examples. Now 187 (68 gpt-oss-120b, 119 gpt-oss-20b) from 45 of 79 ideas, 82 abstentions. Ledger 412,442
+  tokens for the day. Leakage test passed. Held-out rows 69 (65 checked; ft047's two late prompts are in no sheet).
+  Training: 118 of 300 rows (182 more needed). Levels with no example: demand_pain 4 and 5, competition 0,
+  differentiation 4 and 5, feasibility 0, risk 0, learning 5 (risk 1 now has one).

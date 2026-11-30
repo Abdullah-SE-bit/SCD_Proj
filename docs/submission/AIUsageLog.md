@@ -89,5 +89,6 @@ Columns required by Guide 11.2. Record what really happened; humans fill "What y
 | 2026-11-29 | Claude Code | P06.01: ten more drafted examples, the two blank checking sheets, and a `label` command that records what a member types | no content edits by humans; no label checked yet | so the two members can check evaluation rows while training rows are still being drafted |
 | 2026-11-29 | Claude Code | P06.01: ran `check` and `build` on the sheets the two members filled, and recorded the result | the scores were given by the members; Claude typed and changed none | M10-003: the checked evaluation set |
 | 2026-11-29 | Claude Code | P07.03: recorded done with the merge and CI run | no edits by humans | close the task; the live search is still to be run |
+| 2026-11-30 | Claude Code | P06.01: drafted 15 more training examples on openai/gpt-oss-20b | no content edits by humans; training labels are unchecked drafts | towards the 300 training rows |
 
 Human decisions so far: see `docs/requirements/ApprovedDecisions.md`.

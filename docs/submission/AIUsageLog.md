@@ -98,5 +98,6 @@ Columns required by Guide 11.2. Record what really happened; humans fill "What y
 | 2026-11-30 | Claude Code | Gave the gateway, scorer and verdict deployments the trace address (P01.04 follow-up) | no content edits by humans | These three services need it to send trace records under the run id (ARC-006); k8s validation check |
 | 2026-11-30 | Claude Code | Added GEMINI_API_KEY to the secret loader and the example settings file (P00.05 follow-up) | no content edits by humans | The key for the second provider has to reach the tool layer without being committed or printed; shell syntax and secret-scan checks |
 | 2026-11-30 | Claude Code | Added Google Gemini as a second hosted provider in M5 (P04.01 follow-up) | no content edits by humans | Groq's free daily limit cannot finish the remaining work before the deadline; the owner asked to add the provider; unit tests, lint, types, live calls and one live Validate run |
+| 2026-11-30 | Claude Code | Made M5 wait as long as Google asks after a rate limit (P04.01 follow-up) | no content edits by humans | A live Discover run lost scores because the wait is in the reply body, not a header; unit tests, lint, types and a second live run |
 
 Human decisions so far: see `docs/requirements/ApprovedDecisions.md`.

@@ -11,6 +11,7 @@ import math
 import re
 import threading
 from collections import Counter
+from collections.abc import Iterator
 from pathlib import Path
 from typing import Any
 
@@ -122,6 +123,13 @@ class Store:
                     except ValueError:  # a line cut off by a crash must not hide the rest of the run
                         continue
         return sorted(records, key=lambda r: r["ts"])
+
+    def runs(self) -> Iterator[list[dict[str, Any]]]:
+        """Every stored run. ponytail: reads every file on each call; keep running totals if the volume grows."""
+        with self.lock:
+            names = list(self.memory) if self.folder is None else sorted(p.stem for p in self.folder.glob("*.jsonl"))
+        for name in names:
+            yield self.run(name)
 
     def metrics(self) -> dict[str, Any]:
         """Totals since this process started."""

@@ -4,7 +4,7 @@ import os
 from pathlib import Path
 from typing import Any
 
-from scd_agentops import registry
+from scd_agentops import operations, registry
 from scd_agentops.base import Request, Service
 from scd_agentops.store import Full, Invalid, Store
 
@@ -34,7 +34,7 @@ def read_trace(request: Request) -> tuple[int, Any]:
 
 @service.route("GET", "/metrics")
 def metrics(_: Request) -> tuple[int, Any]:
-    return 200, store.metrics()
+    return 200, store.metrics() | {"operations": operations.figures(store.runs())}
 
 
 @service.route("GET", "/registry")

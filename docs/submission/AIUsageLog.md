@@ -108,5 +108,6 @@ Columns required by Guide 11.2. Record what really happened; humans fill "What y
 | 2026-11-30 | Claude Code | P06.01 recorded done | no content edits by humans | PR 283 merged with passing checks; FT-001 and FT-002 stay in progress |
 | 2026-11-30 | Claude Code | P06.02: training script (QLoRA, merge, loss record), pinned libraries, Kaggle notebook and owner steps | no content edits by humans | M10-001, FT-005, FT-006, M10T-001; unit tests, lint, types and a CPU run with a stand-in model; not yet run on a GPU |
 | 2026-12-01 | Claude Code | P04.01: M5 keeps the daily token count across restarts, with tests, manifest and live evidence | no content edits by humans | OPS-003: a restart must not reset the daily cap |
+| 2026-11-30 | Claude Code | P08.02: verdict harness, drift report, six dashboard figures and HTML page, job schedules, nightly Jenkins stage; run on the local cluster | no content edits by humans | M13-004..006, OPS-005..008; unit tests, local checks, live drift report and 2-idea evaluation; nightly run not shown |
 
 Human decisions so far: see `docs/requirements/ApprovedDecisions.md`.

@@ -6,7 +6,7 @@ from pathlib import Path
 
 import pytest
 from jsonschema import Draft202012Validator  # type: ignore[import-untyped]
-from scd_finetune import dataset, draft, job, scoring
+from scd_finetune import dataset, draft, job, scoring, train
 
 ROOT = Path(__file__).resolve().parents[2]
 HERE = Path(__file__).parent
@@ -463,3 +463,62 @@ def test_too_few_evaluation_rows_are_refused(tmp_path, capsys):
     assert job.main(["sheets", *at]) == 1
     assert "60 evaluation rows" in capsys.readouterr().out
     assert not (tmp_path / "eval/scoring/split.json").exists()
+
+
+# --- training (P06.02) --------------------------------------------------------------------------------------------
+
+def answered(number, dimension="risk"):
+    return {"idea_id": f"ft{number:03d}", "dimension": dimension, "messages": [
+        {"role": "system", "content": "rules"},
+        {"role": "user", "content": json.dumps({"idea": f"idea{number} word{number} thing{number}"})},
+        {"role": "assistant", "content": "{}"}]}
+
+
+def test_the_validation_rows_are_whole_ideas_and_the_same_every_run():
+    rows = [answered(n, d) for n in range(1, 21) for d in ("risk", "learning")]
+    kept, validation = train.validation_split(rows, 0.1)
+    assert len(validation) == 4 and len(kept) == 36
+    assert not {row["idea_id"] for row in kept} & {row["idea_id"] for row in validation}
+    assert train.validation_split(rows[::-1], 0.1)[1] == validation[::-1]
+
+
+def test_the_loss_counts_the_answer_only():
+    row = answered(1)
+    assert train.pairs([row]) == [{"prompt": row["messages"][:2], "completion": row["messages"][2:]}]
+
+
+def training_files(tmp_path, rows, held):
+    project(tmp_path, 0)
+    dataset.write_jsonl(tmp_path / "jobs/finetune/data/train.jsonl", rows)
+    dataset.write_jsonl(tmp_path / "jobs/finetune/data/drafts.jsonl", rows)
+    (tmp_path / "eval/scoring").mkdir(parents=True, exist_ok=True)
+    (tmp_path / "eval/scoring/split.json").write_text(json.dumps({"eval_ideas": held}), "utf-8")
+    return tmp_path
+
+
+def test_training_takes_a_full_clean_training_file(tmp_path):
+    rows = [answered(n) for n in range(1, dataset.TRAIN_REQUIRED + 1)]
+    assert train.training_rows(training_files(tmp_path, rows, ["ft999"])) == rows
+
+
+@pytest.mark.parametrize("count, held, error", [(dataset.TRAIN_REQUIRED - 1, [], ValueError),
+                                                (dataset.TRAIN_REQUIRED, ["ft001"], dataset.Leakage)])
+def test_training_refuses_a_short_file_or_a_held_out_idea(tmp_path, count, held, error):
+    root = training_files(tmp_path, [answered(n) for n in range(1, count + 1)], held)
+    with pytest.raises(error):
+        train.training_rows(root)
+
+
+def test_without_a_gpu_or_libraries_a_short_file_stops_the_run_with_a_reason(tmp_path, capsys):
+    root = training_files(tmp_path, [answered(1)], [])
+    assert train.main(["--root", str(root), "--out", str(tmp_path / "out")]) == 1
+    assert "300 are needed" in capsys.readouterr().out
+
+
+def test_the_notebook_runs_the_training_module_and_the_pinned_libraries():
+    notebook = json.loads((ROOT / "jobs/finetune/kaggle/train.ipynb").read_text("utf-8"))
+    code = "".join("".join(cell["source"]) for cell in notebook["cells"] if cell["cell_type"] == "code")
+    assert "python -m scd_finetune.train" in code
+    assert "jobs/finetune/requirements-train.txt" in code
+    pinned = (ROOT / "jobs/finetune/requirements-train.txt").read_text("utf-8").split("\n")
+    assert all("==" in line for line in pinned if line and not line.startswith("#"))

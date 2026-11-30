@@ -106,5 +106,6 @@ Columns required by Guide 11.2. Record what really happened; humans fill "What y
 | 2026-12-01 | Claude Code | P09.01: recorded done with the merge evidence; TUN-001 and TUN-002 implemented | no content edits by humans | The labelled set is merged and its checks passed |
 | 2026-11-30 | Claude Code (job), gemini-3.1-flash-lite and openai/gpt-oss-20b (ideas and drafts) | P06.01: six aimed ideas and 121 examples; train.jsonl written with 345 rows | no content edits by humans | P06.01 training rows (M10-002); leakage and schema checks pass; training labels are unchecked drafts; the owner raised the day's token cap |
 | 2026-11-30 | Claude Code | P06.01 recorded done | no content edits by humans | PR 283 merged with passing checks; FT-001 and FT-002 stay in progress |
+| 2026-11-30 | Claude Code | P06.02: training script (QLoRA, merge, loss record), pinned libraries, Kaggle notebook and owner steps | no content edits by humans | M10-001, FT-005, FT-006, M10T-001; unit tests, lint, types and a CPU run with a stand-in model; not yet run on a GPU |
 
 Human decisions so far: see `docs/requirements/ApprovedDecisions.md`.

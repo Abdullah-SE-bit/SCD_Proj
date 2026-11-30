@@ -1,0 +1,14 @@
+P06.02: check of the training script before its first GPU run (2026-11-30, about 20:05 UTC)
+
+What ran: scd_finetune.train end to end on a laptop CPU (Windows, Python 3.12), with the pinned libraries of
+jobs/finetune/requirements-train.txt (accelerate 1.16.0, bitsandbytes 0.50.2, datasets 5.2.0, peft 0.22.0,
+transformers 5.24.1, trl 1.19.0) and torch 2.15.0.
+Stand-in: a tiny random Qwen2 model and a tokenizer built on the spot (nothing downloaded from a model hub), 40 real
+drafted rows (36 training, 4 validation), 2 epochs, --no-4bit.
+Result: exit 0; adapter/, merged/, settings.json, loss.csv and loss.png written; longest row 1,748 tokens with the
+stand-in tokenizer. The losses are those of a random model and mean nothing.
+Also: training_rows() accepted the real data/train.jsonl (345 rows) and kept 35 rows of 8 ideas aside for validation.
+Unit tests: pytest jobs/finetune -q, 50 passed.
+
+Not shown: anything on a GPU. 4-bit loading, the real base model, the download of its files, the llama.cpp conversion,
+quantisation and the notebook itself have not run.

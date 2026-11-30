@@ -1,6 +1,7 @@
 # jobs/finetune (M10t)
 
-The dataset job for the scoring model (P06.01). Training arrives with P06.02. Standard library only.
+The dataset job for the scoring model (P06.01) and its training (P06.02). The dataset job uses the standard library
+only; training needs `requirements-train.txt` and a GPU: [how to run it on Kaggle](kaggle/README.md).
 
 | Command | Reads | Writes |
 |---|---|---|
@@ -9,6 +10,7 @@ The dataset job for the scoring model (P06.01). Training arrives with P06.02. St
 | `sheets` | drafts | `data/train.jsonl`, `eval/scoring/split.json`, one blank sheet per member, `coverage.json` |
 | `check` | the filled sheets | a report, and `eval/scoring/resolve.csv` where the members differ |
 | `build` | the filled sheets | `eval/scoring/eval.jsonl`, `coverage.json` |
+| `python -m scd_finetune.train` | `data/train.jsonl` | `out/`: adapter, merged model, `settings.json`, loss record and curve |
 
 How to run it and how to check rows: [eval/scoring](../../eval/scoring/README.md). Without a command the job says what
 it can do and exits 0. `ideas` and `draft` take `--model` to name another model M5 allows; every example and every

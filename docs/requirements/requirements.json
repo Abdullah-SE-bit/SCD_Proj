@@ -485,8 +485,11 @@
    "acceptance": "Model artefact produced offline and loaded by M10.",
    "verification": "inspection",
    "depends_on": [],
-   "status": "unimplemented",
-   "evidence": []
+   "status": "in_progress",
+   "evidence": [
+    "docs/evidence/phase6/P06.02-cpu-check.txt",
+    "jobs/finetune/kaggle/README.md"
+   ]
   },
   {
    "id": "ARC-006",
@@ -1376,8 +1379,11 @@
    "acceptance": "Model size in range; served by own container.",
    "verification": "inspection",
    "depends_on": [],
-   "status": "unimplemented",
-   "evidence": []
+   "status": "in_progress",
+   "evidence": [
+    "docs/evidence/phase6/P06.02-cpu-check.txt",
+    "jobs/finetune/kaggle/README.md"
+   ]
   },
   {
    "id": "M10-002",
@@ -1463,8 +1469,11 @@
    "acceptance": "A new person can rerun from documented commands.",
    "verification": "inspection",
    "depends_on": [],
-   "status": "unimplemented",
-   "evidence": []
+   "status": "in_progress",
+   "evidence": [
+    "docs/evidence/phase6/P06.02-cpu-check.txt",
+    "jobs/finetune/kaggle/README.md"
+   ]
   },
   {
    "id": "M11-001",
@@ -3124,8 +3133,11 @@
    "acceptance": "Settings and loss recorded.",
    "verification": "inspection",
    "depends_on": [],
-   "status": "unimplemented",
-   "evidence": []
+   "status": "in_progress",
+   "evidence": [
+    "docs/evidence/phase6/P06.02-cpu-check.txt",
+    "jobs/finetune/kaggle/README.md"
+   ]
   },
   {
    "id": "FT-006",
@@ -3139,8 +3151,11 @@
    "acceptance": "Merged artefact produced.",
    "verification": "inspection",
    "depends_on": [],
-   "status": "unimplemented",
-   "evidence": []
+   "status": "in_progress",
+   "evidence": [
+    "docs/evidence/phase6/P06.02-cpu-check.txt",
+    "jobs/finetune/kaggle/README.md"
+   ]
   },
   {
    "id": "FT-007",

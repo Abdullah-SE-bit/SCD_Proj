@@ -9,7 +9,9 @@ The only module with internet access (NetworkPolicy `allow-tools-internet`).
 - `POST /llm` `{messages, max_tokens?, temperature?, json?, run_id?, model?}` (`model` names one of three allowed
   Groq models instead of the configured one): the hosted model (Groq free tier) with a token
   budget per run and per day. 503 when no key and model are configured. A provider rate limit (429 with
-  `retry-after`) is waited out, at most 40 seconds and 6 tries per call; after that 502 with `retry_after`.
+  `retry-after`) is waited out, at most 40 seconds and 6 tries per call; after that 502 with `retry_after`. A
+  `json` request the provider refuses with 400 (an answer cut off by `max_tokens`, which the model's reasoning counts
+  towards) is sent once more with 4096; the refused attempt is charged to the budgets in full.
 
 Source register with the permission basis of each domain: `scd_tools/sources.json`. External keys come from the
 Secret `api-keys` (`scripts/load_secrets.sh` reads them from `.env`); they are sent only to their own domain.

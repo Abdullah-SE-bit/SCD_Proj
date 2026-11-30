@@ -1,6 +1,11 @@
 # Handoff: secondary (Demidoga)
 
-## Current: P06.01 training set complete, 345 rows (2026-11-30, about 19:45 UTC)
+## Current: P06.01 recorded done (2026-11-30, about 20:00 UTC)
+- PR 283 is in `dev` with green checks. [Merge and CI run](../evidence/phase6/P06.01-merged.txt).
+- Open: FT-001 (demand_pain 5 and differentiation 4 and 5 have no example), so issues #139 and #140 stay open.
+- Next: P06.02, the Kaggle notebook.
+
+## Earlier: P06.01 training set complete, 345 rows (2026-11-30, about 19:45 UTC)
 - `jobs/finetune/data/train.jsonl` holds 345 rows; 65 checked evaluation rows are unchanged.
   [Numbers](../evidence/phase6/dataset-trial.txt).
 - FT-001 stays `in_progress`: no example scores demand_pain 5 (needs `trend_growth`, which is not computed) or

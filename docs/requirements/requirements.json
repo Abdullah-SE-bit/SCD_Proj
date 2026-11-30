@@ -1394,7 +1394,8 @@
    "status": "implemented",
    "evidence": [
     "docs/evidence/phase6/dataset-trial.txt",
-    "jobs/finetune/test_finetune.py"
+    "jobs/finetune/test_finetune.py",
+    "docs/evidence/phase6/P06.01-merged.txt"
    ]
   },
   {
@@ -1414,7 +1415,8 @@
     "docs/evidence/phase6/dataset-trial.txt",
     "jobs/finetune/test_finetune.py",
     "eval/scoring/eval.jsonl",
-    "docs/evidence/phase6/hand-check.txt"
+    "docs/evidence/phase6/hand-check.txt",
+    "docs/evidence/phase6/P06.01-merged.txt"
    ]
   },
   {
@@ -3087,7 +3089,8 @@
    "status": "implemented",
    "evidence": [
     "docs/evidence/phase6/dataset-trial.txt",
-    "jobs/finetune/test_finetune.py"
+    "jobs/finetune/test_finetune.py",
+    "docs/evidence/phase6/P06.01-merged.txt"
    ]
   },
   {
@@ -3105,7 +3108,8 @@
    "status": "implemented",
    "evidence": [
     "docs/evidence/phase6/dataset-trial.txt",
-    "jobs/finetune/test_finetune.py"
+    "jobs/finetune/test_finetune.py",
+    "docs/evidence/phase6/P06.01-merged.txt"
    ]
   },
   {

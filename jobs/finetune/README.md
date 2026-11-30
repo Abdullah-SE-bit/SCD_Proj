@@ -12,7 +12,8 @@ The dataset job for the scoring model (P06.01). Training arrives with P06.02. St
 
 How to run it and how to check rows: [eval/scoring](../../eval/scoring/README.md). Without a command the job says what
 it can do and exits 0. `ideas` and `draft` take `--model` to name another model M5 allows; every example and every
-ledger line records the model that answered.
+ledger line records the model that answered. `ideas --aim "<one sentence>"` adds a request for a kind of idea to the
+prompt, to fill a score level no example has; each such idea records the aim, and the scorer is not told it.
 
 ## Method
 

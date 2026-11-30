@@ -36,6 +36,7 @@ def parse(argv: Sequence[str]) -> argparse.Namespace:
     parser.add_argument("--ideas", type=int, default=75, help="how many ideas to hold before stopping")
     parser.add_argument("--tokens", type=int, default=250_000, help="the most this job uses of the model in a UTC day")
     parser.add_argument("--model", help="a model M5 allows, instead of its configured one")
+    parser.add_argument("--aim", help="ideas: the kind of idea to ask for, to fill a missing score level")
     parser.add_argument("--member", choices=dataset.ANNOTATORS, help="whose sheet label fills: your own")
     return parser.parse_args(argv)
 
@@ -63,7 +64,7 @@ def run(args: argparse.Namespace) -> int:
             for topic in draft.TOPICS:
                 if len(known) >= args.ideas:
                     break
-                for row in draft.new_ideas(topic, search(topic), ask, excluded, known):
+                for row in draft.new_ideas(topic, search(topic), ask, excluded, known, args.aim):
                     draft.append(path, row)
                     known.append(row)
             if len(known) == before:

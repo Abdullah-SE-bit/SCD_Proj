@@ -1,6 +1,12 @@
 # Handoff: secondary (Demidoga)
 
-## Current: P06.01 training rows, 224 of 300 (2026-11-30, about 18:50 UTC)
+## Current: P06.01 ideas can be aimed at a missing score level (2026-11-30, about 19:05 UTC)
+- 224 of 300 training rows are in `dev` (PR 279). 76 more are needed after 00:00 UTC, when the job's daily cap resets.
+- No example scores demand_pain 5, differentiation 4 or 5, or risk 0 (FT-001 asks for all levels). New:
+  `ideas --aim "<sentence>"` asks for a kind of idea; the idea records the aim. It has not been run on a model yet.
+- Run aimed ideas before drafting the remaining rows. Never edit a label to fill a level.
+
+## Earlier: P06.01 training rows, 224 of 300 (2026-11-30, about 18:50 UTC)
 - 293 examples in all; [numbers](../evidence/phase6/dataset-trial.txt). The checked set is unchanged (65 rows).
 - 76 more training rows needed. The job's cap of 250,000 tokens for the UTC day is used; drafting goes on after
   00:00 UTC. 102 prompts of known ideas are left, so a few more ideas will probably be needed.

@@ -1,7 +1,9 @@
 """POST /llm: the hosted model through M5, so the key stays here and no other module needs the internet.
 
-The provider is OpenAI-compatible (Groq free tier by default). Every call is counted against a budget per run and per
-day, reserved before the call so parallel callers cannot overshoot. The answer is untrusted data for the caller.
+Providers are OpenAI-compatible: Groq by default, Google for Gemini models. Each has its own key, and
+the model's name decides which is used, so a key is never sent to the other provider. Every call is counted against a
+budget per run and per day, reserved before the call so parallel callers cannot overshoot. The answer is untrusted
+data for the caller.
 When the provider's rate limit refuses a call and says how long to wait, M5 waits and asks again, a bounded number of
 times, so callers that arrive together are not turned away.
 
@@ -16,21 +18,24 @@ import threading
 import time
 from collections.abc import Callable
 from typing import Any
-from urllib.parse import urlsplit
+from urllib.parse import SplitResult, urlsplit
 
 from scd_tools import policy, runs, transport
 
 DEFAULT_BASE = "https://api.groq.com/openai/v1"
-PROVIDERS = ("api.groq.com",)
+PROVIDERS = ("api.groq.com",)  # the hosts HOSTED_LLM_BASE_URL may name
+GOOGLE_BASE = "https://generativelanguage.googleapis.com/v1beta/openai"  # fixed: no setting redirects this key
+GOOGLE_MODELS = "gemini-"  # name prefix
 MAX_OUTPUT, MAX_PROMPT_CHARS = 2048, 60_000
 RETRY_OUTPUT = 4096  # the allowance of the one repeat after a cut-off JSON answer; callers still ask for MAX_OUTPUT
 CONFIG = runs.load()
 RUN_CAP, DAY_CAP = CONFIG["hard"]["tokens"], CONFIG["per_day"]["tokens"]
 PRICE = CONFIG["price_usd_per_1k_tokens"]
 ROLES = ("system", "user", "assistant")
-# A caller may name one of these instead of the configured model. Groq lists daily limits per model (2026-11-29).
-# qwen is a preview model there. The project's own daily budget covers all models together.
-MODELS = ("openai/gpt-oss-120b", "openai/gpt-oss-20b", "qwen/qwen3.8-27b")
+# A caller may name one of these instead of the configured model. Both providers list limits per model (2026-11-30).
+# qwen is a preview model on Groq. The project's own daily budget covers all models together.
+MODELS = ("openai/gpt-oss-120b", "openai/gpt-oss-20b", "qwen/qwen3.8-27b",
+          "gemini-3.5-flash-lite", "gemini-3.1-flash-lite")
 # One call's waits for the provider's rate limit. The scorer gives M5 60 seconds, so the waits stay below that.
 MAX_TRIES, MAX_WAIT_SECONDS = 6, 40.0
 
@@ -127,12 +132,8 @@ class Proxy:
     def complete(self, body: dict[str, Any], run_id: str) -> dict[str, Any]:
         request = check_request(body)
         run_id = body["run_id"] if isinstance(body.get("run_id"), str) and body["run_id"] else run_id
-        key, model = self.env.get("HOSTED_LLM_API_KEY", ""), self.env.get("HOSTED_LLM_MODEL", "")
-        base = urlsplit(self.env.get("HOSTED_LLM_BASE_URL") or DEFAULT_BASE)
-        if not key or not model:
-            raise Unavailable("the hosted model is not configured (API key and model name)")
-        if base.scheme != "https" or base.hostname not in PROVIDERS:
-            raise Unavailable("the hosted model address is not an allowed provider")
+        model = request.get("model") or self.env.get("HOSTED_LLM_MODEL", "")
+        key, base = self._provider(model)
         prompt = sum(len(m["content"]) for m in request["messages"]) // 3
         reserved = self._reserve(run_id, prompt, request["max_tokens"])
         host, path = str(base.hostname), base.path.rstrip("/") + "/chat/completions"
@@ -162,6 +163,18 @@ class Proxy:
         self.caps.add(run_id, "cost_usd", cost)
         return {"content": content, "model": answer.get("model", model), "usage": usage, "cost_usd": round(cost, 6),
                 "run_tokens_used": total, "run_tokens_cap": self.budget.run_cap}
+
+    def _provider(self, model: str) -> tuple[str, SplitResult]:
+        """The key and address that serve this model."""
+        google = model.startswith(GOOGLE_MODELS)
+        name = "GEMINI_API_KEY" if google else "HOSTED_LLM_API_KEY"
+        key = self.env.get(name, "")
+        if not key or not model:
+            raise Unavailable(f"the hosted model is not configured ({name} and a model name)")
+        base = urlsplit(GOOGLE_BASE if google else self.env.get("HOSTED_LLM_BASE_URL") or DEFAULT_BASE)
+        if base.scheme != "https" or (not google and base.hostname not in PROVIDERS):
+            raise Unavailable("the hosted model address is not an allowed provider")
+        return key, base
 
     def _reserve(self, run_id: str, prompt: int, output: int) -> int:
         """Hold the tokens of one request against the run's and the day's budgets, before it is sent."""

@@ -95,5 +95,6 @@ Columns required by Guide 11.2. Record what really happened; humans fill "What y
 | 2026-11-30 | Claude Code | P05.01 follow-up: the scorer waits out one short rate limit; written by Claude in the Abdullah-SE-bit session, reviewed and opened by Claude in the Demidoga session | no edits by humans | a rate limit longer than the tool layer's wait left dimensions unscored in a live Discover run; not yet seen working live |
 | 2026-11-30 | Claude Code | Made the orchestrator count model tokens against the run budget and ask before overspending (P05.06 follow-up) | no content edits by humans | A live run showed 0 tokens used, so no run could ever ask for approval on tokens; unit tests, lint, types and one live check |
 | 2026-11-30 | Claude Code | Added the missing trace records in gateway, scorer, verdict, critic and profile (P05.05 follow-up) | no content edits by humans | ARC-006 and OPS-001 ask for records from every module; three services wrote none; unit tests, lint, types, one live run and replay |
+| 2026-11-30 | Claude Code | Gave the gateway, scorer and verdict deployments the trace address (P01.04 follow-up) | no content edits by humans | These three services need it to send trace records under the run id (ARC-006); k8s validation check |
 
 Human decisions so far: see `docs/requirements/ApprovedDecisions.md`.

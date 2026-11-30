@@ -1,0 +1,50 @@
+P05.05 follow-up: every module writes trace records (ARC-006, OPS-001, OPS-002), 2026-11-30.
+Cluster: kind idea-validator. Images gateway, scorer, verdict, critic and profile built from 7dac7fc; the other
+services run earlier images of dev. TRACE_URL on gateway, scorer and verdict was set from app-config, as
+k8s/apps.yaml does after the P01.04 follow-up.
+
+== One real Validate run through the ingress and the gateway
+started 2026-11-30T06:50:38Z register 201
+profile saved 200
+validate 200 {'run_id': '6e0610deaa91498d9970a8ff51015e67'}
+finished 2026-11-30T06:50:59Z state done error None seconds 20.2
+budget {'caps': {'tokens': 30000, 'pages': 40, 'steps': 60, 'cost_usd': 0.25}, 'used': {'tokens': 2216.0, 'pages': 1.0, 'steps': 7.0, 'cost_usd': 0.0}, 'pending': None}
+traced spend {'tokens': 2216, 'cost_usd': 0.0, 'model_calls': 8}
+verdict INSUFFICIENT_EVIDENCE STABLE score 60.0 confidence 0.273
+scores [('demand_pain', 3, 3)]
+abstained [('competition', 'the scoring model is unavailable'), ('differentiation', 'the scoring model is unavailable'), ('feasibility', 'the scoring model is unavailable'), ('learning', 'the scoring model is unavailable'), ('risk', 'the scoring model is unavailable')]
+challenge notes ['the skeptic did not run'] accepted 0 dropped 0
+card usage {'tokens': 2216.0, 'pages': 1.0, 'steps': 7.0, 'cost_usd': 0.0}
+
+== Records M13 holds for that run (GET /runs/{id}/trace), counted by module and step
+run 6e0610deaa91498d9970a8ff51015e67 records 39
+  critic       tool_call  input_rail         x2
+  gateway      tool_call  run_request        x1
+  kb           tool_call  search             x1
+  orchestrator decision   verdict            x1
+  orchestrator tool_call  card               x1
+  orchestrator tool_call  challenge          x1
+  orchestrator tool_call  evidence           x1
+  orchestrator tool_call  transition         x7
+  profile      tool_call  save_idea          x1
+  profile      tool_call  save_verdict       x1
+  scorer       tool_call  score              x6
+  scouts       tool_call  scout              x1
+  tools        llm_call   chat               x8
+  tools        tool_call  fetch              x1
+  validators   tool_call  competition        x1
+  validators   tool_call  demand_pain        x1
+  validators   tool_call  feasibility        x1
+  validators   tool_call  risk               x1
+  verdict      tool_call  verdict            x2
+services ['critic', 'gateway', 'kb', 'orchestrator', 'profile', 'scorer', 'scouts', 'tools', 'validators', 'verdict']
+
+== Replay: python -m scd_agentops.replay <run_id>  (exit 0)
+{"step_id": 111741219554257, "agent": "orchestrator", "kind": "decision", "tool": "verdict", "result": "same"}
+38 further records are tool or model calls and are shown as recorded, not repeated.
+
+== What this does not show
+- Ideation and analyst take no part in a Validate run; their records come from Discover (their tests cover them).
+- The UI has no server side and M13 stores the records, so neither writes any.
+- Five of six dimensions abstained: the provider refused those model calls with a rate limit asking for 584 to
+  1179 seconds, longer than the scorer waits. The verdict is INSUFFICIENT_EVIDENCE for that reason.

@@ -33,8 +33,9 @@ ledger line records the model that answered.
 
 ## Limits
 
-- Models label the training data: the tuned model learns their habits. Training rows may mix two models, which can
-  score the same idea differently.
+- Models label the training data: the tuned model learns their habits. Training rows mix hosted models (each row
+  names its own), which can score the same idea differently. `qwen/qwen3.8-27b` is a preview model at its provider;
+  on 2026-11-30 it abstained on 21 of the 41 prompts it was asked for this job.
 - Abstentions are left out, so the tuned model sees no example of abstaining.
 - The leakage test compares words; a reworded idea can pass it.
 - Nothing forces every score level to occur. `coverage.json` lists the missing ones; draft more ideas, never edit

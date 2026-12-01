@@ -515,8 +515,9 @@ def test_without_a_gpu_or_libraries_a_short_file_stops_the_run_with_a_reason(tmp
     assert "300 are needed" in capsys.readouterr().out
 
 
-def test_the_notebook_runs_the_training_module_and_the_pinned_libraries():
-    notebook = json.loads((ROOT / "jobs/finetune/kaggle/train.ipynb").read_text("utf-8"))
+@pytest.mark.parametrize("host", ["colab", "kaggle"])
+def test_the_notebook_runs_the_training_module_and_the_pinned_libraries(host):
+    notebook = json.loads((ROOT / f"jobs/finetune/{host}/train.ipynb").read_text("utf-8"))
     code = "".join("".join(cell["source"]) for cell in notebook["cells"] if cell["cell_type"] == "code")
     assert "python -m scd_finetune.train" in code
     assert "jobs/finetune/requirements-train.txt" in code

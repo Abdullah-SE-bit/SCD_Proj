@@ -11,10 +11,10 @@ Each needs a one-line caption. Capture only real results; store under `docs/evid
 | actions-fail.png | Failing GitHub Actions run | P00.05 | no |
 | jenkins-green.png | Green Jenkins run | P01.05 | yes |
 | jenkins-fail.png | Failing Jenkins run | P01.05 | yes |
-| pods.png | All pods running | P10.01 | no |
-| rollout.png | Rollout | P10.01 | no |
-| rollback.png | Rollback | P10.01 | no |
-| netpol.png | NetworkPolicy test | P04.01 | no |
+| pods.png | All pods running (rendering of the captured kubectl output, not a screen grab) | P10.01 | yes, rendered |
+| rollout-rollback.png | Rollout and rollback in one image (rendering of the captured output; rollout.png and rollback.png are not separate files) | P10.01 | yes, rendered |
+| k8s-load-test.png | Gateway autoscaler under load (rendering of the captured output) | P10.01 | yes, rendered |
+| netpol.png | NetworkPolicy test (rendering of the captured output) | P04.01 | yes, rendered |
 | ui-profile.png | Profile | P02.04 | yes |
 | ui-discover.png | Discover results | P07.03 | no |
 | ui-card.png | Verdict card | P05.04 | yes |
@@ -24,5 +24,5 @@ Each needs a one-line caption. Capture only real results; store under `docs/evid
 | trace.png | A trace | P05.05 | yes |
 | dashboard.png | Dashboard | P08.02 | yes |
 | drift.png | Drift report | P08.02 | yes |
-| retrieval.png | Retrieval result | P04.05 | no |
-| ft-compare.png | Fine-tuning comparison | P06.04 | no |
+| retrieval.png | Retrieval result (rendering of docs/evidence/phase4/retrieval.txt) | P04.05 | yes, rendered |
+| ft-compare.png | Fine-tuning comparison (rendering of docs/evidence/phase6/P06.04-comparison.txt) | P06.04 | yes, rendered |

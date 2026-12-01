@@ -1,0 +1,101 @@
+P09.02 confusion matrices. BEFORE: the verdicts two real runs gave on the 24 labelled ideas. Every other
+matrix: an OFFLINE REPLAY of those runs' recorded scores through the verdict engine; no model was called.
+starting values: T_go 70, T_no 50, floor 1.5
+grid: 497 combinations of T_go 50-90, T_no 30-70 (step 5), floor 0-3 (step 0.5)
+choice: fewest false GO, then most agreement, then nearest the starting values
+
+=== first run, hosted scorer: 24 labelled ideas
+offline replay with the starting values gives the live verdict on 24/24 ideas
+
+BEFORE (live verdicts of the real run): agreement 5/24, false GO 0/6
+  human / system                      GO         PIVOT         NO-GO  INSUFFICIENT
+  GO                                   0             1             1             9
+  PIVOT                                0             0             3             1
+  NO-GO                                0             0             4             2
+  INSUFFICIENT_EVIDENCE                0             1             1             1
+
+CANDIDATE, best on this run (offline replay, T_go 60, T_no 50, floor 0): agreement 6/24, false GO 0/6
+  human / system                      GO         PIVOT         NO-GO  INSUFFICIENT
+  GO                                   1             0             1             9
+  PIVOT                                0             0             3             1
+  NO-GO                                0             0             4             2
+  INSUFFICIENT_EVIDENCE                1             0             1             1
+combinations reaching the same figures: 18/497
+agreement over the whole grid: {5: 479, 6: 18}
+
+LEAVE ONE OUT (each idea judged by values chosen on the other 23): agreement 5/24, false GO 0/6
+  human / system                      GO         PIVOT         NO-GO  INSUFFICIENT
+  GO                                   0             1             1             9
+  PIVOT                                0             0             3             1
+  NO-GO                                0             0             4             2
+  INSUFFICIENT_EVIDENCE                1             0             1             1
+ideas whose verdict the thresholds can change (they pass every gate): 2/24
+  v008: score 63.75, human GO, system PIVOT
+  v019: score 61.25, human INSUFFICIENT_EVIDENCE, system PIVOT
+first reason of INSUFFICIENT_EVIDENCE: {'risk was not scored': 7, 'only 6 independent sources on 1 platforms; needs 3 on 2': 1, 'only 4 independent sources on 1 platforms; needs 3 on 2': 1, 'not scored for lack of evidence': 1, 'only 2 independent sources on 1 platforms; needs 3 on 2': 1, 'only 2 independent sources on 2 platforms; needs 3 on 2': 1, 'no build effort estimate': 1}
+weights moved by 20% one at a time (36 trials): 0 change agreement or false GO []
+
+=== nightly run, tuned model with hosted fallback: 24 labelled ideas
+offline replay with the starting values gives the live verdict on 24/24 ideas
+
+BEFORE (live verdicts of the real run): agreement 6/24, false GO 0/6
+  human / system                      GO         PIVOT         NO-GO  INSUFFICIENT
+  GO                                   1             2             2             6
+  PIVOT                                0             0             4             0
+  NO-GO                                0             0             3             3
+  INSUFFICIENT_EVIDENCE                0             0             1             2
+
+CANDIDATE, best on this run (offline replay, T_go 50, T_no 50, floor 0): agreement 8/24, false GO 0/6
+  human / system                      GO         PIVOT         NO-GO  INSUFFICIENT
+  GO                                   3             0             2             6
+  PIVOT                                0             0             4             0
+  NO-GO                                0             0             3             3
+  INSUFFICIENT_EVIDENCE                0             0             1             2
+combinations reaching the same figures: 5/497
+agreement over the whole grid: {5: 63, 6: 380, 7: 49, 8: 5}
+
+LEAVE ONE OUT (each idea judged by values chosen on the other 23): agreement 7/24, false GO 0/6
+  human / system                      GO         PIVOT         NO-GO  INSUFFICIENT
+  GO                                   2             1             2             6
+  PIVOT                                0             0             4             0
+  NO-GO                                0             0             3             3
+  INSUFFICIENT_EVIDENCE                0             0             1             2
+ideas whose verdict the thresholds can change (they pass every gate): 4/24
+  v003: score 46.00, human GO, system NO-GO
+  v006: score 64.00, human GO, system PIVOT
+  v008: score 88.00, human GO, system GO
+  v009: score 53.00, human GO, system PIVOT
+first reason of INSUFFICIENT_EVIDENCE: {'risk was not scored': 5, 'only 12 independent sources on 1 platforms; needs 3 on 2': 1, 'only 5 independent sources on 1 platforms; needs 3 on 2': 1, 'only 1 independent sources on 1 platforms; needs 3 on 2': 1, 'only 2 independent sources on 2 platforms; needs 3 on 2': 1, 'only 2 independent sources on 1 platforms; needs 3 on 2': 1, 'not scored for lack of evidence': 1}
+weights moved by 20% one at a time (36 trials): 0 change agreement or false GO []
+
+=== generalisation check: values chosen on one run, applied to the other (same ideas, other scores)
+
+chosen on the first run (60, 50, 0), applied to the nightly run: agreement 7/24, false GO 0/6
+  human / system                      GO         PIVOT         NO-GO  INSUFFICIENT
+  GO                                   2             1             2             6
+  PIVOT                                0             0             4             0
+  NO-GO                                0             0             3             3
+  INSUFFICIENT_EVIDENCE                0             0             1             2
+
+chosen on the nightly run (50, 50, 0), applied to the first run: agreement 6/24, false GO 0/6
+  human / system                      GO         PIVOT         NO-GO  INSUFFICIENT
+  GO                                   1             0             1             9
+  PIVOT                                0             0             3             1
+  NO-GO                                0             0             4             2
+  INSUFFICIENT_EVIDENCE                1             0             1             1
+
+=== FINAL VALUES, the starting values kept: T_go 70, T_no 50, floor 1.5, same weights
+
+AFTER, first run, hosted scorer (offline replay with the final values): agreement 5/24, false GO 0/6
+  human / system                      GO         PIVOT         NO-GO  INSUFFICIENT
+  GO                                   0             1             1             9
+  PIVOT                                0             0             3             1
+  NO-GO                                0             0             4             2
+  INSUFFICIENT_EVIDENCE                0             1             1             1
+
+AFTER, nightly run, tuned model with hosted fallback (offline replay with the final values): agreement 6/24, false GO 0/6
+  human / system                      GO         PIVOT         NO-GO  INSUFFICIENT
+  GO                                   1             2             2             6
+  PIVOT                                0             0             4             0
+  NO-GO                                0             0             3             3
+  INSUFFICIENT_EVIDENCE                0             0             1             2

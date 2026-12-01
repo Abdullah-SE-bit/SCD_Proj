@@ -122,5 +122,6 @@ Columns required by Guide 11.2. Record what really happened; humans fill "What y
 | 2026-12-01 | Claude Code (ran Jenkins and read the results), scd-scorer-q4_k_m and gemini-3.5-flash-lite (scorers under test) | P08.02: nightly evaluation from the Jenkins timer; record done; OPS-006 implemented | no content edits by humans | acceptance met; timer time changed for the demonstration; one model-server restart |
 | 2026-12-01 | Claude Code | P07 gate: live Discover demonstration script, run output and gate record | no content edits by humans | Phase 7 acceptance: Discover returns ranked gap-based ideas with cards |
 | 2026-12-01 | Claude Code (replayed runs, rendered the dashboard, wrote the record) | P08 gate: demonstration record; dashboard.png and drift.png marked captured | no content edits by humans | replay 28/28 same; behaviour tests 10 passed; scd.py all not run locally, CI runs the checks |
+| 2026-12-01 | Claude Code (wrote and ran the tuning script, drafted DDR-004) | P09.02: before matrices, offline tuning replay, starting values kept; TUN-003, TUN-004 implemented | no content edits by humans; labels are the members' | replay equals the live verdicts 24/24 on both runs; pytest jobs/evaluation 25 passed; decision awaits the members' review |
 
 Human decisions so far: see `docs/requirements/ApprovedDecisions.md`.

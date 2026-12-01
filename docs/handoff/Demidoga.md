@@ -1,6 +1,15 @@
 # Handoff: secondary (Demidoga)
 
-## Current: P08 gate (2026-12-01, about 18:55 UTC)
+## Current: P09.02 matrices and tuning (2026-12-01, about 19:15 UTC)
+- [Before matrices](../evidence/phase9/P09.02a-before.txt) from the two real runs: agreement 5 and 6 of 24, false GO
+  0 of 6.
+- [Tuning](../evidence/phase9/P09.02-matrices.txt), replayed offline on the recorded scores: the best candidates reach
+  6 and 8 of 24 only with the floor at 0. [DDR-004](../decisions/DDR-004-verdict-values-kept.md) keeps the starting
+  values, so the after matrices equal the before ones. Both members still have to review that decision.
+- TUN-005 stays in_progress until the report holds both matrices (P10.03).
+- Next: P09 gate (primary), then P10.
+
+## Earlier: P08 gate (2026-12-01, about 18:55 UTC)
 - [Gate demonstration](../evidence/phase8/gate-demo.txt): 28 verdict decisions of the 24 nightly runs replayed, all
   the same; dashboard rendered; both stored drift reports; 10 behaviour tests passed.
 - Open for P10.01: the last scheduled drift job failed (agentops refused the connection after a restart); the tool

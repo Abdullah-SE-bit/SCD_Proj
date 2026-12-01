@@ -1,6 +1,18 @@
 # Handoff: secondary (Demidoga)
 
-## Current: P10.02 merge conflict resolved (2026-12-02)
+## Current: P10.03 report draft and screenshots (2026-12-02)
+- [Report draft](../submission/report/Report-draft.pdf): 5 pages of text (limit 10) in the eight sections of
+  ReportOutline, then the screenshots. Every number comes from a file in `docs/evidence/`; the measurement section
+  uses the P10.01 records.
+- Screenshots added from the live app with a throw-away account: profile, verdict card (PIVOT), challenge,
+  INSUFFICIENT EVIDENCE, trace, version list. Still missing: Discover results (the daily hosted-token cap resets
+  at 00:00 UTC), what-if version 2 judged (the run was cut by a redeploy; version 3 exists, not judged), pods,
+  rollout, rollback and netpol screens (only text captures in P10.01), protected-main, pr-required-checks,
+  actions-green/fail and merge-conflict (need a signed-in GitHub session).
+- Not done: the signed contribution table and the members' review of the report and DDR-004 (human); stale READMEs
+  outside `docs/**` (listed in the shared notes folder). P10.03 is not marked done: it needs the human signatures.
+
+## Earlier: P10.02 merge conflict resolved (2026-12-02)
 - PR 305 (first edit) merged; PR 306 (second edit of the same line) then conflicted in ReportOutline.md, this handoff and
   the AI log ([state read from GitHub](../evidence/phase10/P10.02a-conflict.txt)).
 - Resolved by merging origin/dev into the second branch: the line keeps both edits; both log rows kept.

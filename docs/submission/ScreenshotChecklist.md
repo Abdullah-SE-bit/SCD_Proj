@@ -15,13 +15,13 @@ Each needs a one-line caption. Capture only real results; store under `docs/evid
 | rollout.png | Rollout | P10.01 | no |
 | rollback.png | Rollback | P10.01 | no |
 | netpol.png | NetworkPolicy test | P04.01 | no |
-| ui-profile.png | Profile | P02.04 | no |
+| ui-profile.png | Profile | P02.04 | yes |
 | ui-discover.png | Discover results | P07.03 | no |
-| ui-card.png | Verdict card | P05.04 | no |
-| ui-challenge.png | Challenge | P05.04 | no |
+| ui-card.png | Verdict card | P05.04 | yes |
+| ui-challenge.png | Challenge | P05.04 | yes |
 | ui-v2.png | What-if version 2 | P05.04 | no |
-| ui-insufficient.png | INSUFFICIENT EVIDENCE | P05.04 | no |
-| trace.png | A trace | P05.05 | no |
+| ui-insufficient.png | INSUFFICIENT EVIDENCE | P05.04 | yes |
+| trace.png | A trace | P05.05 | yes |
 | dashboard.png | Dashboard | P08.02 | yes |
 | drift.png | Drift report | P08.02 | yes |
 | retrieval.png | Retrieval result | P04.05 | no |

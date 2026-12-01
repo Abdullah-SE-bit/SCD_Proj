@@ -2,6 +2,7 @@
 no hosted model key was available."""
 
 import json
+import re
 from pathlib import Path
 
 import pytest
@@ -203,3 +204,102 @@ def test_the_answer_has_room_for_a_reasoning_model():
     """On the cluster, 600 tokens were too few for the configured model: its reasoning counts against the limit
     (docs/evidence/phase5/answer-length.txt)."""
     assert 1500 <= model.MAX_TOKENS <= 2048  # 2048 is the most the tool layer accepts
+
+
+class Trace:
+    def __init__(self):
+        self.records = []
+
+    def record(self, run_id, kind, tool=None, input=None, output=None, **more):
+        self.records.append((run_id, kind, tool, input, output, more))
+
+
+def fallen_back(served, hosted):
+    trace = Trace()
+    return model.with_fallback(body(), served, hosted, "run-9", trace), trace
+
+
+def test_the_served_model_scores_and_the_hosted_one_is_not_asked():
+    served, hosted = Model(answer(score=4)), Model()
+    record, trace = fallen_back(served, hosted)
+    assert record["score"] == 4 and hosted.asked == [] and trace.records == []
+
+
+@pytest.mark.parametrize("replies, reason", [
+    ([scoring.Unavailable("model-server:8000 unreachable: URLError")], "unreachable"),
+    (["not json", "still not json"], "invalid twice"),
+    (["not json", scoring.Unavailable("the model server answered 503")], "answered 503"),
+    ([json.dumps({"abstain": True}) + "x", answer(score=9)], "invalid twice"),
+])
+def test_an_unavailable_or_twice_invalid_served_model_falls_back_and_says_so(replies, reason, capsys):
+    record, trace = fallen_back(Model(*replies), Model(answer(score=2)))
+    assert record["score"] == 2 and record["model"] == "stand-in-model"
+    [(run_id, kind, tool, asked, said, _)] = trace.records
+    assert (run_id, kind, tool, asked) == ("run-9", "decision", "fallback", {"dimension": "demand_pain"})
+    assert reason in said["reason"] and '"event": "fallback"' in capsys.readouterr().out
+
+
+def test_the_served_model_is_retried_once_before_the_fallback():
+    served = Model("nope", answer(score=1))
+    record, trace = fallen_back(served, Model())
+    assert record["score"] == 1 and len(served.asked) == 2 and trace.records == []
+
+
+@pytest.mark.parametrize("replies", [[json.dumps({"abstain": True, "reason": "nothing on this"})],
+                                     ["nope", json.dumps({"abstain": True, "reason": "nothing on this"})]])
+def test_the_served_models_own_abstention_stands(replies):
+    hosted = Model()
+    with pytest.raises(scoring.Abstain, match="nothing on this"):
+        fallen_back(Model(*replies), hosted)
+    assert hosted.asked == []
+
+
+def test_without_evidence_neither_model_is_asked():
+    served, hosted = Model(), Model()
+    with pytest.raises(scoring.Abstain):
+        model.with_fallback(body(evidence=[]), served, hosted, "run-9", Trace())
+    assert served.asked == hosted.asked == []
+
+
+def test_the_route_uses_the_served_model_when_there_is_one(monkeypatch):
+    monkeypatch.setattr(app, "served", Model(answer(score=5)))
+    assert post(body(), Model())[1]["score"] == 5
+
+
+def chat(content="{}", name="scd-scorer-q4_k_m"):
+    return {"model": name, "choices": [{"message": {"content": content}}],
+            "usage": {"prompt_tokens": 700, "completion_tokens": 90}}
+
+
+def test_the_served_model_is_asked_on_its_chat_route_and_traced():
+    seen, trace = [], Trace()
+
+    def send(url, sent, run_id):
+        seen.append((url, sent, run_id))
+        return 200, chat()
+
+    asked = [{"role": "user", "content": "q"}]
+    assert model.served("http://model-server:8000/", trace, send)(asked, "r1") == ("{}", "scd-scorer-q4_k_m")
+    assert seen == [("http://model-server:8000/v1/chat/completions",
+                     {"messages": asked, "max_tokens": model.SERVED_MAX_TOKENS, "temperature": 0}, "r1")]
+    [(_, kind, tool, _, _, more)] = trace.records
+    assert (kind, tool) == ("llm_call", "model-server")
+    assert (more["tokens_in"], more["tokens_out"], more["model"]) == (700, 90, "scd-scorer-q4_k_m")
+
+
+@pytest.mark.parametrize("status, answered", [(503, {"error": {"message": "Loading model"}}), (500, {}),
+                                              (200, {"model": "m", "choices": []}), (200, chat(content=None)),
+                                              (503, chat())])
+def test_a_served_model_that_does_not_answer_is_unavailable(status, answered):
+    with pytest.raises(scoring.Unavailable, match="model server"):
+        model.served("http://model-server:8000", Trace(), lambda *a: (status, answered))([], "r")
+
+
+def test_the_cluster_serves_the_model_in_its_own_container_and_checks_the_file():
+    server = (ROOT / "k8s/model.yaml").read_text("utf-8")
+    assert re.search(r"image: ghcr\.io/ggml-org/llama\.cpp@sha256:[0-9a-f]{64}", server)
+    assert "scorer.gguf" in server and re.search(r"SHA256: [0-9a-f]{64}", server)
+    assert 'name: MODEL_URL, value: "http://model-server:8000"' in (ROOT / "k8s/apps.yaml").read_text("utf-8")
+    job = (ROOT / "k8s/model-import.yaml").read_text("utf-8")
+    assert "sha256sum -c" in job and "key: SHA256" in job
+    assert "- model.yaml" in (ROOT / "k8s/kustomization.yaml").read_text("utf-8")

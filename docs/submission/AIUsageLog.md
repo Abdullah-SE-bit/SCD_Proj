@@ -121,5 +121,6 @@ Columns required by Guide 11.2. Record what really happened; humans fill "What y
 | 2026-12-01 | Claude Code | P06 gate: demonstration record from stored evidence and a live read of the traces; K8S-005 set to in_progress | no content edits by humans | acceptance shown; scd.py all left to CI |
 | 2026-12-01 | Claude Code (ran Jenkins and read the results), scd-scorer-q4_k_m and gemini-3.5-flash-lite (scorers under test) | P08.02: nightly evaluation from the Jenkins timer; record done; OPS-006 implemented | no content edits by humans | acceptance met; timer time changed for the demonstration; one model-server restart |
 | 2026-12-01 | Claude Code | P07 gate: live Discover demonstration script, run output and gate record | no content edits by humans | Phase 7 acceptance: Discover returns ranked gap-based ideas with cards |
+| 2026-12-01 | Claude Code (replayed runs, rendered the dashboard, wrote the record) | P08 gate: demonstration record; dashboard.png and drift.png marked captured | no content edits by humans | replay 28/28 same; behaviour tests 10 passed; scd.py all not run locally, CI runs the checks |
 
 Human decisions so far: see `docs/requirements/ApprovedDecisions.md`.

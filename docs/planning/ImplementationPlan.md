@@ -778,7 +778,7 @@ Harness as Job, drift reports, dashboard metrics.
 
 All Phase 8 tasks merged and demonstrated.
 
-- Module M14; owner `Demidoga`; reviewer `Abdullah-SE-bit`; complexity S; status not done
+- Module M14; owner `Demidoga`; reviewer `Abdullah-SE-bit`; complexity S; status done
 - Depends on: P07, P08.01, P08.02
 - Requirements: OPS-009
 - File scope: `docs/**`, `harness/task-registry/status/**`

@@ -1,6 +1,13 @@
 # Handoff: secondary (Demidoga)
 
-## Current: P08.02 done, nightly run shown (2026-12-01, about 18:25 UTC)
+## Current: P08 gate (2026-12-01, about 18:55 UTC)
+- [Gate demonstration](../evidence/phase8/gate-demo.txt): 28 verdict decisions of the 24 nightly runs replayed, all
+  the same; dashboard rendered; both stored drift reports; 10 behaviour tests passed.
+- Open for P10.01: the last scheduled drift job failed (agentops refused the connection after a restart); the tool
+  layer's cache has no hit in 1,522 lookups.
+- Next: P09.02, matrices from the two real evaluation runs, tuning replayed offline.
+
+## Earlier: P08.02 done, nightly run shown (2026-12-01, about 18:25 UTC)
 - [Nightly run](../evidence/phase8/P08.02-nightly-run.txt) from Jenkins' timer: 24 of 24 scored, agreement 6 of 24,
   false GO 0 of 6, one GO. 55 scores from the served model, 63 from the hosted fallback, 164,158 hosted tokens.
 - Findings for M10 and P10.01: the model server was OOMKilled once; no score of v010 to v018 came from it.

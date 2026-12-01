@@ -1,0 +1,12 @@
+P08.02 after the merges (read from GitHub, 2026-12-01)
+
+PR 287 (code; head 4659ac7) merged into dev on 2026-11-30 20:51:57 UTC (merge 86189b3) with 21 of 21 checks green.
+CI run of backend-unit-tests on that head:
+https://github.com/Abdullah-SE-bit/SCD_Proj/actions/runs/46509682230/job/142169309473
+PR 291 (full evaluation records; head 47958ad) merged on 2026-12-01 15:41:04 UTC (merge f9aef1c) with 21 of 21 checks
+green.
+
+Acceptance "Job and nightly run shown":
+  Job: shown (P08.02-full-evaluation.txt; started by hand).
+  Nightly run from Jenkins: NOT shown. The stage is in the Jenkinsfile and has not run.
+So the task is recorded in_review, not done. OPS-006 stays in_progress.

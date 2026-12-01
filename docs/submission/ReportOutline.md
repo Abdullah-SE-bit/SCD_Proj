@@ -11,4 +11,4 @@
 | Platform: pipeline, Kubernetes, how requests and limits were measured | P10 | 1.5 |
 | Known limits and next steps | all | 0.5 |
 
-Write only measured results, each with its source file.
+Write only measured results, each with its source file; say where a number was not measured.

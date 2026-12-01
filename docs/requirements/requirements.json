@@ -488,7 +488,9 @@
    "status": "in_progress",
    "evidence": [
     "docs/evidence/phase6/P06.02-cpu-check.txt",
-    "jobs/finetune/kaggle/README.md"
+    "jobs/finetune/kaggle/README.md",
+    "docs/evidence/phase6/P06.02-training-run.txt",
+    "docs/evidence/phase6/P06.02-model.txt"
    ]
   },
   {
@@ -1382,7 +1384,9 @@
    "status": "in_progress",
    "evidence": [
     "docs/evidence/phase6/P06.02-cpu-check.txt",
-    "jobs/finetune/kaggle/README.md"
+    "jobs/finetune/kaggle/README.md",
+    "docs/evidence/phase6/P06.02-training-run.txt",
+    "docs/evidence/phase6/P06.02-model.txt"
    ]
   },
   {
@@ -1469,10 +1473,12 @@
    "acceptance": "A new person can rerun from documented commands.",
    "verification": "inspection",
    "depends_on": [],
-   "status": "in_progress",
+   "status": "implemented",
    "evidence": [
     "docs/evidence/phase6/P06.02-cpu-check.txt",
-    "jobs/finetune/kaggle/README.md"
+    "jobs/finetune/kaggle/README.md",
+    "docs/evidence/phase6/P06.02-training-run.txt",
+    "docs/evidence/phase6/P06.02-settings.json"
    ]
   },
   {
@@ -3142,10 +3148,14 @@
    "acceptance": "Settings and loss recorded.",
    "verification": "inspection",
    "depends_on": [],
-   "status": "in_progress",
+   "status": "implemented",
    "evidence": [
     "docs/evidence/phase6/P06.02-cpu-check.txt",
-    "jobs/finetune/kaggle/README.md"
+    "jobs/finetune/kaggle/README.md",
+    "docs/evidence/phase6/P06.02-training-run.txt",
+    "docs/evidence/phase6/P06.02-settings.json",
+    "docs/evidence/phase6/P06.02-loss.csv",
+    "docs/evidence/phase6/P06.02-loss.png"
    ]
   },
   {
@@ -3160,10 +3170,12 @@
    "acceptance": "Merged artefact produced.",
    "verification": "inspection",
    "depends_on": [],
-   "status": "in_progress",
+   "status": "implemented",
    "evidence": [
     "docs/evidence/phase6/P06.02-cpu-check.txt",
-    "jobs/finetune/kaggle/README.md"
+    "jobs/finetune/kaggle/README.md",
+    "docs/evidence/phase6/P06.02-training-run.txt",
+    "docs/evidence/phase6/P06.02-model.txt"
    ]
   },
   {

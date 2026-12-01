@@ -22,6 +22,6 @@ You need a Google account with about 1.5 GB free in Drive.
 If a run fails, copy the last error lines and give them to the session. Do not change the notebook to get past an
 error. If the session disconnects after training, `records.zip` is already in Drive, but the model is not: run again.
 
-## Not checked
+## Runs
 
-The notebook has not been run on Colab. Its code is checked for syntax and lint only.
+Run once on Colab (2026-12-01): [record](../../../docs/evidence/phase6/P06.02-training-run.txt).

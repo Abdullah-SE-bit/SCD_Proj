@@ -102,7 +102,8 @@ spec:
   jobTemplate:
     spec:
       backoffLimit: 0
-      activeDeadlineSeconds: 3300
+      # 24 ideas, each waiting for the CPU model to score one request at a time (20 to 35 s a score, P06.03)
+      activeDeadlineSeconds: 14400
       template:
         metadata: { labels: { app: evaluation-job } }
         spec:

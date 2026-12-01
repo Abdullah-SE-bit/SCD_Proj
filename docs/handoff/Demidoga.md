@@ -1,6 +1,12 @@
 # Handoff: secondary (Demidoga)
 
-## Current: P08.02 recorded in review (2026-12-01, about 15:50 UTC)
+## Current: time limits of the nightly evaluation (2026-12-01, about 16:25 UTC)
+- The evaluation Job may now run 4 hours (was 55 minutes) and the pipeline 300 minutes (was 60). The served model
+  scores one request at a time on CPU (20 to 35 s each, P06.03), so 24 ideas need about an hour or more; the old limits
+  would have failed the nightly build. These are limits, not checks: no check changed.
+- P08.02 stays `in_review` until the nightly run from Jenkins is shown.
+
+## Earlier: P08.02 recorded in review (2026-12-01, about 15:50 UTC)
 - [Status](../../harness/task-registry/status/P08.02.json) `in_review`: code and records are merged (PR 287, PR 291).
 - Missing for `done`: the nightly run from Jenkins ([record](../evidence/phase8/P08.02-merged.txt)). It builds and
   redeploys, so it waits until the primary session says the cluster is free.

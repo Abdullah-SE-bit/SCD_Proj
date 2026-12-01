@@ -1,6 +1,14 @@
 # Handoff: secondary (Demidoga)
 
-## Current: P06.02 Colab notebook submitted (2026-12-01, about 04:40 UTC)
+## Current: P06.02 done, model trained on Colab (2026-12-01, about 15:05 UTC)
+- [Training record](../evidence/phase6/P06.02-training-run.txt): the owner ran the Colab notebook (T4, commit
+  `35bd878`, 345 rows). Best validation loss 0.5685 at epoch 2; it rises in epochs 3 and 4.
+- Model: `jobs/finetune/out/scorer-q4_k_m.gguf` in the Demidoga clone only (986,048,160 bytes, SHA-256 `44fe65ed...4dd1`,
+  checked). Not in git, not yet published or served: P06.03 (primary).
+- M10-001 and ARC-005 stay in progress until M10 serves it; FT-011 waits for the comparison (P06.04).
+- PR 289 (Colab notebook) is merged.
+
+## Earlier: P06.02 Colab notebook submitted (2026-12-01, about 04:40 UTC)
 - [Owner steps](../../jobs/finetune/colab/README.md): the notebook runs on Colab's T4 and saves the model and records
   to Google Drive. Written by the primary session; this session read it and opened the pull request. The Kaggle notebook
   stays. **Neither notebook has run on a GPU**; P06.02 is not recorded done.

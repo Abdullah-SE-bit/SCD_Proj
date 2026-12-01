@@ -1,0 +1,23 @@
+P06.02: the training run (recorded 2026-12-01, about 15:05 UTC)
+
+Run: jobs/finetune/colab/train.ipynb on Google Colab (GPU Tesla T4), not on Kaggle. The project owner ran it and put
+the results in jobs/finetune/out/ of the Demidoga clone; Claude Code did not run it and did not see the notebook's
+cell output. Code and data: commit 35bd8786c493989e152d3d6d8e8fb8e6de940184 of dev, as written by the run into
+P06.02-settings.json.
+
+Beside this file, copied from records.zip (git stores them with LF line endings):
+  P06.02-settings.json  settings, row counts, GPU, commit, library versions
+  P06.02-loss.csv       training loss every 5 steps, validation loss after each epoch
+  P06.02-loss.png       the same as a curve
+  P06.02-model.txt      SHA-256, size and llama.cpp version of the quantised model
+
+Loss: validation 0.582, 0.568, 0.613, 0.671 after epochs 1 to 4, while the training loss kept falling to about 0.18.
+The adapter began to overfit after epoch 2. The script keeps the epoch with the lowest validation loss (0.5685, epoch
+2) and merges that one (scd_finetune/train.py, load_best_model_at_end). The validation set is small: 35 rows.
+
+Checked by Claude Code on the delivered file (sha256sum and stat):
+  scorer-q4_k_m.gguf  986048160 bytes
+  SHA-256 44fe65ededacd3210f940bdef6f8e3830910fdb6747a7913325059e4ab784dd1  (equals P06.02-model.txt)
+The model and the adapter are not in git (jobs/finetune/.gitignore).
+
+Not shown here: the model being loaded or served (P06.03), and how good its scores are (P06.04).

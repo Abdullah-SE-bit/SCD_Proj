@@ -610,7 +610,7 @@ Demonstrable result: Comparison table of base, tuned and hosted models; scoring 
 
 QLoRA on free GPU; record settings and loss.
 
-- Module M10t; owner `Demidoga`; reviewer `Abdullah-SE-bit`; complexity L; status not done
+- Module M10t; owner `Demidoga`; reviewer `Abdullah-SE-bit`; complexity L; status done
 - Depends on: P06.01
 - Requirements: M10-001, FT-005, FT-006, FT-011, M10T-001, ARC-005
 - File scope: `jobs/finetune/**`, `docs/**`

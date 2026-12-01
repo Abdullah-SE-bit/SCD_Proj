@@ -231,3 +231,8 @@
 
 ## P06.04: recorded done (2026-12-01)
 - Merged by PR 295 with 21 checks (docs/evidence/phase6/P06.04-merged.txt). The evaluation tests pass on dev.
+
+## P07: gate passed (2026-12-01)
+- One live Discover run: 3 ranked gap-based ideas with cards (one GO, two INSUFFICIENT_EVIDENCE), 827 s, 51,577 hosted tokens (docs/evidence/phase7/gate-demo.txt).
+- model-server was OOMKilled once during the nightly evaluation (limit 2500Mi): P10.01 sets its cache and limit.
+- M07-002 and GEN-001 stay in_progress.

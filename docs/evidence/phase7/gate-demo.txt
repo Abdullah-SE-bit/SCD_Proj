@@ -1,0 +1,79 @@
+P07 gate demonstration (2026-12-01)
+
+Acceptance (ImplementationPlan, P07): "Discover returns ranked gap-based ideas with cards."
+
+1. Live run on the kind cluster through the ingress, after the nightly evaluation had finished, with the images built
+   by Jenkins build 8 (tag 82a54b8: dev 568c9cb, the time limits of PR 294 and a one-off timer). Script:
+   gate-demo.py. Output below; each idea's gap quote is shortened to its id and link, and long link lists are cut.
+   The run passed once; one run measures no quality.
+
+What it shows: a new student, niche left open, one debate round, 3 ideas, each checked by the Validate workflow and
+ranked, each naming the gap it comes from and carrying a verdict card whose scores cite web evidence. Verdicts: one GO
+and two INSUFFICIENT_EVIDENCE (too few independent sources). 827 s from start to finish; 51,577 hosted tokens of the
+run's cap of 80,000. Scores came from both the served model and the hosted fallback (named on each line).
+
+2. Packages of the phase, recorded done before this gate: P07.01, P07.02, P07.03.
+
+3. Checks on this laptop, 2026-12-01 18:31 to 18:43 UTC, dev 07d1b00 plus this record: `scd.py all` passed
+   repo-structure, requirements-registry, traceability, branch-policy, protected-files, secret-scan, harness-tests,
+   lint, typecheck, verdict-unit-tests, backend-unit-tests, ui-component-tests, contract-tests, retrieval-gate,
+   agent-behaviour-tests and docker-build. task-policy failed only because the record was not committed yet. The run
+   was stopped by a 10 minute limit while image-scan downloaded its database; k8s-validate and dependency-security
+   then passed run one by one. image-scan did NOT finish here: it runs in this pull request's CI.
+
+--- output ---
+started 2026-12-01T18:16:47Z
+OK: a student registers through the ingress
+OK: the student saves a profile
+OK: a Discover run starts with the niche left open
+run 678b5db55c6f4ab3b9ea37ba8c9ec7f2
+  +     0s state=debate debate_entries=0
+  +    41s state=validations debate_entries=0
+  +   827s state=done debate_entries=0
+{"state": "done", "error": null, "usage": {"caps": {"tokens": 80000, "pages": 120, "steps": 150, "cost_usd": 0.75}, "used": {"tokens": 51577.0, "pages": 1.0, "steps": 24.0, "cost_usd": 0.0}, "pending": null}}
+OK: the run ends done
+niches [{"name": "developer-tools-productivity", "title": "Developer tools productivity", "label": "flat"}, {"name": "developer-tools-code", "title": "Developer tools code", "label": "unknown"}, {"name": "education", "title": "Education", "label": "rising"}] rounds 1
+OK: 3 ranked ideas
+{"rank": null, "title": "VimCraft Manual", "run_id": "f04311b0dd0f4e5e8a01ca07b3491173", "state": "done", "verdict": {"verdict": "GO", "score": 74.5, "reason": "every gate passed"}, "gaps": [{"evidence_id": "card_16dc45523745c64d#c0", "url": "https://themouseless.dev/vim"}], "error": null}
+    demand_pain: 2 (scd-scorer-q4_k_m) ['https://themouseless.dev/vim', 'https://github.com/vim4all/VimCommander']
+OK: the score cites web evidence
+    competition: 4.5 (scd-scorer-q4_k_m) ['https://themouseless.dev/vim', 'https://github.com/vim4all/VimCommander']
+OK: the score cites web evidence
+    differentiation: 3 (scd-scorer-q4_k_m) ['https://themouseless.dev/vim', 'https://github.com/vim4all/VimCommander']
+OK: the score cites web evidence
+    feasibility: 4 (scd-scorer-q4_k_m) ['https://themouseless.dev/vim', 'https://github.com/vim4all/VimCommander']
+OK: the score cites web evidence
+    risk: 5 (gemini-3.5-flash-lite) ['https://themouseless.dev/vim']
+OK: the score cites web evidence
+    learning: 4 (scd-scorer-q4_k_m) ['https://themouseless.dev/vim', 'https://github.com/vim4all/VimCommander', 'https://github.com/iggredible/Learn-Vim']
+OK: the score cites web evidence
+    abstained []
+{"rank": null, "title": "LabMath Tracker", "run_id": "7dc215bce23a4c68a4905d000f646e64", "state": "done", "verdict": {"verdict": "INSUFFICIENT_EVIDENCE", "score": 73.125, "reason": "only 2 independent sources on 2 platforms; needs 3 on 2"}, "gaps": [{"evidence_id": "card_2dc4321ee979a08e#c0", "url": "https://bedolpab.github.io/antoai-math"}, {"evidence_id": "card_51a7b30accc3d769#c0", "url": "https://joonoo.art/create-comic"}], "error": null}
+    demand_pain: 2 (gemini-3.5-flash-lite) ['https://bedolpab.github.io/antoai-math']
+OK: the score cites web evidence
+    competition: 4.5 (gemini-3.5-flash-lite) ['https://bedolpab.github.io/antoai-math']
+OK: the score cites web evidence
+    differentiation: 3 (gemini-3.5-flash-lite) ['https://bedolpab.github.io/antoai-math']
+OK: the score cites web evidence
+    feasibility: 4 (gemini-3.5-flash-lite) ['https://bedolpab.github.io/antoai-math', 'https://github.com/MohitGoyal09/lms']
+OK: the score cites web evidence
+    risk: 5 (gemini-3.5-flash-lite) ['https://bedolpab.github.io/antoai-math']
+OK: the score cites web evidence
+    abstained [('learning', "The evidence cards do not show the specific technologies involved in the student's idea as required ")]
+{"rank": null, "title": "AI Feature Ledger", "run_id": "64349f1025994c90b36475f5375ec651", "state": "done", "verdict": {"verdict": "INSUFFICIENT_EVIDENCE", "score": 44.375, "reason": "only 10 independent sources on 1 platforms; needs 3 on 2"}, "gaps": [{"evidence_id": "card_c493c00c475774b4#c0", "url": "https://producthunt.com/products/dessn-2/launches/dessn-2"}], "error": null}
+    demand_pain: 2 (scd-scorer-q4_k_m) ['https://producthunt.com/products/dessn-2/launches/dessn-2', 'https://producthunt.com/products/specsight/launches/specsight-2']
+OK: the score cites web evidence
+    competition: 4.5 (gemini-3.5-flash-lite) ['https://producthunt.com/products/dessn-2/launches/dessn-2', 'https://producthunt.com/products/specsight/launches/specsight-2']
+OK: the score cites web evidence
+    differentiation: 0 (scd-scorer-q4_k_m) ['https://producthunt.com/products/dessn-2/launches/dessn-2', 'https://producthunt.com/products/specsight/launches/specsight-2', 'https://producthunt.com/products/nexus-11', and 7 more]
+OK: the score cites web evidence
+    feasibility: 2 (gemini-3.5-flash-lite) ['https://producthunt.com/products/dessn-2/launches/dessn-2', 'https://producthunt.com/products/specsight/launches/specsight-2', 'https://producthunt.com/products/ui-verify']
+OK: the score cites web evidence
+    risk: 3 (gemini-3.5-flash-lite) ['https://producthunt.com/products/dessn-2/launches/dessn-2', 'https://producthunt.com/products/specsight/launches/specsight-2']
+OK: the score cites web evidence
+    abstained [('learning', 'The rules state that evidence must be cards showing the technologies involved; without them, abstain')]
+OK: 3 ideas carry a verdict card
+OK: every ranked idea names the gap it comes from
+PASS: P07 gate demonstration
+exit 0
+ended 2026-12-01T18:30:42Z

@@ -2,7 +2,7 @@
 // Start Jenkins with scripts/jenkins_up.sh.
 pipeline {
   agent any
-  options { timestamps(); disableConcurrentBuilds(); timeout(time: 60, unit: 'MINUTES') }
+  options { timestamps(); disableConcurrentBuilds(); timeout(time: 300, unit: 'MINUTES') }  // above the evaluation Job's own 4 hours
   triggers {
     pollSCM('H/2 * * * *')   // webhooks cannot reach a laptop
     cron('H 2 * * *')        // nightly evaluation

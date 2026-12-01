@@ -12,10 +12,10 @@
 | 8 | Rubrics | RUB-001 | P03.03 | not started |
 | 9 | Evaluation sets | TUN-001, M06-006 | P04.05, P09.01 | ready: 20 retrieval queries and 24 joint verdict labels |
 | 10 | README that starts the system | SET-004 | P01.04 | not yet possible |
-| 11 | Report PDF, 10 pages max | SUB-003, SUB-004 | P10.03 | not started |
+| 11 | Report PDF, 10 pages max | SUB-003, SUB-004 | P10.03 | draft in docs/submission/report (5 pages, screenshots after); members review and export |
 | 12 | Screenshots | SUB-005..008 | various | see ScreenshotChecklist |
 | 13 | AI-usage log | SUB-009 | every PR | started |
-| 14 | 3+ decision records | DDR-001 | ongoing | 1 of 3 |
+| 14 | 3+ decision records | DDR-001 | ongoing | 4 (DDR-001 to DDR-004); DDR-004 awaits both members' review |
 | 15 | Signed contribution table | SUB-010 | P10.04 | unsigned |
 
 Submitted through GCR by the students.

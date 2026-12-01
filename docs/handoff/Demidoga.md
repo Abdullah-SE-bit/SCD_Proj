@@ -1,6 +1,14 @@
 # Handoff: secondary (Demidoga)
 
-## Current: P10.03 report draft and screenshots (2026-12-02)
+## Current: P10.03 stale rows and READMEs fixed (2026-12-02)
+- SubmissionChecklist rows 2 to 10 now state what is on dev (Dockerfiles, workflow, Jenkinsfile, manifests, fine-tuning,
+  rubrics, evaluation sets); row 10 says the start commands have not been run on a fresh machine.
+- Root README status and the READMEs of profile, kb, gateway, ingestion, config and eval were checked against
+  `k8s/apps.yaml`, `k8s/jobs.yaml` and the code before rewording.
+- Still open (unchanged): screenshots listed in PR 308, fresh-machine start, members' signatures and reviews.
+- Not changed: the three `tests/*/README.md` files, `k8s/README.md` job list and `KnownLimitations.md` heading.
+
+## Earlier: P10.03 report draft and screenshots (2026-12-02)
 - [Report draft](../submission/report/Report-draft.pdf): 5 pages of text (limit 10) in the eight sections of
   ReportOutline, then the screenshots. Every number comes from a file in `docs/evidence/`; the measurement section
   uses the P10.01 records.

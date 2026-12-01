@@ -9,7 +9,7 @@ Public API. Contract: `contracts/openapi/gateway.json`.
 | `GET`, `PUT /profile` | needs `Authorization: Bearer <token>`; own profile only (401, 403) |
 | `GET /ideas`, `/ideas/{id}/versions`, `/compare?a=&b=` | own history and a two-idea comparison |
 | `POST /validate` | `{"idea", "deep"?, "idea_id"?}` starts a run with the saved profile, returns `{"run_id"}`; 409 without a profile |
-| `POST /discover` | `{"niche"?}`; answers 503 until the orchestrator has a Discover route (P07.03) |
+| `POST /discover` | `{"niche"?}`; starts a Discover run through the orchestrator |
 | `GET /runs/{id}` | own run: state, question, steps, verdict card, traced calls and spend (`null` when the trace service cannot say) |
 | `GET /runs/{id}/events` | the same view as server-sent events, `progress` on every change; ends when the run ends or waits |
 | `POST /runs/{id}/answer`, `/approve` | `{"answers"}` or `{"approved"}` for a waiting run |

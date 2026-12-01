@@ -37,4 +37,4 @@ Internal routes under `/users/{user_id}`: `ideas` (POST, GET), `ideas/{id}/versi
 `GET /metrics` counts cache hits, misses and errors; each hit is also logged. `REDIS_URL` turns the cache on; entries
 expire after a day. Public through the gateway: `GET /ideas`, `/ideas/{id}/versions`, `/compare?a=&b=`, `/metrics`.
 
-Not wired yet: the cluster passes no database or Redis address to this service and does not run the migrations.
+In the cluster (`k8s/apps.yaml`) an init container runs the migrations, and the service gets its database and Redis settings from the ConfigMap and Secret.

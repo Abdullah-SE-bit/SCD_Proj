@@ -3,14 +3,16 @@
 Course project (CS4032 Software Construction and Development). A student describes a project idea and gets a verdict
 (`GO`, `PIVOT`, `NO-GO` or `INSUFFICIENT_EVIDENCE`) with scores that link to the evidence they cite.
 
-**Status (2026-11-29).**
+**Status (2026-12-02).**
 
 | Works on the cluster | Not built or not finished |
 |---|---|
-| Accounts, profile, history and comparison | Fine-tuned scoring model (P06); scores come from a hosted model |
-| Knowledge base of public project cards with search | A live check of the Discover workflow (P07.03) |
-| Validate: live progress, verdict card, challenge, what-if, budgets and approval | Evaluation on human-labelled ideas, drift reports and dashboard (P08, P09) |
-| Verdict engine, critic and input checks, tracing and replay, niche map, idea debate and Discover screen (live check pending) | Measured resources, autoscaling and the report (P10) |
+| Accounts, profile, history and comparison | Fresh-machine start (the commands below have not been run on a new machine) |
+| Knowledge base of public project cards with search | Discover with two different profiles (not shown) |
+| Validate: live progress, verdict card, challenge, what-if, budgets and approval | Pod, rollout and NetworkPolicy screenshots (text captures only) |
+| Verdict engine, critic and input checks, tracing and replay, niche map, idea debate and Discover | Signed contribution table; members' review of the report draft and of [DDR-004](docs/decisions/DDR-004-verdict-values-kept.md) |
+| Fine-tuned scoring model served in the cluster, evaluation on human-labelled ideas, drift reports, dashboard | |
+| Measured requests and limits, gateway autoscaler, rollout and rollback ([k8s](k8s/README.md)) | |
 
 The hosted model's free quota limits how many runs a day can be scored; a run says so when it cannot reach the model.
 

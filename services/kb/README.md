@@ -20,5 +20,5 @@ Settings: `DATABASE_URL` or `POSTGRES_*` (without them both routes answer 503), 
 python -m pytest services/kb -q    # from the repository root
 ```
 
-Ranking quality is not measured yet (P04.05). `k8s/` does not give this service its database settings or enough
-memory; the demonstration used `docs/evidence/phase4/kb-pod.yaml`.
+Ranking quality is measured in `eval/retrieval/results.json`. In the cluster (`k8s/apps.yaml`) the service gets its
+database and vector store settings; its memory limit comes from the P10.01 samples.

@@ -762,7 +762,7 @@ Recorded responses: invalid JSON, timeout, empty source, poisoned page.
 
 Harness as Job, drift reports, dashboard metrics.
 
-- Module M13; owner `Demidoga`; reviewer `Abdullah-SE-bit`; complexity L; status not done
+- Module M13; owner `Demidoga`; reviewer `Abdullah-SE-bit`; complexity L; status done
 - Depends on: P05.05, P09.01
 - Requirements: M13-004, M13-005, M13-006, OPS-005, OPS-006, OPS-007, OPS-008
 - File scope: `jobs/evaluation/**`, `services/agentops/**`, `services/ui/**`, `k8s/**`, `Jenkinsfile`

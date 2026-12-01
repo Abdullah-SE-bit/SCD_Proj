@@ -3373,11 +3373,12 @@
    "acceptance": "Both runs shown.",
    "verification": "demo",
    "depends_on": [],
-   "status": "in_progress",
+   "status": "implemented",
    "evidence": [
     "docs/evidence/phase8/P08.02-live-run.txt",
     "Jenkinsfile",
-    "docs/evidence/phase8/P08.02-full-evaluation.txt"
+    "docs/evidence/phase8/P08.02-full-evaluation.txt",
+    "docs/evidence/phase8/P08.02-nightly-run.txt"
    ]
   },
   {

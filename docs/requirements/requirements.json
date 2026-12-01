@@ -1691,7 +1691,9 @@
    "status": "implemented",
    "evidence": [
     "docs/evidence/phase8/P08.02-live-run.txt",
-    "jobs/evaluation/test_evaluation.py"
+    "jobs/evaluation/test_evaluation.py",
+    "docs/evidence/phase8/P08.02-full-evaluation.txt",
+    "docs/evidence/phase8/P08.02-full-evaluation-report.json"
    ]
   },
   {
@@ -1709,7 +1711,8 @@
    "status": "implemented",
    "evidence": [
     "docs/evidence/phase8/P08.02-live-run.txt",
-    "jobs/evaluation/test_evaluation.py"
+    "jobs/evaluation/test_evaluation.py",
+    "docs/evidence/phase8/P08.02-full-evaluation.txt"
    ]
   },
   {
@@ -1727,7 +1730,8 @@
    "status": "implemented",
    "evidence": [
     "docs/evidence/phase8/P08.02-dashboard.png",
-    "services/agentops/test_agentops_operations.py"
+    "services/agentops/test_agentops_operations.py",
+    "docs/evidence/phase8/P08.02-dashboard-full.png"
    ]
   },
   {
@@ -3342,7 +3346,9 @@
    "status": "implemented",
    "evidence": [
     "docs/evidence/phase8/P08.02-live-run.txt",
-    "jobs/evaluation/test_evaluation.py"
+    "jobs/evaluation/test_evaluation.py",
+    "docs/evidence/phase8/P08.02-full-evaluation.txt",
+    "docs/evidence/phase8/P08.02-full-evaluation-report.json"
    ]
   },
   {
@@ -3360,7 +3366,8 @@
    "status": "in_progress",
    "evidence": [
     "docs/evidence/phase8/P08.02-live-run.txt",
-    "Jenkinsfile"
+    "Jenkinsfile",
+    "docs/evidence/phase8/P08.02-full-evaluation.txt"
    ]
   },
   {
@@ -3375,9 +3382,10 @@
    "acceptance": "Drift report generated.",
    "verification": "test",
    "depends_on": [],
-   "status": "in_progress",
+   "status": "implemented",
    "evidence": [
-    "docs/evidence/phase8/P08.02-live-run.txt"
+    "docs/evidence/phase8/P08.02-live-run.txt",
+    "docs/evidence/phase8/P08.02-full-evaluation.txt"
    ]
   },
   {
@@ -3395,7 +3403,8 @@
    "status": "implemented",
    "evidence": [
     "docs/evidence/phase8/P08.02-dashboard.png",
-    "services/agentops/test_agentops_operations.py"
+    "services/agentops/test_agentops_operations.py",
+    "docs/evidence/phase8/P08.02-dashboard-full.png"
    ]
   },
   {

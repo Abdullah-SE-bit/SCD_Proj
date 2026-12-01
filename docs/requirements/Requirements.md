@@ -247,7 +247,7 @@ Generated from `docs/requirements/requirements.json`. Do not edit by hand. 237 r
 | OPS-004 | Guide p5 §7 | mandatory | Prompts and rubrics are versioned files; each verdict records versions; a change means a new version and a new evaluation. | Version bump triggers evaluation. | ci | in_progress |
 | OPS-005 | Guide p5 §7 | mandatory | Evaluation harness scores verdicts on labelled ideas (agreement, confusion matrix) and checks tools used, evidence cited, budget kept, injection resisted. | Report includes all checks. | eval | implemented |
 | OPS-006 | Guide p5 §7 | mandatory | Evaluation runs as a Kubernetes Job and nightly from Jenkins. | Both runs shown. | demo | in_progress |
-| OPS-007 | Guide p5 §7 | mandatory | After each ingestion report data freshness, niche coverage and verdict distribution shift. | Drift report generated. | test | in_progress |
+| OPS-007 | Guide p5 §7 | mandatory | After each ingestion report data freshness, niche coverage and verdict distribution shift. | Drift report generated. | test | implemented |
 | OPS-008 | Guide p5 §7 | mandatory | Dashboard: cost per verdict, latency per agent, cache hit rate, fallbacks, approvals, blocked injections. | All six metrics visible. | demo | implemented |
 | OPS-009 | Guide p5 §7 | mandatory | Behaviour tests replay recorded model responses; cover invalid scorer JSON, tool timeout, empty source and poisoned page. | Four cases pass without a live model. | ci | implemented |
 | K8S-009 | Guide p6 §9 Fig.3 | mandatory | Traces to stdout as JSON lines and to a trace volume; metrics endpoint; dashboard; cost per verdict. | Observable in cluster. | demo | in_progress |

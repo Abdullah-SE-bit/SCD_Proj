@@ -1,10 +1,11 @@
 import { useState } from "react";
 import { CheckIdea } from "./CheckIdea";
+import { Discover } from "./Discover";
 import { History } from "./History";
 import { ProfileForm } from "./ProfileForm";
 import { SignIn } from "./SignIn";
 
-const TABS = ["Check an idea", "Profile", "History"] as const;
+const TABS = ["Check an idea", "Find ideas", "Profile", "History"] as const;
 
 export function App() {
   const [tab, setTab] = useState<(typeof TABS)[number]>(TABS[0]);
@@ -36,10 +37,15 @@ export function App() {
         )}
       </nav>
       {!token && <SignIn notice={notice} onToken={keep} />}
-      {/* stays mounted behind the other pages so a run goes on being watched */}
+      {/* both stay mounted behind the other pages so their runs go on being watched */}
       {token && (
         <div hidden={tab !== TABS[0]}>
           <CheckIdea token={token} onSignedOut={signedOut} />
+        </div>
+      )}
+      {token && (
+        <div hidden={tab !== TABS[1]}>
+          <Discover token={token} onSignedOut={signedOut} />
         </div>
       )}
       {tab === "Profile" && token && <ProfileForm token={token} onSignedOut={signedOut} />}

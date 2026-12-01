@@ -1,6 +1,177 @@
 # Handoff: secondary (Demidoga)
 
-## Current: P05.04 recorded done (2026-11-29)
+## Current: P06 gate (2026-12-01, about 17:00 UTC)
+- [Demonstration](../evidence/phase6/gate-demo.txt): comparison table of the three models, and scoring served locally.
+- Live at 16:54 UTC: 25 score requests, 5 fell back to the hosted model after the 130 s limit.
+- `scd.py all` not run locally (the evaluation shares the CPU); CI checks of the gate pull request stand for it.
+- The evaluation on the served model is running from Jenkins (nightly timer, demonstration branch); P08.02 is recorded
+  after it ends. Then stop Jenkins and tell the primary session the cluster is free.
+
+## Earlier: time limits of the nightly evaluation (2026-12-01, about 16:25 UTC)
+- The evaluation Job may now run 4 hours (was 55 minutes) and the pipeline 300 minutes (was 60). The served model
+  scores one request at a time on CPU (20 to 35 s each, P06.03), so 24 ideas need about an hour or more; the old limits
+  would have failed the nightly build. These are limits, not checks: no check changed.
+- P08.02 stays `in_review` until the nightly run from Jenkins is shown.
+
+## Earlier: P08.02 recorded in review (2026-12-01, about 15:50 UTC)
+- [Status](../../harness/task-registry/status/P08.02.json) `in_review`: code and records are merged (PR 287, PR 291).
+- Missing for `done`: the nightly run from Jenkins ([record](../evidence/phase8/P08.02-merged.txt)). It builds and
+  redeploys, so it waits until the primary session says the cluster is free.
+- Dashboard and drift screenshots are in `docs/evidence/screenshots/` (SUB-008). Their rows in the screenshot register
+  are outside this task's file scope and are still marked "no".
+- The harness refuses work on P10.03 while P10.01 and P10.02 are not done; no report is in the repository yet.
+- Next: second full evaluation on the served tuned model (waits for the primary session), then the P06 gate.
+
+## Earlier: full verdict evaluation run (2026-12-01, about 15:20 UTC)
+- [Result](../evidence/phase8/P08.02-full-evaluation.txt): 24 of 24 scored; agreement 5 of 24; false GO 0 of 6; no GO
+  at all. Scorer: hosted `gemini-3.5-flash-lite`, not the tuned model. 228,245 tokens.
+- [Report for P09.02](../evidence/phase8/P08.02-full-evaluation-report.json): the verdict engine run offline on it gives
+  the live verdict for 24 of 24.
+- Finding for M10: `learning` was never scored (0 of 24) and `risk` in 14 of 24, which drives most abstentions.
+- P08.02 not recorded done: the nightly run from Jenkins is still to be shown (after the P07 gate).
+- P06.02 is done and its issues are closed.
+
+## Earlier: P06.02 done, model trained on Colab (2026-12-01, about 15:05 UTC)
+- [Training record](../evidence/phase6/P06.02-training-run.txt): the owner ran the Colab notebook (T4, commit
+  `35bd878`, 345 rows). Best validation loss 0.5685 at epoch 2; it rises in epochs 3 and 4.
+- Model: `jobs/finetune/out/scorer-q4_k_m.gguf` in the Demidoga clone only (986,048,160 bytes, SHA-256 `44fe65ed...4dd1`,
+  checked). Not in git, not yet published or served: P06.03 (primary).
+- M10-001 and ARC-005 stay in progress until M10 serves it; FT-011 waits for the comparison (P06.04).
+- PR 289 (Colab notebook) is merged.
+
+## Earlier: P06.02 Colab notebook submitted (2026-12-01, about 04:40 UTC)
+- [Owner steps](../../jobs/finetune/colab/README.md): the notebook runs on Colab's T4 and saves the model and records
+  to Google Drive. Written by the primary session; this session read it and opened the pull request. The Kaggle notebook
+  stays. **Neither notebook has run on a GPU**; P06.02 is not recorded done.
+- The full 24-idea evaluation (P08.02) had not been started by this session at this point: the laptop restarted at
+  03:51 UTC and the local cluster was off.
+
+## Earlier: P08.02 evaluation, drift and dashboard built (2026-11-30, about 20:40 UTC)
+- [Live run](../evidence/phase8/P08.02-live-run.txt) on the kind cluster: drift report over 2,791 cards; evaluation of
+  **2 of 24** labelled ideas (agreement 1 of 2, injection probe refused). [Dashboard](../evidence/phase8/P08.02-dashboard.png).
+- P08.02 is **not** recorded done: the nightly run from Jenkins has not been shown, and Jenkins was not running.
+  The verdict shift needs two evaluations; none is accepted as a baseline.
+- Dashboard is an HTML page from the evaluation job, not a web app screen: no remaining task may change the gateway.
+- `scripts/check_eval.sh` is no longer called by the Jenkinsfile and still says it is not implemented (out of scope).
+- P06.02: PR 286 merged; the owner can run the Kaggle notebook. Nothing of it has run on a GPU yet.
+
+## Earlier: P06.02 Kaggle notebook ready for the owner (2026-11-30, about 20:15 UTC)
+- [Owner steps](../../jobs/finetune/kaggle/README.md): import `jobs/finetune/kaggle/train.ipynb` into Kaggle, run it,
+  download `scorer-q4_k_m.gguf` and `records.zip` into `jobs/finetune/out/`.
+- [What was checked](../evidence/phase6/P06.02-cpu-check.txt): CPU only, with a stand-in model. **Not run on a GPU.**
+- After the run: put settings, loss record, curve and checksum in `docs/evidence/phase6/`, record P06.02, hand the
+  model to P06.03 (primary).
+
+## Earlier: P06.01 recorded done (2026-11-30, about 20:00 UTC)
+- PR 283 is in `dev` with green checks. [Merge and CI run](../evidence/phase6/P06.01-merged.txt).
+- Open: FT-001 (demand_pain 5 and differentiation 4 and 5 have no example), so issues #139 and #140 stay open.
+- Next: P06.02, the Kaggle notebook.
+
+## Earlier: P06.01 training set complete, 345 rows (2026-11-30, about 19:45 UTC)
+- `jobs/finetune/data/train.jsonl` holds 345 rows; 65 checked evaluation rows are unchanged.
+  [Numbers](../evidence/phase6/dataset-trial.txt).
+- FT-001 stays `in_progress`: no example scores demand_pain 5 (needs `trend_growth`, which is not computed) or
+  differentiation 4 or 5. Closing that needs a change outside this task or luckier ideas; labels are never edited.
+- Next: record P06.01 done after this merges, then P06.02 (training on Kaggle).
+
+## Earlier: P06.01 ideas can be aimed at a missing score level (2026-11-30, about 19:05 UTC)
+- 224 of 300 training rows are in `dev` (PR 279). 76 more are needed after 00:00 UTC, when the job's daily cap resets.
+- No example scores demand_pain 5, differentiation 4 or 5, or risk 0 (FT-001 asks for all levels). New:
+  `ideas --aim "<sentence>"` asks for a kind of idea; the idea records the aim. It has not been run on a model yet.
+- Run aimed ideas before drafting the remaining rows. Never edit a label to fill a level.
+
+## Earlier: P06.01 training rows, 224 of 300 (2026-11-30, about 18:50 UTC)
+- 293 examples in all; [numbers](../evidence/phase6/dataset-trial.txt). The checked set is unchanged (65 rows).
+- 76 more training rows needed. The job's cap of 250,000 tokens for the UTC day is used; drafting goes on after
+  00:00 UTC. 102 prompts of known ideas are left, so a few more ideas will probably be needed.
+- `gemini-3.1-flash-lite` is accepted by the job as it is, but no kept example comes from it yet.
+- No example scores demand_pain 5, differentiation 4 or 5, or risk 0. Draft more ideas; never edit a label.
+
+## Earlier: P06.01 training rows, 180 of 300 (2026-11-30, about 18:30 UTC)
+- 249 examples in all; [numbers](../evidence/phase6/dataset-trial.txt). The checked set is unchanged (65 rows).
+- 120 more training rows needed. `qwen/qwen3.8-27b` (preview model) added 20; it abstains more than the others.
+- Next: draft on `gemini-3.1-flash-lite`, which the primary session deployed in the tool layer from PR 277 (open
+  when this was written). Finally `sheets` writes `train.jsonl` and `build` refreshes `coverage.json`.
+- `openai/gpt-oss-120b` is left to the primary session today.
+
+## Earlier: P05.01 follow-up, rate-limit wait in the scorer (2026-11-30, about 06:05 UTC)
+- The scorer now waits once, at most 30 s, when the tool layer answers 502 with `retry_after`. Claude wrote it in the
+  Abdullah-SE-bit session; task-policy refused that account because P05.01 is this contributor's, and the project owner
+  approved opening it from this account after this session reviewed the diff.
+- [Evidence](../evidence/phase5/P05.01-rate-limit.txt): unit tests only. It has not been seen working on the cluster.
+- A score that is asked twice can take about 300 s, longer than the validators wait; it is then reported unavailable.
+- P06.01 stays as below: drafting continues after this PR is open.
+
+## Earlier: P06.01 training rows, 159 of 300 (2026-11-30, about 05:40 UTC)
+- 228 examples in all; [numbers](../evidence/phase6/dataset-trial.txt). The checked set is unchanged (65 rows).
+- 141 more training rows needed. 24 ideas are undrafted (about 100 rows), so add ideas
+  (`ideas --ideas 95 --model openai/gpt-oss-20b`), then `draft`; finally `sheets` writes `train.jsonl` and `build`
+  refreshes `coverage.json`. The job's default cap of 250,000 tokens a UTC day applies.
+- `openai/gpt-oss-120b` is left to the primary session today.
+
+## Earlier: P06.01 training rows, 118 of 300 (2026-11-30, about 05:30 UTC)
+- 187 examples in all; [numbers](../evidence/phase6/dataset-trial.txt). The checked set is unchanged (65 rows).
+- 182 more training rows needed. Drafting goes on with `draft --model openai/gpt-oss-20b`, waiting as long as the
+  provider asks; then `sheets` writes `train.jsonl` (filled sheets are kept) and `build` refreshes `coverage.json`.
+- `openai/gpt-oss-120b` is left to the primary session today for its live checks.
+
+## Earlier: P07.03 recorded done (2026-11-29, about 18:30 UTC)
+- PR 266 is in `dev` with green checks. [Merge and CI run](../evidence/phase7/P07.03-merged.txt).
+- Still open: one live search for ideas (GEN-002, USR-001), when the model quota allows.
+- P06.01: 65 checked rows are in `dev` (PR 268); 195 training rows are still to be drafted.
+
+## Earlier: P06.01 evaluation rows checked (2026-11-29, about 18:10 UTC)
+- Both members filled their sheets; `eval/scoring/eval.jsonl` has 65 checked rows (60 required).
+  [Record](../evidence/phase6/hand-check.txt).
+- The 10 shared rows agree exactly. The project owner states that the members scored them separately.
+- Still needed for P06.01: 195 more training rows (draft when the model quota allows, then `sheets` writes
+  `train.jsonl`; filled sheets are kept). Nine score levels have no draft example (`eval/scoring/coverage.json`).
+- Then P06.02: training on a free GPU.
+
+## Earlier: P06.01 hand-check sheets ready (2026-11-29, about 17:20 UTC)
+- 67 evaluation rows are in `eval/scoring/sheets` (39 and 38, 10 shared); 60 checked rows are needed. Each member runs,
+  from the repository root:
+  `$env:PYTHONPATH="jobs/finetune"; python -m scd_finetune.job label --member <your name>`
+  then `python -m scd_finetune.job check`. [How](../../eval/scoring/README.md). No AI may fill the sheets or read one
+  member's scores to the other.
+- `label` is new, and `sheets` no longer waits for the training rows. [Numbers](../evidence/phase6/dataset-trial.txt).
+- Still needed: both members' checks; 195 more training rows (then `sheets` again to write `train.jsonl`). Use
+  `--model openai/gpt-oss-20b` or the default when the quota allows. Nine score levels have no draft example yet.
+
+## Earlier: P07.03 Discover (2026-11-29, about 16:50 UTC)
+- `POST /discover` runs request → debate (M8) → Validate of each survivor, one at a time → ranked list. The web app has
+  a "Find ideas" tab with the list and a button that opens each card.
+- [Tests](../evidence/phase7/P07.03-tests.txt); [list](../evidence/phase7/P07.03-ideas-fixture.png) and
+  [card](../evidence/phase7/P07.03-card-fixture.png) screenshots of test fixtures.
+- Not done: no live search (needs a redeploy, coordinate with the primary session, and model quota). GEN-002 and
+  USR-001 stay `in_progress` for that: show a gap-derived idea live, and that a changed profile changes the result.
+- Outside this task's files: the gateway's docstring and README still say `/discover` answers 503; the route forwards
+  now. The gateway accepts a niche up to 200 characters, the orchestrator and M8 up to 100.
+- Next: record done after merge; P07 gate and later tasks wait on P06.01 to P06.04.
+
+## Earlier: P08.01 recorded done; P07.03 claimed (2026-11-29, about 16:30 UTC)
+- PR 262 is in `dev` with green checks. [Merge and CI run](../evidence/phase8/P08.01-merged.txt).
+- P07.03 is claimed: M3 Discover route over M8 `POST /debate` (merged in PR 263) and the results screen.
+- P08.02 and the P08 gate still wait on P09.01 (human labels) and P07.
+
+## Earlier: P08.01 behaviour tests (2026-11-29, about 14:35 UTC)
+- `pytest eval/agent-behaviour -q`: 10 pass without a live model. [Log](../evidence/phase8/P08.01-tests.txt),
+  [what each case shows](../../eval/agent-behaviour/README.md).
+- Replayed from a real trace on gpt-oss-20b, including its one refused reply. Poisoned and cut-off replies are
+  hand-written and marked so.
+- Left: after the merge, record done with the CI run. P08.02 and the P08 gate depend on it and on P07.
+
+## Earlier: P06.01 more training data (2026-11-29, about 14:05 UTC)
+- 162 examples (58 gpt-oss-120b, 104 gpt-oss-20b) from 38 of 79 ideas.
+  [Numbers](../evidence/phase6/dataset-trial.txt).
+- Still needed: at least 3 more evaluation rows (9 for the aim of 66) from gpt-oss-120b on new ideas, and 95 more
+  training rows. Both models asked for waits of 516 s and 617 s; drafting stopped as agreed.
+- Run next: `draft --tokens <cap>` without `--model` first, then `--model openai/gpt-oss-20b`; then `sheets`, then
+  the two members check 60+ rows by hand. No AI may fill those cells.
+- P08.01 preparation: it needs the P05 gate (PR 260). Real recorded model replies and 429 answers can be read from
+  M13 traces of today's runs.
+
+## Earlier: P05.04 recorded done (2026-11-29)
 - PR 258 is in `dev`; the cluster runs `dev` 9f6057b; [smoke test and a real run](../evidence/phase5/P05.04-merged.txt).
 - The provider refused two scorer calls on quota (429) in that run; the app showed it and abstained.
 - Still open elsewhere: API-004 (Discover, P07.03), the Skeptic's `/objections` (P07.02, primary session). A failed

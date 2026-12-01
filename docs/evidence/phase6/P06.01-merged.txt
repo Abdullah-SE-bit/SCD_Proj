@@ -1,0 +1,9 @@
+P06.01 after the merge
+PR 283 (head c236902) merged into dev on 2026-11-30 19:55:00 UTC (merge a80777c); all 21 checks ended successfully
+or skipped. CI run (ci-gate):
+https://github.com/Abdullah-SE-bit/SCD_Proj/actions/runs/46499041268/job/142134755956
+Acceptance: no idea is in both splits (leakage test on the 414 examples; no held-out idea in train.jsonl) and the two
+members checked 65 evaluation rows (hand-check.txt).
+Still open, outside the acceptance: no example scores demand_pain 5 or differentiation 4 or 5, so FT-001 stays
+in_progress; FT-002 stays in_progress until the checked rows are used for evaluation (P06.04). Numbers:
+dataset-trial.txt.

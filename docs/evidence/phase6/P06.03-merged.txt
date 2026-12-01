@@ -1,0 +1,7 @@
+P06.03 after the merge
+PR 292 (head 2df24b1) merged into dev on 2026-12-01 16:08:06 UTC (merge c11b655); all 21 checks ended successfully.
+CI run (ci-gate):
+https://github.com/Abdullah-SE-bit/SCD_Proj/actions/runs/46683229248/job/142773708817
+Acceptance, "Fallback logged": the live run with the model server off scored 6 of 6 by fallback, each logged and
+traced (P06.03-serving.txt).
+Verification on dev (7be8864), 2026-12-01: pytest services/scorer -q, 62 passed.

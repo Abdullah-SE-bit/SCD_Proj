@@ -3,8 +3,10 @@
     python eval/verdict/labelling.py sheets            write one blank sheet per member (never overwrites)
     python eval/verdict/labelling.py check             report what is filled in and where typing is wrong
     python eval/verdict/labelling.py resolve-sheet     list the items for the members to settle together
-    python eval/verdict/labelling.py build             write labels.jsonl from the filled and settled sheets
+    python eval/verdict/labelling.py joint-sheet       members who labelled together: one sheet to add case types
+    python eval/verdict/labelling.py build             write labels.jsonl (from joint.csv if it exists)
 
+Labels made together are recorded as one joint label, marked so, with no agreement figure.
 Nothing here chooses a verdict. A blank or unknown value is reported, never filled in.
 """
 
@@ -21,6 +23,7 @@ CASE_TYPES = ("clear_go", "clear_no_go", "borderline", "thin_evidence")
 PROFILE = ("goal", "hours_per_week", "weeks_available", "team_size", "compute", "skills", "interests")
 SHEET = ("item_id", "idea", *PROFILE, "your_verdict", "date", "note")
 RESOLVE = ("item_id", "idea", *(f"verdict_{name}" for name in ANNOTATORS), "resolved_verdict", "case_type", "note")
+JOINT = ("item_id", "idea", *PROFILE, "joint_verdict", "date", "case_type", "note")
 PER_TYPE = 6
 
 
@@ -112,7 +115,49 @@ def make_resolve_sheet(folder: Path = HERE) -> Path:
     return path
 
 
-def build(folder: Path = HERE) -> list[dict]:
+def joint_path(folder: Path) -> Path:
+    return folder / "sheets" / "joint.csv"
+
+
+def make_joint_sheet(folder: Path = HERE) -> Path:
+    """Copy the one set of verdicts the members made together. Sheets that differ were not made that way."""
+    found, problems = labels(folder)
+    differ = [i for i, given in found.items()
+              if len(given) < len(ANNOTATORS) or len({label["verdict"] for label in given}) > 1]
+    if problems or differ:
+        raise Problem(f"both sheets must be full and say the same: {len(differ)} items do not, "
+                      f"{len(problems)} typing problems")
+    path = joint_path(folder)
+    if path.exists():
+        raise Problem("joint.csv already exists; it is not overwritten")
+    typed = read_csv(sheet_path(folder, ANNOTATORS[0]))
+    rows = [{**{key: typed[item_id][key] for key in ("item_id", "idea", *PROFILE, "date", "note")},
+             "joint_verdict": given[0]["verdict"], "case_type": ""} for item_id, given in found.items()]
+    write_csv(path, JOINT, rows)
+    return path
+
+
+def joint_records(folder: Path) -> tuple[list[dict], list[str]]:
+    """(complete records, what is missing or mistyped) from the joint sheet."""
+    rows = read_csv(joint_path(folder))
+    records, problems = [], []
+    for item in ideas(folder):
+        item_id = item["item_id"]
+        row = rows.get(item_id, {})
+        verdict = (row.get("joint_verdict") or "").strip().upper()
+        case_type = (row.get("case_type") or "").strip().lower()
+        date = (row.get("date") or "").strip()
+        if verdict not in VERDICTS or case_type not in CASE_TYPES or not date:
+            problems.append(f"{item_id}: verdict, date or case type is blank or unknown")
+            continue
+        label = {"annotator": "+".join(ANNOTATORS), "verdict": verdict, "at": date}
+        records.append({**item, "case_type": case_type, "labelling": "joint", "labels": [label],
+                        "resolved_verdict": verdict})
+    return records, problems
+
+
+def settled_records(folder: Path) -> tuple[list[dict], list[str]]:
+    """(records, problems) from two separate sheets and the sheet that settles them."""
     found, problems = labels(folder)
     settled = read_csv(folder / "sheets" / "resolve.csv")
     records = []
@@ -126,6 +171,11 @@ def build(folder: Path = HERE) -> list[dict]:
         if verdict not in VERDICTS or case_type not in CASE_TYPES:
             problems.append(f"{item_id}: resolved verdict or case type is blank or unknown")
         records.append({**item, "case_type": case_type, "labels": found[item_id], "resolved_verdict": verdict})
+    return records, problems
+
+
+def build(folder: Path = HERE) -> list[dict]:
+    records, problems = (joint_records if joint_path(folder).is_file() else settled_records)(folder)
     if problems:
         raise Problem("; ".join(problems[:10]) + (f" (and {len(problems) - 10} more)" if len(problems) > 10 else ""))
     (folder / "labels.jsonl").write_bytes("".join(json.dumps(r) + "\n" for r in records).encode())
@@ -137,6 +187,11 @@ def main(argv: list[str], folder: Path = HERE) -> int:
     try:
         if command == "sheets":
             print("written:", ", ".join(p.name for p in make_sheets(folder)) or "nothing (the sheets already exist)")
+        elif command == "check" and joint_path(folder).is_file():
+            records, problems = joint_records(folder)
+            print(f"labelled together (joint.csv): {len(records)} of {len(ideas(folder))} complete; "
+                  "no agreement figure")
+            print("\n".join(problems) or "no typing problems")
         elif command == "check":
             found, problems = labels(folder)
             for name in ANNOTATORS:
@@ -148,6 +203,8 @@ def main(argv: list[str], folder: Path = HERE) -> int:
             print("\n".join(problems) or "no typing problems")
         elif command == "resolve-sheet":
             print("written:", make_resolve_sheet(folder).name)
+        elif command == "joint-sheet":
+            print("written:", make_joint_sheet(folder).name)
         elif command == "build":
             records = build(folder)
             counts = Counter(r["case_type"] for r in records)

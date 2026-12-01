@@ -1,0 +1,7 @@
+P06.04 after the merge
+PR 295 (head 3e14b3f) merged into dev on 2026-12-01 16:33:55 UTC (merge 7be8864); all 21 checks ended successfully.
+CI run (ci-gate):
+https://github.com/Abdullah-SE-bit/SCD_Proj/actions/runs/46691246915/job/142803146891
+Acceptance, "All metrics measured": error, within 1 point, valid-JSON rate, real-evidence-id share, latency, tokens
+and cost for all three models (P06.04-comparison.txt).
+Verification on dev (7be8864), 2026-12-01: pytest jobs/evaluation -q, 25 passed.

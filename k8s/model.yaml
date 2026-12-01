@@ -1,0 +1,60 @@
+# M10's served model (M10-001, FT-007): llama.cpp serving the quantised fine-tuned model from a volume.
+# The weights are not in git: k8s/import_model.sh copies the file in through the model-import Job, which checks it
+# against the checksum below (K8S-003). Until a model is imported the pod is not ready and the scorer falls back.
+apiVersion: v1
+kind: ConfigMap
+metadata: { name: model-info, namespace: idea-validator, labels: { app: model-server } }
+data:
+  # scorer-q4_k_m.gguf of the training run recorded in docs/evidence/phase6/ (P06.02)
+  SHA256: 44fe65ededacd3210f940bdef6f8e3830910fdb6747a7913325059e4ab784dd1
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata: { name: model-files, namespace: idea-validator, labels: { app: model-server } }
+spec: { accessModes: [ReadWriteOnce], resources: { requests: { storage: 3Gi } } }
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: { name: model-server, namespace: idea-validator, labels: { app: model-server } }
+spec:
+  replicas: 1
+  strategy: { type: RollingUpdate, rollingUpdate: { maxUnavailable: 0, maxSurge: 1 } }
+  selector: { matchLabels: { app: model-server } }
+  template:
+    metadata: { labels: { app: model-server } }
+    spec:
+      automountServiceAccountToken: false
+      enableServiceLinks: false
+      securityContext: { runAsNonRoot: true, runAsUser: 10001, runAsGroup: 10001, fsGroup: 10001, seccompProfile: { type: RuntimeDefault } }
+      containers:
+        - name: model-server
+          # llama.cpp server, build 12888, pinned by digest (the model was converted with release b12868)
+          image: ghcr.io/ggml-org/llama.cpp@sha256:11db9939fa0e13f9710791550f6f1b9601ebb9a4c70d63b6aae828d69bb82e6f
+          imagePullPolicy: IfNotPresent
+          # One request at a time: others queue. Two slots and one slot answered six prompts in about the same time.
+          args: [--model, /models/scorer.gguf, --alias, scd-scorer-q4_k_m, --host, 0.0.0.0, --port, "8000",
+                 --ctx-size, "4096", --parallel, "1", --threads, "6"]
+          ports: [{ containerPort: 8000 }]
+          volumeMounts:
+            - { name: model-files, mountPath: /models, readOnly: true }
+            - { name: tmp, mountPath: /tmp }
+          startupProbe: { httpGet: { path: /health, port: 8000 }, periodSeconds: 5, failureThreshold: 120 }
+          readinessProbe: { httpGet: { path: /health, port: 8000 }, periodSeconds: 5 }
+          livenessProbe: { httpGet: { path: /health, port: 8000 }, periodSeconds: 10, failureThreshold: 6 }
+          resources:
+            requests: { cpu: 500m, memory: 1200Mi }
+            limits: { cpu: "6", memory: 2500Mi }
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities: { drop: [ALL] }
+            readOnlyRootFilesystem: true
+      volumes:
+        - { name: model-files, persistentVolumeClaim: { claimName: model-files } }
+        - { name: tmp, emptyDir: {} }
+---
+apiVersion: v1
+kind: Service
+metadata: { name: model-server, namespace: idea-validator, labels: { app: model-server } }
+spec:
+  selector: { app: model-server }
+  ports: [{ port: 8000, targetPort: 8000 }]

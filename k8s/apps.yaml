@@ -58,6 +58,7 @@ spec:
           imagePullPolicy: IfNotPresent
           ports: [{ containerPort: 8000 }]
           env:
+            - { name: TRACE_URL, valueFrom: { configMapKeyRef: { name: app-config, key: TRACE_URL } } }
             - { name: JWT_SIGNING_KEY, valueFrom: { secretKeyRef: { name: jwt-secret, key: JWT_SIGNING_KEY } } }
           readinessProbe: { httpGet: { path: /ready, port: 8000 }, periodSeconds: 5 }
           livenessProbe: { httpGet: { path: /health, port: 8000 }, periodSeconds: 10, initialDelaySeconds: 5 }
@@ -184,19 +185,22 @@ spec:
     spec:
       automountServiceAccountToken: false
       enableServiceLinks: false
-      securityContext: { runAsNonRoot: true, runAsUser: 10001, runAsGroup: 10001, seccompProfile: { type: RuntimeDefault } }
+      securityContext: { runAsNonRoot: true, runAsUser: 10001, runAsGroup: 10001, fsGroup: 10001, seccompProfile: { type: RuntimeDefault } }
       containers:
         - name: tools
           image: services-tools:dev
           imagePullPolicy: IfNotPresent
           ports: [{ containerPort: 8000 }]
           env:
+            - { name: BUDGET_FILE, value: /budget/day.json }
             - { name: TRACE_URL, valueFrom: { configMapKeyRef: { name: app-config, key: TRACE_URL } } }
             - { name: HOSTED_LLM_API_KEY, valueFrom: { secretKeyRef: { name: api-keys, key: HOSTED_LLM_API_KEY, optional: true } } }
             - { name: HOSTED_LLM_BASE_URL, valueFrom: { secretKeyRef: { name: api-keys, key: HOSTED_LLM_BASE_URL, optional: true } } }
             - { name: HOSTED_LLM_MODEL, valueFrom: { secretKeyRef: { name: api-keys, key: HOSTED_LLM_MODEL, optional: true } } }
+            - { name: GEMINI_API_KEY, valueFrom: { secretKeyRef: { name: api-keys, key: GEMINI_API_KEY, optional: true } } }
             - { name: GITHUB_API_TOKEN, valueFrom: { secretKeyRef: { name: api-keys, key: GITHUB_API_TOKEN, optional: true } } }
             - { name: PRODUCT_HUNT_TOKEN, valueFrom: { secretKeyRef: { name: api-keys, key: PRODUCT_HUNT_TOKEN, optional: true } } }
+          volumeMounts: [{ name: budget, mountPath: /budget }]
           readinessProbe: { httpGet: { path: /ready, port: 8000 }, periodSeconds: 5 }
           livenessProbe: { httpGet: { path: /health, port: 8000 }, periodSeconds: 10, initialDelaySeconds: 5 }
           resources:
@@ -206,6 +210,15 @@ spec:
             allowPrivilegeEscalation: false
             capabilities: { drop: [ALL] }
             readOnlyRootFilesystem: true
+      volumes:
+        - { name: budget, persistentVolumeClaim: { claimName: tools-budget } }
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata: { name: tools-budget, namespace: idea-validator, labels: { app: tools } }
+spec:
+  accessModes: [ReadWriteOnce]
+  resources: { requests: { storage: 10Mi } }
 ---
 apiVersion: v1
 kind: Service
@@ -355,6 +368,8 @@ spec:
           image: services-ideation:dev
           imagePullPolicy: IfNotPresent
           ports: [{ containerPort: 8000 }]
+          env:
+            - { name: TRACE_URL, valueFrom: { configMapKeyRef: { name: app-config, key: TRACE_URL } } }
           readinessProbe: { httpGet: { path: /ready, port: 8000 }, periodSeconds: 5 }
           livenessProbe: { httpGet: { path: /health, port: 8000 }, periodSeconds: 10, initialDelaySeconds: 5 }
           resources:
@@ -427,6 +442,9 @@ spec:
           image: services-scorer:dev
           imagePullPolicy: IfNotPresent
           ports: [{ containerPort: 8000 }]
+          env:
+            - { name: MODEL_URL, value: "http://model-server:8000" }
+            - { name: TRACE_URL, valueFrom: { configMapKeyRef: { name: app-config, key: TRACE_URL } } }
           readinessProbe: { httpGet: { path: /ready, port: 8000 }, periodSeconds: 5 }
           livenessProbe: { httpGet: { path: /health, port: 8000 }, periodSeconds: 10, initialDelaySeconds: 5 }
           resources:
@@ -464,6 +482,7 @@ spec:
           imagePullPolicy: IfNotPresent
           ports: [{ containerPort: 8000 }]
           env:
+            - { name: TRACE_URL, valueFrom: { configMapKeyRef: { name: app-config, key: TRACE_URL } } }
             - { name: VERDICT_CONFIG, value: /config/verdict.json }
           volumeMounts: [{ name: config, mountPath: /config, readOnly: true }]
           readinessProbe: { httpGet: { path: /ready, port: 8000 }, periodSeconds: 5 }
@@ -501,6 +520,8 @@ spec:
           image: services-critic:dev
           imagePullPolicy: IfNotPresent
           ports: [{ containerPort: 8000 }]
+          env:
+            - { name: TRACE_URL, valueFrom: { configMapKeyRef: { name: app-config, key: TRACE_URL } } }
           readinessProbe: { httpGet: { path: /ready, port: 8000 }, periodSeconds: 5 }
           livenessProbe: { httpGet: { path: /health, port: 8000 }, periodSeconds: 10, initialDelaySeconds: 5 }
           resources:

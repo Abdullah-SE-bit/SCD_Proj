@@ -1,0 +1,43 @@
+# The fine-tuned model import Job (K8S-003). It waits for k8s/import_model.sh to copy the file into the volume, then
+# lets the model server have it only if it matches the recorded checksum. Not in the kustomization: it needs the copy.
+apiVersion: batch/v1
+kind: Job
+metadata: { name: model-import, namespace: idea-validator, labels: { app: model-import } }
+spec:
+  backoffLimit: 0
+  activeDeadlineSeconds: 1800
+  template:
+    metadata: { labels: { app: model-import } }
+    spec:
+      restartPolicy: Never
+      automountServiceAccountToken: false
+      enableServiceLinks: false
+      securityContext: { runAsNonRoot: true, runAsUser: 10001, runAsGroup: 10001, fsGroup: 10001, seccompProfile: { type: RuntimeDefault } }
+      containers:
+        - name: model-import
+          image: python:3.12-alpine@sha256:c5ba3deef00c7758561a0f03c26f44f10589263d40e732b8748e0d1f38f6dd89
+          command: [sh, -c]
+          args:
+            - |
+              set -eu
+              cd /models
+              echo "waiting for the model file"
+              until [ -f /tmp/copied ]; do sleep 2; done
+              echo "$SHA256  incoming.gguf" | sha256sum -c -
+              mv incoming.gguf scorer.gguf
+              echo "model imported"
+          env:
+            - { name: SHA256, valueFrom: { configMapKeyRef: { name: model-info, key: SHA256 } } }
+          volumeMounts:
+            - { name: model-files, mountPath: /models }
+            - { name: tmp, mountPath: /tmp }
+          resources:
+            requests: { cpu: 50m, memory: 64Mi }
+            limits: { cpu: "2", memory: 512Mi }
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities: { drop: [ALL] }
+            readOnlyRootFilesystem: true
+      volumes:
+        - { name: model-files, persistentVolumeClaim: { claimName: model-files } }
+        - { name: tmp, emptyDir: {} }

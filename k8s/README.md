@@ -11,6 +11,8 @@ See [DeploymentArchitecture](../docs/architecture/DeploymentArchitecture.md).
 | `data.yaml` | Postgres and Qdrant with volume claims, Redis |
 | `apps.yaml` | one Deployment and Service per module, rolling update with `maxUnavailable: 0` |
 | `jobs.yaml` | ingestion CronJob |
+| `model.yaml` | the model server (llama.cpp), its Service, model volume and the model's checksum |
+| `model-import.yaml`, `import_model.sh` | the model import Job and the script that copies the file in |
 | `ingress.yaml`, `ingress-controller.yaml` | single entry point (Traefik) |
 
 Secrets are never in these files: `deploy.sh` generates `db-secret`; `load_secrets.sh` creates `api-keys` from
@@ -26,6 +28,17 @@ sh scripts/cluster_up.sh
 Creates the one-node kind cluster `idea-validator` (Kubernetes 1.36.4) with Calico 3.33.1 and switches the kubectl
 context to `kind-idea-validator`. The node image is pinned by digest and the Calico manifest by checksum.
 Delete it with `kind delete cluster --name idea-validator`.
+
+## The fine-tuned model
+The weights are not in git. Take `scorer-q4_k_m.gguf` from the training run (`jobs/finetune/colab/README.md`) and, from
+the repository root, before or after `deploy.sh`:
+
+```sh
+sh k8s/import_model.sh path/to/scorer-q4_k_m.gguf
+```
+
+The Job refuses a file whose SHA-256 differs from `model.yaml`. After a new training run, change the checksum there.
+`deploy.sh` waits for the model server, so on a new cluster import the model first.
 
 ## Network policies
 Applied by `deploy.sh`. To test them:

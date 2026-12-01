@@ -1,0 +1,19 @@
+Scorer and the provider's rate limit, 2026-11-30, kind cluster, model openai/gpt-oss-120b (Groq free tier).
+
+== Before the change (scorer at 667d399), Discover run 2d2008f19f714ef3b70f60eace450d71
+In the traces of its three idea checks 4 model calls answered 429 after M5's own waits, asking for 4, 8, 11 and 14 s.
+The scorer did not ask again, so those dimensions were reported "the scoring model is unavailable".
+
+== After the change (scorer at 8454d53, tools at 5e614ed)
+Unit tests: services/scorer/test_scorer.py (wait once, at most 30 s; other refusals unchanged).
+A third live run, to see it work, did not reach scoring:
+started 2026-11-30T05:49:11Z register 201
+profile saved 200
+discover 200 {'run_id': '01eb2046283b4094abfc4cbe68137773'}
+0 s debate []
+60 s failed []
+finished 2026-11-30T05:50:12Z state failed error the idea debate could not finish; try again later seconds 60.4
+usage {'caps': {'tokens': 80000, 'pages': 120, 'steps': 150, 'cost_usd': 0.75}, 'used': {'tokens': 0.0, 'pages': 0.0, 'steps': 2.0, 'cost_usd': 0.0}, 'pending': None}
+Its trace: debate round 1 finished (5 model calls), and the second call of round 2 was answered 429 asking for a wait of
+373 s, longer than the debate waits (300 s). A wait of that length is the provider's longer-window token limit, not the
+per-minute one. The scorer's new wait has therefore NOT been seen on the cluster.

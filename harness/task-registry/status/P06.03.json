@@ -1,0 +1,10 @@
+{
+ "status": "done",
+ "pr": "https://github.com/Abdullah-SE-bit/SCD_Proj/pull/292",
+ "evidence": [
+  "docs/evidence/phase6/P06.03-serving.txt",
+  "services/scorer/test_scorer.py",
+  "k8s/model.yaml",
+  "docs/evidence/phase6/P06.03-merged.txt"
+ ]
+}

@@ -123,9 +123,11 @@
 ## P05.06 follow-up: daily token cap raised to 600,000
 - The owner approved 600,000 tokens a day (all models together) on 2026-11-29. Per-run caps are unchanged.
 - The count is in M5's memory: it starts again when the tools pod restarts, so batch jobs keep their own ledger.
+
 ## P05.02 follow-up: input rail at intake
 - Done: intake checks the idea, title and claims with M12 `/input`; refused input ends the run with the reason, and an unreachable rail ends it too.
 - Run once in the cluster (`docs/evidence/phase5/live-cluster-run-3.txt`): the critic received the input checks and the run passed them. Three of six model calls were refused (429, retry after 316 to 426 s), most likely the daily quota of `openai/gpt-oss-120b`, so the new feasibility instruction (PR 248) is still not seen working in the cluster.
+
 ## P04.01 follow-up: three allowed Groq models
 - Done: `/llm` takes an optional `model` (`openai/gpt-oss-120b`, `openai/gpt-oss-20b`, `qwen/qwen3.8-27b`); without it the configured model answers. In a first test a few minutes earlier all three answered; in the recorded one the two gpt-oss models answered and qwen was refused (429, no `retry_after`) (`docs/evidence/phase5/three-models.txt`). Do not rely on qwen.
 - Not shown: that their daily quotas are independent. Groq's limits page lists limits per model; the drafting run will show it.
@@ -142,3 +144,90 @@
 - The run used `openai/gpt-oss-20b` (set on the tools deployment, then restored); `openai/gpt-oss-120b` was over its
   quota (`gate-demo-attempt1.txt`).
 - Open: the Skeptic does not run until P07.02 adds `/objections`.
+
+## P07.02 (https://github.com/Abdullah-SE-bit/SCD_Proj/pull/263)
+- Done: `services/ideation` serves `/debate` and `/objections` (README there). A caller of `/debate` must allow
+  several minutes.
+- Real run (`docs/evidence/phase7/P07.02-live.txt`): three rounds, 15 model calls, 17,571 tokens, 139.6 s, one idea
+  kept and three dropped, on `qwen/qwen3.8-27b`; the two gpt-oss models were over quota.
+- Not done: Discover workflow and screen (P07.03); `TRACE_URL` for the deployed ideation service (P01.04 manifests);
+  a deployed run on the configured model.
+
+## P01.04 follow-up: README status and tracing for ideation and critic
+- Done: README says what works and what is not built; ideation and critic send traces. Cluster redeployed at 0cd9bbe (dev b9c5968 plus this change) and the smoke test passed (`docs/evidence/phase5/redeploy-smoke.txt`).
+
+## P04.01 follow-up: cut-off JSON answers (2026-11-30)
+- The first live Discover run failed: the provider answers 400 in JSON mode when max_tokens (reasoning included) cuts the answer off.
+- M5 now repeats such a request once with 4096 output tokens and charges the refused attempt to the run and day budgets.
+- Second live run finished (docs/evidence/phase7/P07.02-discover-live.txt). Open: scorers give up on a rate limit M5 could not wait out, and the orchestrator does not count tokens against its run budget.
+
+## P05.06 follow-up: run token budget (2026-11-30)
+- The orchestrator now reads each run's tokens and cost from M13 after every step and asks for approval before scoring, the challenge round, the debate or Discover's idea checks would pass the run budget.
+- Live: one idea check showed 6717 tokens, equal to the traced use (docs/evidence/phase5/P05.06-run-tokens.txt). The approval pause on tokens is test-covered only.
+- M5's refused, repeated attempts are charged by M5 but not traced, so a run's count can be slightly low.
+
+## P05.05 follow-up: traces from every module (2026-11-30)
+- gateway, scorer, verdict, the input rail (allowed inputs too) and profile writes now record under the run id; a test fails if a service records nothing or has no TRACE_URL on the cluster.
+- Live: one Validate run left 39 records from ten services and its replay reproduced the decision (docs/evidence/phase5/P05.05-all-modules-live.txt). Five dimensions abstained because the provider rate limit asked for 10 to 20 minutes.
+- Discover's ideation and analyst records were not part of that run.
+
+## P01.04 follow-up: trace address for gateway, scorer and verdict (2026-11-30)
+- gateway, scorer and verdict now get TRACE_URL from app-config, as the other services do. Without it their trace records (P05.05 follow-up) are not sent.
+- No network policy change: calls inside the namespace are already allowed.
+
+## P00.05 follow-up: GEMINI_API_KEY in the key names (2026-11-30)
+- load_secrets.sh copies GEMINI_API_KEY from .env into the cluster secret, and .env.example lists the name.
+- The deployment reads it after the P04.01 Gemini follow-up is merged and applied.
+
+## P04.01 follow-up: Google Gemini as a second provider (2026-11-30)
+- M5 sends gemini- models to Google with GEMINI_API_KEY and all others to Groq with HOSTED_LLM_API_KEY. A key never goes to the other provider.
+- Live: gemini-3.5-flash-lite and gemini-3.1-flash-lite answered valid JSON and one Validate run finished in 20 s (docs/evidence/phase4/P04.01-gemini-live.txt). Gemma did not answer JSON and was left out. Scoring quality and Google's rate-limit reply are untested. The cluster's configured model is unchanged.
+- Google's unpaid terms let it use and review what is sent: use made-up ideas and profiles.
+- jobs/finetune may name gemini-3.1-flash-lite once this is deployed.
+
+## P04.01 follow-up: wait for Google's rate limit (2026-11-30)
+- Google's 429 has no retry-after header; M5 now reads retryDelay from the body, adds a second and waits as it does for Groq.
+- Live: Discover on gemini-3.5-flash-lite finished in 60 s with all 29 model calls answered (docs/evidence/phase4/P04.01-gemini-wait.txt).
+- Open: the learning dimension often abstains on this model (scorer prompt, P05.01); a daily-limit refusal is untested.
+
+## Model switch to Gemini (2026-11-30)
+- The owner chose gemini-3.5-flash-lite as the app's model. It is a setting in `.env` and the cluster secret, not in the repository; M5's answer confirmed the model after the restart.
+- Drafting names gemini-3.1-flash-lite so the app keeps its own 500 requests a day.
+- Earlier live evidence in this repository was made with Groq models and stays as recorded.
+
+## P09.01: verdict labels made together (2026-12-01)
+- The owner reported that the two members labelled the 24 verdict ideas together; the two sheets were identical.
+- They are recorded as joint labels, with no agreement figure (docs/decisions/DDR-003-joint-verdict-labels.md).
+- The members filled the case types; `eval/verdict/labels.jsonl` holds 24 records: clear_go 8, clear_no_go 5,
+  borderline 8, thin_evidence 3 (docs/evidence/phase9/P09.01-labels.txt).
+- All four case types of TUN-001 are present. The project's own aim of 6 per type is not met for clear_no_go and
+  thin_evidence; the owner decides whether to add ideas.
+
+## P09.01 recorded done (2026-12-01)
+- PR 282 is in dev with green checks (docs/evidence/phase9/P09.01-merged.txt).
+- Labels are joint, no agreement figure (DDR-003); 24 ideas: clear_go 8, clear_no_go 5, borderline 8, thin_evidence 3.
+- P08.02 can be claimed. P09.02 and the P09 gate still wait on the P08 gate.
+
+## P04.01 follow-up: the daily token count survives restarts (2026-12-01)
+- M5 kept the day count in memory, so each restart gave a new budget; traces showed 623,381 tokens on 2026-11-30 against 600,000.
+- It is now a file on the tools-budget volume (BUDGET_FILE). Live check: docs/evidence/phase4/P04.01-day-budget.txt.
+- A probe file /budget/probe.json is left on that volume; it is not read by M5.
+- Run budgets are still in memory.
+
+## P06.03: the fine-tuned model serves, with a hosted fallback (2026-12-01)
+- model-server (llama.cpp, k8s/model.yaml) serves scorer-q4_k_m.gguf; import it once with `sh k8s/import_model.sh <file>`.
+- The scorer asks it first (MODEL_URL) and falls back to the hosted model when unreachable, too slow (130 s) or twice invalid.
+- Live: 6 of 6 from the served model; with the server off, 6 of 6 by fallback (docs/evidence/phase6/P06.03-serving.txt).
+- One score takes 20 to 35 s on CPU and requests queue: under load some scores will fall back.
+- metrics-server v0.8.0 was installed by hand; P10.01 adds it to cluster_up.sh. Recorded in_review; the P06 gate records done.
+
+## P06.04: base, fine-tuned and hosted compared (2026-12-01)
+- 65 hand-checked rows, each model once: mean absolute error base 2.36, fine-tuned 1.14, hosted 0.82; within 1 point 39 %, 62 %, 73 %.
+- The fine-tuned model is as slow as the base one on CPU (16 s a score; hosted 2 s) and never abstains.
+- Failure case ft005:competition and the limits: eval/scoring/README.md. Recorded in_review; the P06 gate records done.
+
+## P06.03: recorded done (2026-12-01)
+- Merged by PR 292 with 21 checks (docs/evidence/phase6/P06.03-merged.txt). The scorer tests pass on dev.
+
+## P06.04: recorded done (2026-12-01)
+- Merged by PR 295 with 21 checks (docs/evidence/phase6/P06.04-merged.txt). The evaluation tests pass on dev.

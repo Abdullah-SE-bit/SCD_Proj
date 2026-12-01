@@ -1,0 +1,12 @@
+{
+ "status": "in_review",
+ "pr": "https://github.com/Abdullah-SE-bit/SCD_Proj/pull/287",
+ "evidence": [
+  "docs/evidence/phase8/P08.02-live-run.txt",
+  "docs/evidence/phase8/P08.02-full-evaluation.txt",
+  "docs/evidence/phase8/P08.02-full-evaluation-report.json",
+  "docs/evidence/screenshots/dashboard.png",
+  "docs/evidence/screenshots/drift.png",
+  "docs/evidence/phase8/P08.02-merged.txt"
+ ]
+}

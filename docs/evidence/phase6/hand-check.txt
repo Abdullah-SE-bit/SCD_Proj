@@ -1,0 +1,25 @@
+P06.01 hand check of the evaluation rows, 2026-11-29 (about 18:10 UTC)
+
+Source: the project owner told the Claude Code session on 2026-11-29 that Demidoga had given 38 scores and
+Abdullah-SE-bit 39. The scores were typed into eval/scoring/sheets in the SCD_Proj_demidoga clone. Claude typed no
+score and changed none: compared with the blank sheets in the previous commit, only the columns your_score and date
+differ, in the same rows.
+
+$ python -m scd_finetune.job check
+{"job": "finetune", "checked_rows": 65, "required": 60, "problems": []}
+
+$ python -m scd_finetune.job build        (exit 0; writes eval/scoring/eval.jsonl)
+
+Sheets: 39 rows (Abdullah-SE-bit) and 38 (Demidoga), no blank, one "skip" each, so 65 of 67 held-out rows are checked.
+eval.jsonl: 65 rows, all valid against contracts/schemas/training-example.schema.json; checked_by names one member on
+55 rows and both on 10.
+Checked rows by dimension: feasibility 16, competition 14, demand_pain 12, differentiation 9, learning 9, risk 5.
+The checked score differs from the AI draft on 45 of the 65 rows.
+  Against the drafts: Abdullah-SE-bit 38 scores, 9 equal, 24 within 1 point, mean difference 1.16.
+                      Demidoga        37 scores, 11 equal, 21 within 1 point, mean difference 1.23.
+Agreement on the 10 shared rows: 10 equal, 10 within 1 point.
+  The sheets are in one folder, so the files cannot show whether the members scored separately. Asked about the shared
+  rows, the project owner answered on 2026-11-29: "Yes, separately". That statement is the only support for calling it
+  agreement between independent raters.
+
+Not done: 105 of 300 training rows are drafted, so data/train.jsonl does not exist and P06.01 is not finished.

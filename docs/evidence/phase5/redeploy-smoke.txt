@@ -1,0 +1,10 @@
+Cluster redeployed from fix/P01.04-readme-tracing (images 0cd9bbe), 2026-11-29, then scripts/smoke_test.sh:
+
+OK: every workload is ready
+OK: 14 services answer /health and /ready
+OK: postgres, redis and qdrant answer
+OK: ingress serves the UI
+OK: UI to gateway through the ingress answers
+OK: register, log in, profile, history and cache metrics through the ingress
+OK: knowledge base search answers: [{"evidence_id": "card_8f3b96b989c15d5f#c0", "card_id": "card_8f3b96b989c15d5f",
+PASS: smoke test

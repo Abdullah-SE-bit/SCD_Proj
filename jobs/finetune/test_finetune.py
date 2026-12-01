@@ -6,7 +6,7 @@ from pathlib import Path
 
 import pytest
 from jsonschema import Draft202012Validator  # type: ignore[import-untyped]
-from scd_finetune import dataset, draft, job, scoring
+from scd_finetune import dataset, draft, job, scoring, train
 
 ROOT = Path(__file__).resolve().parents[2]
 HERE = Path(__file__).parent
@@ -233,6 +233,27 @@ def test_an_unreadable_idea_reply_gives_no_ideas():
     assert draft.new_ideas("education", EVIDENCE, lambda m, r: ("not json", "m"), [], []) == []
 
 
+@pytest.mark.parametrize("aim", [None, "Write only ideas that cannot work without breaking a law."])
+def test_an_aim_is_added_to_the_prompt_and_recorded_on_the_idea(aim):
+    asked = []
+
+    def model(messages, run_id):
+        asked.append(messages[0]["content"])
+        return json.dumps({"ideas": ["A flashcard maker for anatomy lectures"]}), "m"
+
+    found = draft.new_ideas("education", EVIDENCE, model, [], [], aim)
+    assert asked == [draft.IDEA_PROMPT + (f" This time: {aim}" if aim else "")]
+    assert found[0].get("aim") == aim
+
+
+def test_the_job_passes_the_aim_to_new_ideas(tmp_path, monkeypatch):
+    aims = []
+    monkeypatch.setattr(draft, "searcher", lambda base: lambda query: EVIDENCE)
+    monkeypatch.setattr(draft, "new_ideas", lambda *a: aims.append(a[-1]) or [])
+    job.main(["ideas", *project(tmp_path, 0), "--ideas", "1", "--aim", "Copy an existing product."])
+    assert aims and set(aims) == {"Copy an existing product."}
+
+
 # --- split, leakage, coverage ---------------------------------------------------------------------------------------
 
 def test_the_split_is_by_idea_and_stays_once_recorded():
@@ -370,6 +391,33 @@ def test_skip_leaves_a_row_out(tmp_path):
     assert dataset.collect(rows, held, tmp_path) == ([], [])
 
 
+def test_labelling_shows_blank_rows_and_saves_only_what_the_member_types(tmp_path):
+    sheets(tmp_path, drafted(30))
+    path = tmp_path / "sheets" / f"{dataset.ANNOTATORS[0]}.csv"
+    total, typed, shown = len(read(path)), iter(["seven", "", " 3.5 ", "SKIP", "q"]), []
+    left = dataset.label(path, ask=lambda prompt: next(typed), show=shown.append, today="2026-12-01")
+    first, second, third = read(path)[:3]
+    assert (first["your_score"], first["date"], second["your_score"]) == ("3.5", "2026-12-01", "skip")
+    assert third["your_score"] == "" and third["date"] == "" and left == total - 2
+    text = " ".join(shown)
+    assert first["idea"] in text and "card_0#c0" in text and dataset.EVAL_MODEL not in text
+
+    asked = []
+    dataset.label(path, ask=lambda prompt: asked.append(prompt) or "q", show=shown.append, today="2026-12-02")
+    assert len(asked) == 1 and read(path)[0] == first  # resumes at the first blank row, keeps the others
+
+
+def test_the_job_labels_the_sheet_of_the_member_named(tmp_path, monkeypatch, capsys):
+    at = project(tmp_path, 62)
+    assert job.main(["sheets", *at]) == 0
+    answers = iter(["2", "q"])
+    monkeypatch.setattr("builtins.input", lambda prompt: next(answers))
+    assert job.main(["label", "--member", dataset.ANNOTATORS[1], *at]) == 0
+    mine, other = (read(tmp_path / "eval/scoring/sheets" / f"{n}.csv") for n in reversed(dataset.ANNOTATORS))
+    assert mine[0]["your_score"] == "2" and not any(row["your_score"] for row in other)
+    assert job.main(["label", *at]) == 1 and "--member" in capsys.readouterr().out
+
+
 # --- the job ------------------------------------------------------------------------------------------------------
 
 def project(tmp_path, count):
@@ -394,8 +442,84 @@ def test_the_job_splits_then_refuses_to_build_without_enough_checks(tmp_path, ca
     assert json.loads((tmp_path / "eval/scoring/coverage.json").read_text("utf-8"))["train_rows"] == len(train)
 
 
-def test_too_few_training_rows_are_refused(tmp_path, capsys):
+def test_checking_can_start_before_the_training_rows_are_all_drafted(tmp_path, capsys):
     at = project(tmp_path, 20)
+    train = tmp_path / "jobs/finetune/data/train.jsonl"
+    assert job.main(["sheets", *at]) == 0
+    assert "246 more training rows" in capsys.readouterr().out and not train.exists()  # no short training file
+    split = (tmp_path / "eval/scoring/split.json").read_text("utf-8")
+    sheet = tmp_path / "eval/scoring/sheets" / f"{dataset.ANNOTATORS[0]}.csv"
+    fill(sheet, lambda row: "3")
+    filled = sheet.read_bytes()
+
+    dataset.write_jsonl(tmp_path / "jobs/finetune/data/drafts.jsonl", drafted(62))
+    assert job.main(["sheets", *at]) == 0
+    assert len(dataset.read_jsonl(train)) >= 300
+    assert (tmp_path / "eval/scoring/split.json").read_text("utf-8") == split and sheet.read_bytes() == filled
+
+
+def test_too_few_evaluation_rows_are_refused(tmp_path, capsys):
+    at = project(tmp_path, 5)
     assert job.main(["sheets", *at]) == 1
-    assert "300" in capsys.readouterr().out
+    assert "60 evaluation rows" in capsys.readouterr().out
     assert not (tmp_path / "eval/scoring/split.json").exists()
+
+
+# --- training (P06.02) --------------------------------------------------------------------------------------------
+
+def answered(number, dimension="risk"):
+    return {"idea_id": f"ft{number:03d}", "dimension": dimension, "messages": [
+        {"role": "system", "content": "rules"},
+        {"role": "user", "content": json.dumps({"idea": f"idea{number} word{number} thing{number}"})},
+        {"role": "assistant", "content": "{}"}]}
+
+
+def test_the_validation_rows_are_whole_ideas_and_the_same_every_run():
+    rows = [answered(n, d) for n in range(1, 21) for d in ("risk", "learning")]
+    kept, validation = train.validation_split(rows, 0.1)
+    assert len(validation) == 4 and len(kept) == 36
+    assert not {row["idea_id"] for row in kept} & {row["idea_id"] for row in validation}
+    assert train.validation_split(rows[::-1], 0.1)[1] == validation[::-1]
+
+
+def test_the_loss_counts_the_answer_only():
+    row = answered(1)
+    assert train.pairs([row]) == [{"prompt": row["messages"][:2], "completion": row["messages"][2:]}]
+
+
+def training_files(tmp_path, rows, held):
+    project(tmp_path, 0)
+    dataset.write_jsonl(tmp_path / "jobs/finetune/data/train.jsonl", rows)
+    dataset.write_jsonl(tmp_path / "jobs/finetune/data/drafts.jsonl", rows)
+    (tmp_path / "eval/scoring").mkdir(parents=True, exist_ok=True)
+    (tmp_path / "eval/scoring/split.json").write_text(json.dumps({"eval_ideas": held}), "utf-8")
+    return tmp_path
+
+
+def test_training_takes_a_full_clean_training_file(tmp_path):
+    rows = [answered(n) for n in range(1, dataset.TRAIN_REQUIRED + 1)]
+    assert train.training_rows(training_files(tmp_path, rows, ["ft999"])) == rows
+
+
+@pytest.mark.parametrize("count, held, error", [(dataset.TRAIN_REQUIRED - 1, [], ValueError),
+                                                (dataset.TRAIN_REQUIRED, ["ft001"], dataset.Leakage)])
+def test_training_refuses_a_short_file_or_a_held_out_idea(tmp_path, count, held, error):
+    root = training_files(tmp_path, [answered(n) for n in range(1, count + 1)], held)
+    with pytest.raises(error):
+        train.training_rows(root)
+
+
+def test_without_a_gpu_or_libraries_a_short_file_stops_the_run_with_a_reason(tmp_path, capsys):
+    root = training_files(tmp_path, [answered(1)], [])
+    assert train.main(["--root", str(root), "--out", str(tmp_path / "out")]) == 1
+    assert "300 are needed" in capsys.readouterr().out
+
+
+@pytest.mark.parametrize("host", ["colab", "kaggle"])
+def test_the_notebook_runs_the_training_module_and_the_pinned_libraries(host):
+    notebook = json.loads((ROOT / f"jobs/finetune/{host}/train.ipynb").read_text("utf-8"))
+    code = "".join("".join(cell["source"]) for cell in notebook["cells"] if cell["cell_type"] == "code")
+    assert "python -m scd_finetune.train" in code
+    assert "jobs/finetune/requirements-train.txt" in code
+    pinned = (ROOT / "jobs/finetune/requirements-train.txt").read_text("utf-8").split("\n")
+    assert all("==" in line for line in pinned if line and not line.startswith("#"))

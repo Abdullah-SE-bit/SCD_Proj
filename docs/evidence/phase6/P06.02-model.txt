@@ -1,0 +1,3 @@
+44fe65ededacd3210f940bdef6f8e3830910fdb6747a7913325059e4ab784dd1  scorer-q4_k_m.gguf
+986048160 bytes
+llama.cpp b12868, quantisation Q4_K_M

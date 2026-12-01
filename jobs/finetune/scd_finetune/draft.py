@@ -174,11 +174,15 @@ def searcher(base: str, send: Send = http_post) -> Search:
 
 
 def new_ideas(topic: str, evidence: list[dict[str, Any]], ask: scoring.Ask, excluded: list[str],
-              known: list[Row]) -> list[Row]:
-    """Idea records for a topic. Ideas of the verdict set and repeats of known ones are left out."""
+              known: list[Row], aim: str | None = None) -> list[Row]:
+    """Idea records for a topic. Ideas of the verdict set and repeats of known ones are left out.
+
+    An aim asks for a kind of idea, to fill a score level no example has. The scorer is not told it.
+    """
     shown = {"topic": topic, "cards": [e["quote"][:scoring.MAX_QUOTE] for e in evidence[:8]],
              "avoid": [row["idea"] for row in known if row["topic"] == topic]}
-    reply, model = ask([{"role": "system", "content": IDEA_PROMPT}, {"role": "user", "content": json.dumps(shown)}],
+    prompt = IDEA_PROMPT + (f" This time: {aim}" if aim else "")
+    reply, model = ask([{"role": "system", "content": prompt}, {"role": "user", "content": json.dumps(shown)}],
                        f"ft-ideas-{len(known)}")
     try:
         offered = json.loads(reply)["ideas"]
@@ -198,7 +202,8 @@ def new_ideas(topic: str, evidence: list[dict[str, Any]], ask: scoring.Ask, excl
         number += 1
         taken.append(text)
         found.append({"idea_id": f"ft{number:03d}", "idea": text, "topic": topic,
-                      "profile": PROFILES[number % len(PROFILES)], "model": model})
+                      "profile": PROFILES[number % len(PROFILES)], "model": model,
+                      **({"aim": aim} if aim else {})})
     return found
 
 

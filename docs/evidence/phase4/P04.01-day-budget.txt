@@ -1,0 +1,12 @@
+P04.01 follow-up: the day's token count on a volume (idea-validator, image services-tools:34f5032, 2026-11-30 20:55 UTC)
+No model call was made. The probe used its own file, /budget/probe.json, so the real count was not touched.
+
+$ kubectl --context kind-idea-validator -n idea-validator get pvc tools-budget -o custom-columns=NAME:.metadata.name,STATUS:.status.phase,SIZE:.status.capacity.storage
+NAME           STATUS   SIZE
+tools-budget   Bound    10Mi
+first pod: pod/tools-7486557878-k2v8j
+spent in this pod: 900
+after 'kubectl rollout restart deploy/tools', pod: pod/tools-77c47cd6cd-8t26c
+a new pod reads 900 spent; the cap is 600000
+BUDGET_FILE=/budget/day.json
+files on the volume: ['probe.json']

@@ -1,6 +1,6 @@
 """A student's Validate run end to end over HTTP: gateway, orchestrator, profile and agentops as real servers, with the
 real verdict engine and scorers. Model, search and critic replies are fixtures; nothing is measured.
-(USR-003, USR-006, USR-007, USR-008, USR-010, API-004, API-005)
+(USR-002, USR-003, USR-006, USR-007, USR-008, USR-010, DSC-004, API-004, API-005)
 """
 
 import importlib
@@ -16,7 +16,7 @@ import pytest
 ROOT = Path(__file__).resolve().parents[2]
 sys.path[:0] = [str(ROOT / "services" / name) for name in ("gateway", "orchestrator", "profile", "agentops")]
 
-from orchestrator_fakes import CITED, IDEA, World  # noqa: E402
+from orchestrator_fakes import CITED, IDEA, World, candidate, debate  # noqa: E402
 
 gateway = importlib.import_module("scd_gateway.app")
 upstream = importlib.import_module("scd_gateway.upstream")
@@ -168,3 +168,22 @@ def test_a_change_cannot_give_the_new_run_another_owner(student):
     new = student.call("POST", f"/ideas/{idea_id}/whatif", wanted)["run_id"]
     assert student.watch(new)["state"] == "done"  # another student's run would answer 404
     assert student.world.flows.get(new).user_id == student.world.flows.get(run_id).user_id
+
+
+def test_a_search_for_ideas_ends_ranked_with_cards_that_are_saved_and_can_be_changed(student):
+    student.world.debate = debate([candidate("Planner"), candidate("Quizzer")])
+    run_id = student.call("POST", "/discover", {"niche": "study tools"})["run_id"]
+    view = student.watch(run_id)
+    assert view["state"] == "done" and view["discover"]["complete"] and "user_id" not in view
+    ideas = view["discover"]["ideas"]
+    assert sorted(idea["title"] for idea in ideas) == ["Planner", "Quizzer"]
+    for idea in ideas:
+        card = student.call("GET", f"/runs/{idea['run_id']}")["card"]
+        assert card["verdict"]["verdict"] == idea["verdict"]["verdict"] and card["idea"]["saved"]
+    saved = student.call("GET", "/ideas")["ideas"]
+    assert sorted(item["title"] for item in saved) == ["Planner", "Quizzer"]
+
+    first = student.call("GET", f"/runs/{ideas[0]['run_id']}")["card"]
+    changed = student.call("POST", f"/ideas/{first['idea']['idea_id']}/whatif",
+                           {"run_id": first["run_id"], "profile": {"team_size": 4}})
+    assert student.watch(changed["run_id"])["card"]["idea"]["version"] == 2

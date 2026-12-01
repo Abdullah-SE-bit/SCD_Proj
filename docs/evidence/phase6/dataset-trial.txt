@@ -72,3 +72,89 @@ Second batch, 2026-11-29 about 09:40 to 10:03 UTC, `draft --model openai/gpt-oss
 
   Estimate for the rest: about 13 more rows from gpt-oss-120b on new ideas for evaluation and about 200 more training
   rows, near 430,000 tokens, with a few more ideas than the 79 held.
+
+Second run of 2026-11-29, about 14:00 UTC (PR from feat/P06.01-draft-data-2)
+  12 more examples: 4 on openai/gpt-oss-120b (idea ft042, stopped: "the model route asks to wait 516 s"), then 8 on
+  openai/gpt-oss-20b (stopped: "the model route asks to wait 617 s"). One 20b answer was refused by the scorer's
+  reader (wrong evidence ids) and not kept as given.
+  Now 162 examples (58 gpt-oss-120b, 104 gpt-oss-20b) from 38 of 79 ideas, 66 abstentions. Ledger 355,573 tokens for
+  the day (the ledger counts this job only; the app's own runs that day are not in it). Leakage test passed.
+  Evaluation split as it stands: 13 ideas, 57 rows (60 required, 66 aimed at); 105 rows left for training (200
+  needed).
+
+Third run of 2026-11-29, about 17:01 to 17:11 UTC (openai/gpt-oss-120b only)
+  10 more examples (ideas ft045, ft046 and four of ft047's six prompts). It stopped by itself: "the model route asks to
+  wait 424 s", and after that wait it was refused again at once (415 s).
+  Now 172 examples (68 gpt-oss-120b, 104 gpt-oss-20b) from 41 of 79 ideas, 72 abstentions. Ledger 377,010 tokens for
+  the day. Leakage test passed.
+  `sheets`: 16 ideas held out, 67 evaluation rows, written to eval/scoring/split.json. Two blank sheets: 39 rows for
+  Abdullah-SE-bit and 38 for Demidoga, 10 of them shared. `check` reports every row blank: none is checked.
+  ft047's two missing prompts (risk, learning) are not in the sheets; if drafted later they are neither checked nor
+  used for training.
+  Training: 105 of 300 rows, so data/train.jsonl is not written (195 more needed).
+  Draft score levels with no example: demand_pain 4 and 5, competition 0, differentiation 4 and 5, feasibility 0,
+  risk 0 and 1, learning 5 (eval/scoring/coverage.json).
+
+Fourth run of 2026-11-29, from about 18:27 UTC (openai/gpt-oss-20b, training rows)
+  Resumed after each wait the provider asked for, up to ten minutes at a time, until the session ended.
+  15 more examples. Now 187 (68 gpt-oss-120b, 119 gpt-oss-20b) from 45 of 79 ideas, 82 abstentions. Ledger 412,442
+  tokens for the day. Leakage test passed. Held-out rows 69 (65 checked; ft047's two late prompts are in no sheet).
+  Training: 118 of 300 rows (182 more needed). Levels with no example: demand_pain 4 and 5, competition 0,
+  differentiation 4 and 5, feasibility 0, risk 0, learning 5 (risk 1 now has one).
+
+First run of 2026-11-30, about 05:26 to 05:38 UTC (openai/gpt-oss-20b, training rows)
+  41 more examples, resumed after each wait the provider asked for. It stopped once when the tool layer was restarted
+  with a fix (the connection dropped; nothing was recorded for that prompt) and ended on "the model route asks to wait
+  609 s".
+  Now 228 examples (68 gpt-oss-120b, 160 gpt-oss-20b) from 55 of 79 ideas, 99 abstentions. Ledger 93,366 tokens for
+  the UTC day. Leakage test passed. Training: 159 of 300 rows (141 more needed). 24 ideas are not yet drafted: at the
+  rate so far they give about 100 rows, so more ideas will be needed.
+  Prompts that the provider answered 400 before that fix are among the abstentions; they were not recorded separately.
+
+Second run of 2026-11-30, about 06:19 to 07:15 UTC (openai/gpt-oss-20b and qwen/qwen3.8-27b, training rows)
+  qwen/qwen3.8-27b (a preview model at the provider) was used while openai/gpt-oss-20b had a wait. One prompt was
+  tried first (ft062 feasibility, accepted by the scorer's reader, not kept; its tokens are in the ledger).
+  21 more examples: 20 on qwen, 1 on 20b. 25 abstentions: 21 qwen, 4 20b; their reasons were not recorded. The
+  provider answered 429 without a wait to several qwen requests. The run ended when the session was closed.
+  Ten more ideas were added just before (89 in all).
+  Now 249 examples (68 gpt-oss-120b, 161 gpt-oss-20b, 20 qwen3.8-27b) from 60 of 89 ideas, 124 abstentions. Ledger
+  151,098 tokens for the UTC day (109,877 20b, 41,221 qwen). Leakage test passed; `check` reports no problems.
+  Training: 180 of 300 rows (120 more needed). Levels with no example: demand_pain 5, competition 0,
+  differentiation 4 and 5, feasibility 0, risk 0, learning 5.
+
+Third run of 2026-11-30, about 18:28 to 18:45 UTC (gemini-3.1-flash-lite and openai/gpt-oss-20b, training rows)
+  gemini-3.1-flash-lite, newly served by the tool layer (PR 277), was tried for the job: two requests timed out, two
+  tries of one prompt (ft071 competition) were accepted by the scorer's reader and not kept, and the drafting runs got
+  no kept example from it (one abstention). qwen was not used.
+  44 more examples, all openai/gpt-oss-20b. 15 abstentions: 14 20b, 1 Gemini; their reasons were not recorded.
+  It stopped on the job's own cap: 250,555 tokens for the UTC day (205,472 20b, 41,221 qwen, 3,862 Gemini).
+  Now 293 examples (68 gpt-oss-120b, 205 gpt-oss-20b, 20 qwen3.8-27b) from 70 of 89 ideas, 139 abstentions. Leakage
+  test passed; `check` reports no problems. Training: 224 of 300 rows (76 more needed). 102 prompts of known ideas
+  are not yet asked. Levels with no example: demand_pain 5, differentiation 4 and 5, risk 0.
+
+Fourth run of 2026-11-30, about 19:06 to 19:40 UTC (gemini-3.1-flash-lite and openai/gpt-oss-20b)
+  The job's cap for this UTC day was raised from 250,000 to 350,000 tokens and then to 450,000, both on the project
+  owner's instruction in this session. The tool layer's own caps were not changed.
+  First, ideas aimed at the levels with no example (`ideas --aim`): ft099 to ft102 from gemini-3.1-flash-lite (the
+  complaint most cards repeat; a gap two cards show), ft103 and ft104 from gpt-oss-20b (an idea that cannot work
+  without breaking a law or a service's terms; two Gemini requests for this one timed out).
+  Gemini answered 503 several times and 20b asked for waits; the loop waited and resumed.
+  121 more examples: 118 gemini-3.1-flash-lite, 3 20b. 17 abstentions; their reasons were not recorded. It stopped
+  because every known idea was drafted. Ledger 395,723 tokens for the UTC day (213,397 20b, 41,221 qwen, 141,105
+  Gemini).
+  Now 414 examples (208 gpt-oss-20b, 118 Gemini, 68 gpt-oss-120b, 20 qwen3.8-27b) from 93 of 95 ideas, 156
+  abstentions. `sheets` wrote data/train.jsonl: 345 rows from 77 ideas (206 20b, 118 Gemini, 20 qwen, 1 120b), all
+  six dimensions, all valid against contracts/schemas/training-example.schema.json, no held-out idea among them.
+  Leakage test passed; `check` reports no problems; eval.jsonl unchanged (65 checked rows).
+  Counts of all 414 examples by score 0 to 5:
+    demand_pain       35  1  9  6  1  0
+    competition        2  7 10  8  3 44
+    differentiation   14 12 13 25  0  0
+    feasibility        1  6 10 21 33 22
+    risk               2  1  8  6  5 42
+    learning          14  6 25 14  7  1
+  Levels with no example: demand_pain 5, differentiation 4 and 5. demand_pain 5 asks for growth in the last 6 months,
+  and trend_growth is empty on all 52 demand_pain examples because the feature is not computed. uncovered_gap_count
+  is 0 on all 64 differentiation examples. Aiming helped risk only: the two risk 0 examples are ft103 and ft104. The
+  four ideas aimed at a repeated complaint or a user gap got no demand_pain score above 0 and no differentiation score
+  above 2.

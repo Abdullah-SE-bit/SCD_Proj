@@ -367,3 +367,138 @@ test("applies a change and receives the next version", async () => {
     profile: { hours_per_week: 20 },
   });
 });
+
+const gap = {
+  evidence_id: "card_3a#c0",
+  source: "hackernews",
+  url: "https://example.org/gap",
+  quote: "I wish revision plans moved with my exams",
+};
+
+const idea = (title: string, more: object = {}) => ({
+  title,
+  text: `${title} is a revision tool`,
+  niche: "study",
+  effort_hours: 80,
+  round: 1,
+  complaints: [{ text: "Plans go stale", evidence_ids: ["card_3a#c0"] }],
+  missing_features: [],
+  objections: [{ text: "Calendars already do this", evidence_ids: ["card_3a#c0"], fatal: false }],
+  gaps: [gap],
+  run_id: "c1",
+  state: "done",
+  error: null,
+  verdict: { verdict: "GO", score: 72, reason: "every gate passed" },
+  ...more,
+});
+
+const discovery = (ideas: object[], complete = true) => ({
+  complete,
+  rounds: 2,
+  niches: [{ name: "study", title: "Study tools", label: "rising" }],
+  dropped: [{ title: "Copycat", round: 1, why: "a product of this name exists" }],
+  evidence: [gap],
+  ideas,
+});
+
+function discover(...views: object[]) {
+  const fetch = api({
+    "POST /api/discover": [() => reply({ run_id: "r1" })],
+    "GET /api/runs/r1/events": [() => stream(...views)],
+    "GET /api/runs/c1/events": [() => stream(view("done", { run_id: "c1", card: card({ run_id: "c1" }) }))],
+  });
+  sessionStorage.setItem("token", "t0");
+  render(<App />);
+  press("Find ideas");
+  press("Find ideas for me");
+  return fetch;
+}
+
+const ranking = () => screen.findByRole("list", { name: "Ideas" });
+
+test("asks for ideas in general or in a niche", async () => {
+  const fetch = api({ "POST /api/discover": [() => reply({ run_id: "r1" })] });
+  sessionStorage.setItem("token", "t0");
+  render(<App />);
+  press("Find ideas");
+  expect(screen.getByText("No ideas yet.")).toBeTruthy();
+  type("Niche (optional)", " study tools ");
+  press("Find ideas for me");
+  await vi.waitFor(() => expect(sent(fetch, "/api/discover")).toEqual({ niche: "study tools" }));
+});
+
+test("lists the ideas as the API ranked them, each with a verdict, a reason and its gap evidence", async () => {
+  const fetch = discover(
+    view("done", {
+      discover: discovery([
+        idea("Planner"),
+        idea("Quizzer", { run_id: "c2", verdict: { verdict: "NO-GO", score: 31, reason: "risk is below the floor of 2" } }),
+        idea("Mystery", {
+          run_id: "c3",
+          gaps: [{ ...gap, url: "javascript:alert(1)" }],
+          verdict: { verdict: "INSUFFICIENT_EVIDENCE", score: 40, reason: "2 sources; 3 are needed" },
+        }),
+      ]),
+    }),
+  );
+  const items = within(await ranking()).getAllByRole("listitem").filter((li) => li.parentElement?.className === "ranked");
+  expect(items.map((li) => li.querySelector("h3")?.textContent)).toEqual(["Planner", "Quizzer", "Mystery"]);
+  expect(items[0].textContent).toContain("GO, score 72: every gate passed");
+  expect(items[1].textContent).toContain("NO-GO, score 31: risk is below the floor of 2");
+  expect(items[2].textContent).toContain("Insufficient evidence: 2 sources; 3 are needed");
+  expect(items[2].textContent).not.toContain("score 40");
+  for (const text of ["Plans go stale", "Calendars already do this", "80 hours"]) expect(items[0].textContent).toContain(text);
+  const link = within(items[0]).getAllByRole("link", { name: /I wish revision plans/ })[0];
+  expect(link.getAttribute("href")).toBe("https://example.org/gap");
+  expect(items[2].querySelector('a[href^="javascript"]')).toBeNull();
+  expect(screen.getByText("Copycat: a product of this name exists")).toBeTruthy();
+  expect(sent(fetch, "/api/discover")).toEqual({});
+});
+
+test("opens an idea's verdict card with the forms to challenge and change it", async () => {
+  discover(view("done", { discover: discovery([idea("Planner")]) }));
+  await ranking();
+  press("Open the card for Planner");
+  expect(await screen.findByRole("article", { name: "Verdict card" })).toBeTruthy();
+  expect(screen.getByRole("form", { name: "Try a change" })).toBeTruthy();
+});
+
+test("shows which idea is being checked while the run goes on", async () => {
+  discover(
+    view("validations", {
+      discover: discovery(
+        [
+          idea("Planner"),
+          idea("Quizzer", { run_id: "c2", state: "checking", verdict: null }),
+          idea("Mystery", { run_id: null, state: "waiting", verdict: null }),
+        ],
+        false,
+      ),
+    }),
+  );
+  const list = await ranking();
+  expect(screen.getByRole("heading", { name: "Checking each surviving idea" })).toBeTruthy();
+  expect(list.textContent).toContain("Being checked now.");
+  expect(list.textContent).toContain("Waiting to be checked.");
+  expect(screen.queryByRole("button", { name: "Open the card for Quizzer" })).toBeNull();
+});
+
+test("says why an idea could not be judged", async () => {
+  discover(
+    view("done", {
+      discover: discovery([idea("Planner", { state: "failed", error: "the scorers are unavailable", verdict: null })]),
+    }),
+  );
+  expect((await ranking()).textContent).toContain("Not judged: the scorers are unavailable");
+});
+
+test("says when no idea survived the debate", async () => {
+  discover(view("done", { discover: discovery([]) }));
+  expect(await screen.findByText(/No idea survived the debate/)).toBeTruthy();
+  expect(screen.getByText("Copycat: a product of this name exists")).toBeTruthy();
+});
+
+test("shows why a search for ideas failed", async () => {
+  discover(view("failed", { error: "no niche with stated gaps matches" }));
+  expect((await screen.findByRole("alert")).textContent).toContain("no niche with stated gaps matches");
+});

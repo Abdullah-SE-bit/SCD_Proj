@@ -1,0 +1,65 @@
+{
+ "train_rows": 345,
+ "eval_rows": 69,
+ "counts": {
+  "demand_pain": [
+   35,
+   1,
+   9,
+   6,
+   1,
+   0
+  ],
+  "competition": [
+   2,
+   7,
+   10,
+   8,
+   3,
+   44
+  ],
+  "differentiation": [
+   14,
+   12,
+   13,
+   25,
+   0,
+   0
+  ],
+  "feasibility": [
+   1,
+   6,
+   10,
+   21,
+   33,
+   22
+  ],
+  "risk": [
+   2,
+   1,
+   8,
+   6,
+   5,
+   42
+  ],
+  "learning": [
+   14,
+   6,
+   25,
+   14,
+   7,
+   1
+  ]
+ },
+ "missing": [
+  "demand_pain 5",
+  "differentiation 4",
+  "differentiation 5"
+ ],
+ "checked_rows": 65,
+ "agreement": {
+  "shared_scored": 10,
+  "exact": 10,
+  "within_1": 10
+ }
+}

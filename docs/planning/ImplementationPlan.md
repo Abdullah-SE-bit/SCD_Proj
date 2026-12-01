@@ -594,7 +594,7 @@ Demonstrable result: Comparison table of base, tuned and hosted models; scoring 
 
 300+ train examples plus 60+ hand-checked evaluation examples, split by idea.
 
-- Module M10t; owner `Demidoga`; reviewer `Abdullah-SE-bit`; complexity L; status not done
+- Module M10t; owner `Demidoga`; reviewer `Abdullah-SE-bit`; complexity L; status done
 - Depends on: P04, P03
 - Requirements: FT-001, FT-002, FT-003, FT-004, M10-002, M10-003
 - File scope: `jobs/finetune/**`, `eval/scoring/**`, `tests/**`
@@ -610,7 +610,7 @@ Demonstrable result: Comparison table of base, tuned and hosted models; scoring 
 
 QLoRA on free GPU; record settings and loss.
 
-- Module M10t; owner `Demidoga`; reviewer `Abdullah-SE-bit`; complexity L; status not done
+- Module M10t; owner `Demidoga`; reviewer `Abdullah-SE-bit`; complexity L; status done
 - Depends on: P06.01
 - Requirements: M10-001, FT-005, FT-006, FT-011, M10T-001, ARC-005
 - File scope: `jobs/finetune/**`, `docs/**`
@@ -626,7 +626,7 @@ QLoRA on free GPU; record settings and loss.
 
 Own container, schema validation, retry once, hosted fallback.
 
-- Module M10; owner `Abdullah-SE-bit`; reviewer `Demidoga`; complexity M; status not done
+- Module M10; owner `Abdullah-SE-bit`; reviewer `Demidoga`; complexity M; status done
 - Depends on: P06.02
 - Requirements: FT-007, FT-008, M10-004
 - File scope: `services/scorer/**`, `k8s/**`, `tests/**`
@@ -642,7 +642,7 @@ Own container, schema validation, retry once, hosted fallback.
 
 Base, tuned, hosted on hand-checked set with all metrics and a failure case.
 
-- Module M10t; owner `Abdullah-SE-bit`; reviewer `Demidoga`; complexity M; status not done
+- Module M10t; owner `Abdullah-SE-bit`; reviewer `Demidoga`; complexity M; status done
 - Depends on: P06.03
 - Requirements: FT-009, FT-010, M10-005
 - File scope: `jobs/evaluation/**`, `eval/scoring/**`, `docs/**`
@@ -658,7 +658,7 @@ Base, tuned, hosted on hand-checked set with all metrics and a failure case.
 
 All Phase 6 tasks merged and demonstrated.
 
-- Module M14; owner `Demidoga`; reviewer `Abdullah-SE-bit`; complexity S; status not done
+- Module M14; owner `Demidoga`; reviewer `Abdullah-SE-bit`; complexity S; status done
 - Depends on: P05, P06.01, P06.02, P06.03, P06.04
 - Requirements: K8S-005
 - File scope: `docs/**`, `harness/task-registry/status/**`
@@ -694,7 +694,7 @@ Clustering, naming, monthly series, rising/flat/saturated, gaps.
 
 Ideator, Gap Analyst, Skeptic, 3 rounds max.
 
-- Module M8; owner `Abdullah-SE-bit`; reviewer `Demidoga`; complexity L; status not done
+- Module M8; owner `Abdullah-SE-bit`; reviewer `Demidoga`; complexity L; status done
 - Depends on: P07.01, P05
 - Requirements: M08-001, M08-002, DSC-001, DSC-002, DSC-003, CMN-007
 - File scope: `services/ideation/**`, `tests/**`
@@ -710,7 +710,7 @@ Ideator, Gap Analyst, Skeptic, 3 rounds max.
 
 Survivors validated and ranked.
 
-- Module M3; owner `Demidoga`; reviewer `Abdullah-SE-bit`; complexity M; status not done
+- Module M3; owner `Demidoga`; reviewer `Abdullah-SE-bit`; complexity M; status done
 - Depends on: P07.02
 - Requirements: DSC-004, USR-002, GEN-002, USR-001
 - File scope: `services/orchestrator/**`, `services/ui/**`, `tests/**`
@@ -746,7 +746,7 @@ Demonstrable result: Behaviour tests pass; evaluation Job, dashboard and drift r
 
 Recorded responses: invalid JSON, timeout, empty source, poisoned page.
 
-- Module M13; owner `Demidoga`; reviewer `Abdullah-SE-bit`; complexity M; status not done
+- Module M13; owner `Demidoga`; reviewer `Abdullah-SE-bit`; complexity M; status done
 - Depends on: P05
 - Requirements: OPS-009
 - File scope: `eval/agent-behaviour/**`, `tests/**`
@@ -798,7 +798,7 @@ Demonstrable result: Before and after confusion matrices.
 
 Both students label independently, resolve differences, record annotators.
 
-- Module M11; owner `Abdullah-SE-bit`; reviewer `Demidoga`; complexity L; status not done
+- Module M11; owner `Abdullah-SE-bit`; reviewer `Demidoga`; complexity L; status done
 - Depends on: P03
 - Requirements: TUN-001, TUN-002
 - File scope: `eval/verdict/**`, `docs/**`

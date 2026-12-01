@@ -1,6 +1,8 @@
 # jobs/finetune (M10t)
 
-The dataset job for the scoring model (P06.01). Training arrives with P06.02. Standard library only.
+The dataset job for the scoring model (P06.01) and its training (P06.02). The dataset job uses the standard library
+only; training needs `requirements-train.txt` and a GPU: run it
+on [Google Colab](colab/README.md) or [Kaggle](kaggle/README.md).
 
 | Command | Reads | Writes |
 |---|---|---|
@@ -9,10 +11,12 @@ The dataset job for the scoring model (P06.01). Training arrives with P06.02. St
 | `sheets` | drafts | `data/train.jsonl`, `eval/scoring/split.json`, one blank sheet per member, `coverage.json` |
 | `check` | the filled sheets | a report, and `eval/scoring/resolve.csv` where the members differ |
 | `build` | the filled sheets | `eval/scoring/eval.jsonl`, `coverage.json` |
+| `python -m scd_finetune.train` | `data/train.jsonl` | `out/`: adapter, merged model, `settings.json`, loss record and curve |
 
 How to run it and how to check rows: [eval/scoring](../../eval/scoring/README.md). Without a command the job says what
 it can do and exits 0. `ideas` and `draft` take `--model` to name another model M5 allows; every example and every
-ledger line records the model that answered.
+ledger line records the model that answered. `ideas --aim "<one sentence>"` adds a request for a kind of idea to the
+prompt, to fill a score level no example has; each such idea records the aim, and the scorer is not told it.
 
 ## Method
 
@@ -33,8 +37,14 @@ ledger line records the model that answered.
 
 ## Limits
 
-- Models label the training data: the tuned model learns their habits. Training rows may mix two models, which can
-  score the same idea differently.
+- Models label the training data: the tuned model learns their habits. Training rows mix hosted models (each row
+  names its own), which can score the same idea differently. `qwen/qwen3.8-27b` is a preview model at its provider;
+  on 2026-11-30 it abstained on 21 of the 41 prompts it was asked for this job. `gemini-3.1-flash-lite` (Google,
+  through the tool layer, from 2026-11-30) wrote 118 of the 345 training rows and no evaluation row.
+- `demand_pain` 5 asks for growth in the last 6 months, and `trend_growth` is not computed (it is empty on every
+  row), so no example may show that level. `differentiation` 4 and 5 ask for a gap that a card shows users missing;
+  `uncovered_gap_count` was 0 on all of them
+  on 2026-11-30.
 - Abstentions are left out, so the tuned model sees no example of abstaining.
 - The leakage test compares words; a reworded idea can pass it.
 - Nothing forces every score level to occur. `coverage.json` lists the missing ones; draft more ideas, never edit

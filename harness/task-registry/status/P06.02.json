@@ -1,0 +1,12 @@
+{
+ "status": "done",
+ "pr": "https://github.com/Abdullah-SE-bit/SCD_Proj/pull/286",
+ "evidence": [
+  "docs/evidence/phase6/P06.02-training-run.txt",
+  "docs/evidence/phase6/P06.02-settings.json",
+  "docs/evidence/phase6/P06.02-loss.csv",
+  "docs/evidence/phase6/P06.02-loss.png",
+  "docs/evidence/phase6/P06.02-model.txt",
+  "docs/evidence/phase6/P06.02-cpu-check.txt"
+ ]
+}

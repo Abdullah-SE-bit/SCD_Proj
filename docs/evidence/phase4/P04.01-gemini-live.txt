@@ -1,0 +1,39 @@
+P04.01 follow-up: Google models through M5 (2026-11-30)
+Cluster kind idea-validator, tools image built from the branch; GEMINI_API_KEY loaded from .env into Secret api-keys.
+
+== Direct calls to POST /llm in JSON mode (made-up idea)
+gemini-3.5-flash-lite max_tokens=2000: 200 in 1.4 s, valid JSON, answered by gemini-3.5-flash-lite, usage {'completion_tokens': 31, 'prompt_tokens': 44, 'total_tokens': 75}
+    '{"score": 5, "reason": "Students frequently struggle to break down overwhelming course syllabi into manageable, structured weekly tasks on their own."}'
+gemini-3.5-flash-lite max_tokens=300: 200 in 1.1 s, valid JSON, answered by gemini-3.5-flash-lite, usage {'completion_tokens': 37, 'prompt_tokens': 44, 'total_tokens': 81}
+    '{\n  "score": 5,\n  "reason": "Students constantly struggle with time management and translating overwhelming syllabus outlines into actionable, stress-free weekly schedules."\n}'
+gemini-3.1-flash-lite max_tokens=2000: 200 in 15.7 s, valid JSON, answered by gemini-3.1-flash-lite, usage {'completion_tokens': 43, 'prompt_tokens': 44, 'total_tokens': 87}
+    '{\n  "score": 4,\n  "reason": "Students frequently struggle with time management and procrastination, making an automated tool that breaks down overwhelming syllabi into actionable weekly tasks highly valuable."\n}'
+gemini-3.1-flash-lite max_tokens=300: 200 in 29.5 s, valid JSON, answered by gemini-3.1-flash-lite, usage {'completion_tokens': 43, 'prompt_tokens': 44, 'total_tokens': 87}
+    '{\n  "score": 4,\n  "reason": "Students frequently struggle with time management and procrastination, making an automated tool that breaks down overwhelming syllabi into actionable weekly tasks highly valuable."\n}'
+gemma-4-31b-it max_tokens=2000: HTTP 502 {"error": "the provider answered 503", "retry_after": null}
+gemma-4-31b-it max_tokens=300: 200 in 23.6 s, NOT JSON, answered by gemma-4-31b-it, usage {'completion_tokens': 40, 'prompt_tokens': 44, 'total_tokens': 279}
+    '<thought>*   Input: A student idea ("a browser extension that turns a course outline into a weekly study plan").\n    *   Output: A valid, parseable JSON object with keys `"score"` (0-5) and `"reason"` (one sentence).\n
+
+gemma-4-31b-it was removed from the allowed models after this: it put its reasoning before the answer, so the reply
+was not JSON, and one request got 503.
+
+== One real Validate run with HOSTED_LLM_MODEL=gemini-3.5-flash-lite (set on the deployment for this run only)
+started 2026-11-30T18:17:44Z register 201
+profile saved 200
+validate 200 {'run_id': '0c38e63ac47b45c0b8b3262738edc3b7'}
+finished 2026-11-30T18:18:05Z state done error None seconds 20.1
+budget {'caps': {'tokens': 30000, 'pages': 40, 'steps': 60, 'cost_usd': 0.25}, 'used': {'tokens': 13561.0, 'pages': 1.0, 'steps': 7.0, 'cost_usd': 0.0}, 'pending': None}
+traced spend {'tokens': 13561, 'cost_usd': 0.0, 'model_calls': 7}
+verdict INSUFFICIENT_EVIDENCE STABLE score 50.0 confidence 0.748
+scores [('demand_pain', 0, 2), ('competition', 4, 3), ('differentiation', 1, 2), ('feasibility', 3, 3), ('risk', 5, 2)]
+abstained [('learning', "The provided evidence cards do not contain information about the student's profile, interests, or wanted skills needed to compute the wanted_skill_overlap per the rules.")]
+challenge notes [] accepted 0 dropped 0
+card usage {'tokens': 13561.0, 'pages': 1.0, 'steps': 7.0, 'cost_usd': 0.0}
+
+Run 0c38e63ac47b45c0b8b3262738edc3b7: M13 holds no error for it. The learning score abstained; the model's reason
+says the evidence cards lack the student's profile, although the computed overlap was in the request.
+
+== What this does not show
+- How well this model scores compared with openai/gpt-oss-120b: one run, no labels.
+- A rate limit: none was reached, so how Google says how long to wait is still unverified.
+- Discover on this model.

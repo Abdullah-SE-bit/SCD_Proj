@@ -1,0 +1,110 @@
+P04.01 follow-up: waiting for Google's rate limit (2026-11-30)
+Cluster kind idea-validator, HOSTED_LLM_MODEL=gemini-3.5-flash-lite (configured on the cluster).
+
+== A real refusal, asked directly from the tool layer pod (key and long numbers masked)
+request 15 status 429 retry-after header: None
+[{
+  "error": {
+    "code": 429,
+    "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 15, model: gemini-3.5-flash-lite, description: Generate content requests per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\nPlease retry in 15.<number>s.",
+    "status": "RESOURCE_EXHAUSTED",
+    "details": [
+      {
+        "@type": "type.googleapis.com/google.rpc.Help",
+        "links": [
+          {
+            "description": "Learn more about Gemini API quotas",
+            "url": "https://aistudio.google.com/docs/rate-limits"
+          }
+        ]
+      },
+      {
+        "@type": "type.googleapis.com/google.rpc.QuotaFailure",
+        "violations": [
+          {
+            "description": "Generate content requests per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.",
+            "quotaMetric": "generativelanguage.googleapis.com/generate_content_free_tier_requests",
+            "quotaId": "GenerateRequestsPerMinutePerProjectPerModel-FreeTier",
+            "quotaDimensions": {
+              "model": "gemini-3.5-flash-lite",
+              "location": "global"
+            },
+            "quotaValue": "15"
+          }
+        ]
+      },
+      {
+        "@type": "type.googleapis.com/google.rpc.RetryInfo",
+        "retryDelay": "15s"
+      }
+    ]
+  }
+}
+]
+
+== Discover before the fix (tools at 3e95e45)
+started 2026-11-30T18:23:55Z register 201
+profile saved 200
+discover 200 {'run_id': 'd2aa77b3c2034ddc93462448a8744a20'}
+0 s debate []
+50 s validations ['checking', 'waiting']
+60 s validations ['done', 'checking']
+71 s done ['done', 'done']
+finished 2026-11-30T18:25:06Z state done error None seconds 70.7
+usage {'caps': {'tokens': 80000, 'pages': 120, 'steps': 150, 'cost_usd': 0.75}, 'used': {'tokens': 41774.0, 'pages': 0.0, 'steps': 17.0, 'cost_usd': 0.0}, 'pending': None}
+rounds 3 niches [('developer-tools-productivity', None), ('developer-tools-code', None), ('education', None)]
+DROPPED {"title": "AIFeatureSync", "round": 1, "why": "Dessn already runs your codebase on a design canvas to audit the product, find inconsistencies, and keep track of live features."}
+DROPPED {"title": "VimStepMaster", "round": 1, "why": "Comprehensive guides and manuals for learning Vim step by step already exist."}
+DROPPED {"title": "MathLabTracker", "round": 1, "why": "An Anthropic and OpenAI Math Tracker already exists to pull the latest math preprints and solutions side by side with dates and direct PDF links."}
+DROPPED {"title": "ReactPatternFlow", "round": 2, "why": "HeroUI Pro already provides premium UI components, templates, and AI tooling for React with 118+ production-ready Pro components and full-page templates."}
+DROPPED {"title": "PythonEduPipeline", "round": 2, "why": "FreeCodeCamp already provides an open-source codebase and curriculum for students to learn programming and computer science for free."}
+DROPPED {"title": "VimConfigAuditor", "round": 2, "why": "Learning to Play Vim already exists as a comprehensive manual covering Vim features step by step with 170 exercises and real-life examples for configuration."}
+DROPPED {"title": "LibreAgent", "round": 3, "why": "Grind already exists as an OpenDocument native office suite built in Rust because the creator was frustrated with the LibreOffice UX for a long time."}
+RANK 1: PatternMap | round 3 | 110.0 h | done | {'verdict': 'NO-GO', 'score': 67.692, 'reason': 'estimated 320 hours, 288 available: short by 32 hours'} | error None
+    Built for software engineers looking for clear architectural templates, this developer tool analyzes repositories to recommend and enforce simple, standardized code patterns. It surfaces missing design structures and maps out modular components to prevent technical debt.
+    gaps ['https://news.ycombinator.com/item?id=50650947', 'https://github.com/igaurab/gpython']
+    complaints 0 missing 1
+    card NO-GO STABLE score 67.692 confidence 0.619 | scores [('competition', 5, 3), ('differentiation', 3, 1), ('feasibility', 2, 2), ('risk', 5, 1)] | abstained [('demand_pain', 'The retrieved cards describe various developer tools, AI agents, and code intelligence platforms, but none contain mentions of the specific problem this tool addresses: software engineers complaining about a lack of clear architectural templates, missing design structures, or needing automated code pattern enforcement to prevent technical debt.'), ('learning', 'the scoring model is unavailable')] | evidence 10
+RANK 2: EduLabSync | round 3 | 84.0 h | done | {'verdict': 'INSUFFICIENT_EVIDENCE', 'score': 72.0, 'reason': 'only 5 independent sources on 1 platforms; needs 3 on 2'} | error None
+    Targeting educators and students struggling to run complex educational modules consistently across local and cloud environments, this Python and React platform containerizes and validates lab setups. It provides instant diagnostic feedback and automated dependency repair to ensure seamless execution.
+    gaps ['https://joonoo.art/create-comic']
+    complaints 1 missing 0
+    card INSUFFICIENT_EVIDENCE STABLE score 72.0 confidence 0.592 | scores [('competition', 5, 2), ('differentiation', 3, 2), ('learning', 3, 2)] | abstained [('demand_pain', 'the scoring model is unavailable'), ('feasibility', 'the scoring model is unavailable'), ('risk', 'the scoring model is unavailable')] | evidence 10
+
+Tool layer log for that run: 25 model calls answered 200 and 6 answered 502; M13 recorded those 6 as
+"the provider answered 429" with retry_after null.
+
+== Discover after the fix (tools at 8aec148)
+started 2026-11-30T18:28:33Z register 201
+profile saved 200
+discover 200 {'run_id': '8027263e44cb404198f0a54ee1e8a6e7'}
+0 s debate []
+50 s validations ['done', 'checking']
+60 s done ['done', 'done']
+finished 2026-11-30T18:29:34Z state done error None seconds 60.3
+usage {'caps': {'tokens': 80000, 'pages': 120, 'steps': 150, 'cost_usd': 0.75}, 'used': {'tokens': 47477.0, 'pages': 0.0, 'steps': 17.0, 'cost_usd': 0.0}, 'pending': None}
+rounds 3 niches [('developer-tools-productivity', None), ('developer-tools-code', None), ('education', None)]
+DROPPED {"title": "AI Feature Registry", "round": 1, "why": "Products like Dessn already exist to run your codebase on a design canvas and keep track of live AI features so product teams can maintain consistency."}
+DROPPED {"title": "VimStep", "round": 1, "why": "A step-by-step Vim manual from foundations to advanced features already exists as the recently released book Learning to Play Vim."}
+DROPPED {"title": "MathLab Pulse", "round": 1, "why": "A tool already exists that tracks math updates across labs by pulling the latest math preprints and solutions from Anthropic and OpenAI side by side."}
+DROPPED {"title": "ReactAIPulse", "round": 2, "why": "Products like Dessn already exist, which runs your codebase on a design canvas to find inconsistencies and keep track of live deployments."}
+DROPPED {"title": "VimGuidedJourney", "round": 3, "why": "Structured step-by-step guides to learning Vim already exist, such as the comprehensive book Learning to Play Vim and the repository Learn-Vim."}
+RANK 1: VimFoundationsCLI | round 2 | 80.0 h | done | {'verdict': 'GO', 'score': 73.75, 'reason': 'every gate passed'} | error None
+    Developers wanting to master Vim can use this interactive Python terminal tutor that provides a step-by-step verified path from basic motions to complex macros. It directly addresses the lack of a structured, hands-on progressive manual for beginners.
+    gaps ['https://themouseless.dev/vim']
+    complaints 2 missing 0
+    card GO STABLE score 73.75 confidence 0.682 | scores [('demand_pain', 2, 1), ('competition', 3, 2), ('differentiation', 3, 1), ('feasibility', 5, 2), ('risk', 5, 2)] | abstained [('learning', 'The evidence cards do not provide technology information matching the requested profile or sufficient overlap data to evaluate the learning dimension according to the rules.')] | evidence 10
+RANK 2: EduLabSync | round 2 | 95.0 h | done | {'verdict': 'INSUFFICIENT_EVIDENCE', 'score': 62.857, 'reason': 'only 5 independent sources on 1 platforms; needs 3 on 2'} | error None
+    Educators struggling to keep pace with rapid AI research updates can use this Python-powered curation tool to fetch, summarize, and consistently format new educational frameworks. It directly answers the struggle of keeping course materials aligned with fast-moving AI lab releases.
+    gaps ['https://bedolpab.github.io/antoai-math', 'https://joonoo.art/create-comic']
+    complaints 2 missing 0
+    card INSUFFICIENT_EVIDENCE STABLE score 62.857 confidence 0.703 | scores [('demand_pain', 0, 3), ('competition', 5, 3), ('differentiation', 3, 1), ('feasibility', 4, 2)] | abstained [('learning', "The provided evidence cards do not contain specific information regarding the technologies or project details for this student's specific idea about an AI-powered curation tool for educators."), ('risk', 'The provided evidence contains general references to student toolkits and learning platforms, but does not contain specific evidence or quotes about the Python-powered curation tool for AI research updates described in the idea.')] | evidence 10
+
+Tool layer log from the restart through that run: 29 model calls answered 200, none failed.
+
+== What this does not show
+- The waits themselves: the log shows only the final status. That some calls waited is inferred from 29 calls in
+  about a minute against a limit of 15 a minute, in a rolling window the provider controls.
+- A daily limit refusal.
+- Scoring quality. The learning dimension abstained in the Validate run on this model and in three of the four idea
+  checks above.

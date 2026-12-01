@@ -28,8 +28,12 @@
    "acceptance": "A Discover run returns profile-fitting ideas including at least one gap-derived idea with cited gap evidence.",
    "verification": "e2e",
    "depends_on": [],
-   "status": "unimplemented",
-   "evidence": []
+   "status": "in_progress",
+   "evidence": [
+    "services/orchestrator/test_orchestrator_discover.py",
+    "tests/e2e/test_e2e_validate.py",
+    "docs/evidence/phase7/P07.03-tests.txt"
+   ]
   },
   {
    "id": "GEN-003",
@@ -216,8 +220,11 @@
    "acceptance": "Register, login, edit profile; a later recommendation differs accordingly.",
    "verification": "e2e",
    "depends_on": [],
-   "status": "unimplemented",
-   "evidence": []
+   "status": "in_progress",
+   "evidence": [
+    "services/orchestrator/test_orchestrator_discover.py",
+    "docs/evidence/phase7/P07.03-tests.txt"
+   ]
   },
   {
    "id": "USR-002",
@@ -233,8 +240,14 @@
    "depends_on": [
     "DSC-004"
    ],
-   "status": "unimplemented",
-   "evidence": []
+   "status": "implemented",
+   "evidence": [
+    "tests/e2e/test_e2e_validate.py",
+    "services/ui/src/App.test.tsx",
+    "docs/evidence/phase7/P07.03-ideas-fixture.png",
+    "docs/evidence/phase7/P07.03-tests.txt",
+    "docs/evidence/phase7/P07.03-merged.txt"
+   ]
   },
   {
    "id": "USR-003",
@@ -472,8 +485,12 @@
    "acceptance": "Model artefact produced offline and loaded by M10.",
    "verification": "inspection",
    "depends_on": [],
-   "status": "unimplemented",
-   "evidence": []
+   "status": "implemented",
+   "evidence": [
+    "docs/evidence/phase6/P06.02-training-run.txt",
+    "docs/evidence/phase6/P06.03-serving.txt",
+    "k8s/model.yaml"
+   ]
   },
   {
    "id": "ARC-006",
@@ -519,8 +536,12 @@
    "acceptance": "State machine test covers steps 1-4.",
    "verification": "test",
    "depends_on": [],
-   "status": "unimplemented",
-   "evidence": []
+   "status": "implemented",
+   "evidence": [
+    "services/ideation/scd_ideation/material.py",
+    "services/ideation/test_ideation_roles.py",
+    "services/ideation/test_ideation_debate.py"
+   ]
   },
   {
    "id": "DSC-002",
@@ -534,8 +555,11 @@
    "acceptance": "Unsupported objections are dropped in tests.",
    "verification": "test",
    "depends_on": [],
-   "status": "unimplemented",
-   "evidence": []
+   "status": "implemented",
+   "evidence": [
+    "services/ideation/scd_ideation/debate.py",
+    "services/ideation/test_ideation_debate.py"
+   ]
   },
   {
    "id": "DSC-003",
@@ -549,8 +573,11 @@
    "acceptance": "Never exceeds 3 rounds; defeated ideas absent.",
    "verification": "test",
    "depends_on": [],
-   "status": "unimplemented",
-   "evidence": []
+   "status": "implemented",
+   "evidence": [
+    "services/ideation/scd_ideation/debate.py",
+    "services/ideation/test_ideation_debate.py"
+   ]
   },
   {
    "id": "DSC-004",
@@ -566,8 +593,14 @@
    "depends_on": [
     "VAL-006"
    ],
-   "status": "unimplemented",
-   "evidence": []
+   "status": "implemented",
+   "evidence": [
+    "services/orchestrator/scd_orchestrator/discover.py",
+    "services/orchestrator/test_orchestrator_discover.py",
+    "tests/e2e/test_e2e_validate.py",
+    "docs/evidence/phase7/P07.03-tests.txt",
+    "docs/evidence/phase7/P07.03-merged.txt"
+   ]
   },
   {
    "id": "VAL-001",
@@ -1235,8 +1268,12 @@
    "acceptance": "Three roles participate; ideas fit profile.",
    "verification": "test",
    "depends_on": [],
-   "status": "unimplemented",
-   "evidence": []
+   "status": "implemented",
+   "evidence": [
+    "services/ideation/scd_ideation/roles.py",
+    "services/ideation/test_ideation_debate.py",
+    "docs/evidence/phase7/P07.02-live.txt"
+   ]
   },
   {
    "id": "M08-002",
@@ -1250,8 +1287,11 @@
    "acceptance": "Round cap, citations and drops tested.",
    "verification": "test",
    "depends_on": [],
-   "status": "unimplemented",
-   "evidence": []
+   "status": "implemented",
+   "evidence": [
+    "services/ideation/scd_ideation/debate.py",
+    "services/ideation/test_ideation_debate.py"
+   ]
   },
   {
    "id": "M09-001",
@@ -1340,8 +1380,12 @@
    "acceptance": "Model size in range; served by own container.",
    "verification": "inspection",
    "depends_on": [],
-   "status": "unimplemented",
-   "evidence": []
+   "status": "implemented",
+   "evidence": [
+    "docs/evidence/phase6/P06.02-model.txt",
+    "k8s/model.yaml",
+    "docs/evidence/phase6/P06.03-serving.txt"
+   ]
   },
   {
    "id": "M10-002",
@@ -1355,10 +1399,11 @@
    "acceptance": "Training set count >=300.",
    "verification": "measurement",
    "depends_on": [],
-   "status": "in_progress",
+   "status": "implemented",
    "evidence": [
     "docs/evidence/phase6/dataset-trial.txt",
-    "jobs/finetune/test_finetune.py"
+    "jobs/finetune/test_finetune.py",
+    "docs/evidence/phase6/P06.01-merged.txt"
    ]
   },
   {
@@ -1373,10 +1418,13 @@
    "acceptance": ">=60 marked human-checked with annotator.",
    "verification": "measurement",
    "depends_on": [],
-   "status": "in_progress",
+   "status": "implemented",
    "evidence": [
     "docs/evidence/phase6/dataset-trial.txt",
-    "jobs/finetune/test_finetune.py"
+    "jobs/finetune/test_finetune.py",
+    "eval/scoring/eval.jsonl",
+    "docs/evidence/phase6/hand-check.txt",
+    "docs/evidence/phase6/P06.01-merged.txt"
    ]
   },
   {
@@ -1391,8 +1439,11 @@
    "acceptance": "Invalid or unavailable local model falls back and logs.",
    "verification": "test",
    "depends_on": [],
-   "status": "unimplemented",
-   "evidence": []
+   "status": "implemented",
+   "evidence": [
+    "services/scorer/test_scorer.py",
+    "docs/evidence/phase6/P06.03-serving.txt"
+   ]
   },
   {
    "id": "M10-005",
@@ -1408,8 +1459,11 @@
    "depends_on": [
     "FT-009"
    ],
-   "status": "unimplemented",
-   "evidence": []
+   "status": "implemented",
+   "evidence": [
+    "eval/scoring/results/comparison.json",
+    "jobs/evaluation/scd_evaluation/compare.py"
+   ]
   },
   {
    "id": "M10T-001",
@@ -1423,8 +1477,13 @@
    "acceptance": "A new person can rerun from documented commands.",
    "verification": "inspection",
    "depends_on": [],
-   "status": "unimplemented",
-   "evidence": []
+   "status": "implemented",
+   "evidence": [
+    "docs/evidence/phase6/P06.02-cpu-check.txt",
+    "jobs/finetune/kaggle/README.md",
+    "docs/evidence/phase6/P06.02-training-run.txt",
+    "docs/evidence/phase6/P06.02-settings.json"
+   ]
   },
   {
    "id": "M11-001",
@@ -1632,8 +1691,13 @@
    "acceptance": "Harness runs and stores results.",
    "verification": "eval",
    "depends_on": [],
-   "status": "unimplemented",
-   "evidence": []
+   "status": "implemented",
+   "evidence": [
+    "docs/evidence/phase8/P08.02-live-run.txt",
+    "jobs/evaluation/test_evaluation.py",
+    "docs/evidence/phase8/P08.02-full-evaluation.txt",
+    "docs/evidence/phase8/P08.02-full-evaluation-report.json"
+   ]
   },
   {
    "id": "M13-005",
@@ -1647,8 +1711,12 @@
    "acceptance": "Report generated after ingestion.",
    "verification": "test",
    "depends_on": [],
-   "status": "unimplemented",
-   "evidence": []
+   "status": "implemented",
+   "evidence": [
+    "docs/evidence/phase8/P08.02-live-run.txt",
+    "jobs/evaluation/test_evaluation.py",
+    "docs/evidence/phase8/P08.02-full-evaluation.txt"
+   ]
   },
   {
    "id": "M13-006",
@@ -1662,8 +1730,12 @@
    "acceptance": "Dashboard shows required metrics.",
    "verification": "demo",
    "depends_on": [],
-   "status": "unimplemented",
-   "evidence": []
+   "status": "implemented",
+   "evidence": [
+    "docs/evidence/phase8/P08.02-dashboard.png",
+    "services/agentops/test_agentops_operations.py",
+    "docs/evidence/phase8/P08.02-dashboard-full.png"
+   ]
   },
   {
    "id": "M14-001",
@@ -1819,9 +1891,10 @@
    "acceptance": "Score record has features, model and rubric version.",
    "verification": "test",
    "depends_on": [],
-   "status": "in_progress",
+   "status": "implemented",
    "evidence": [
-    "services/scorer/test_scorer.py"
+    "services/scorer/test_scorer.py",
+    "docs/evidence/phase6/P06.03-serving.txt"
    ]
   },
   {
@@ -2525,11 +2598,14 @@
    "acceptance": "Endpoints exist; stream works.",
    "verification": "contract",
    "depends_on": [],
-   "status": "in_progress",
+   "status": "implemented",
    "evidence": [
     "services/gateway/test_gateway_runs.py",
     "tests/e2e/test_e2e_validate.py",
-    "docs/evidence/phase5/P05.04-live.txt"
+    "docs/evidence/phase5/P05.04-live.txt",
+    "services/orchestrator/test_orchestrator_discover.py",
+    "docs/evidence/phase7/P07.03-tests.txt",
+    "docs/evidence/phase7/P07.03-merged.txt"
    ]
   },
   {
@@ -3023,10 +3099,11 @@
    "depends_on": [
     "FT-001"
    ],
-   "status": "in_progress",
+   "status": "implemented",
    "evidence": [
-    "docs/evidence/phase6/dataset-trial.txt",
-    "jobs/finetune/test_finetune.py"
+    "docs/evidence/phase6/hand-check.txt",
+    "eval/scoring/eval.jsonl",
+    "docs/evidence/phase6/P06.04-comparison.txt"
    ]
   },
   {
@@ -3041,10 +3118,11 @@
    "acceptance": "Leakage test passes.",
    "verification": "test",
    "depends_on": [],
-   "status": "in_progress",
+   "status": "implemented",
    "evidence": [
     "docs/evidence/phase6/dataset-trial.txt",
-    "jobs/finetune/test_finetune.py"
+    "jobs/finetune/test_finetune.py",
+    "docs/evidence/phase6/P06.01-merged.txt"
    ]
   },
   {
@@ -3059,10 +3137,11 @@
    "acceptance": "Dataset validates.",
    "verification": "contract",
    "depends_on": [],
-   "status": "in_progress",
+   "status": "implemented",
    "evidence": [
     "docs/evidence/phase6/dataset-trial.txt",
-    "jobs/finetune/test_finetune.py"
+    "jobs/finetune/test_finetune.py",
+    "docs/evidence/phase6/P06.01-merged.txt"
    ]
   },
   {
@@ -3077,8 +3156,15 @@
    "acceptance": "Settings and loss recorded.",
    "verification": "inspection",
    "depends_on": [],
-   "status": "unimplemented",
-   "evidence": []
+   "status": "implemented",
+   "evidence": [
+    "docs/evidence/phase6/P06.02-cpu-check.txt",
+    "jobs/finetune/kaggle/README.md",
+    "docs/evidence/phase6/P06.02-training-run.txt",
+    "docs/evidence/phase6/P06.02-settings.json",
+    "docs/evidence/phase6/P06.02-loss.csv",
+    "docs/evidence/phase6/P06.02-loss.png"
+   ]
   },
   {
    "id": "FT-006",
@@ -3092,8 +3178,13 @@
    "acceptance": "Merged artefact produced.",
    "verification": "inspection",
    "depends_on": [],
-   "status": "unimplemented",
-   "evidence": []
+   "status": "implemented",
+   "evidence": [
+    "docs/evidence/phase6/P06.02-cpu-check.txt",
+    "jobs/finetune/kaggle/README.md",
+    "docs/evidence/phase6/P06.02-training-run.txt",
+    "docs/evidence/phase6/P06.02-model.txt"
+   ]
   },
   {
    "id": "FT-007",
@@ -3107,8 +3198,12 @@
    "acceptance": "Container serves; weights outside git.",
    "verification": "infra-test",
    "depends_on": [],
-   "status": "unimplemented",
-   "evidence": []
+   "status": "implemented",
+   "evidence": [
+    "k8s/model.yaml",
+    "k8s/import_model.sh",
+    "docs/evidence/phase6/P06.03-serving.txt"
+   ]
   },
   {
    "id": "FT-008",
@@ -3122,8 +3217,11 @@
    "acceptance": "Retry-then-fallback test.",
    "verification": "test",
    "depends_on": [],
-   "status": "unimplemented",
-   "evidence": []
+   "status": "implemented",
+   "evidence": [
+    "services/scorer/test_scorer.py",
+    "docs/evidence/phase6/P06.03-serving.txt"
+   ]
   },
   {
    "id": "FT-009",
@@ -3140,8 +3238,12 @@
     "FT-002",
     "FT-006"
    ],
-   "status": "unimplemented",
-   "evidence": []
+   "status": "implemented",
+   "evidence": [
+    "docs/evidence/phase6/P06.04-comparison.txt",
+    "eval/scoring/results/comparison.json",
+    "jobs/evaluation/test_compare.py"
+   ]
   },
   {
    "id": "FT-010",
@@ -3155,8 +3257,10 @@
    "acceptance": "Example documented.",
    "verification": "inspection",
    "depends_on": [],
-   "status": "unimplemented",
-   "evidence": []
+   "status": "implemented",
+   "evidence": [
+    "eval/scoring/README.md"
+   ]
   },
   {
    "id": "FT-011",
@@ -3170,8 +3274,10 @@
    "acceptance": "Comparison discusses cost, speed, consistency.",
    "verification": "inspection",
    "depends_on": [],
-   "status": "unimplemented",
-   "evidence": []
+   "status": "implemented",
+   "evidence": [
+    "eval/scoring/README.md"
+   ]
   },
   {
    "id": "OPS-001",
@@ -3247,8 +3353,13 @@
    "depends_on": [
     "TUN-001"
    ],
-   "status": "unimplemented",
-   "evidence": []
+   "status": "implemented",
+   "evidence": [
+    "docs/evidence/phase8/P08.02-live-run.txt",
+    "jobs/evaluation/test_evaluation.py",
+    "docs/evidence/phase8/P08.02-full-evaluation.txt",
+    "docs/evidence/phase8/P08.02-full-evaluation-report.json"
+   ]
   },
   {
    "id": "OPS-006",
@@ -3262,8 +3373,12 @@
    "acceptance": "Both runs shown.",
    "verification": "demo",
    "depends_on": [],
-   "status": "unimplemented",
-   "evidence": []
+   "status": "in_progress",
+   "evidence": [
+    "docs/evidence/phase8/P08.02-live-run.txt",
+    "Jenkinsfile",
+    "docs/evidence/phase8/P08.02-full-evaluation.txt"
+   ]
   },
   {
    "id": "OPS-007",
@@ -3277,8 +3392,11 @@
    "acceptance": "Drift report generated.",
    "verification": "test",
    "depends_on": [],
-   "status": "unimplemented",
-   "evidence": []
+   "status": "implemented",
+   "evidence": [
+    "docs/evidence/phase8/P08.02-live-run.txt",
+    "docs/evidence/phase8/P08.02-full-evaluation.txt"
+   ]
   },
   {
    "id": "OPS-008",
@@ -3292,8 +3410,12 @@
    "acceptance": "All six metrics visible.",
    "verification": "demo",
    "depends_on": [],
-   "status": "unimplemented",
-   "evidence": []
+   "status": "implemented",
+   "evidence": [
+    "docs/evidence/phase8/P08.02-dashboard.png",
+    "services/agentops/test_agentops_operations.py",
+    "docs/evidence/phase8/P08.02-dashboard-full.png"
+   ]
   },
   {
    "id": "OPS-009",
@@ -3307,8 +3429,12 @@
    "acceptance": "Four cases pass without a live model.",
    "verification": "ci",
    "depends_on": [],
-   "status": "unimplemented",
-   "evidence": []
+   "status": "implemented",
+   "evidence": [
+    "eval/agent-behaviour/test_behaviour.py",
+    "docs/evidence/phase8/P08.01-tests.txt",
+    "docs/evidence/phase8/P08.01-merged.txt"
+   ]
   },
   {
    "id": "CIC-001",
@@ -3526,8 +3652,13 @@
    "acceptance": "Objects run.",
    "verification": "infra-test",
    "depends_on": [],
-   "status": "in_progress",
-   "evidence": []
+   "status": "implemented",
+   "evidence": [
+    "k8s/jobs.yaml",
+    "k8s/model-import.yaml",
+    "docs/evidence/phase6/P06.03-serving.txt",
+    "docs/evidence/phase8/P08.02-live-run.txt"
+   ]
   },
   {
    "id": "K8S-004",
@@ -3556,8 +3687,10 @@
    "acceptance": "Measurement record backs each limit.",
    "verification": "inspection",
    "depends_on": [],
-   "status": "unimplemented",
-   "evidence": []
+   "status": "in_progress",
+   "evidence": [
+    "docs/evidence/phase6/P06.03-serving.txt"
+   ]
   },
   {
    "id": "K8S-006",
@@ -3702,8 +3835,12 @@
    "acceptance": "Dataset with annotators exists.",
    "verification": "inspection",
    "depends_on": [],
-   "status": "unimplemented",
-   "evidence": []
+   "status": "implemented",
+   "evidence": [
+    "eval/verdict/labels.jsonl",
+    "docs/evidence/phase9/P09.01-labels.txt",
+    "docs/decisions/DDR-003-joint-verdict-labels.md"
+   ]
   },
   {
    "id": "TUN-002",
@@ -3717,8 +3854,11 @@
    "acceptance": "Leakage test passes.",
    "verification": "test",
    "depends_on": [],
-   "status": "unimplemented",
-   "evidence": []
+   "status": "implemented",
+   "evidence": [
+    "jobs/finetune/test_finetune.py",
+    "docs/evidence/phase9/P09.01-labels.txt"
+   ]
   },
   {
    "id": "TUN-003",
@@ -3948,8 +4088,11 @@
    "acceptance": "Duplicate and hours checks.",
    "verification": "test",
    "depends_on": [],
-   "status": "unimplemented",
-   "evidence": []
+   "status": "implemented",
+   "evidence": [
+    "services/ideation/scd_ideation/debate.py",
+    "services/ideation/test_ideation_checks.py"
+   ]
   },
   {
    "id": "CMN-008",

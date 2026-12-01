@@ -9,6 +9,7 @@ from concurrent.futures import ThreadPoolExecutor
 from typing import Any, NamedTuple
 
 from scd_orchestrator import evidence, intake
+from scd_orchestrator.base import log
 from scd_orchestrator.clients import Client, Unavailable
 from scd_orchestrator.machine import Failed, Machine, Run
 from scd_orchestrator.trace import Tracer
@@ -16,6 +17,9 @@ from scd_orchestrator.trace import Tracer
 # The profile values the scorers read. The goal only changes M11's weights, so answering it scores nothing again.
 SCORED_PROFILE = ("skills", "interests", "compute", "hours_per_week", "weeks_available", "team_size")
 NO_MODEL = "the scoring model is unavailable"  # the reason M9 gives when M10 cannot answer
+# What a step is expected to need, asked of the budget before it starts. Measured on three idea checks on 2026-11-30:
+# scoring 9,180 to 12,025 tokens, challenge 1,965 to 3,736. What was really used is counted afterwards.
+SCORING_TOKENS, CHALLENGE_TOKENS = 12_000, 4_000
 
 
 class Services(NamedTuple):
@@ -26,6 +30,7 @@ class Services(NamedTuple):
     skeptic: Client  # M8
     critic: Client  # M12
     profile: Client  # M2; no retries, because saving twice would store two records
+    agentops: Client  # M13, whose traces say what each model call used
 
 
 def outcome(answer: dict[str, Any]) -> tuple[Any, ...]:
@@ -38,19 +43,39 @@ class Validate:
 
     def machine(self) -> Machine:
         names = ("intake", "evidence", "scorers", "verdict", "challenge", "stability", "card")
-        return Machine({name: getattr(self, name) for name in names}, self.tracer)
+        return Machine({name: getattr(self, name) for name in names}, self.tracer, self.meter)
+
+    def meter(self, run: Run) -> None:
+        """Add the run's model calls since last time to its budget (OPS-003). M13 has them per run; M5 keeps its own
+        hard caps, so a run goes on when M13 cannot say.
+
+        ponytail: M13 receives records a moment after the call, so a straggler is counted after the next step.
+        """
+        try:
+            status, records = self.to.agentops(f"/runs/{run.run_id}/trace", run_id=run.run_id, method="GET")
+        except Unavailable:
+            status, records = 503, None
+        if status == 404:  # nothing traced yet
+            return
+        if status != 200 or not isinstance(records, list):
+            log(service="orchestrator", run_id=run.run_id, error="model use could not be counted")
+            return
+        calls = [record for record in records if record.get("kind") == "llm_call"]
+        total = {"tokens": sum(call.get("tokens_in", 0) + call.get("tokens_out", 0) for call in calls),
+                 "cost_usd": sum(call.get("cost_usd", 0.0) for call in calls)}
+        run.budget.spend({kind: max(0, value - run.metered.get(kind, 0)) for kind, value in total.items()})
+        run.metered = total
 
     def intake(self, run: Run) -> str:
         """Pass the student's texts through the input rail, then record the idea in their history."""
-        self.rail(run)
+        typed = [("idea", run.request["text"]), ("claim", run.request["title"])]
+        self.rail(run, typed + [("claim", item["text"]) for item in run.request["objections"]])
         if "idea" not in run.out:  # a run that comes back from a question keeps its idea
             run.out["idea"] = self.record(run)
         return "evidence"
 
-    def rail(self, run: Run) -> None:
+    def rail(self, run: Run, typed: list[tuple[str, str]]) -> None:
         """M12 sees everything the student typed before any other module uses it (M12-003). No check, no run."""
-        typed = [("idea", run.request["text"]), ("claim", run.request["title"])]
-        typed += [("claim", item["text"]) for item in run.request["objections"]]
 
         def ask() -> list[str]:
             reasons: list[str] = []
@@ -75,7 +100,7 @@ class Validate:
                 path = f"{base}/{request['idea_id']}/versions"
                 status, answer = self.to.profile(path, {"text": request["text"]}, run.run_id)
             else:
-                body = {"title": request["title"], "text": request["text"], "source": "own"}
+                body = {"title": request["title"], "text": request["text"], "source": request.get("source", "own")}
                 status, answer = self.to.profile(base, body, run.run_id)
         except Unavailable:
             status, answer = 503, {}
@@ -135,6 +160,7 @@ class Validate:
         asked = {"idea": run.request["text"], "evidence": run.out["evidence"]}
 
         def ask() -> dict[str, Any]:
+            run.budget.require({"tokens": SCORING_TOKENS}, "scoring the idea")
             try:
                 status, answer = self.to.validators("/scores", {**asked, "profile": profile}, run.run_id)
             except Unavailable:
@@ -190,6 +216,7 @@ class Validate:
         asked = {k: run.out[k] for k in ("evidence", "scores")} | {"idea": run.request["text"]}
 
         def ask() -> list[dict[str, Any]] | None:
+            run.budget.require({"tokens": CHALLENGE_TOKENS}, "the challenge round")
             try:
                 status, answer = self.to.skeptic("/objections", asked, run.run_id)
                 if status != 200:

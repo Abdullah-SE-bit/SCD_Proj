@@ -16,7 +16,7 @@ Generated from `docs/requirements/requirements.json`. Do not edit by hand. 237 r
 | M01-004 | Desc p3 §4 | mandatory | M1 has component tests. | UI component tests run in CI. | ci | implemented |
 | SUB-007 | Desc p6 §6.3 | mandatory | Interface screenshots: profile, Discover results, verdict card, challenge, what-if version 2, INSUFFICIENT EVIDENCE. | Captured and captioned. | evidence | unimplemented |
 | API-003 | Guide p2 §3 | mandatory | Public: POST /auth/register, /auth/login; GET, PUT /profile. | Endpoints exist. | contract | implemented |
-| API-004 | Guide p2 §3 | mandatory | Public: POST /discover, /validate return a run id; GET /runs/{id} and live /runs/{id}/events (SSE or WebSocket). | Endpoints exist; stream works. | contract | in_progress |
+| API-004 | Guide p2 §3 | mandatory | Public: POST /discover, /validate return a run id; GET /runs/{id} and live /runs/{id}/events (SSE or WebSocket). | Endpoints exist; stream works. | contract | implemented |
 | API-005 | Guide p2 §3 | mandatory | Public: POST /runs/{id}/answer, /approve; POST /ideas/{id}/challenge, /whatif. | Endpoints exist. | contract | implemented |
 | API-006 | Guide p2 §3 | mandatory | Public: GET /ideas, /ideas/{id}/versions, /compare; GET /metrics (Prometheus-style or JSON). | Endpoints exist. | contract | implemented |
 | K8S-010 | Guide p6 §9 Fig.3 | mandatory | UI reaches the API only. | NetworkPolicy blocks UI to other services. | infra-test | implemented |
@@ -26,7 +26,7 @@ Generated from `docs/requirements/requirements.json`. Do not edit by hand. 237 r
 
 | ID | Source | Level | Requirement | Acceptance | Verify by | Status |
 |---|---|---|---|---|---|---|
-| USR-001 | Desc p2 §2 U1 | mandatory | U1: Sign up, log in and save a profile. Done when the profile is stored, editable, and changes later recommendations. | Register, login, edit profile; a later recommendation differs accordingly. | e2e | unimplemented |
+| USR-001 | Desc p2 §2 U1 | mandatory | U1: Sign up, log in and save a profile. Done when the profile is stored, editable, and changes later recommendations. | Register, login, edit profile; a later recommendation differs accordingly. | e2e | in_progress |
 | USR-009 | Desc p2 §2 U9 | mandatory | U9: Compare ideas and see history; past ideas and versions listed and two ideas compare on all six dimensions. | History, versions and six-dimension comparison shown. | e2e | implemented |
 | M02-001 | Desc p3 §4 | mandatory | Postgres stores users, profiles, ideas, versions and runs; Redis caches verdicts and retrieval. | Data persisted in Postgres; cache in Redis. | integration | in_progress |
 | M02-002 | Desc p3 §4 | mandatory | Database migrations exist. | Fresh database migrates to head. | integration | implemented |
@@ -44,7 +44,7 @@ Generated from `docs/requirements/requirements.json`. Do not edit by hand. 237 r
 | USR-004 | Desc p2 §2 U4 | mandatory | U4: Approve or decline an expensive deep search. Done when the system states the cost and waits before going over budget. | Run pauses with stated cost; approve and decline both work. | e2e | in_progress |
 | USR-005 | Desc p2 §2 U5 | mandatory | U5: Submit own idea (Validate) and answer clarifying questions. Done when only questions that change the result are asked, then a verdict card is shown. | Only result-changing questions are asked; card appears. | e2e | in_progress |
 | ARC-002 | Desc p2 §3 Fig.1 | mandatory | M3 supervises M8, M7 and M9 and exchanges data with M2 and M12. | Call graph matches diagram or deviation is documented. | inspection | in_progress |
-| DSC-004 | Desc p3 §3.1 Fig.2 | mandatory | Survivors go through the Validate workflow (M9 to M11); result is ranked ideas with verdict cards. | Each ranked idea has a card produced by Validate. | e2e | unimplemented |
+| DSC-004 | Desc p3 §3.1 Fig.2 | mandatory | Survivors go through the Validate workflow (M9 to M11); result is ranked ideas with verdict cards. | Each ranked idea has a card produced by Validate. | e2e | implemented |
 | VAL-001 | Desc p3 §3.2 Fig.3 | mandatory | Validate intake takes idea plus profile and clarifies if needed. | Intake asks only when needed. | test | implemented |
 | VAL-002 | Desc p3 §3.2 Fig.3 | mandatory | Evidence step retrieves cards and scouts on demand (M6, M4, M5). | Thin evidence triggers on-demand scouting within budget. | test | implemented |
 | VAL-005 | Desc p3 §3.2 Fig.3 | mandatory | Order: verdict, then challenge (Skeptic objects, critic checks claims), then stability (sensitivity and what-would-make-GO), then card with trace and cost recorded. | Trace shows the order and cost. | test | in_progress |
@@ -119,14 +119,14 @@ Generated from `docs/requirements/requirements.json`. Do not edit by hand. 237 r
 
 | ID | Source | Level | Requirement | Acceptance | Verify by | Status |
 |---|---|---|---|---|---|---|
-| GEN-002 | Desc p1 §1.1 | mandatory | Discover: from a student profile (skills, hours, team size, compute, goal) the system proposes fitting ideas and niches, including new ideas built from gaps found in the data. | A Discover run returns profile-fitting ideas including at least one gap-derived idea with cited gap evidence. | e2e | unimplemented |
-| USR-002 | Desc p2 §2 U2 | mandatory | U2: Ask for ideas in a niche or in general (Discover). Done when a ranked list of ideas is returned, each with a verdict and a short reason. | Ranked list with verdict and reason per idea. | e2e | unimplemented |
-| DSC-001 | Desc p3 §3.1 Fig.2 | mandatory | Discover steps: request, niches (M7+M6), Ideator proposes ideas citing gap evidence, Gap Analyst adds complaints and missing features (M8+M6). | State machine test covers steps 1-4. | test | unimplemented |
-| DSC-002 | Desc p3 §3.1 Fig.2 | mandatory | Skeptic argues against each idea with evidence; Critic keeps only objections backed by evidence. | Unsupported objections are dropped in tests. | test | unimplemented |
-| DSC-003 | Desc p3 §3.1 Fig.2 | mandatory | Debate steps 3 to 6 repeat up to 3 rounds; ideas the Skeptic defeats with evidence are dropped. | Never exceeds 3 rounds; defeated ideas absent. | test | unimplemented |
-| M08-001 | Desc p4 §4 | mandatory | Ideator, Gap Analyst and Skeptic debate to propose ideas that fit the profile. | Three roles participate; ideas fit profile. | test | unimplemented |
-| M08-002 | Desc p4 §4 | mandatory | Limited debate rounds; every idea cites its gap evidence; ideas defeated with evidence are dropped. | Round cap, citations and drops tested. | test | unimplemented |
-| CMN-007 | Guide p8 §12 | mandatory | Ideas must not be renamed copies of existing products or ignore the student's hours. | Duplicate and hours checks. | test | unimplemented |
+| GEN-002 | Desc p1 §1.1 | mandatory | Discover: from a student profile (skills, hours, team size, compute, goal) the system proposes fitting ideas and niches, including new ideas built from gaps found in the data. | A Discover run returns profile-fitting ideas including at least one gap-derived idea with cited gap evidence. | e2e | in_progress |
+| USR-002 | Desc p2 §2 U2 | mandatory | U2: Ask for ideas in a niche or in general (Discover). Done when a ranked list of ideas is returned, each with a verdict and a short reason. | Ranked list with verdict and reason per idea. | e2e | implemented |
+| DSC-001 | Desc p3 §3.1 Fig.2 | mandatory | Discover steps: request, niches (M7+M6), Ideator proposes ideas citing gap evidence, Gap Analyst adds complaints and missing features (M8+M6). | State machine test covers steps 1-4. | test | implemented |
+| DSC-002 | Desc p3 §3.1 Fig.2 | mandatory | Skeptic argues against each idea with evidence; Critic keeps only objections backed by evidence. | Unsupported objections are dropped in tests. | test | implemented |
+| DSC-003 | Desc p3 §3.1 Fig.2 | mandatory | Debate steps 3 to 6 repeat up to 3 rounds; ideas the Skeptic defeats with evidence are dropped. | Never exceeds 3 rounds; defeated ideas absent. | test | implemented |
+| M08-001 | Desc p4 §4 | mandatory | Ideator, Gap Analyst and Skeptic debate to propose ideas that fit the profile. | Three roles participate; ideas fit profile. | test | implemented |
+| M08-002 | Desc p4 §4 | mandatory | Limited debate rounds; every idea cites its gap evidence; ideas defeated with evidence are dropped. | Round cap, citations and drops tested. | test | implemented |
+| CMN-007 | Guide p8 §12 | mandatory | Ideas must not be renamed copies of existing products or ignore the student's hours. | Duplicate and hours checks. | test | implemented |
 
 ## M9
 
@@ -140,7 +140,7 @@ Generated from `docs/requirements/requirements.json`. Do not edit by hand. 237 r
 | VER-002 | Desc p4 §5 | mandatory | Every score carries evidence ids and uses a versioned rubric. | Schema requires both. | contract | in_progress |
 | DIM-001 | Desc p4 §5.1 | mandatory | Each of six dimensions is scored 0 to 5 (higher is better for the student) with confidence 0 to 1 and evidence ids. | Schema bounds enforced. | contract | in_progress |
 | DIM-002 | Desc p4 §5.1 | mandatory | The six dimensions and what a score of 5 means: demand and pain: many independent sources show the same strong, recurring problem; competition: few or weak direct competitors, so there is room to enter; differentiation: a clear gap that existing products do not address; feasibility for this student: fits the student's hours, skills and compute with margin; risk: no legal, privacy, safety or platform-dependency concern; learning and portfolio value: teaches skills the student wants and shows well on a CV. | All six produced; each rubric's anchor 5 matches the stated meaning. | inspection | in_progress |
-| DIM-003 | Desc p4 §5.1 | mandatory | Each score combines computed features with the fine-tuned model's judgment under a versioned rubric. | Score record has features, model and rubric version. | test | in_progress |
+| DIM-003 | Desc p4 §5.1 | mandatory | Each score combines computed features with the fine-tuned model's judgment under a versioned rubric. | Score record has features, model and rubric version. | test | implemented |
 | SCH-004 | Guide p2 §2.2 | mandatory | Dimension score schema with dimension, score, confidence, evidence_ids, features, reason, rubric_version, model. | Schema contains all fields. | contract | implemented |
 | RUB-001 | Guide p7 §10 | mandatory | One versioned rubric file per dimension with an anchor for every score 0 to 5, at least one worked example per level, features and output schema. | Six rubric files validate. | contract | implemented |
 
@@ -148,30 +148,30 @@ Generated from `docs/requirements/requirements.json`. Do not edit by hand. 237 r
 
 | ID | Source | Level | Requirement | Acceptance | Verify by | Status |
 |---|---|---|---|---|---|---|
-| ARC-005 | Desc p2 §3 Fig.1 | mandatory | M10t is offline and supplies the model to M10. | Model artefact produced offline and loaded by M10. | inspection | unimplemented |
-| M10-001 | Desc p4 §4 | mandatory | Fine-tuned 1B to 3B model (LoRA or QLoRA) in its own container applies the rubrics. | Model size in range; served by own container. | inspection | unimplemented |
-| M10-002 | Desc p4 §4 | mandatory | At least 300 training examples. | Training set count >=300. | measurement | in_progress |
-| M10-003 | Desc p4 §4 | mandatory | At least 60 examples checked by hand. | >=60 marked human-checked with annotator. | measurement | in_progress |
-| M10-004 | Desc p4 §4 | mandatory | Fallback to a hosted model. | Invalid or unavailable local model falls back and logs. | test | unimplemented |
-| M10-005 | Desc p4 §4 | mandatory | Comparison of base, fine-tuned and hosted models. | Comparison table from real runs. | eval | unimplemented |
+| ARC-005 | Desc p2 §3 Fig.1 | mandatory | M10t is offline and supplies the model to M10. | Model artefact produced offline and loaded by M10. | inspection | implemented |
+| M10-001 | Desc p4 §4 | mandatory | Fine-tuned 1B to 3B model (LoRA or QLoRA) in its own container applies the rubrics. | Model size in range; served by own container. | inspection | implemented |
+| M10-002 | Desc p4 §4 | mandatory | At least 300 training examples. | Training set count >=300. | measurement | implemented |
+| M10-003 | Desc p4 §4 | mandatory | At least 60 examples checked by hand. | >=60 marked human-checked with annotator. | measurement | implemented |
+| M10-004 | Desc p4 §4 | mandatory | Fallback to a hosted model. | Invalid or unavailable local model falls back and logs. | test | implemented |
+| M10-005 | Desc p4 §4 | mandatory | Comparison of base, fine-tuned and hosted models. | Comparison table from real runs. | eval | implemented |
 | API-009 | Guide p3 §3 | mandatory | M10 POST /score takes rubric, idea, evidence and returns dimension score JSON. | Contract test. | contract | implemented |
-| FT-006 | Guide p4 §6.2 | mandatory | Merge adapter into base model (optionally quantise to GGUF). | Merged artefact produced. | inspection | unimplemented |
-| FT-007 | Guide p4 §6.2 | mandatory | Serve in own container behind /score, /health, /ready; no large weights in git (release asset or registry); requests and limits from measurements. | Container serves; weights outside git. | infra-test | unimplemented |
-| FT-008 | Guide p4 §6.2 | mandatory | Validate every output against schema; invalid: retry once, then fall back to hosted model and log it. | Retry-then-fallback test. | test | unimplemented |
+| FT-006 | Guide p4 §6.2 | mandatory | Merge adapter into base model (optionally quantise to GGUF). | Merged artefact produced. | inspection | implemented |
+| FT-007 | Guide p4 §6.2 | mandatory | Serve in own container behind /score, /health, /ready; no large weights in git (release asset or registry); requests and limits from measurements. | Container serves; weights outside git. | infra-test | implemented |
+| FT-008 | Guide p4 §6.2 | mandatory | Validate every output against schema; invalid: retry once, then fall back to hosted model and log it. | Retry-then-fallback test. | test | implemented |
 
 ## M10t
 
 | ID | Source | Level | Requirement | Acceptance | Verify by | Status |
 |---|---|---|---|---|---|---|
-| M10T-001 | Desc p4 §4 | mandatory | Offline pipeline with data, scripts and documented commands in the repository. | A new person can rerun from documented commands. | inspection | unimplemented |
+| M10T-001 | Desc p4 §4 | mandatory | Offline pipeline with data, scripts and documented commands in the repository. | A new person can rerun from documented commands. | inspection | implemented |
 | FT-001 | Guide p4 §6.1 | mandatory | At least 300 (idea, evidence, dimension) examples from the knowledge base covering all six dimensions and all score levels. | Coverage matrix complete. | measurement | in_progress |
-| FT-002 | Guide p4 §6.1 | mandatory | Hosted model drafts labels with the rubric; at least 60 checked by hand and fixed, marked, and used for evaluation. | Checked flag and evaluation use recorded. | inspection | in_progress |
-| FT-003 | Guide p4 §6.1 | mandatory | Split by idea, not by row (e.g. 80/20); never train on ideas from the labelled verdict set. | Leakage test passes. | test | in_progress |
-| FT-004 | Guide p4 §6.1 | mandatory | One JSON object per line with system, user and assistant messages. | Dataset validates. | contract | in_progress |
-| FT-005 | Guide p4 §6.2 | mandatory | Train on a free GPU with LoRA or QLoRA using PEFT and TRL or Unsloth; watch validation loss; record rank, learning rate, epochs, batch size in repo. | Settings and loss recorded. | inspection | unimplemented |
-| FT-009 | Guide p4 §6.3 | mandatory | Run base, fine-tuned and hosted on hand-checked test examples; report MAE and share within 1 point, valid-JSON rate, real-evidence-id share, latency and cost per score. | Table with real measurements. | eval | unimplemented |
-| FT-010 | Guide p4 §6.3 | mandatory | Include one example where fine-tuning did not help and explain why. | Example documented. | inspection | unimplemented |
-| FT-011 | Guide p4 §6 | recommended | Goal is a cheaper, faster, more consistent model that follows rubric format and evidence rule. | Comparison discusses cost, speed, consistency. | inspection | unimplemented |
+| FT-002 | Guide p4 §6.1 | mandatory | Hosted model drafts labels with the rubric; at least 60 checked by hand and fixed, marked, and used for evaluation. | Checked flag and evaluation use recorded. | inspection | implemented |
+| FT-003 | Guide p4 §6.1 | mandatory | Split by idea, not by row (e.g. 80/20); never train on ideas from the labelled verdict set. | Leakage test passes. | test | implemented |
+| FT-004 | Guide p4 §6.1 | mandatory | One JSON object per line with system, user and assistant messages. | Dataset validates. | contract | implemented |
+| FT-005 | Guide p4 §6.2 | mandatory | Train on a free GPU with LoRA or QLoRA using PEFT and TRL or Unsloth; watch validation loss; record rank, learning rate, epochs, batch size in repo. | Settings and loss recorded. | inspection | implemented |
+| FT-009 | Guide p4 §6.3 | mandatory | Run base, fine-tuned and hosted on hand-checked test examples; report MAE and share within 1 point, valid-JSON rate, real-evidence-id share, latency and cost per score. | Table with real measurements. | eval | implemented |
+| FT-010 | Guide p4 §6.3 | mandatory | Include one example where fine-tuning did not help and explain why. | Example documented. | inspection | implemented |
+| FT-011 | Guide p4 §6 | recommended | Goal is a cheaper, faster, more consistent model that follows rubric format and evidence rule. | Comparison discusses cost, speed, consistency. | inspection | implemented |
 
 ## M11
 
@@ -206,8 +206,8 @@ Generated from `docs/requirements/requirements.json`. Do not edit by hand. 237 r
 | SCR-011 | Desc p6 §5.4 | mandatory | Worked example: Portfolio weights 15/15/15/25/10/20 with scores Demand 3.5, Competition 2.0, Differentiation 3.0, Feasibility 4.0, Risk 3.5, Learning 4.5 and all gates passing give 352.5/5 = 70.5 (GO); lowering the Feasibility weight from 25 to 20, sharing 5 points in proportion, gives about 69.9, so the verdict flips to PIVOT and the card says GO, BORDERLINE; raising Competition from 2.0 to 3.0 gives 73.5, and about 73.1 under the same weight change, which the document calls a stable GO (see AMB-24). | Fixtures with the stated inputs reproduce the four numbers and the stated flip. | unit | implemented |
 | SCH-005 | Guide p2 §2.3 | mandatory | Verdict schema with idea_id, version, run_id, verdict, stability, score, confidence, gates, weights, thresholds, scores, weakest_dimension, what_would_make_go, sensitivity, versions. | Schema contains all fields. | contract | implemented |
 | API-010 | Guide p3 §3 | mandatory | M11 POST /verdict and /whatif take six scores, profile, config and return verdict JSON. | Contract test. | contract | implemented |
-| TUN-001 | Guide p7 §10 | mandatory | Human labelled set of ideas with profiles and human verdicts incl. clear GO, clear NO-GO, borderline and thin-evidence cases; note who labelled what (ideally independently then resolved). | Dataset with annotators exists. | inspection | unimplemented |
-| TUN-002 | Guide p7 §10 | mandatory | Labelled set used only for tuning and measuring, never for training the scoring model. | Leakage test passes. | test | unimplemented |
+| TUN-001 | Guide p7 §10 | mandatory | Human labelled set of ideas with profiles and human verdicts incl. clear GO, clear NO-GO, borderline and thin-evidence cases; note who labelled what (ideally independently then resolved). | Dataset with annotators exists. | inspection | implemented |
+| TUN-002 | Guide p7 §10 | mandatory | Labelled set used only for tuning and measuring, never for training the scoring model. | Leakage test passes. | test | implemented |
 | TUN-003 | Guide p7 §10 | mandatory | Run system on every labelled idea and build a confusion matrix against human verdicts. | Matrix from real runs. | eval | unimplemented |
 | TUN-004 | Guide p7 §10 | mandatory | Tune T_go, T_no, floors and weights; report GO-on-human-NO-GO error separately. | Separate error reported. | eval | unimplemented |
 | TUN-005 | Guide p7 §10 | mandatory | Final values in ConfigMap; before and after matrices in report; avoid overfitting. | Both matrices; generalisation check described. | inspection | unimplemented |
@@ -234,9 +234,9 @@ Generated from `docs/requirements/requirements.json`. Do not edit by hand. 237 r
 | M13-001 | Desc p4 §4 | mandatory | Tracing per run. | Run trace retrievable by id. | test | implemented |
 | M13-002 | Desc p4 §4 | mandatory | Budgets. | Budget limits enforced. | test | in_progress |
 | M13-003 | Desc p4 §4 | mandatory | Prompt and rubric registry. | Versions recorded per verdict. | test | implemented |
-| M13-004 | Desc p4 §4 | mandatory | Evaluation harness. | Harness runs and stores results. | eval | unimplemented |
-| M13-005 | Desc p4 §4 | mandatory | Drift reports. | Report generated after ingestion. | test | unimplemented |
-| M13-006 | Desc p4 §4 | mandatory | Dashboard. | Dashboard shows required metrics. | demo | unimplemented |
+| M13-004 | Desc p4 §4 | mandatory | Evaluation harness. | Harness runs and stores results. | eval | implemented |
+| M13-005 | Desc p4 §4 | mandatory | Drift reports. | Report generated after ingestion. | test | implemented |
+| M13-006 | Desc p4 §4 | mandatory | Dashboard. | Dashboard shows required metrics. | demo | implemented |
 | SUB-008 | Desc p6 §6.3 | mandatory | Screenshots: a trace, dashboard, drift report, retrieval result and fine-tuning comparison. | Captured and captioned. | evidence | unimplemented |
 | DBS-003 | Guide p1 §2 Fig.1 | mandatory | Files on volumes: traces/*.jsonl, prompts/ and rubrics/ versioned in git, eval/results/*.json; Redis only holds cache entries with TTL. | Layout implemented; Redis TTL set. | inspection | in_progress |
 | SCH-006 | Guide p2 §2.3 | mandatory | Trace record per step with run_id, step_id, parent_step, agent, kind, tool, input, output, tokens, cost_usd, latency_ms, retries, model, cache_hit, error, ts. | Schema contains all fields. | contract | implemented |
@@ -245,11 +245,11 @@ Generated from `docs/requirements/requirements.json`. Do not edit by hand. 237 r
 | OPS-002 | Guide p4 §7 | mandatory | A replay command re-runs a stored run using recorded tool results. | Replay reproduces decisions. | test | in_progress |
 | OPS-003 | Guide p4 §7 | mandatory | Caps on tokens, pages, steps and cost per run enforced in orchestrator and tool layer; over budget stops or asks. | Each cap tested. | test | in_progress |
 | OPS-004 | Guide p5 §7 | mandatory | Prompts and rubrics are versioned files; each verdict records versions; a change means a new version and a new evaluation. | Version bump triggers evaluation. | ci | in_progress |
-| OPS-005 | Guide p5 §7 | mandatory | Evaluation harness scores verdicts on labelled ideas (agreement, confusion matrix) and checks tools used, evidence cited, budget kept, injection resisted. | Report includes all checks. | eval | unimplemented |
-| OPS-006 | Guide p5 §7 | mandatory | Evaluation runs as a Kubernetes Job and nightly from Jenkins. | Both runs shown. | demo | unimplemented |
-| OPS-007 | Guide p5 §7 | mandatory | After each ingestion report data freshness, niche coverage and verdict distribution shift. | Drift report generated. | test | unimplemented |
-| OPS-008 | Guide p5 §7 | mandatory | Dashboard: cost per verdict, latency per agent, cache hit rate, fallbacks, approvals, blocked injections. | All six metrics visible. | demo | unimplemented |
-| OPS-009 | Guide p5 §7 | mandatory | Behaviour tests replay recorded model responses; cover invalid scorer JSON, tool timeout, empty source and poisoned page. | Four cases pass without a live model. | ci | unimplemented |
+| OPS-005 | Guide p5 §7 | mandatory | Evaluation harness scores verdicts on labelled ideas (agreement, confusion matrix) and checks tools used, evidence cited, budget kept, injection resisted. | Report includes all checks. | eval | implemented |
+| OPS-006 | Guide p5 §7 | mandatory | Evaluation runs as a Kubernetes Job and nightly from Jenkins. | Both runs shown. | demo | in_progress |
+| OPS-007 | Guide p5 §7 | mandatory | After each ingestion report data freshness, niche coverage and verdict distribution shift. | Drift report generated. | test | implemented |
+| OPS-008 | Guide p5 §7 | mandatory | Dashboard: cost per verdict, latency per agent, cache hit rate, fallbacks, approvals, blocked injections. | All six metrics visible. | demo | implemented |
+| OPS-009 | Guide p5 §7 | mandatory | Behaviour tests replay recorded model responses; cover invalid scorer JSON, tool timeout, empty source and poisoned page. | Four cases pass without a live model. | ci | implemented |
 | K8S-009 | Guide p6 §9 Fig.3 | mandatory | Traces to stdout as JSON lines and to a trace volume; metrics endpoint; dashboard; cost per verdict. | Observable in cluster. | demo | in_progress |
 
 ## M14
@@ -305,9 +305,9 @@ Generated from `docs/requirements/requirements.json`. Do not edit by hand. 237 r
 | JNK-004 | Guide p6 §8.2 | mandatory | Use SCM polling (e.g. every 2 minutes) or a tunnel since webhooks cannot reach a laptop. | Trigger configured. | inspection | implemented |
 | K8S-001 | Guide p6 §9 Fig.3 | mandatory | Namespace idea-validator with Ingress as single entry point; stateless Deployments; postgres and vector-store PVCs and redis. | Objects present. | infra-test | implemented |
 | K8S-002 | Guide p6 §9.1 | mandatory | Deployments and Services for M1, M3, M5, M6, M7, M8 and M9, M10, M11, M12, M13. | Each listed module deployed. | infra-test | implemented |
-| K8S-003 | Guide p6 §9.1 | mandatory | CronJobs for scouts (hourly or daily) and ingestion with freshness check; Job for evaluation; fine-tuned model import job (Fig.3). | Objects run. | infra-test | in_progress |
+| K8S-003 | Guide p6 §9.1 | mandatory | CronJobs for scouts (hourly or daily) and ingestion with freshness check; Job for evaluation; fine-tuned model import job (Fig.3). | Objects run. | infra-test | implemented |
 | K8S-004 | Guide p6 §9.1 | mandatory | ConfigMaps for weights, thresholds, floors, rubric versions, budgets; Secrets for API keys and DB password. | Config separated from secrets. | inspection | unimplemented |
-| K8S-005 | Guide p6 §9.1 | mandatory | Liveness and readiness probes on every service; requests and limits from measurements (kubectl top). | Measurement record backs each limit. | inspection | unimplemented |
+| K8S-005 | Guide p6 §9.1 | mandatory | Liveness and readiness probes on every service; requests and limits from measurements (kubectl top). | Measurement record backs each limit. | inspection | in_progress |
 | K8S-006 | Guide p6 §9.1 | mandatory | Autoscaler on the API gateway. | HPA scales under load. | demo | unimplemented |
 | K8S-007 | Guide p6 §9 Fig.3 | mandatory | Rollout: RollingUpdate with maxUnavailable 0; kubectl rollout undo demonstrated. | Zero-unavailable update and rollback. | demo | in_progress |
 | K8S-008 | Guide p6 §9 Fig.3 | mandatory | Every workload: probes, measured requests and limits, non-root, pinned image. | Manifest policy passes. | ci | in_progress |

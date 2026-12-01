@@ -8,5 +8,6 @@ resources:
   - verdict-config.yaml
   - apps.yaml
   - jobs.yaml
+  - model.yaml
   - ingress.yaml
   - ingress-controller.yaml

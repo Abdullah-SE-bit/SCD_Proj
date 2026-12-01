@@ -1,0 +1,148 @@
+P06.03 model server with hosted fallback, 2026-12-01, kind cluster idea-validator on the owner's laptop
+(12 logical CPUs, 7.6 GiB for Docker, no GPU).
+
+Model: scorer-q4_k_m.gguf, SHA-256 44fe65ededacd3210f940bdef6f8e3830910fdb6747a7913325059e4ab784dd1 (P06.02).
+Server: ghcr.io/ggml-org/llama.cpp, build 12888, pinned by digest in k8s/model.yaml. Scorer images: 7809fae for run 1,
+639fb0d (the fix described below) for runs 2 and 3.
+
+1. Model import Job (sh k8s/import_model.sh ...), whole command 7 min 46 s, most of it the node pulling the image:
+copying scorer-q4_k_m.gguf (about a gigabyte; a few minutes)
+waiting for the model file
+incoming.gguf: OK
+model imported
+deployment "model-server" successfully rolled out
+
+2. Before the cluster, the same image and file in a local container, six hand-checked prompts sent at once
+(about 660 to 780 prompt tokens each): 4 threads 2 slots 86.5 s for the six, 6 threads
+2 slots 74.4 s, 8 threads 1 slot 77.0 s. Memory 1.1 to 1.7 GiB. Chosen for the cluster: 6 threads, 1 slot.
+
+3. Run 1, scorer 7809fae (docs/evidence/phase5/gate-demo.py through the ingress). Calls of about 1,600 to 1,800
+tokens (prompt and answer) took 20 to 35 s each. Four dimensions were scored by the served model; demand_pain and differentiation waited
+more than the then limit of 100 s and fell back to the hosted model. One served reply for feasibility was refused
+("score must be a number from 0 to 5") and its retry was accepted. The script then failed on its last check: the
+fallback was traced as a decision, which cannot be replayed. Fixed in 639fb0d: traced as a tool call, limit 130 s.
+
+OK: a student registers through the ingress
+OK: the student saves a profile
+OK: a Validate run starts for: An AI tool that screens job candidates and schedules interviews for small businesses
+run c1b6c86bb317422ba4d8fb7080189460
+  +   0.0s state=intake model_calls=0 tokens=0
+  +   1.0s state=evidence model_calls=0 tokens=0
+  +   2.0s state=scorers model_calls=0 tokens=0
+  +  22.7s state=scorers model_calls=1 tokens=1573
+  +  52.3s state=scorers model_calls=2 tokens=3399
+  +  79.9s state=scorers model_calls=3 tokens=5100
+  + 101.6s state=scorers model_calls=4 tokens=6640
+  + 134.2s state=scorers model_calls=5 tokens=8462
+  + 155.9s state=scorers model_calls=6 tokens=10026
+  + 158.9s state=challenge model_calls=7 tokens=11639
+  + 159.9s state=challenge model_calls=8 tokens=13451
+  + 160.9s state=done model_calls=9 tokens=14420
+OK: the run ends done (state done, error None)
+OK: progress arrived while the run worked
+verdict NO-GO score 47.0 confidence 0.86 STABLE
+reasons ['Hirekal already serves the same user with the same core features']
+gates {'evidence': '8 sources on 2 platforms', 'feasibility': 'estimated 200 hours fit the 288 available', 'risk': 'no legal or safety blocker found', 'duplicate': 'Hirekal already serves the same use
+  demand_pain: 0 (gemini-3.5-flash-lite) cites
+  competition: 2 (scd-scorer-q4_k_m) cites
+  differentiation: 1 (gemini-3.5-flash-lite) cites
+  feasibility: 4 (scd-scorer-q4_k_m) cites
+  risk: 5 (scd-scorer-q4_k_m) cites
+  learning: 2 (scd-scorer-q4_k_m) cites
+abstained []
+challenge notes []
+OK: 6 of 6 dimensions are scored
+OK: every score cites retrieved evidence with a web address
+OK: the verdict is in the history
+FAIL: the traced verdict decision replays to the same answer
+
+4. Run 2, scorer 639fb0d: all six dimensions from the served model, 46 s in all. It is the same idea as run 1, so the
+server's prompt cache probably shortened it; the times of run 1 are the better guide.
+
+OK: a student registers through the ingress
+OK: the student saves a profile
+OK: a Validate run starts for: An AI tool that screens job candidates and schedules interviews for small businesses
+run b945020bb7e04c88b0fabb69cc2e2df2
+  +   0.0s state=evidence model_calls=0 tokens=0
+  +   2.0s state=scorers model_calls=0 tokens=0
+  +   8.9s state=scorers model_calls=1 tokens=1573
+  +  20.7s state=scorers model_calls=2 tokens=3278
+  +  28.6s state=scorers model_calls=3 tokens=4999
+  +  33.6s state=scorers model_calls=4 tokens=6548
+  +  39.5s state=scorers model_calls=5 tokens=8139
+  +  44.5s state=challenge model_calls=6 tokens=9692
+  +  46.5s state=done model_calls=7 tokens=11310
+OK: the run ends done (state done, error None)
+OK: progress arrived while the run worked
+verdict PIVOT score 56.0 confidence 0.813 STABLE
+reasons []
+gates {'evidence': '8 sources on 2 platforms', 'feasibility': 'estimated 150 hours fit the 288 available', 'risk': 'no legal or safety blocker found', 'duplicate': 'no blocking duplicate'}
+  demand_pain: 2 (scd-scorer-q4_k_m) cites
+  competition: 2 (scd-scorer-q4_k_m) cites
+  differentiation: 2 (scd-scorer-q4_k_m) cites
+  feasibility: 4 (scd-scorer-q4_k_m) cites
+  risk: 5 (scd-scorer-q4_k_m) cites
+  learning: 2 (scd-scorer-q4_k_m) cites
+abstained []
+challenge notes []
+OK: 6 of 6 dimensions are scored
+OK: every score cites retrieved evidence with a web address
+OK: the verdict is in the history
+OK: the traced verdict decision replays to the same answer
+PASS: P05 gate demonstration
+
+kubectl top during run 2 (metrics-server v0.8.0, installed by hand with --kubelet-insecure-tls), every 12 s:
+--- 15:31:18Z
+model-server-6d9b85bb98-jspjc   1m           1215Mi          
+--- 15:31:30Z
+model-server-6d9b85bb98-jspjc   1874m        1215Mi          
+--- 15:31:43Z
+model-server-6d9b85bb98-jspjc   5828m        1207Mi          
+--- 15:31:55Z
+model-server-6d9b85bb98-jspjc   6094m        1206Mi          
+
+Requests and limits in k8s/model.yaml come from this: 1.2 GiB used (request 1200Mi, limit 2500Mi), about 6 cores while
+answering (limit 6, request 500m so the pod fits the node beside the others). P10.01 measures them again under load.
+
+5. Run 3, model server scaled to 0 replicas: every dimension fell back to the hosted model, and the run passed.
+
+OK: a student registers through the ingress
+OK: the student saves a profile
+OK: a Validate run starts for: An AI tool that screens job candidates and schedules interviews for small businesses
+run 2864a30b47e4486787657a0c599784f1
+  +   0.0s state=intake model_calls=0 tokens=0
+  +   1.0s state=scorers model_calls=0 tokens=0
+  + 129.8s state=scorers model_calls=4 tokens=6384
+  + 258.8s state=challenge model_calls=6 tokens=9749
+  + 259.8s state=done model_calls=7 tokens=11317
+OK: the run ends done (state done, error None)
+OK: progress arrived while the run worked
+verdict NO-GO score 34.0 confidence 0.907 STABLE
+reasons ['Hirekal already serves the same user with the same core features']
+gates {'evidence': '10 sources on 3 platforms', 'feasibility': 'estimated 180 hours fit the 288 available', 'risk': 'no legal or safety blocker found', 'duplicate': 'Hirekal already serves the same us
+  demand_pain: 0 (gemini-3.5-flash-lite) cites
+  competition: 1 (gemini-3.5-flash-lite) cites
+  differentiation: 1 (gemini-3.5-flash-lite) cites
+  feasibility: 4 (gemini-3.5-flash-lite) cites
+  risk: 4 (gemini-3.5-flash-lite) cites
+  learning: 0 (gemini-3.5-flash-lite) cites
+abstained []
+challenge notes []
+OK: 6 of 6 dimensions are scored
+OK: every score cites retrieved evidence with a web address
+OK: the verdict is in the history
+OK: the traced verdict decision replays to the same answer
+PASS: P05 gate demonstration
+
+Scorer log:
+{"ts": 1796139258.065, "service": "scorer", "run_id": "2864a30b47e4486787657a0c599784f1", "event": "fallback", "reason": "model-server:8000 unreachable: URLError", "dimension": "risk"}
+{"ts": 1796139258.155, "service": "scorer", "run_id": "2864a30b47e4486787657a0c599784f1", "event": "fallback", "reason": "model-server:8000 unreachable: URLError", "dimension": "competition"}{"ts": 1796139258.155, "service": "scorer", "run_id": "2864a30b47e4486787657a0c599784f1", "event": "fallback"
+{"ts": 1796139258.157, "service": "scorer", "run_id": "2864a30b47e4486787657a0c599784f1", "event": "fallback", "reason": "model-server:8000 unreachable: URLError", "dimension": "demand_pain"}
+{"ts": 1796139387.144, "service": "scorer", "run_id": "2864a30b47e4486787657a0c599784f1", "event": "fallback", "reason": "model-server:8000 unreachable: URLError", "dimension": "learning"}
+{"ts": 1796139387.184, "service": "scorer", "run_id": "2864a30b47e4486787657a0c599784f1", "event": "fallback", "reason": "model-server:8000 unreachable: URLError", "dimension": "differentiation"}
+
+M13 trace of that run held six records "scorer tool_call fallback {'reason': 'model-server:8000 unreachable: URLError'}".
+The model server was then scaled back to 1.
+
+Not shown live: a fallback after two invalid replies (covered by services/scorer/test_scorer.py). One run measures no
+quality; the comparison of the models is P06.04.

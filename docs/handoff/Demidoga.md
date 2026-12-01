@@ -1,6 +1,14 @@
 # Handoff: secondary (Demidoga)
 
-## Current: P10.02 merge conflict exercise, first edit (2026-12-02)
+## Current: P10.02 merge conflict resolved (2026-12-02)
+- PR 305 (first edit) merged; PR 306 (second edit of the same line) then conflicted in ReportOutline.md, this handoff and
+  the AI log ([state read from GitHub](../evidence/phase10/P10.02a-conflict.txt)).
+- Resolved by merging origin/dev into the second branch: the line keeps both edits; both log rows kept.
+- The public browser view does not show GitHub's merge box, so no conflict screenshot exists yet; a signed-in member
+  has to take it from the PR page if the checklist needs one.
+- Done by the Claude session under the Demidoga account (SUB-005).
+
+## Earlier: P10.02 merge conflict exercise, first edit (2026-12-02)
 - Branch `docs/P10.02-conflict-a` changes the last line of `docs/submission/ReportOutline.md`; branch
   `docs/P10.02-conflict-b` (same base) changes the same line differently. Whichever merges second conflicts.
 - Done by the Claude session under the Demidoga account, not typed by hand; recorded as such (SUB-005).

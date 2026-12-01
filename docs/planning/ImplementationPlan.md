@@ -866,7 +866,7 @@ kubectl top measurements, HPA, rollout, rollback, pods.
 
 Two branches edit the same lines; resolve in a PR.
 
-- Module M14; owner `Demidoga`; reviewer `Abdullah-SE-bit`; complexity S; status not done
+- Module M14; owner `Demidoga`; reviewer `Abdullah-SE-bit`; complexity S; status done
 - Depends on: P09
 - Requirements: GIT-004, GIT-003, SUB-005
 - File scope: `docs/**`

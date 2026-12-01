@@ -1,0 +1,9 @@
+{
+ "status": "done",
+ "pr": "https://github.com/Abdullah-SE-bit/SCD_Proj/pull/298",
+ "evidence": [
+  "docs/evidence/phase6/gate-demo.txt",
+  "docs/evidence/phase6/P06.03-serving.txt",
+  "docs/evidence/phase6/P06.04-comparison.txt"
+ ]
+}

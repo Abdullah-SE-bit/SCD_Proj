@@ -118,5 +118,6 @@ Columns required by Guide 11.2. Record what really happened; humans fill "What y
 | 2026-12-01 | Claude Code | P08.02: raise the evaluation Job deadline and the pipeline timeout for the CPU-served model | no content edits by humans | OPS-006; limits from the P06.03 timings, the run itself not yet made |
 | 2026-12-01 | Claude Code | P06.03 recorded done with the merge record | no content edits by humans | The P06 gate can only be claimed once its tasks are done |
 | 2026-12-01 | Claude Code | P06.04 recorded done with the merge record | no content edits by humans | The P06 gate can only be claimed once its tasks are done |
+| 2026-12-01 | Claude Code | P06 gate: demonstration record from stored evidence and a live read of the traces; K8S-005 set to in_progress | no content edits by humans | acceptance shown; scd.py all left to CI |
 
 Human decisions so far: see `docs/requirements/ApprovedDecisions.md`.

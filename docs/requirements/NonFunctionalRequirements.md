@@ -168,7 +168,7 @@ Generated from `docs/requirements/requirements.json`. Do not edit by hand. 107 r
 | K8S-002 | Guide p6 §9.1 | mandatory | Deployments and Services for M1, M3, M5, M6, M7, M8 and M9, M10, M11, M12, M13. | Each listed module deployed. | infra-test | implemented |
 | K8S-003 | Guide p6 §9.1 | mandatory | CronJobs for scouts (hourly or daily) and ingestion with freshness check; Job for evaluation; fine-tuned model import job (Fig.3). | Objects run. | infra-test | implemented |
 | K8S-004 | Guide p6 §9.1 | mandatory | ConfigMaps for weights, thresholds, floors, rubric versions, budgets; Secrets for API keys and DB password. | Config separated from secrets. | inspection | unimplemented |
-| K8S-005 | Guide p6 §9.1 | mandatory | Liveness and readiness probes on every service; requests and limits from measurements (kubectl top). | Measurement record backs each limit. | inspection | unimplemented |
+| K8S-005 | Guide p6 §9.1 | mandatory | Liveness and readiness probes on every service; requests and limits from measurements (kubectl top). | Measurement record backs each limit. | inspection | in_progress |
 | K8S-006 | Guide p6 §9.1 | mandatory | Autoscaler on the API gateway. | HPA scales under load. | demo | unimplemented |
 | K8S-007 | Guide p6 §9 Fig.3 | mandatory | Rollout: RollingUpdate with maxUnavailable 0; kubectl rollout undo demonstrated. | Zero-unavailable update and rollback. | demo | in_progress |
 | K8S-008 | Guide p6 §9 Fig.3 | mandatory | Every workload: probes, measured requests and limits, non-root, pinned image. | Manifest policy passes. | ci | in_progress |

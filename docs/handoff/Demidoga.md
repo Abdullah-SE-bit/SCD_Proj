@@ -1,6 +1,13 @@
 # Handoff: secondary (Demidoga)
 
-## Current: time limits of the nightly evaluation (2026-12-01, about 16:25 UTC)
+## Current: P06 gate (2026-12-01, about 17:00 UTC)
+- [Demonstration](../evidence/phase6/gate-demo.txt): comparison table of the three models, and scoring served locally.
+- Live at 16:54 UTC: 25 score requests, 5 fell back to the hosted model after the 130 s limit.
+- `scd.py all` not run locally (the evaluation shares the CPU); CI checks of the gate pull request stand for it.
+- The evaluation on the served model is running from Jenkins (nightly timer, demonstration branch); P08.02 is recorded
+  after it ends. Then stop Jenkins and tell the primary session the cluster is free.
+
+## Earlier: time limits of the nightly evaluation (2026-12-01, about 16:25 UTC)
 - The evaluation Job may now run 4 hours (was 55 minutes) and the pipeline 300 minutes (was 60). The served model
   scores one request at a time on CPU (20 to 35 s each, P06.03), so 24 ideas need about an hour or more; the old limits
   would have failed the nightly build. These are limits, not checks: no check changed.

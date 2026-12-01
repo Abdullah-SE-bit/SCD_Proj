@@ -1,0 +1,36 @@
+P06 gate demonstration (2026-12-01, about 16:55 UTC)
+
+Acceptance (ImplementationPlan, P06): "Comparison table of base, tuned and hosted models; scoring served locally."
+
+1. Comparison table of the three models: P06.04-comparison.txt and eval/scoring/results/comparison.json (65
+   hand-checked rows). Discussion, the case where fine-tuning did not help and the limits: eval/scoring/README.md.
+   In short: the tuned model passes the scorer's checks on 0.969 of rows (base 0.738, hosted 1.0); mean absolute error
+   1.143 (base 2.363, hosted 0.821). The hosted model is still closer to the human scores.
+
+2. Scoring served locally: P06.03-serving.txt (three runs, including all six dimensions from the served model, and a
+   run with the model server stopped). Again, live, with the build of branch test/P08.02-timer-demo (82a54b8: dev
+   568c9cb, the time limits of PR 294 and a one-off timer) deployed by Jenkins build 6, smoke test passed:
+
+   Live on the kind cluster during evaluation-8, read from M13's trace of run a7bfbe586b62498bbb32d1d4deea5dda (2026-12-01):
+   16:40:23 scorer model-server scd-scorer-q4_k_m  77273 ms  -> risk 5
+   16:41:14 scorer fallback x3: model-server:8000 unreachable: TimeoutError
+   16:41:16 competition 1, demand_pain 0, feasibility 1 (the three that fell back)
+   16:41:50 scorer model-server scd-scorer-q4_k_m  36076 ms  -> differentiation 3
+   16:42:51 scorer model-server scd-scorer-q4_k_m  98056 ms  -> learning 3
+   16:42:51 orchestrator verdict (score 39.0)
+   Image: ghcr.io/ggml-org/llama.cpp@sha256:11db9939fa0e13f9710791550f6f1b9601ebb9a4c70d63b6aae828d69bb82e6f
+   kubectl top at 16:44:39: model-server 6150m CPU, 1223Mi
+
+   Scorer log at 16:54:16 UTC, since that deployment: 25 score requests answered in 5 runs, 5 of them after falling
+   back to the hosted model (model-server TimeoutError, the 130 s limit). So the local model does not answer all
+   scores in time when six requests queue on it; the evaluation's counts are recorded with P08.02.
+
+3. Packages, each done on dev with its pull request merged and every check green:
+   P06.01 (PR 283), P06.02 (PR 286), P06.03 (PR 292, 21/21; record PR 296), P06.04 (PR 295, 21/21; record PR 297).
+
+4. Checks: `scd.py all` was NOT run on this laptop: the evaluation was running on the same CPU. The required checks
+   of this gate's pull request run in CI on dev bf3d79a plus the record.
+
+Not shown or still open: FT-001 stays in_progress (no example scores demand_pain 5 or differentiation 4 or 5).
+K8S-005: the model server's requests and limits come from a kubectl top measurement (P06.03-serving.txt); other
+workloads are still provisional until P10.01, so it is in_progress.

@@ -3687,8 +3687,10 @@
    "acceptance": "Measurement record backs each limit.",
    "verification": "inspection",
    "depends_on": [],
-   "status": "unimplemented",
-   "evidence": []
+   "status": "in_progress",
+   "evidence": [
+    "docs/evidence/phase6/P06.03-serving.txt"
+   ]
   },
   {
    "id": "K8S-006",

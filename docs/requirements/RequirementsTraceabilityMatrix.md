@@ -215,7 +215,7 @@ Generated. Source requirement → module → phase → task → test → evidenc
 | K8S-002 | Guide p6 | M14 | P01 | P01.04 | infra-test | docs/evidence/phase1/cluster-state.txt, docs/evidence/phase1/smoke-test.txt | implemented |
 | K8S-003 | Guide p6 | M14 | P04 | P04.02 | infra-test | k8s/jobs.yaml, k8s/model-import.yaml, docs/evidence/phase6/P06.03-serving.txt, docs/evidence/phase8/P08.02-live-run.txt | implemented |
 | K8S-004 | Guide p6 | M14 | P10 | P10.01 | inspection | none yet | unimplemented |
-| K8S-005 | Guide p6 | M14 | P06 | P06 | inspection | none yet | unimplemented |
+| K8S-005 | Guide p6 | M14 | P06 | P06 | inspection | docs/evidence/phase6/P06.03-serving.txt | in_progress |
 | K8S-006 | Guide p6 | M14 | P10 | P10.01 | demo | none yet | unimplemented |
 | K8S-007 | Guide p6 | M14 | P01 | P01.04 | demo | none yet | in_progress |
 | K8S-008 | Guide p6 | M14 | P01 | P01.04 | ci | none yet | in_progress |

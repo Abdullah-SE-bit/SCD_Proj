@@ -141,8 +141,10 @@
    "acceptance": "Viva preparation completed by both.",
    "verification": "viva",
    "depends_on": [],
-   "status": "unimplemented",
-   "evidence": []
+   "status": "in_progress",
+   "evidence": [
+    "docs/submission/VivaNotes.md"
+   ]
   },
   {
    "id": "DOC-001",
@@ -2352,8 +2354,10 @@
    "depends_on": [
     "LOG-002"
    ],
-   "status": "unimplemented",
-   "evidence": []
+   "status": "in_progress",
+   "evidence": [
+    "docs/submission/ContributionTable.md"
+   ]
   },
   {
    "id": "IFC-001",

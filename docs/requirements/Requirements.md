@@ -261,7 +261,7 @@ Generated from `docs/requirements/requirements.json`. Do not edit by hand. 237 r
 | GEN-006 | Desc p1 §1.2 | mandatory | The whole system runs on Kubernetes, one container per module. | Every module has its own container running in the cluster. | demo | in_progress |
 | COL-001 | Desc p1 §1.3 | mandatory | Group of 2; both members commit code. | Git history shows meaningful commits from both members. | git-history | unimplemented |
 | COL-002 | Desc p1 §1.3 | mandatory | Both members review each other's pull requests. | Each member has genuine reviews on the other's PRs. | git-history | unimplemented |
-| COL-003 | Desc p1 §1.3 | mandatory | Both members must be able to explain the whole system. | Viva preparation completed by both. | viva | unimplemented |
+| COL-003 | Desc p1 §1.3 | mandatory | Both members must be able to explain the whole system. | Viva preparation completed by both. | viva | in_progress |
 | DOC-001 | Desc p1 §1.3 | mandatory | AI tools are allowed; students are responsible for every line and keep an AI-usage log of what AI wrote, what they changed and why. | AI-usage log is current and accurate. | inspection | unimplemented |
 | SEC-002 | Desc p1 §1.3 | mandatory | Never commit keys or passwords. | Secret scan passes on every PR. | ci | unimplemented |
 | M14-001 | Desc p4 §4 | mandatory | GitHub with protected main and pull requests. | Protection verified through GitHub API. | inspection | implemented |
@@ -276,7 +276,7 @@ Generated from `docs/requirements/requirements.json`. Do not edit by hand. 237 r
 | SUB-005 | Desc p6 §6.3 | mandatory | Screenshots with one-line captions: protected main and PR with required checks; merge-conflict PR; green and failing Actions runs; green and failing Jenkins runs. | Captured and captioned. | evidence | unimplemented |
 | SUB-006 | Desc p6 §6.3 | mandatory | Screenshots: all pods running; a rollout and rollback; NetworkPolicy test. | Captured and captioned. | evidence | in_progress |
 | SUB-009 | Desc p6 §6.4 | mandatory | AI-usage log and at least 3 short design decision records (templates in Guide Section 11). | >=3 records and log submitted. | inspection | unimplemented |
-| SUB-010 | Desc p6 §6.5 | mandatory | Contribution table signed by both members, matching git history. | Signed by both; consistent with history. | inspection | unimplemented |
+| SUB-010 | Desc p6 §6.5 | mandatory | Contribution table signed by both members, matching git history. | Signed by both; consistent with history. | inspection | in_progress |
 | IFC-001 | Guide p1 §1 | mandatory | Guide field lists and numbers are minimums; module names M1 to M14 are shared. | No documented minimum is dropped. | contract | unimplemented |
 | IFC-002 | Guide p1 §2 | mandatory | All modules exchange JSON; define each schema once, validate every input and output, keep schema files in the repository. | Shared schemas validated at every boundary. | contract | unimplemented |
 | API-001 | Guide p2 §3 | mandatory | Names may differ if documented but every capability must exist. | Capability map documented. | inspection | unimplemented |

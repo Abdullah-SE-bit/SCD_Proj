@@ -242,3 +242,6 @@ P09 gate recorded done on docs/P09-gate. Matrices unchanged because DDR-004 keep
 
 ## P10.01 measured limits, autoscaler, load test
 P10.01 done on feat/P10.01-measured-limits (PR to follow). Live cluster runs the new manifests with images 82a54b8. Gateway scaled 1 to 4 under /health load (51,703 of 51,704 ok). Model server held 1,938 MiB after 8 real calls (limit 2,500 MiB), no restart. SUB-006 stays in progress: the captures are text; screenshots are for P10.03. Failed CronJob pods (scouts, ingestion, drift) from earlier days are still listed; not investigated here.
+
+## P10.04 contribution table and viva notes
+P10.04 in_review: ContributionTable.md (155 vs 145 commits, 52/48 not the planned 65/35, stated plainly) and VivaNotes.md. Unsigned: roll numbers, hours and both signatures are the members' (SUB-010 and COL-003 stay in_progress). Both accounts have push access.

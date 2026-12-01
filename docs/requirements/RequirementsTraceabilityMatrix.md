@@ -12,7 +12,7 @@ Generated. Source requirement → module → phase → task → test → evidenc
 | GEN-006 | Description p1 | M14 | P01 | P01.02 | demo | none yet | in_progress |
 | COL-001 | Description p1 | M14 | P10 | P10.04 | git-history | none yet | unimplemented |
 | COL-002 | Description p1 | M14 | P00, P10 | P00.06, P10.04 | git-history | none yet | unimplemented |
-| COL-003 | Description p1 | M14 | P10 | P10.04 | viva | none yet | unimplemented |
+| COL-003 | Description p1 | M14 | P10 | P10.04 | viva | docs/submission/VivaNotes.md | in_progress |
 | DOC-001 | Description p1 | M14 | P00 | P00.04 | inspection | none yet | unimplemented |
 | DAT-001 | Description p1 | M5 | P04 | P04.01 | test | services/tools/scd_tools/sources.json, services/tools/test_tools_politeness.py | implemented |
 | SEC-001 | Description p1 | M5 | P02 | P02.02 | inspection | none yet | in_progress |
@@ -138,7 +138,7 @@ Generated. Source requirement → module → phase → task → test → evidenc
 | SUB-007 | Description p6 | M1 | P10 | P10.03 | evidence | none yet | unimplemented |
 | SUB-008 | Description p6 | M13 | P10 | P10.03 | evidence | none yet | unimplemented |
 | SUB-009 | Description p6 | M14 | P10 | P10.03 | inspection | none yet | unimplemented |
-| SUB-010 | Description p6 | M14 | P10 | P10.04 | inspection | none yet | unimplemented |
+| SUB-010 | Description p6 | M14 | P10 | P10.04 | inspection | docs/submission/ContributionTable.md | in_progress |
 | IFC-001 | Guide p1 | M14 | P00 | P00.01 | contract | none yet | unimplemented |
 | IFC-002 | Guide p1 | M14 | P00, P02 | P00.03, P02 | contract | none yet | unimplemented |
 | DBS-001 | Guide p1 | M2 | P02 | P02.01 | integration | docs/evidence/phase2/m2-migrations.txt, contracts/database/entities.md | implemented |

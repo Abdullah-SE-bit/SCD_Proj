@@ -5,7 +5,7 @@ pipeline {
   options { timestamps(); disableConcurrentBuilds(); timeout(time: 300, unit: 'MINUTES') }  // above the evaluation Job's own 4 hours
   triggers {
     pollSCM('H/2 * * * *')   // webhooks cannot reach a laptop
-    cron('H 2 * * *')        // nightly evaluation
+    cron('35 16 * * *')      // DEMONSTRATION BRANCH ONLY (P08.02): the nightly timer, set to fire today; dev keeps H 2
   }
   parameters {
     booleanParam(name: 'FAIL_SMOKE', defaultValue: false,

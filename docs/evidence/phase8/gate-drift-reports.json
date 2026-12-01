@@ -1,0 +1,119 @@
+[
+ {
+  "ts": "2026-11-30T20:33:41.910050+00:00",
+  "report": {
+   "as_of": "2026-11-30T20:33:41.901251+00:00",
+   "cards": 2791,
+   "sources": {
+    "github": {
+     "cards": 1003,
+     "newest": "2026-11-29T01:14:17+00:00",
+     "age_hours": 43.3
+    },
+    "hackernews": {
+     "cards": 793,
+     "newest": "2026-11-29T01:11:33+00:00",
+     "age_hours": 43.4
+    },
+    "producthunt": {
+     "cards": 995,
+     "newest": "2026-11-28T19:30:34+00:00",
+     "age_hours": 49.1
+    }
+   },
+   "niches": {
+    "tagged_cards": 1998,
+    "tags": 3100,
+    "top": {
+     "artificial-intelligence": 583,
+     "developer-tools": 388,
+     "productivity": 372,
+     "github": 178,
+     "open-source": 137,
+     "education": 115,
+     "ai": 107,
+     "mac": 102,
+     "automation": 86,
+     "android": 85,
+     "fintech": 76,
+     "data-visualization": 75,
+     "e-commerce": 74,
+     "saas": 74,
+     "javascript": 69,
+     "marketing": 65,
+     "chatbot": 65,
+     "accessibility": 64,
+     "health": 63,
+     "claude-code": 62
+    }
+   },
+   "since_last": null,
+   "verdict_shift": null,
+   "unreadable": 0
+  }
+ },
+ {
+  "ts": "2026-12-01T15:17:16.018563+00:00",
+  "report": {
+   "as_of": "2026-12-01T15:17:16.001851+00:00",
+   "cards": 3024,
+   "sources": {
+    "github": {
+     "cards": 1006,
+     "newest": "2026-11-30T05:35:40+00:00",
+     "age_hours": 33.7
+    },
+    "hackernews": {
+     "cards": 991,
+     "newest": "2026-11-30T05:33:49+00:00",
+     "age_hours": 33.7
+    },
+    "producthunt": {
+     "cards": 1027,
+     "newest": "2026-11-30T05:38:10+00:00",
+     "age_hours": 33.7
+    }
+   },
+   "niches": {
+    "tagged_cards": 2033,
+    "tags": 3108,
+    "top": {
+     "artificial-intelligence": 595,
+     "developer-tools": 397,
+     "productivity": 384,
+     "github": 187,
+     "open-source": 144,
+     "education": 119,
+     "mac": 108,
+     "ai": 107,
+     "automation": 87,
+     "android": 86,
+     "saas": 77,
+     "fintech": 76,
+     "data-visualization": 75,
+     "e-commerce": 74,
+     "javascript": 69,
+     "marketing": 66,
+     "chatbot": 65,
+     "accessibility": 64,
+     "claude-code": 63,
+     "health": 63
+    }
+   },
+   "since_last": {
+    "cards": 233,
+    "sources": {
+     "github": 3,
+     "hackernews": 198,
+     "producthunt": 32
+    }
+   },
+   "verdict_shift": {
+    "compared": 2,
+    "changed": 0,
+    "change_in_share": {}
+   },
+   "unreadable": 0
+  }
+ }
+]

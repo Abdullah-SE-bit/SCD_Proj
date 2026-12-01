@@ -113,5 +113,6 @@ Columns required by Guide 11.2. Record what really happened; humans fill "What y
 | 2026-12-01 | Claude Code | P06.02 recorded done: checksum of the delivered model checked, training records stored | no content edits by humans (the owner ran the notebook) | M10-001, FT-005, FT-006, M10T-001, ARC-005; model quality and serving not shown |
 | 2026-12-01 | Claude Code | P06.03: model server, model import Job and script, scorer fallback to the hosted model, tests and live evidence | no content edits by humans | Serve the trained model in its own container (M10-001, M10-004, FT-007, FT-008, K8S-003) |
 | 2026-12-01 | Claude Code (ran the job), gemini-3.5-flash-lite (scorer under test) | P08.02: full evaluation on 24 labelled ideas, drift report, dashboard, offline replay of the verdict engine | no content edits by humans | OPS-005, OPS-007; 24 runs scored, replay equals live for 24; nightly Jenkins run not shown |
+| 2026-12-01 | Claude Code | P06.04: comparison tool, its tests, the replies of three models, the table, failure case and discussion | no content edits by humans | Measure the fine-tuned model against the base and hosted models (M10-005, FT-009, FT-010, FT-011) |
 
 Human decisions so far: see `docs/requirements/ApprovedDecisions.md`.

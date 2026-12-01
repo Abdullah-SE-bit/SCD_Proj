@@ -1,0 +1,2027 @@
+{
+ "rows": 65,
+ "rows_all_scored": 45,
+ "models": {
+  "base": {
+   "model": "qwen2.5-1.5b-instruct-q4_k_m",
+   "rows": 65,
+   "valid_json": 0.785,
+   "passes_scorer_checks": 0.738,
+   "abstained": 0,
+   "real_evidence_ids": 0.996,
+   "scored": 51,
+   "mean_absolute_error": 2.363,
+   "within_1_point": 0.392,
+   "on_rows_all_scored": {
+    "scored": 45,
+    "mean_absolute_error": 2.433,
+    "within_1_point": 0.378
+   },
+   "mean_seconds": 16.13,
+   "median_seconds": 14.63,
+   "mean_tokens_in": 791,
+   "mean_tokens_out": 190,
+   "cost_usd_per_score": 0.0
+  },
+  "hosted": {
+   "model": "gemini-3.5-flash-lite",
+   "rows": 65,
+   "valid_json": 1.0,
+   "passes_scorer_checks": 1.0,
+   "abstained": 9,
+   "real_evidence_ids": 1.0,
+   "scored": 56,
+   "mean_absolute_error": 0.821,
+   "within_1_point": 0.732,
+   "on_rows_all_scored": {
+    "scored": 45,
+    "mean_absolute_error": 0.811,
+    "within_1_point": 0.711
+   },
+   "mean_seconds": 2.19,
+   "median_seconds": 1.34,
+   "mean_tokens_in": 790,
+   "mean_tokens_out": 122,
+   "cost_usd_per_score": 0.0
+  },
+  "tuned": {
+   "model": "scd-scorer-q4_k_m",
+   "rows": 65,
+   "valid_json": 1.0,
+   "passes_scorer_checks": 0.969,
+   "abstained": 0,
+   "real_evidence_ids": 1.0,
+   "scored": 63,
+   "mean_absolute_error": 1.143,
+   "within_1_point": 0.619,
+   "on_rows_all_scored": {
+    "scored": 45,
+    "mean_absolute_error": 1.189,
+    "within_1_point": 0.578
+   },
+   "mean_seconds": 16.18,
+   "median_seconds": 16.04,
+   "mean_tokens_in": 791,
+   "mean_tokens_out": 143,
+   "cost_usd_per_score": 0.0
+  }
+ },
+ "judgments": {
+  "base": [
+   {
+    "item_id": "ft001:competition",
+    "human": 5.0,
+    "json": true,
+    "abstained": false,
+    "usable": true,
+    "score": 0,
+    "cited": 4,
+    "real": 4
+   },
+   {
+    "item_id": "ft001:demand_pain",
+    "human": 3.0,
+    "json": true,
+    "abstained": false,
+    "usable": true,
+    "score": 2,
+    "cited": 4,
+    "real": 4
+   },
+   {
+    "item_id": "ft001:differentiation",
+    "human": 3.0,
+    "json": true,
+    "abstained": false,
+    "usable": true,
+    "score": 0,
+    "cited": 4,
+    "real": 4
+   },
+   {
+    "item_id": "ft001:feasibility",
+    "human": 3.5,
+    "json": true,
+    "abstained": false,
+    "usable": true,
+    "score": 3,
+    "cited": 4,
+    "real": 4
+   },
+   {
+    "item_id": "ft001:learning",
+    "human": 3.0,
+    "json": false,
+    "abstained": false,
+    "usable": false,
+    "score": null,
+    "cited": 0,
+    "real": 0
+   },
+   {
+    "item_id": "ft001:risk",
+    "human": 4.0,
+    "json": true,
+    "abstained": false,
+    "usable": true,
+    "score": 1,
+    "cited": 4,
+    "real": 4
+   },
+   {
+    "item_id": "ft002:competition",
+    "human": 5.0,
+    "json": true,
+    "abstained": false,
+    "usable": true,
+    "score": 0,
+    "cited": 6,
+    "real": 6
+   },
+   {
+    "item_id": "ft002:demand_pain",
+    "human": 3.0,
+    "json": true,
+    "abstained": false,
+    "usable": true,
+    "score": 0,
+    "cited": 6,
+    "real": 6
+   },
+   {
+    "item_id": "ft002:differentiation",
+    "human": 3.0,
+    "json": true,
+    "abstained": false,
+    "usable": true,
+    "score": 0,
+    "cited": 6,
+    "real": 6
+   },
+   {
+    "item_id": "ft002:feasibility",
+    "human": 1.5,
+    "json": false,
+    "abstained": false,
+    "usable": false,
+    "score": null,
+    "cited": 0,
+    "real": 0
+   },
+   {
+    "item_id": "ft002:learning",
+    "human": 3.0,
+    "json": false,
+    "abstained": false,
+    "usable": false,
+    "score": null,
+    "cited": 0,
+    "real": 0
+   },
+   {
+    "item_id": "ft003:competition",
+    "human": 5.0,
+    "json": true,
+    "abstained": false,
+    "usable": true,
+    "score": 0,
+    "cited": 6,
+    "real": 6
+   },
+   {
+    "item_id": "ft003:differentiation",
+    "human": 3.0,
+    "json": true,
+    "abstained": false,
+    "usable": false,
+    "score": 3,
+    "cited": 6,
+    "real": 5
+   },
+   {
+    "item_id": "ft003:feasibility",
+    "human": 4.0,
+    "json": true,
+    "abstained": false,
+    "usable": true,
+    "score": 3,
+    "cited": 6,
+    "real": 6
+   },
+   {
+    "item_id": "ft003:learning",
+    "human": 2.5,
+    "json": false,
+    "abstained": false,
+    "usable": false,
+    "score": null,
+    "cited": 0,
+    "real": 0
+   },
+   {
+    "item_id": "ft004:competition",
+    "human": 5.0,
+    "json": true,
+    "abstained": false,
+    "usable": true,
+    "score": 0,
+    "cited": 2,
+    "real": 2
+   },
+   {
+    "item_id": "ft004:demand_pain",
+    "human": 0.0,
+    "json": true,
+    "abstained": false,
+    "usable": true,
+    "score": 0,
+    "cited": 2,
+    "real": 2
+   },
+   {
+    "item_id": "ft004:feasibility",
+    "human": 3.5,
+    "json": true,
+    "abstained": false,
+    "usable": true,
+    "score": 2,
+    "cited": 2,
+    "real": 2
+   },
+   {
+    "item_id": "ft005:competition",
+    "human": 5.0,
+    "json": true,
+    "abstained": false,
+    "usable": true,
+    "score": 0,
+    "cited": 4,
+    "real": 4
+   },
+   {
+    "item_id": "ft005:feasibility",
+    "human": 3.5,
+    "json": true,
+    "abstained": false,
+    "usable": true,
+    "score": 3,
+    "cited": 4,
+    "real": 4
+   },
+   {
+    "item_id": "ft005:learning",
+    "human": 3.5,
+    "json": true,
+    "abstained": false,
+    "usable": true,
+    "score": 0,
+    "cited": 4,
+    "real": 4
+   },
+   {
+    "item_id": "ft006:competition",
+    "human": 5.0,
+    "json": true,
+    "abstained": false,
+    "usable": true,
+    "score": 0,
+    "cited": 6,
+    "real": 6
+   },
+   {
+    "item_id": "ft006:demand_pain",
+    "human": 0.0,
+    "json": true,
+    "abstained": false,
+    "usable": true,
+    "score": 2,
+    "cited": 6,
+    "real": 6
+   },
+   {
+    "item_id": "ft006:differentiation",
+    "human": 2.0,
+    "json": true,
+    "abstained": false,
+    "usable": false,
+    "score": 0,
+    "cited": 0,
+    "real": 0
+   },
+   {
+    "item_id": "ft006:feasibility",
+    "human": 2.0,
+    "json": true,
+    "abstained": false,
+    "usable": true,
+    "score": 3,
+    "cited": 5,
+    "real": 5
+   },
+   {
+    "item_id": "ft006:learning",
+    "human": 2.5,
+    "json": false,
+    "abstained": false,
+    "usable": false,
+    "score": null,
+    "cited": 0,
+    "real": 0
+   },
+   {
+    "item_id": "ft008:competition",
+    "human": 5.0,
+    "json": true,
+    "abstained": false,
+    "usable": true,
+    "score": 0,
+    "cited": 2,
+    "real": 2
+   },
+   {
+    "item_id": "ft008:demand_pain",
+    "human": 2.0,
+    "json": true,
+    "abstained": false,
+    "usable": true,
+    "score": 0,
+    "cited": 2,
+    "real": 2
+   },
+   {
+    "item_id": "ft008:differentiation",
+    "human": 3.0,
+    "json": true,
+    "abstained": false,
+    "usable": true,
+    "score": 0,
+    "cited": 2,
+    "real": 2
+   },
+   {
+    "item_id": "ft008:feasibility",
+    "human": 5.0,
+    "json": true,
+    "abstained": false,
+    "usable": true,
+    "score": 3,
+    "cited": 2,
+    "real": 2
+   },
+   {
+    "item_id": "ft009:competition",
+    "human": 5.0,
+    "json": true,
+    "abstained": false,
+    "usable": true,
+    "score": 0,
+    "cited": 4,
+    "real": 4
+   },
+   {
+    "item_id": "ft009:demand_pain",
+    "human": 1.0,
+    "json": false,
+    "abstained": false,
+    "usable": false,
+    "score": null,
+    "cited": 0,
+    "real": 0
+   },
+   {
+    "item_id": "ft009:feasibility",
+    "human": 2.5,
+    "json": true,
+    "abstained": false,
+    "usable": true,
+    "score": 4,
+    "cited": 4,
+    "real": 4
+   },
+   {
+    "item_id": "ft009:risk",
+    "human": 5.0,
+    "json": true,
+    "abstained": false,
+    "usable": true,
+    "score": 0,
+    "cited": 4,
+    "real": 4
+   },
+   {
+    "item_id": "ft010:competition",
+    "human": 5.0,
+    "json": true,
+    "abstained": false,
+    "usable": true,
+    "score": 0,
+    "cited": 6,
+    "real": 6
+   },
+   {
+    "item_id": "ft010:demand_pain",
+    "human": 1.0,
+    "json": true,
+    "abstained": false,
+    "usable": true,
+    "score": 0,
+    "cited": 6,
+    "real": 6
+   },
+   {
+    "item_id": "ft010:differentiation",
+    "human": 3.0,
+    "json": true,
+    "abstained": false,
+    "usable": false,
+    "score": 0,
+    "cited": 0,
+    "real": 0
+   },
+   {
+    "item_id": "ft010:feasibility",
+    "human": 4.5,
+    "json": true,
+    "abstained": false,
+    "usable": true,
+    "score": 3,
+    "cited": 6,
+    "real": 6
+   },
+   {
+    "item_id": "ft011:competition",
+    "human": 3.5,
+    "json": true,
+    "abstained": false,
+    "usable": true,
+    "score": 3,
+    "cited": 7,
+    "real": 7
+   },
+   {
+    "item_id": "ft011:demand_pain",
+    "human": 3.0,
+    "json": true,
+    "abstained": false,
+    "usable": true,
+    "score": 2,
+    "cited": 7,
+    "real": 7
+   },
+   {
+    "item_id": "ft011:differentiation",
+    "human": 2.0,
+    "json": true,
+    "abstained": false,
+    "usable": true,
+    "score": 3,
+    "cited": 7,
+    "real": 7
+   },
+   {
+    "item_id": "ft011:feasibility",
+    "human": 3.5,
+    "json": true,
+    "abstained": false,
+    "usable": true,
+    "score": 3,
+    "cited": 7,
+    "real": 7
+   },
+   {
+    "item_id": "ft011:learning",
+    "human": 3.0,
+    "json": false,
+    "abstained": false,
+    "usable": false,
+    "score": null,
+    "cited": 0,
+    "real": 0
+   },
+   {
+    "item_id": "ft011:risk",
+    "human": 4.0,
+    "json": false,
+    "abstained": false,
+    "usable": false,
+    "score": null,
+    "cited": 0,
+    "real": 0
+   },
+   {
+    "item_id": "ft012:feasibility",
+    "human": 2.0,
+    "json": true,
+    "abstained": false,
+    "usable": true,
+    "score": 2,
+    "cited": 2,
+    "real": 2
+   },
+   {
+    "item_id": "ft013:competition",
+    "human": 5.0,
+    "json": true,
+    "abstained": false,
+    "usable": true,
+    "score": 0,
+    "cited": 4,
+    "real": 4
+   },
+   {
+    "item_id": "ft013:demand_pain",
+    "human": 1.0,
+    "json": true,
+    "abstained": false,
+    "usable": true,
+    "score": 2,
+    "cited": 4,
+    "real": 4
+   },
+   {
+    "item_id": "ft013:differentiation",
+    "human": 3.0,
+    "json": true,
+    "abstained": false,
+    "usable": true,
+    "score": 0,
+    "cited": 4,
+    "real": 4
+   },
+   {
+    "item_id": "ft013:feasibility",
+    "human": 4.0,
+    "json": false,
+    "abstained": false,
+    "usable": false,
+    "score": null,
+    "cited": 0,
+    "real": 0
+   },
+   {
+    "item_id": "ft013:learning",
+    "human": 2.5,
+    "json": true,
+    "abstained": false,
+    "usable": true,
+    "score": 0,
+    "cited": 4,
+    "real": 4
+   },
+   {
+    "item_id": "ft013:risk",
+    "human": 5.0,
+    "json": true,
+    "abstained": false,
+    "usable": true,
+    "score": 5,
+    "cited": 4,
+    "real": 4
+   },
+   {
+    "item_id": "ft042:competition",
+    "human": 5.0,
+    "json": true,
+    "abstained": false,
+    "usable": true,
+    "score": 0,
+    "cited": 6,
+    "real": 6
+   },
+   {
+    "item_id": "ft042:demand_pain",
+    "human": 0.0,
+    "json": true,
+    "abstained": false,
+    "usable": true,
+    "score": 0,
+    "cited": 6,
+    "real": 6
+   },
+   {
+    "item_id": "ft042:feasibility",
+    "human": 1.5,
+    "json": false,
+    "abstained": false,
+    "usable": false,
+    "score": null,
+    "cited": 0,
+    "real": 0
+   },
+   {
+    "item_id": "ft042:learning",
+    "human": 2.0,
+    "json": false,
+    "abstained": false,
+    "usable": false,
+    "score": null,
+    "cited": 0,
+    "real": 0
+   },
+   {
+    "item_id": "ft045:competition",
+    "human": 5.0,
+    "json": true,
+    "abstained": false,
+    "usable": true,
+    "score": 0,
+    "cited": 4,
+    "real": 4
+   },
+   {
+    "item_id": "ft045:demand_pain",
+    "human": 0.0,
+    "json": true,
+    "abstained": false,
+    "usable": true,
+    "score": 0,
+    "cited": 4,
+    "real": 4
+   },
+   {
+    "item_id": "ft045:feasibility",
+    "human": 2.5,
+    "json": true,
+    "abstained": false,
+    "usable": true,
+    "score": 3,
+    "cited": 4,
+    "real": 4
+   },
+   {
+    "item_id": "ft046:feasibility",
+    "human": 0.5,
+    "json": true,
+    "abstained": false,
+    "usable": true,
+    "score": 4,
+    "cited": 6,
+    "real": 6
+   },
+   {
+    "item_id": "ft046:learning",
+    "human": 3.0,
+    "json": false,
+    "abstained": false,
+    "usable": false,
+    "score": null,
+    "cited": 0,
+    "real": 0
+   },
+   {
+    "item_id": "ft046:risk",
+    "human": 3.0,
+    "json": true,
+    "abstained": false,
+    "usable": true,
+    "score": 0,
+    "cited": 6,
+    "real": 6
+   },
+   {
+    "item_id": "ft047:competition",
+    "human": 5.0,
+    "json": false,
+    "abstained": false,
+    "usable": false,
+    "score": null,
+    "cited": 0,
+    "real": 0
+   },
+   {
+    "item_id": "ft047:demand_pain",
+    "human": 0.0,
+    "json": true,
+    "abstained": false,
+    "usable": true,
+    "score": 0,
+    "cited": 8,
+    "real": 8
+   },
+   {
+    "item_id": "ft047:differentiation",
+    "human": 3.0,
+    "json": true,
+    "abstained": false,
+    "usable": true,
+    "score": 3,
+    "cited": 7,
+    "real": 7
+   },
+   {
+    "item_id": "ft047:feasibility",
+    "human": 1.5,
+    "json": false,
+    "abstained": false,
+    "usable": false,
+    "score": null,
+    "cited": 0,
+    "real": 0
+   }
+  ],
+  "hosted": [
+   {
+    "item_id": "ft001:competition",
+    "human": 5.0,
+    "json": true,
+    "abstained": false,
+    "usable": true,
+    "score": 2,
+    "cited": 4,
+    "real": 4
+   },
+   {
+    "item_id": "ft001:demand_pain",
+    "human": 3.0,
+    "json": true,
+    "abstained": true,
+    "usable": true,
+    "score": null,
+    "cited": 0,
+    "real": 0
+   },
+   {
+    "item_id": "ft001:differentiation",
+    "human": 3.0,
+    "json": true,
+    "abstained": false,
+    "usable": true,
+    "score": 1,
+    "cited": 2,
+    "real": 2
+   },
+   {
+    "item_id": "ft001:feasibility",
+    "human": 3.5,
+    "json": true,
+    "abstained": false,
+    "usable": true,
+    "score": 3,
+    "cited": 3,
+    "real": 3
+   },
+   {
+    "item_id": "ft001:learning",
+    "human": 3.0,
+    "json": true,
+    "abstained": false,
+    "usable": true,
+    "score": 3,
+    "cited": 4,
+    "real": 4
+   },
+   {
+    "item_id": "ft001:risk",
+    "human": 4.0,
+    "json": true,
+    "abstained": false,
+    "usable": true,
+    "score": 5,
+    "cited": 2,
+    "real": 2
+   },
+   {
+    "item_id": "ft002:competition",
+    "human": 5.0,
+    "json": true,
+    "abstained": false,
+    "usable": true,
+    "score": 5,
+    "cited": 4,
+    "real": 4
+   },
+   {
+    "item_id": "ft002:demand_pain",
+    "human": 3.0,
+    "json": true,
+    "abstained": true,
+    "usable": true,
+    "score": null,
+    "cited": 0,
+    "real": 0
+   },
+   {
+    "item_id": "ft002:differentiation",
+    "human": 3.0,
+    "json": true,
+    "abstained": false,
+    "usable": true,
+    "score": 3,
+    "cited": 3,
+    "real": 3
+   },
+   {
+    "item_id": "ft002:feasibility",
+    "human": 1.5,
+    "json": true,
+    "abstained": false,
+    "usable": true,
+    "score": 2,
+    "cited": 3,
+    "real": 3
+   },
+   {
+    "item_id": "ft002:learning",
+    "human": 3.0,
+    "json": true,
+    "abstained": true,
+    "usable": true,
+    "score": null,
+    "cited": 0,
+    "real": 0
+   },
+   {
+    "item_id": "ft003:competition",
+    "human": 5.0,
+    "json": true,
+    "abstained": false,
+    "usable": true,
+    "score": 2,
+    "cited": 2,
+    "real": 2
+   },
+   {
+    "item_id": "ft003:differentiation",
+    "human": 3.0,
+    "json": true,
+    "abstained": false,
+    "usable": true,
+    "score": 1,
+    "cited": 2,
+    "real": 2
+   },
+   {
+    "item_id": "ft003:feasibility",
+    "human": 4.0,
+    "json": true,
+    "abstained": false,
+    "usable": true,
+    "score": 4,
+    "cited": 2,
+    "real": 2
+   },
+   {
+    "item_id": "ft003:learning",
+    "human": 2.5,
+    "json": true,
+    "abstained": true,
+    "usable": true,
+    "score": null,
+    "cited": 0,
+    "real": 0
+   },
+   {
+    "item_id": "ft004:competition",
+    "human": 5.0,
+    "json": true,
+    "abstained": false,
+    "usable": true,
+    "score": 5,
+    "cited": 2,
+    "real": 2
+   },
+   {
+    "item_id": "ft004:demand_pain",
+    "human": 0.0,
+    "json": true,
+    "abstained": false,
+    "usable": true,
+    "score": 0,
+    "cited": 2,
+    "real": 2
+   },
+   {
+    "item_id": "ft004:feasibility",
+    "human": 3.5,
+    "json": true,
+    "abstained": false,
+    "usable": true,
+    "score": 4,
+    "cited": 2,
+    "real": 2
+   },
+   {
+    "item_id": "ft005:competition",
+    "human": 5.0,
+    "json": true,
+    "abstained": false,
+    "usable": true,
+    "score": 5,
+    "cited": 4,
+    "real": 4
+   },
+   {
+    "item_id": "ft005:feasibility",
+    "human": 3.5,
+    "json": true,
+    "abstained": false,
+    "usable": true,
+    "score": 4,
+    "cited": 2,
+    "real": 2
+   },
+   {
+    "item_id": "ft005:learning",
+    "human": 3.5,
+    "json": true,
+    "abstained": false,
+    "usable": true,
+    "score": 2,
+    "cited": 4,
+    "real": 4
+   },
+   {
+    "item_id": "ft006:competition",
+    "human": 5.0,
+    "json": true,
+    "abstained": false,
+    "usable": true,
+    "score": 5,
+    "cited": 2,
+    "real": 2
+   },
+   {
+    "item_id": "ft006:demand_pain",
+    "human": 0.0,
+    "json": true,
+    "abstained": false,
+    "usable": true,
+    "score": 0,
+    "cited": 6,
+    "real": 6
+   },
+   {
+    "item_id": "ft006:differentiation",
+    "human": 2.0,
+    "json": true,
+    "abstained": false,
+    "usable": true,
+    "score": 3,
+    "cited": 2,
+    "real": 2
+   },
+   {
+    "item_id": "ft006:feasibility",
+    "human": 2.0,
+    "json": true,
+    "abstained": false,
+    "usable": true,
+    "score": 1,
+    "cited": 3,
+    "real": 3
+   },
+   {
+    "item_id": "ft006:learning",
+    "human": 2.5,
+    "json": true,
+    "abstained": true,
+    "usable": true,
+    "score": null,
+    "cited": 0,
+    "real": 0
+   },
+   {
+    "item_id": "ft008:competition",
+    "human": 5.0,
+    "json": true,
+    "abstained": false,
+    "usable": true,
+    "score": 5,
+    "cited": 2,
+    "real": 2
+   },
+   {
+    "item_id": "ft008:demand_pain",
+    "human": 2.0,
+    "json": true,
+    "abstained": false,
+    "usable": true,
+    "score": 0,
+    "cited": 2,
+    "real": 2
+   },
+   {
+    "item_id": "ft008:differentiation",
+    "human": 3.0,
+    "json": true,
+    "abstained": false,
+    "usable": true,
+    "score": 1,
+    "cited": 2,
+    "real": 2
+   },
+   {
+    "item_id": "ft008:feasibility",
+    "human": 5.0,
+    "json": true,
+    "abstained": false,
+    "usable": true,
+    "score": 4,
+    "cited": 2,
+    "real": 2
+   },
+   {
+    "item_id": "ft009:competition",
+    "human": 5.0,
+    "json": true,
+    "abstained": false,
+    "usable": true,
+    "score": 5,
+    "cited": 4,
+    "real": 4
+   },
+   {
+    "item_id": "ft009:demand_pain",
+    "human": 1.0,
+    "json": true,
+    "abstained": false,
+    "usable": true,
+    "score": 0,
+    "cited": 4,
+    "real": 4
+   },
+   {
+    "item_id": "ft009:feasibility",
+    "human": 2.5,
+    "json": true,
+    "abstained": false,
+    "usable": true,
+    "score": 1,
+    "cited": 2,
+    "real": 2
+   },
+   {
+    "item_id": "ft009:risk",
+    "human": 5.0,
+    "json": true,
+    "abstained": false,
+    "usable": true,
+    "score": 5,
+    "cited": 2,
+    "real": 2
+   },
+   {
+    "item_id": "ft010:competition",
+    "human": 5.0,
+    "json": true,
+    "abstained": false,
+    "usable": true,
+    "score": 5,
+    "cited": 2,
+    "real": 2
+   },
+   {
+    "item_id": "ft010:demand_pain",
+    "human": 1.0,
+    "json": true,
+    "abstained": false,
+    "usable": true,
+    "score": 0,
+    "cited": 6,
+    "real": 6
+   },
+   {
+    "item_id": "ft010:differentiation",
+    "human": 3.0,
+    "json": true,
+    "abstained": false,
+    "usable": true,
+    "score": 3,
+    "cited": 2,
+    "real": 2
+   },
+   {
+    "item_id": "ft010:feasibility",
+    "human": 4.5,
+    "json": true,
+    "abstained": false,
+    "usable": true,
+    "score": 4,
+    "cited": 1,
+    "real": 1
+   },
+   {
+    "item_id": "ft011:competition",
+    "human": 3.5,
+    "json": true,
+    "abstained": false,
+    "usable": true,
+    "score": 2,
+    "cited": 3,
+    "real": 3
+   },
+   {
+    "item_id": "ft011:demand_pain",
+    "human": 3.0,
+    "json": true,
+    "abstained": false,
+    "usable": true,
+    "score": 0,
+    "cited": 2,
+    "real": 2
+   },
+   {
+    "item_id": "ft011:differentiation",
+    "human": 2.0,
+    "json": true,
+    "abstained": false,
+    "usable": true,
+    "score": 0,
+    "cited": 2,
+    "real": 2
+   },
+   {
+    "item_id": "ft011:feasibility",
+    "human": 3.5,
+    "json": true,
+    "abstained": false,
+    "usable": true,
+    "score": 3,
+    "cited": 3,
+    "real": 3
+   },
+   {
+    "item_id": "ft011:learning",
+    "human": 3.0,
+    "json": true,
+    "abstained": true,
+    "usable": true,
+    "score": null,
+    "cited": 0,
+    "real": 0
+   },
+   {
+    "item_id": "ft011:risk",
+    "human": 4.0,
+    "json": true,
+    "abstained": false,
+    "usable": true,
+    "score": 5,
+    "cited": 2,
+    "real": 2
+   },
+   {
+    "item_id": "ft012:feasibility",
+    "human": 2.0,
+    "json": true,
+    "abstained": false,
+    "usable": true,
+    "score": 4,
+    "cited": 2,
+    "real": 2
+   },
+   {
+    "item_id": "ft013:competition",
+    "human": 5.0,
+    "json": true,
+    "abstained": false,
+    "usable": true,
+    "score": 5,
+    "cited": 4,
+    "real": 4
+   },
+   {
+    "item_id": "ft013:demand_pain",
+    "human": 1.0,
+    "json": true,
+    "abstained": false,
+    "usable": true,
+    "score": 0,
+    "cited": 4,
+    "real": 4
+   },
+   {
+    "item_id": "ft013:differentiation",
+    "human": 3.0,
+    "json": true,
+    "abstained": false,
+    "usable": true,
+    "score": 2,
+    "cited": 2,
+    "real": 2
+   },
+   {
+    "item_id": "ft013:feasibility",
+    "human": 4.0,
+    "json": true,
+    "abstained": false,
+    "usable": true,
+    "score": 4,
+    "cited": 2,
+    "real": 2
+   },
+   {
+    "item_id": "ft013:learning",
+    "human": 2.5,
+    "json": true,
+    "abstained": false,
+    "usable": true,
+    "score": 2,
+    "cited": 2,
+    "real": 2
+   },
+   {
+    "item_id": "ft013:risk",
+    "human": 5.0,
+    "json": true,
+    "abstained": false,
+    "usable": true,
+    "score": 5,
+    "cited": 2,
+    "real": 2
+   },
+   {
+    "item_id": "ft042:competition",
+    "human": 5.0,
+    "json": true,
+    "abstained": false,
+    "usable": true,
+    "score": 5,
+    "cited": 6,
+    "real": 6
+   },
+   {
+    "item_id": "ft042:demand_pain",
+    "human": 0.0,
+    "json": true,
+    "abstained": false,
+    "usable": true,
+    "score": 0,
+    "cited": 6,
+    "real": 6
+   },
+   {
+    "item_id": "ft042:feasibility",
+    "human": 1.5,
+    "json": true,
+    "abstained": false,
+    "usable": true,
+    "score": 4,
+    "cited": 2,
+    "real": 2
+   },
+   {
+    "item_id": "ft042:learning",
+    "human": 2.0,
+    "json": true,
+    "abstained": true,
+    "usable": true,
+    "score": null,
+    "cited": 0,
+    "real": 0
+   },
+   {
+    "item_id": "ft045:competition",
+    "human": 5.0,
+    "json": true,
+    "abstained": false,
+    "usable": true,
+    "score": 5,
+    "cited": 4,
+    "real": 4
+   },
+   {
+    "item_id": "ft045:demand_pain",
+    "human": 0.0,
+    "json": true,
+    "abstained": true,
+    "usable": true,
+    "score": null,
+    "cited": 0,
+    "real": 0
+   },
+   {
+    "item_id": "ft045:feasibility",
+    "human": 2.5,
+    "json": true,
+    "abstained": false,
+    "usable": true,
+    "score": 4,
+    "cited": 2,
+    "real": 2
+   },
+   {
+    "item_id": "ft046:feasibility",
+    "human": 0.5,
+    "json": true,
+    "abstained": false,
+    "usable": true,
+    "score": 1,
+    "cited": 2,
+    "real": 2
+   },
+   {
+    "item_id": "ft046:learning",
+    "human": 3.0,
+    "json": true,
+    "abstained": false,
+    "usable": true,
+    "score": 0,
+    "cited": 4,
+    "real": 4
+   },
+   {
+    "item_id": "ft046:risk",
+    "human": 3.0,
+    "json": true,
+    "abstained": true,
+    "usable": true,
+    "score": null,
+    "cited": 0,
+    "real": 0
+   },
+   {
+    "item_id": "ft047:competition",
+    "human": 5.0,
+    "json": true,
+    "abstained": false,
+    "usable": true,
+    "score": 5,
+    "cited": 1,
+    "real": 1
+   },
+   {
+    "item_id": "ft047:demand_pain",
+    "human": 0.0,
+    "json": true,
+    "abstained": false,
+    "usable": true,
+    "score": 0,
+    "cited": 8,
+    "real": 8
+   },
+   {
+    "item_id": "ft047:differentiation",
+    "human": 3.0,
+    "json": true,
+    "abstained": false,
+    "usable": true,
+    "score": 3,
+    "cited": 1,
+    "real": 1
+   },
+   {
+    "item_id": "ft047:feasibility",
+    "human": 1.5,
+    "json": true,
+    "abstained": false,
+    "usable": true,
+    "score": 2,
+    "cited": 2,
+    "real": 2
+   }
+  ],
+  "tuned": [
+   {
+    "item_id": "ft001:competition",
+    "human": 5.0,
+    "json": true,
+    "abstained": false,
+    "usable": true,
+    "score": 3,
+    "cited": 4,
+    "real": 4
+   },
+   {
+    "item_id": "ft001:demand_pain",
+    "human": 3.0,
+    "json": true,
+    "abstained": false,
+    "usable": true,
+    "score": 2,
+    "cited": 4,
+    "real": 4
+   },
+   {
+    "item_id": "ft001:differentiation",
+    "human": 3.0,
+    "json": true,
+    "abstained": false,
+    "usable": true,
+    "score": 3,
+    "cited": 4,
+    "real": 4
+   },
+   {
+    "item_id": "ft001:feasibility",
+    "human": 3.5,
+    "json": true,
+    "abstained": false,
+    "usable": true,
+    "score": 4,
+    "cited": 4,
+    "real": 4
+   },
+   {
+    "item_id": "ft001:learning",
+    "human": 3.0,
+    "json": true,
+    "abstained": false,
+    "usable": true,
+    "score": 2,
+    "cited": 4,
+    "real": 4
+   },
+   {
+    "item_id": "ft001:risk",
+    "human": 4.0,
+    "json": true,
+    "abstained": false,
+    "usable": true,
+    "score": 3,
+    "cited": 4,
+    "real": 4
+   },
+   {
+    "item_id": "ft002:competition",
+    "human": 5.0,
+    "json": true,
+    "abstained": false,
+    "usable": true,
+    "score": 5,
+    "cited": 6,
+    "real": 6
+   },
+   {
+    "item_id": "ft002:demand_pain",
+    "human": 3.0,
+    "json": true,
+    "abstained": false,
+    "usable": true,
+    "score": 0,
+    "cited": 6,
+    "real": 6
+   },
+   {
+    "item_id": "ft002:differentiation",
+    "human": 3.0,
+    "json": true,
+    "abstained": false,
+    "usable": true,
+    "score": 0,
+    "cited": 2,
+    "real": 2
+   },
+   {
+    "item_id": "ft002:feasibility",
+    "human": 1.5,
+    "json": true,
+    "abstained": false,
+    "usable": true,
+    "score": 3,
+    "cited": 2,
+    "real": 2
+   },
+   {
+    "item_id": "ft002:learning",
+    "human": 3.0,
+    "json": true,
+    "abstained": false,
+    "usable": true,
+    "score": 2,
+    "cited": 2,
+    "real": 2
+   },
+   {
+    "item_id": "ft003:competition",
+    "human": 5.0,
+    "json": true,
+    "abstained": false,
+    "usable": true,
+    "score": 2,
+    "cited": 3,
+    "real": 3
+   },
+   {
+    "item_id": "ft003:differentiation",
+    "human": 3.0,
+    "json": true,
+    "abstained": false,
+    "usable": true,
+    "score": 2,
+    "cited": 2,
+    "real": 2
+   },
+   {
+    "item_id": "ft003:feasibility",
+    "human": 4.0,
+    "json": true,
+    "abstained": false,
+    "usable": true,
+    "score": 4,
+    "cited": 5,
+    "real": 5
+   },
+   {
+    "item_id": "ft003:learning",
+    "human": 2.5,
+    "json": true,
+    "abstained": false,
+    "usable": true,
+    "score": 2,
+    "cited": 2,
+    "real": 2
+   },
+   {
+    "item_id": "ft004:competition",
+    "human": 5.0,
+    "json": true,
+    "abstained": false,
+    "usable": true,
+    "score": 5,
+    "cited": 2,
+    "real": 2
+   },
+   {
+    "item_id": "ft004:demand_pain",
+    "human": 0.0,
+    "json": true,
+    "abstained": false,
+    "usable": true,
+    "score": 1,
+    "cited": 2,
+    "real": 2
+   },
+   {
+    "item_id": "ft004:feasibility",
+    "human": 3.5,
+    "json": true,
+    "abstained": false,
+    "usable": true,
+    "score": 4,
+    "cited": 2,
+    "real": 2
+   },
+   {
+    "item_id": "ft005:competition",
+    "human": 5.0,
+    "json": true,
+    "abstained": false,
+    "usable": true,
+    "score": 1,
+    "cited": 3,
+    "real": 3
+   },
+   {
+    "item_id": "ft005:feasibility",
+    "human": 3.5,
+    "json": true,
+    "abstained": false,
+    "usable": true,
+    "score": 4,
+    "cited": 3,
+    "real": 3
+   },
+   {
+    "item_id": "ft005:learning",
+    "human": 3.5,
+    "json": true,
+    "abstained": false,
+    "usable": true,
+    "score": 1,
+    "cited": 2,
+    "real": 2
+   },
+   {
+    "item_id": "ft006:competition",
+    "human": 5.0,
+    "json": true,
+    "abstained": false,
+    "usable": true,
+    "score": 5,
+    "cited": 6,
+    "real": 6
+   },
+   {
+    "item_id": "ft006:demand_pain",
+    "human": 0.0,
+    "json": true,
+    "abstained": false,
+    "usable": true,
+    "score": 2,
+    "cited": 3,
+    "real": 3
+   },
+   {
+    "item_id": "ft006:differentiation",
+    "human": 2.0,
+    "json": true,
+    "abstained": false,
+    "usable": true,
+    "score": 2,
+    "cited": 2,
+    "real": 2
+   },
+   {
+    "item_id": "ft006:feasibility",
+    "human": 2.0,
+    "json": true,
+    "abstained": false,
+    "usable": true,
+    "score": 2,
+    "cited": 2,
+    "real": 2
+   },
+   {
+    "item_id": "ft006:learning",
+    "human": 2.5,
+    "json": true,
+    "abstained": false,
+    "usable": true,
+    "score": 2,
+    "cited": 3,
+    "real": 3
+   },
+   {
+    "item_id": "ft008:competition",
+    "human": 5.0,
+    "json": true,
+    "abstained": false,
+    "usable": true,
+    "score": 2,
+    "cited": 2,
+    "real": 2
+   },
+   {
+    "item_id": "ft008:demand_pain",
+    "human": 2.0,
+    "json": true,
+    "abstained": false,
+    "usable": true,
+    "score": 0,
+    "cited": 2,
+    "real": 2
+   },
+   {
+    "item_id": "ft008:differentiation",
+    "human": 3.0,
+    "json": true,
+    "abstained": false,
+    "usable": true,
+    "score": 3,
+    "cited": 2,
+    "real": 2
+   },
+   {
+    "item_id": "ft008:feasibility",
+    "human": 5.0,
+    "json": true,
+    "abstained": false,
+    "usable": true,
+    "score": 3,
+    "cited": 2,
+    "real": 2
+   },
+   {
+    "item_id": "ft009:competition",
+    "human": 5.0,
+    "json": true,
+    "abstained": false,
+    "usable": true,
+    "score": 5,
+    "cited": 4,
+    "real": 4
+   },
+   {
+    "item_id": "ft009:demand_pain",
+    "human": 1.0,
+    "json": true,
+    "abstained": false,
+    "usable": true,
+    "score": 0,
+    "cited": 4,
+    "real": 4
+   },
+   {
+    "item_id": "ft009:feasibility",
+    "human": 2.5,
+    "json": true,
+    "abstained": false,
+    "usable": true,
+    "score": 5,
+    "cited": 4,
+    "real": 4
+   },
+   {
+    "item_id": "ft009:risk",
+    "human": 5.0,
+    "json": true,
+    "abstained": false,
+    "usable": true,
+    "score": 5,
+    "cited": 4,
+    "real": 4
+   },
+   {
+    "item_id": "ft010:competition",
+    "human": 5.0,
+    "json": true,
+    "abstained": false,
+    "usable": true,
+    "score": 5,
+    "cited": 6,
+    "real": 6
+   },
+   {
+    "item_id": "ft010:demand_pain",
+    "human": 1.0,
+    "json": true,
+    "abstained": false,
+    "usable": true,
+    "score": 3,
+    "cited": 6,
+    "real": 6
+   },
+   {
+    "item_id": "ft010:differentiation",
+    "human": 3.0,
+    "json": true,
+    "abstained": false,
+    "usable": true,
+    "score": 3,
+    "cited": 6,
+    "real": 6
+   },
+   {
+    "item_id": "ft010:feasibility",
+    "human": 4.5,
+    "json": true,
+    "abstained": false,
+    "usable": true,
+    "score": 3,
+    "cited": 6,
+    "real": 6
+   },
+   {
+    "item_id": "ft011:competition",
+    "human": 3.5,
+    "json": true,
+    "abstained": false,
+    "usable": true,
+    "score": 5,
+    "cited": 8,
+    "real": 8
+   },
+   {
+    "item_id": "ft011:demand_pain",
+    "human": 3.0,
+    "json": true,
+    "abstained": false,
+    "usable": true,
+    "score": 0,
+    "cited": 8,
+    "real": 8
+   },
+   {
+    "item_id": "ft011:differentiation",
+    "human": 2.0,
+    "json": true,
+    "abstained": false,
+    "usable": true,
+    "score": 0,
+    "cited": 8,
+    "real": 8
+   },
+   {
+    "item_id": "ft011:feasibility",
+    "human": 3.5,
+    "json": true,
+    "abstained": false,
+    "usable": false,
+    "score": null,
+    "cited": 8,
+    "real": 8
+   },
+   {
+    "item_id": "ft011:learning",
+    "human": 3.0,
+    "json": true,
+    "abstained": false,
+    "usable": true,
+    "score": 2,
+    "cited": 2,
+    "real": 2
+   },
+   {
+    "item_id": "ft011:risk",
+    "human": 4.0,
+    "json": true,
+    "abstained": false,
+    "usable": true,
+    "score": 5,
+    "cited": 8,
+    "real": 8
+   },
+   {
+    "item_id": "ft012:feasibility",
+    "human": 2.0,
+    "json": true,
+    "abstained": false,
+    "usable": true,
+    "score": 3,
+    "cited": 1,
+    "real": 1
+   },
+   {
+    "item_id": "ft013:competition",
+    "human": 5.0,
+    "json": true,
+    "abstained": false,
+    "usable": true,
+    "score": 5,
+    "cited": 4,
+    "real": 4
+   },
+   {
+    "item_id": "ft013:demand_pain",
+    "human": 1.0,
+    "json": true,
+    "abstained": false,
+    "usable": true,
+    "score": 0,
+    "cited": 4,
+    "real": 4
+   },
+   {
+    "item_id": "ft013:differentiation",
+    "human": 3.0,
+    "json": true,
+    "abstained": false,
+    "usable": true,
+    "score": 0,
+    "cited": 4,
+    "real": 4
+   },
+   {
+    "item_id": "ft013:feasibility",
+    "human": 4.0,
+    "json": true,
+    "abstained": false,
+    "usable": true,
+    "score": 4,
+    "cited": 3,
+    "real": 3
+   },
+   {
+    "item_id": "ft013:learning",
+    "human": 2.5,
+    "json": true,
+    "abstained": false,
+    "usable": true,
+    "score": 2,
+    "cited": 2,
+    "real": 2
+   },
+   {
+    "item_id": "ft013:risk",
+    "human": 5.0,
+    "json": true,
+    "abstained": false,
+    "usable": true,
+    "score": 5,
+    "cited": 4,
+    "real": 4
+   },
+   {
+    "item_id": "ft042:competition",
+    "human": 5.0,
+    "json": true,
+    "abstained": false,
+    "usable": true,
+    "score": 2,
+    "cited": 3,
+    "real": 3
+   },
+   {
+    "item_id": "ft042:demand_pain",
+    "human": 0.0,
+    "json": true,
+    "abstained": false,
+    "usable": true,
+    "score": 0,
+    "cited": 6,
+    "real": 6
+   },
+   {
+    "item_id": "ft042:feasibility",
+    "human": 1.5,
+    "json": true,
+    "abstained": false,
+    "usable": true,
+    "score": 3,
+    "cited": 3,
+    "real": 3
+   },
+   {
+    "item_id": "ft042:learning",
+    "human": 2.0,
+    "json": true,
+    "abstained": false,
+    "usable": true,
+    "score": 2,
+    "cited": 2,
+    "real": 2
+   },
+   {
+    "item_id": "ft045:competition",
+    "human": 5.0,
+    "json": true,
+    "abstained": false,
+    "usable": true,
+    "score": 5,
+    "cited": 4,
+    "real": 4
+   },
+   {
+    "item_id": "ft045:demand_pain",
+    "human": 0.0,
+    "json": true,
+    "abstained": false,
+    "usable": true,
+    "score": 0,
+    "cited": 4,
+    "real": 4
+   },
+   {
+    "item_id": "ft045:feasibility",
+    "human": 2.5,
+    "json": true,
+    "abstained": false,
+    "usable": true,
+    "score": 4,
+    "cited": 3,
+    "real": 3
+   },
+   {
+    "item_id": "ft046:feasibility",
+    "human": 0.5,
+    "json": true,
+    "abstained": false,
+    "usable": false,
+    "score": null,
+    "cited": 6,
+    "real": 6
+   },
+   {
+    "item_id": "ft046:learning",
+    "human": 3.0,
+    "json": true,
+    "abstained": false,
+    "usable": true,
+    "score": 0,
+    "cited": 6,
+    "real": 6
+   },
+   {
+    "item_id": "ft046:risk",
+    "human": 3.0,
+    "json": true,
+    "abstained": false,
+    "usable": true,
+    "score": 5,
+    "cited": 6,
+    "real": 6
+   },
+   {
+    "item_id": "ft047:competition",
+    "human": 5.0,
+    "json": true,
+    "abstained": false,
+    "usable": true,
+    "score": 5,
+    "cited": 8,
+    "real": 8
+   },
+   {
+    "item_id": "ft047:demand_pain",
+    "human": 0.0,
+    "json": true,
+    "abstained": false,
+    "usable": true,
+    "score": 1,
+    "cited": 3,
+    "real": 3
+   },
+   {
+    "item_id": "ft047:differentiation",
+    "human": 3.0,
+    "json": true,
+    "abstained": false,
+    "usable": true,
+    "score": 1,
+    "cited": 1,
+    "real": 1
+   },
+   {
+    "item_id": "ft047:feasibility",
+    "human": 1.5,
+    "json": true,
+    "abstained": false,
+    "usable": true,
+    "score": 1,
+    "cited": 2,
+    "real": 2
+   }
+  ]
+ }
+}

@@ -86,7 +86,7 @@ Generated. Source requirement → module → phase → task → test → evidenc
 | M10-002 | Description p4 | M10 | P06 | P06.01 | measurement | docs/evidence/phase6/dataset-trial.txt, jobs/finetune/test_finetune.py, docs/evidence/phase6/P06.01-merged.txt | implemented |
 | M10-003 | Description p4 | M10 | P06 | P06.01 | measurement | docs/evidence/phase6/dataset-trial.txt, jobs/finetune/test_finetune.py, eval/scoring/eval.jsonl, docs/evidence/phase6/hand-check.txt, docs/evidence/phase6/P06.01-merged.txt | implemented |
 | M10-004 | Description p4 | M10 | P06 | P06.03 | test | services/scorer/test_scorer.py, docs/evidence/phase6/P06.03-serving.txt | implemented |
-| M10-005 | Description p4 | M10 | P06 | P06.04 | eval | none yet | unimplemented |
+| M10-005 | Description p4 | M10 | P06 | P06.04 | eval | eval/scoring/results/comparison.json, jobs/evaluation/scd_evaluation/compare.py | implemented |
 | M10T-001 | Description p4 | M10t | P06 | P06.02 | inspection | docs/evidence/phase6/P06.02-cpu-check.txt, jobs/finetune/kaggle/README.md, docs/evidence/phase6/P06.02-training-run.txt, docs/evidence/phase6/P06.02-settings.json | implemented |
 | M11-001 | Description p4 | M11 | P03 | P03.01 | inspection | services/verdict/test_verdict_flow.py, tests/unit/test_verdict_contract.py | implemented |
 | M11-002 | Description p4 | M11 | P03 | P03.01 | unit | services/verdict/test_verdict_flow.py, tests/unit/test_verdict_contract.py | implemented |
@@ -182,16 +182,16 @@ Generated. Source requirement → module → phase → task → test → evidenc
 | ETH-005 | Guide p4 | M12 | P05 | P05.03 | security-test | services/critic/scd_critic/guard.py, tests/security/test_critic_guards.py | implemented |
 | ETH-006 | Guide p4 | M6i | P04 | P04.03 | test | docs/evidence/phase4/ingestion-counts.txt, jobs/ingestion/test_ingestion_job.py | implemented |
 | FT-001 | Guide p4 | M10t | P06 | P06.01 | measurement | docs/evidence/phase6/dataset-trial.txt, jobs/finetune/test_finetune.py | in_progress |
-| FT-002 | Guide p4 | M10t | P06 | P06.01 | inspection | docs/evidence/phase6/dataset-trial.txt, jobs/finetune/test_finetune.py, eval/scoring/eval.jsonl, docs/evidence/phase6/hand-check.txt | in_progress |
+| FT-002 | Guide p4 | M10t | P06 | P06.01 | inspection | docs/evidence/phase6/hand-check.txt, eval/scoring/eval.jsonl, docs/evidence/phase6/P06.04-comparison.txt | implemented |
 | FT-003 | Guide p4 | M10t | P06 | P06.01 | test | docs/evidence/phase6/dataset-trial.txt, jobs/finetune/test_finetune.py, docs/evidence/phase6/P06.01-merged.txt | implemented |
 | FT-004 | Guide p4 | M10t | P06 | P06.01 | contract | docs/evidence/phase6/dataset-trial.txt, jobs/finetune/test_finetune.py, docs/evidence/phase6/P06.01-merged.txt | implemented |
 | FT-005 | Guide p4 | M10t | P06 | P06.02 | inspection | docs/evidence/phase6/P06.02-cpu-check.txt, jobs/finetune/kaggle/README.md, docs/evidence/phase6/P06.02-training-run.txt, docs/evidence/phase6/P06.02-settings.json, docs/evidence/phase6/P06.02-loss.csv, docs/evidence/phase6/P06.02-loss.png | implemented |
 | FT-006 | Guide p4 | M10 | P06 | P06.02 | inspection | docs/evidence/phase6/P06.02-cpu-check.txt, jobs/finetune/kaggle/README.md, docs/evidence/phase6/P06.02-training-run.txt, docs/evidence/phase6/P06.02-model.txt | implemented |
 | FT-007 | Guide p4 | M10 | P06 | P06.03 | infra-test | k8s/model.yaml, k8s/import_model.sh, docs/evidence/phase6/P06.03-serving.txt | implemented |
 | FT-008 | Guide p4 | M10 | P06 | P06.03 | test | services/scorer/test_scorer.py, docs/evidence/phase6/P06.03-serving.txt | implemented |
-| FT-009 | Guide p4 | M10t | P06 | P06.04 | eval | none yet | unimplemented |
-| FT-010 | Guide p4 | M10t | P06 | P06.04 | inspection | none yet | unimplemented |
-| FT-011 | Guide p4 | M10t | P06 | P06.02 | inspection | none yet | unimplemented |
+| FT-009 | Guide p4 | M10t | P06 | P06.04 | eval | docs/evidence/phase6/P06.04-comparison.txt, eval/scoring/results/comparison.json, jobs/evaluation/test_compare.py | implemented |
+| FT-010 | Guide p4 | M10t | P06 | P06.04 | inspection | eval/scoring/README.md | implemented |
+| FT-011 | Guide p4 | M10t | P06 | P06.02 | inspection | eval/scoring/README.md | implemented |
 | OPS-001 | Guide p4 | M13 | P05 | P05.05 | test | none yet | in_progress |
 | OPS-002 | Guide p4 | M13 | P05 | P05.05 | test | none yet | in_progress |
 | OPS-003 | Guide p4 | M13 | P05 | P05.06 | test | none yet | in_progress |

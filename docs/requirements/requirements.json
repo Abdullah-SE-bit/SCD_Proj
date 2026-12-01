@@ -28,11 +28,10 @@
    "acceptance": "A Discover run returns profile-fitting ideas including at least one gap-derived idea with cited gap evidence.",
    "verification": "e2e",
    "depends_on": [],
-   "status": "in_progress",
+   "status": "implemented",
    "evidence": [
-    "services/orchestrator/test_orchestrator_discover.py",
-    "tests/e2e/test_e2e_validate.py",
-    "docs/evidence/phase7/P07.03-tests.txt"
+    "docs/evidence/phase7/gate-demo.txt",
+    "services/orchestrator/scd_orchestrator/discover.py"
    ]
   },
   {

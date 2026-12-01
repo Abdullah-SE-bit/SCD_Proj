@@ -726,7 +726,7 @@ Survivors validated and ranked.
 
 All Phase 7 tasks merged and demonstrated.
 
-- Module M14; owner `Abdullah-SE-bit`; reviewer `Demidoga`; complexity S; status not done
+- Module M14; owner `Abdullah-SE-bit`; reviewer `Demidoga`; complexity S; status done
 - Depends on: P06, P07.01, P07.02, P07.03
 - Requirements: USR-011
 - File scope: `docs/**`, `harness/task-registry/status/**`

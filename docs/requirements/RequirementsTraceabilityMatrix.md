@@ -5,7 +5,7 @@ Generated. Source requirement → module → phase → task → test → evidenc
 | Requirement | Source | Module | Phase | Tasks | Test | Evidence | Status |
 |---|---|---|---|---|---|---|---|
 | GEN-001 | Description p1 | M7 | P07 | P07.01 | e2e | none yet | in_progress |
-| GEN-002 | Description p1 | M8 | P07 | P07.03 | e2e | services/orchestrator/test_orchestrator_discover.py, tests/e2e/test_e2e_validate.py, docs/evidence/phase7/P07.03-tests.txt | in_progress |
+| GEN-002 | Description p1 | M8 | P07 | P07.03 | e2e | docs/evidence/phase7/gate-demo.txt, services/orchestrator/scd_orchestrator/discover.py | implemented |
 | GEN-003 | Description p1 | M11 | P05 | P05.04 | e2e | services/ui/src/VerdictCard.test.tsx, tests/e2e/test_e2e_validate.py, docs/evidence/phase5/P05.04-live.txt, docs/evidence/phase5/P05.04-merged.txt | implemented |
 | GEN-004 | Description p1 | M14 | P10 | P10 | demo | none yet | unimplemented |
 | GEN-005 | Description p1 | M14 | P10 | P10 | inspection | none yet | unimplemented |

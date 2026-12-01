@@ -626,7 +626,7 @@ QLoRA on free GPU; record settings and loss.
 
 Own container, schema validation, retry once, hosted fallback.
 
-- Module M10; owner `Abdullah-SE-bit`; reviewer `Demidoga`; complexity M; status not done
+- Module M10; owner `Abdullah-SE-bit`; reviewer `Demidoga`; complexity M; status done
 - Depends on: P06.02
 - Requirements: FT-007, FT-008, M10-004
 - File scope: `services/scorer/**`, `k8s/**`, `tests/**`

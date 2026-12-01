@@ -225,3 +225,6 @@
 - 65 hand-checked rows, each model once: mean absolute error base 2.36, fine-tuned 1.14, hosted 0.82; within 1 point 39 %, 62 %, 73 %.
 - The fine-tuned model is as slow as the base one on CPU (16 s a score; hosted 2 s) and never abstains.
 - Failure case ft005:competition and the limits: eval/scoring/README.md. Recorded in_review; the P06 gate records done.
+
+## P06.03: recorded done (2026-12-01)
+- Merged by PR 292 with 21 checks (docs/evidence/phase6/P06.03-merged.txt). The scorer tests pass on dev.

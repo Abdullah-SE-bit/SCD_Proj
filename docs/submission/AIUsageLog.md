@@ -116,5 +116,6 @@ Columns required by Guide 11.2. Record what really happened; humans fill "What y
 | 2026-12-01 | Claude Code | P06.04: comparison tool, its tests, the replies of three models, the table, failure case and discussion | no content edits by humans | Measure the fine-tuned model against the base and hosted models (M10-005, FT-009, FT-010, FT-011) |
 | 2026-12-01 | Claude Code | P08.02: record the task as in review; add the dashboard and drift screenshots (copy and crop of the stored dashboard image) | no content edits by humans | SUB-008 screenshots; nightly Jenkins run not shown, so not done |
 | 2026-12-01 | Claude Code | P08.02: raise the evaluation Job deadline and the pipeline timeout for the CPU-served model | no content edits by humans | OPS-006; limits from the P06.03 timings, the run itself not yet made |
+| 2026-12-01 | Claude Code | P06.03 recorded done with the merge record | no content edits by humans | The P06 gate can only be claimed once its tasks are done |
 
 Human decisions so far: see `docs/requirements/ApprovedDecisions.md`.

@@ -31,9 +31,11 @@ spec:
           # llama.cpp server, build 12888, pinned by digest (the model was converted with release b12868)
           image: ghcr.io/ggml-org/llama.cpp@sha256:11db9939fa0e13f9710791550f6f1b9601ebb9a4c70d63b6aae828d69bb82e6f
           imagePullPolicy: IfNotPresent
+          # --cache-ram caps the prompt cache (default 8192 MiB): with it the server reached its 2,500 MiB limit
+          # and was killed once during the nightly evaluation (docs/evidence/phase10/P10.01-usage.txt).
           # One request at a time: others queue. Two slots and one slot answered six prompts in about the same time.
           args: [--model, /models/scorer.gguf, --alias, scd-scorer-q4_k_m, --host, 0.0.0.0, --port, "8000",
-                 --ctx-size, "4096", --parallel, "1", --threads, "6"]
+                 --ctx-size, "4096", --parallel, "1", --threads, "6", --cache-ram, "256"]
           ports: [{ containerPort: 8000 }]
           volumeMounts:
             - { name: model-files, mountPath: /models, readOnly: true }
@@ -42,7 +44,7 @@ spec:
           readinessProbe: { httpGet: { path: /health, port: 8000 }, periodSeconds: 5 }
           livenessProbe: { httpGet: { path: /health, port: 8000 }, periodSeconds: 10, failureThreshold: 6 }
           resources:
-            requests: { cpu: 500m, memory: 1200Mi }
+            requests: { cpu: 500m, memory: 1800Mi }
             limits: { cpu: "6", memory: 2500Mi }
           securityContext:
             allowPrivilegeEscalation: false

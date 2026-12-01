@@ -1,0 +1,99 @@
+--- 2026-12-01T19:29:54Z
+gateway   Deployment/gateway   cpu: 2%/70%   1     4     1     106s
+gateway-5f977497bf-f5hx8   1m    13Mi   
+--- 2026-12-01T19:30:10Z
+gateway   Deployment/gateway   cpu: 2%/70%   1     4     1     2m2s
+gateway-5f977497bf-f5hx8   5m    13Mi   
+--- 2026-12-01T19:30:26Z
+gateway   Deployment/gateway   cpu: 372%/70%   1     4     1     2m17s
+gateway-5f977497bf-f5hx8   186m   16Mi   
+--- 2026-12-01T19:30:42Z
+gateway   Deployment/gateway   cpu: 1002%/70%   1     4     4     2m33s
+gateway-5f977497bf-f5hx8   501m   15Mi   
+--- 2026-12-01T19:30:58Z
+gateway   Deployment/gateway   cpu: 550%/70%   1     4     4     2m49s
+gateway-5f977497bf-f5hx8   275m   15Mi   
+gateway-5f977497bf-jbj2m   213m   13Mi   
+gateway-5f977497bf-r6fkc   171m   14Mi   
+gateway-5f977497bf-xttkr   170m   14Mi   
+--- 2026-12-01T19:31:13Z
+gateway   Deployment/gateway   cpu: 393%/70%   1     4     4     3m4s
+gateway-5f977497bf-f5hx8   202m   15Mi   
+gateway-5f977497bf-jbj2m   183m   15Mi   
+gateway-5f977497bf-r6fkc   194m   13Mi   
+gateway-5f977497bf-xttkr   208m   14Mi   
+--- 2026-12-01T19:31:29Z
+gateway   Deployment/gateway   cpu: 402%/70%   1     4     4     3m20s
+gateway-5f977497bf-f5hx8   208m   16Mi   
+gateway-5f977497bf-jbj2m   199m   15Mi   
+gateway-5f977497bf-r6fkc   193m   14Mi   
+gateway-5f977497bf-xttkr   204m   14Mi   
+--- 2026-12-01T19:31:45Z
+gateway   Deployment/gateway   cpu: 397%/70%   1     4     4     3m36s
+gateway-5f977497bf-f5hx8   208m   16Mi   
+gateway-5f977497bf-jbj2m   192m   14Mi   
+gateway-5f977497bf-r6fkc   193m   14Mi   
+gateway-5f977497bf-xttkr   202m   13Mi   
+--- 2026-12-01T19:32:01Z
+gateway   Deployment/gateway   cpu: 397%/70%   1     4     4     3m52s
+gateway-5f977497bf-f5hx8   195m   15Mi   
+gateway-5f977497bf-jbj2m   189m   13Mi   
+gateway-5f977497bf-r6fkc   205m   14Mi   
+gateway-5f977497bf-xttkr   206m   13Mi   
+--- 2026-12-01T19:32:16Z
+gateway   Deployment/gateway   cpu: 403%/70%   1     4     4     4m7s
+gateway-5f977497bf-f5hx8   209m   15Mi   
+gateway-5f977497bf-jbj2m   197m   14Mi   
+gateway-5f977497bf-r6fkc   196m   15Mi   
+gateway-5f977497bf-xttkr   205m   14Mi   
+--- 2026-12-01T19:32:32Z
+gateway   Deployment/gateway   cpu: 401%/70%   1     4     4     4m23s
+gateway-5f977497bf-f5hx8   201m   15Mi   
+gateway-5f977497bf-jbj2m   197m   14Mi   
+gateway-5f977497bf-r6fkc   201m   14Mi   
+gateway-5f977497bf-xttkr   203m   14Mi   
+--- 2026-12-01T19:32:47Z
+gateway   Deployment/gateway   cpu: 405%/70%   1     4     4     4m38s
+gateway-5f977497bf-f5hx8   202m   15Mi   
+gateway-5f977497bf-jbj2m   199m   13Mi   
+gateway-5f977497bf-r6fkc   203m   14Mi   
+gateway-5f977497bf-xttkr   198m   13Mi   
+--- 2026-12-01T19:33:03Z
+gateway   Deployment/gateway   cpu: 401%/70%   1     4     4     4m54s
+gateway-5f977497bf-f5hx8   192m   14Mi   
+gateway-5f977497bf-jbj2m   212m   14Mi   
+gateway-5f977497bf-r6fkc   201m   14Mi   
+gateway-5f977497bf-xttkr   197m   14Mi   
+--- 2026-12-01T19:33:18Z
+gateway   Deployment/gateway   cpu: 401%/70%   1     4     4     5m9s
+gateway-5f977497bf-f5hx8   1m    13Mi   
+gateway-5f977497bf-jbj2m   83m   12Mi   
+gateway-5f977497bf-r6fkc   2m    13Mi   
+gateway-5f977497bf-xttkr   34m   12Mi   
+--- 2026-12-01T19:33:34Z
+gateway   Deployment/gateway   cpu: 60%/70%   1     4     4     5m25s
+gateway-5f977497bf-f5hx8   2m    13Mi   
+gateway-5f977497bf-jbj2m   1m    12Mi   
+gateway-5f977497bf-r6fkc   1m    13Mi   
+gateway-5f977497bf-xttkr   34m   12Mi   
+--- 2026-12-01T19:33:49Z
+gateway   Deployment/gateway   cpu: 19%/70%   1     4     4     5m40s
+gateway-5f977497bf-f5hx8   1m    13Mi   
+gateway-5f977497bf-jbj2m   2m    12Mi   
+gateway-5f977497bf-r6fkc   1m    13Mi   
+gateway-5f977497bf-xttkr   1m    13Mi   
+--- 2026-12-01T19:34:04Z
+gateway   Deployment/gateway   cpu: 2%/70%   1     4     4     5m56s
+gateway-5f977497bf-f5hx8   1m    13Mi   
+gateway-5f977497bf-jbj2m   1m    13Mi   
+gateway-5f977497bf-r6fkc   1m    13Mi   
+gateway-5f977497bf-xttkr   1m    13Mi   
+load: 51704 requests in 180 s with 32 threads: {'ok': 51703, 'URLError': 1}
+most ready gateway replicas: 4
+Events:
+  Type     Reason                        Age                    From                       Message
+  ----     ------                        ----                   ----                       -------
+  Warning  FailedGetResourceMetric       5m25s (x2 over 5m40s)  horizontal-pod-autoscaler  failed to get cpu utilization: did not receive metrics for targeted pods (pods might be unready)
+  Warning  FailedComputeMetricsReplicas  5m25s (x2 over 5m40s)  horizontal-pod-autoscaler  invalid metrics (1 invalid out of 1), first error is: failed to get cpu resource metric value: failed to get cpu utilization: did not receive metrics for targeted pods (pods might be unready)
+  Normal   SuccessfulRescale             3m39s                  horizontal-pod-autoscaler  New size: 4; reason: cpu resource utilization (percentage of request) above target
+PASS: load test

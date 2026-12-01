@@ -1,5 +1,5 @@
 # Data stores (K8S-001): Postgres and Qdrant keep their data on persistent volume claims; Redis is a cache only.
-# Requests and limits are provisional until measured with kubectl top (P10.01).
+# Requests and limits come from kubectl top samples (docs/evidence/phase10/P10.01-usage.txt).
 apiVersion: apps/v1
 kind: StatefulSet
 metadata: { name: postgres, namespace: idea-validator, labels: { app: postgres } }

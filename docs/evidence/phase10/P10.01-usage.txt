@@ -1,0 +1,21 @@
+536 sampling times from 2026-12-01T21:23:13 to 2026-12-02T00:27:00 (local time)
+container      samples  cpu median  cpu p95  cpu max  mem median  mem max
+agentops           535          3m      14m     245m        14Mi     28Mi
+analyst            535          2m       3m      11m        15Mi     21Mi
+critic             536          2m       4m     206m        14Mi     18Mi
+evaluation         280          1m       2m      13m        14Mi     15Mi
+gateway            535          2m      10m     230m        15Mi     30Mi
+ideation           536          2m       3m       7m        14Mi     15Mi
+kb                 536          2m     207m    1467m       484Mi    697Mi
+model-server       536       4312m    6079m    6295m      2248Mi   2499Mi
+orchestrator       536          3m       8m     245m        15Mi     17Mi
+postgres           536         36m      78m     149m        39Mi     48Mi
+profile            536         11m      26m      79m        20Mi     23Mi
+qdrant             536          2m       4m      54m        29Mi     42Mi
+redis              536         38m      71m     172m        12Mi     21Mi
+scorer             536          2m       5m     178m        15Mi     16Mi
+scouts             536          2m       3m      15m        15Mi     16Mi
+tools              536          2m      24m      80m        19Mi     60Mi
+ui                 535          1m       1m       3m        11Mi     15Mi
+validators         536          2m       4m      48m        18Mi     19Mi
+verdict            535          2m       4m     211m        14Mi     16Mi

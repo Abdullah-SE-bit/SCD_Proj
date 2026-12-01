@@ -106,7 +106,7 @@ Generated. Source requirement → module → phase → task → test → evidenc
 | M14-002 | Description p4 | M14 | P00 | P00.05 | ci | none yet | unimplemented |
 | M14-003 | Description p4 | M14 | P01 | P01.05 | demo | docs/evidence/phase1/jenkins-dev-run.txt | implemented |
 | M14-004 | Description p4 | M14 | P01 | P01.02 | inspection | tests/unit/test_images.py, docs/evidence/phase1/cluster-state.txt | implemented |
-| M14-005 | Description p4 | M14 | P10 | P10.01 | demo | none yet | unimplemented |
+| M14-005 | Description p4 | M14 | P10 | P10.01 | demo | docs/evidence/phase10/P10.01-rollout-rollback.txt, docs/evidence/phase10/P10.01-pods.txt | implemented |
 | VER-001 | Description p4 | M11 | P03 | P03.01 | inspection | none yet | in_progress |
 | VER-002 | Description p4 | M9 | P03 | P03.03 | contract | none yet | in_progress |
 | DIM-001 | Description p4 | M9 | P03 | P03.03 | contract | none yet | in_progress |
@@ -134,7 +134,7 @@ Generated. Source requirement → module → phase → task → test → evidenc
 | SUB-003 | Description p6 | M14 | P10 | P10.03 | inspection | none yet | unimplemented |
 | SUB-004 | Description p6 | M14 | P10 | P10.03 | inspection | none yet | unimplemented |
 | SUB-005 | Description p6 | M14 | P10 | P10.02 | evidence | none yet | unimplemented |
-| SUB-006 | Description p6 | M14 | P10 | P10.01 | evidence | none yet | unimplemented |
+| SUB-006 | Description p6 | M14 | P10 | P10.01 | evidence | docs/evidence/phase10/P10.01-pods.txt, docs/evidence/phase10/P10.01-rollout-rollback.txt, docs/evidence/phase10/P10.01-netpol.txt | in_progress |
 | SUB-007 | Description p6 | M1 | P10 | P10.03 | evidence | none yet | unimplemented |
 | SUB-008 | Description p6 | M13 | P10 | P10.03 | evidence | none yet | unimplemented |
 | SUB-009 | Description p6 | M14 | P10 | P10.03 | inspection | none yet | unimplemented |
@@ -215,10 +215,10 @@ Generated. Source requirement → module → phase → task → test → evidenc
 | K8S-002 | Guide p6 | M14 | P01 | P01.04 | infra-test | docs/evidence/phase1/cluster-state.txt, docs/evidence/phase1/smoke-test.txt | implemented |
 | K8S-003 | Guide p6 | M14 | P04 | P04.02 | infra-test | k8s/jobs.yaml, k8s/model-import.yaml, docs/evidence/phase6/P06.03-serving.txt, docs/evidence/phase8/P08.02-live-run.txt | implemented |
 | K8S-004 | Guide p6 | M14 | P10 | P10.01 | inspection | none yet | unimplemented |
-| K8S-005 | Guide p6 | M14 | P06 | P06 | inspection | docs/evidence/phase6/P06.03-serving.txt | in_progress |
-| K8S-006 | Guide p6 | M14 | P10 | P10.01 | demo | none yet | unimplemented |
-| K8S-007 | Guide p6 | M14 | P01 | P01.04 | demo | none yet | in_progress |
-| K8S-008 | Guide p6 | M14 | P01 | P01.04 | ci | none yet | in_progress |
+| K8S-005 | Guide p6 | M14 | P06 | P06 | inspection | docs/evidence/phase6/P06.03-serving.txt, docs/evidence/phase10/P10.01-usage.txt, docs/evidence/phase10/P10.01-pods.txt | implemented |
+| K8S-006 | Guide p6 | M14 | P10 | P10.01 | demo | docs/evidence/phase10/P10.01-load-test.txt, k8s/autoscaler.yaml | implemented |
+| K8S-007 | Guide p6 | M14 | P01 | P01.04 | demo | docs/evidence/phase10/P10.01-rollout-rollback.txt | implemented |
+| K8S-008 | Guide p6 | M14 | P01 | P01.04 | ci | docs/evidence/phase10/P10.01-pods.txt, docs/evidence/phase10/P10.01-usage.txt | implemented |
 | K8S-009 | Guide p6 | M13 | P05 | P05.05 | demo | none yet | in_progress |
 | K8S-010 | Guide p6 | M1 | P01 | P01.01 | infra-test | docs/evidence/phase1/netpol-test.txt | implemented |
 | NET-001 | Guide p7 | M14 | P00, P01 | P00.05, P01.01 | infra-test | docs/evidence/phase1/netpol-test.txt | implemented |

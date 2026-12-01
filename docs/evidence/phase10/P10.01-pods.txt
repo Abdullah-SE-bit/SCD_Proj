@@ -1,0 +1,65 @@
+# kubectl get pods,hpa (after the redeploy and load test) 2026-12-01T19:50:24Z
+NAME                                READY   STATUS      RESTARTS        AGE     IP               NODE                           NOMINATED NODE   READINESS GATES
+pod/agentops-f74fbb984-nqfgt        1/1     Running     0               22m     192.168.37.192   idea-validator-control-plane   <none>           <none>
+pod/analyst-75f8b564d5-rcqwc        1/1     Running     0               3h16m   192.168.37.227   idea-validator-control-plane   <none>           <none>
+pod/critic-796bfdb464-9qcc7         1/1     Running     0               22m     192.168.37.224   idea-validator-control-plane   <none>           <none>
+pod/gateway-5f977497bf-f5hx8        1/1     Running     0               22m     192.168.37.242   idea-validator-control-plane   <none>           <none>
+pod/ideation-756d7f77cf-8hdm5       1/1     Running     0               3h16m   192.168.37.240   idea-validator-control-plane   <none>           <none>
+pod/kb-6cf76c48c8-9tq8h             1/1     Running     0               22m     192.168.37.226   idea-validator-control-plane   <none>           <none>
+pod/model-server-84f8899d7d-zdd9t   1/1     Running     0               22m     192.168.37.249   idea-validator-control-plane   <none>           <none>
+pod/orchestrator-759cb694c6-c4hw9   1/1     Running     0               22m     192.168.37.225   idea-validator-control-plane   <none>           <none>
+pod/postgres-0                      1/1     Running     3 (4h47m ago)   3d11h   192.168.37.206   idea-validator-control-plane   <none>           <none>
+pod/profile-cd587cb49-mbwmw         1/1     Running     0               3h16m   192.168.37.255   idea-validator-control-plane   <none>           <none>
+pod/qdrant-0                        1/1     Running     3 (4h47m ago)   3d11h   192.168.37.203   idea-validator-control-plane   <none>           <none>
+pod/redis-5974b6d4df-x5t4s          1/1     Running     3 (4h47m ago)   3d11h   192.168.37.233   idea-validator-control-plane   <none>           <none>
+pod/scorer-5665bb48b9-8kt75         1/1     Running     0               3h16m   192.168.37.231   idea-validator-control-plane   <none>           <none>
+pod/scouts-5f689957df-qc2zs         1/1     Running     0               3h16m   192.168.37.209   idea-validator-control-plane   <none>           <none>
+pod/tools-d4b986875-8gmnz           1/1     Running     0               3h16m   192.168.37.222   idea-validator-control-plane   <none>           <none>
+pod/ui-6f67cc7f59-w8pvp             1/1     Running     0               3h16m   192.168.37.194   idea-validator-control-plane   <none>           <none>
+pod/validators-6c49b67589-4cjst     1/1     Running     0               3h16m   192.168.37.229   idea-validator-control-plane   <none>           <none>
+pod/verdict-7b84d8c449-vqkkd        1/1     Running     0               22m     192.168.37.196   idea-validator-control-plane   <none>           <none>
+
+NAME                                          REFERENCE            TARGETS       MINPODS   MAXPODS   REPLICAS   AGE
+horizontalpodautoscaler.autoscaling/gateway   Deployment/gateway   cpu: 2%/70%   1         4         1          22m
+
+# requests and limits in force
+NAME           REQ                           LIM
+agentops       map[cpu:10m memory:32Mi]      map[cpu:500m memory:128Mi]
+analyst        map[cpu:10m memory:32Mi]      map[cpu:1 memory:128Mi]
+critic         map[cpu:10m memory:32Mi]      map[cpu:500m memory:128Mi]
+gateway        map[cpu:50m memory:32Mi]      map[cpu:500m memory:128Mi]
+ideation       map[cpu:10m memory:32Mi]      map[cpu:250m memory:128Mi]
+kb             map[cpu:100m memory:512Mi]    map[cpu:2 memory:1536Mi]
+model-server   map[cpu:500m memory:1200Mi]   map[cpu:6 memory:2500Mi]
+orchestrator   map[cpu:10m memory:32Mi]      map[cpu:500m memory:128Mi]
+profile        map[cpu:10m memory:32Mi]      map[cpu:500m memory:256Mi]
+redis          map[cpu:10m memory:32Mi]      map[cpu:250m memory:128Mi]
+scorer         map[cpu:10m memory:32Mi]      map[cpu:250m memory:128Mi]
+scouts         map[cpu:10m memory:32Mi]      map[cpu:250m memory:128Mi]
+tools          map[cpu:10m memory:32Mi]      map[cpu:250m memory:128Mi]
+ui             map[cpu:10m memory:32Mi]      map[cpu:250m memory:128Mi]
+validators     map[cpu:10m memory:32Mi]      map[cpu:250m memory:128Mi]
+verdict        map[cpu:10m memory:32Mi]      map[cpu:500m memory:128Mi]
+postgres       map[cpu:50m memory:128Mi]     map[cpu:500m memory:512Mi]
+qdrant         map[cpu:50m memory:128Mi]     map[cpu:500m memory:512Mi]
+
+# kubectl top
+POD                             NAME           CPU(cores)   MEMORY(bytes)   
+agentops-f74fbb984-nqfgt        agentops       1m           14Mi            
+analyst-75f8b564d5-rcqwc        analyst        1m           19Mi            
+critic-796bfdb464-9qcc7         critic         2m           14Mi            
+gateway-5f977497bf-f5hx8        gateway        1m           13Mi            
+ideation-756d7f77cf-8hdm5       ideation       1m           14Mi            
+kb-6cf76c48c8-9tq8h             kb             1m           19Mi            
+model-server-84f8899d7d-zdd9t   model-server   1m           1751Mi          
+orchestrator-759cb694c6-c4hw9   orchestrator   1m           14Mi            
+postgres-0                      postgres       9m           41Mi            
+profile-cd587cb49-mbwmw         profile        4m           23Mi            
+qdrant-0                        qdrant         1m           22Mi            
+redis-5974b6d4df-x5t4s          redis          16m          15Mi            
+scorer-5665bb48b9-8kt75         scorer         1m           15Mi            
+scouts-5f689957df-qc2zs         scouts         1m           15Mi            
+tools-d4b986875-8gmnz           tools          2m           23Mi            
+ui-6f67cc7f59-w8pvp             ui             1m           10Mi            
+validators-6c49b67589-4cjst     validators     1m           19Mi            
+verdict-7b84d8c449-vqkkd        verdict        1m           14Mi            

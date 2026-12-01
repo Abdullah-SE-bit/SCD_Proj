@@ -239,3 +239,6 @@
 
 ## P09 gate recorded
 P09 gate recorded done on docs/P09-gate. Matrices unchanged because DDR-004 keeps T_go 70, T_no 50, floor 1.5. DDR-004 still awaits both members' review (said so in the evidence). Next for me: P10.01 (measured limits, HPA, load test, rollout/rollback captures). P10.02 and P10.03 are unblocked for Demidoga once this merges.
+
+## P10.01 measured limits, autoscaler, load test
+P10.01 done on feat/P10.01-measured-limits (PR to follow). Live cluster runs the new manifests with images 82a54b8. Gateway scaled 1 to 4 under /health load (51,703 of 51,704 ok). Model server held 1,938 MiB after 8 real calls (limit 2,500 MiB), no restart. SUB-006 stays in progress: the captures are text; screenshots are for P10.03. Failed CronJob pods (scouts, ingestion, drift) from earlier days are still listed; not investigated here.

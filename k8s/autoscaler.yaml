@@ -1,0 +1,10 @@
+# K8S-006: the API gateway scales on CPU. Needs metrics-server (scripts/cluster_up.sh installs it).
+apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata: { name: gateway, namespace: idea-validator, labels: { app: gateway } }
+spec:
+  scaleTargetRef: { apiVersion: apps/v1, kind: Deployment, name: gateway }
+  minReplicas: 1
+  maxReplicas: 4
+  metrics:
+    - { type: Resource, resource: { name: cpu, target: { type: Utilization, averageUtilization: 70 } } }

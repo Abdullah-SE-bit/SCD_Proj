@@ -1,5 +1,6 @@
 # Verdict rules (M11-003). Edit and apply; the service reads the file on every request, no rebuild needed.
-# tests/unit/test_verdict_contract.py keeps it equal to config/verdict.defaults.json until tuning (P09.02).
+# P09.02 tuned on the 24 labelled ideas and kept the starting values (docs/decisions/DDR-004); a test keeps
+# this file equal to config/verdict.defaults.json.
 apiVersion: v1
 kind: ConfigMap
 metadata: { name: verdict-config, namespace: idea-validator }

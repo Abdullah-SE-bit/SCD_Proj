@@ -226,9 +226,9 @@ Generated. Source requirement → module → phase → task → test → evidenc
 | NET-003 | Guide p7 | M14 | P04 | P04.01 | evidence | docs/evidence/phase4-egress.txt | implemented |
 | TUN-001 | Guide p7 | M11 | P09 | P09.01 | inspection | eval/verdict/labels.jsonl, docs/evidence/phase9/P09.01-labels.txt, docs/decisions/DDR-003-joint-verdict-labels.md | implemented |
 | TUN-002 | Guide p7 | M11 | P09 | P09.01 | test | jobs/finetune/test_finetune.py, docs/evidence/phase9/P09.01-labels.txt | implemented |
-| TUN-003 | Guide p7 | M11 | P09 | P09.02 | eval | none yet | unimplemented |
-| TUN-004 | Guide p7 | M11 | P09 | P09.02 | eval | none yet | unimplemented |
-| TUN-005 | Guide p7 | M11 | P09 | P09.02 | inspection | none yet | unimplemented |
+| TUN-003 | Guide p7 | M11 | P09 | P09.02 | eval | docs/evidence/phase9/P09.02a-before.txt, docs/evidence/phase9/P09.02-matrices.txt | implemented |
+| TUN-004 | Guide p7 | M11 | P09 | P09.02 | eval | docs/evidence/phase9/P09.02-matrices.txt, docs/decisions/DDR-004-verdict-values-kept.md | implemented |
+| TUN-005 | Guide p7 | M11 | P09 | P09.02 | inspection | docs/evidence/phase9/P09.02-matrices.txt, docs/decisions/DDR-004-verdict-values-kept.md | in_progress |
 | RUB-001 | Guide p7 | M9 | P03 | P03.03 | contract | docs/evidence/phase3/rubric-tests.txt, rubrics/test_rubrics.py | implemented |
 | DDR-001 | Guide p8 | M14 | P00, P10 | P00.01, P10.03 | inspection | none yet | unimplemented |
 | LOG-001 | Guide p8 | M14 | P00 | P00.04 | ci | none yet | unimplemented |

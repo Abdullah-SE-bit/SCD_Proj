@@ -3874,8 +3874,11 @@
    "depends_on": [
     "TUN-001"
    ],
-   "status": "unimplemented",
-   "evidence": []
+   "status": "implemented",
+   "evidence": [
+     "docs/evidence/phase9/P09.02a-before.txt",
+     "docs/evidence/phase9/P09.02-matrices.txt"
+    ]
   },
   {
    "id": "TUN-004",
@@ -3891,8 +3894,11 @@
    "depends_on": [
     "TUN-003"
    ],
-   "status": "unimplemented",
-   "evidence": []
+   "status": "implemented",
+   "evidence": [
+     "docs/evidence/phase9/P09.02-matrices.txt",
+     "docs/decisions/DDR-004-verdict-values-kept.md"
+    ]
   },
   {
    "id": "TUN-005",
@@ -3908,8 +3914,11 @@
    "depends_on": [
     "TUN-004"
    ],
-   "status": "unimplemented",
-   "evidence": []
+   "status": "in_progress",
+   "evidence": [
+     "docs/evidence/phase9/P09.02-matrices.txt",
+     "docs/decisions/DDR-004-verdict-values-kept.md"
+    ]
   },
   {
    "id": "RUB-001",

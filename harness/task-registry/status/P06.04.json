@@ -1,9 +1,10 @@
 {
- "status": "in_review",
+ "status": "done",
  "pr": "https://github.com/Abdullah-SE-bit/SCD_Proj/pull/295",
  "evidence": [
   "docs/evidence/phase6/P06.04-comparison.txt",
   "eval/scoring/results/comparison.json",
-  "jobs/evaluation/test_compare.py"
+  "jobs/evaluation/test_compare.py",
+  "docs/evidence/phase6/P06.04-merged.txt"
  ]
 }

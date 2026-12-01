@@ -1,0 +1,10 @@
+{
+ "status": "done",
+ "pr": "https://github.com/Abdullah-SE-bit/SCD_Proj/pull/303",
+ "evidence": [
+  "docs/evidence/phase9/P09.02a-before.txt",
+  "docs/evidence/phase9/P09.02-matrices.txt",
+  "docs/evidence/phase9/P09.02-matrices.py",
+  "docs/decisions/DDR-004-verdict-values-kept.md"
+ ]
+}

@@ -814,7 +814,7 @@ Both students label independently, resolve differences, record annotators.
 
 Confusion matrix before and after; separate false-GO error.
 
-- Module M11; owner `Demidoga`; reviewer `Abdullah-SE-bit`; complexity M; status not done
+- Module M11; owner `Demidoga`; reviewer `Abdullah-SE-bit`; complexity M; status done
 - Depends on: P08, P09.01
 - Requirements: TUN-003, TUN-004, TUN-005
 - File scope: `eval/verdict/**`, `config/**`, `k8s/**`, `docs/**`

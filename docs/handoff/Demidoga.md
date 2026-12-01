@@ -1,6 +1,13 @@
 # Handoff: secondary (Demidoga)
 
-## Current: P08.02 evaluation, drift and dashboard built (2026-11-30, about 20:40 UTC)
+## Current: P06.02 Colab notebook submitted (2026-12-01, about 04:40 UTC)
+- [Owner steps](../../jobs/finetune/colab/README.md): the notebook runs on Colab's T4 and saves the model and records
+  to Google Drive. Written by the primary session; this session read it and opened the pull request. The Kaggle notebook
+  stays. **Neither notebook has run on a GPU**; P06.02 is not recorded done.
+- The full 24-idea evaluation (P08.02) had not been started by this session at this point: the laptop restarted at
+  03:51 UTC and the local cluster was off.
+
+## Earlier: P08.02 evaluation, drift and dashboard built (2026-11-30, about 20:40 UTC)
 - [Live run](../evidence/phase8/P08.02-live-run.txt) on the kind cluster: drift report over 2,791 cards; evaluation of
   **2 of 24** labelled ideas (agreement 1 of 2, injection probe refused). [Dashboard](../evidence/phase8/P08.02-dashboard.png).
 - P08.02 is **not** recorded done: the nightly run from Jenkins has not been shown, and Jenkins was not running.

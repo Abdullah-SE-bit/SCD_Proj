@@ -1,7 +1,8 @@
 # jobs/finetune (M10t)
 
 The dataset job for the scoring model (P06.01) and its training (P06.02). The dataset job uses the standard library
-only; training needs `requirements-train.txt` and a GPU: [how to run it on Kaggle](kaggle/README.md).
+only; training needs `requirements-train.txt` and a GPU: run it
+on [Google Colab](colab/README.md) or [Kaggle](kaggle/README.md).
 
 | Command | Reads | Writes |
 |---|---|---|

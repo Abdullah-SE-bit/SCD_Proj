@@ -1,0 +1,10 @@
+{
+ "status": "done",
+ "pr": "https://github.com/Abdullah-SE-bit/SCD_Proj/pull/302",
+ "evidence": [
+  "docs/evidence/phase8/gate-demo.txt",
+  "docs/evidence/phase8/gate-replay.txt",
+  "docs/evidence/phase8/gate-dashboard.html",
+  "docs/evidence/phase8/gate-drift-reports.json"
+ ]
+}

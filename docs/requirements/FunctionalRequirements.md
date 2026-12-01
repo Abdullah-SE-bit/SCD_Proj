@@ -115,14 +115,14 @@ Generated from `docs/requirements/requirements.json`. Do not edit by hand. 130 r
 | VER-002 | Desc p4 §5 | mandatory | Every score carries evidence ids and uses a versioned rubric. | Schema requires both. | contract | in_progress |
 | DIM-001 | Desc p4 §5.1 | mandatory | Each of six dimensions is scored 0 to 5 (higher is better for the student) with confidence 0 to 1 and evidence ids. | Schema bounds enforced. | contract | in_progress |
 | DIM-002 | Desc p4 §5.1 | mandatory | The six dimensions and what a score of 5 means: demand and pain: many independent sources show the same strong, recurring problem; competition: few or weak direct competitors, so there is room to enter; differentiation: a clear gap that existing products do not address; feasibility for this student: fits the student's hours, skills and compute with margin; risk: no legal, privacy, safety or platform-dependency concern; learning and portfolio value: teaches skills the student wants and shows well on a CV. | All six produced; each rubric's anchor 5 matches the stated meaning. | inspection | in_progress |
-| DIM-003 | Desc p4 §5.1 | mandatory | Each score combines computed features with the fine-tuned model's judgment under a versioned rubric. | Score record has features, model and rubric version. | test | in_progress |
+| DIM-003 | Desc p4 §5.1 | mandatory | Each score combines computed features with the fine-tuned model's judgment under a versioned rubric. | Score record has features, model and rubric version. | test | implemented |
 | SCH-004 | Guide p2 §2.2 | mandatory | Dimension score schema with dimension, score, confidence, evidence_ids, features, reason, rubric_version, model. | Schema contains all fields. | contract | implemented |
 
 ## M10
 
 | ID | Source | Level | Requirement | Acceptance | Verify by | Status |
 |---|---|---|---|---|---|---|
-| M10-001 | Desc p4 §4 | mandatory | Fine-tuned 1B to 3B model (LoRA or QLoRA) in its own container applies the rubrics. | Model size in range; served by own container. | inspection | in_progress |
+| M10-001 | Desc p4 §4 | mandatory | Fine-tuned 1B to 3B model (LoRA or QLoRA) in its own container applies the rubrics. | Model size in range; served by own container. | inspection | implemented |
 | M10-002 | Desc p4 §4 | mandatory | At least 300 training examples. | Training set count >=300. | measurement | implemented |
 | M10-003 | Desc p4 §4 | mandatory | At least 60 examples checked by hand. | >=60 marked human-checked with annotator. | measurement | implemented |
 | M10-005 | Desc p4 §4 | mandatory | Comparison of base, fine-tuned and hosted models. | Comparison table from real runs. | eval | unimplemented |

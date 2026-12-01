@@ -111,5 +111,6 @@ Columns required by Guide 11.2. Record what really happened; humans fill "What y
 | 2026-11-30 | Claude Code | P08.02: verdict harness, drift report, six dashboard figures and HTML page, job schedules, nightly Jenkins stage; run on the local cluster | no content edits by humans | M13-004..006, OPS-005..008; unit tests, local checks, live drift report and 2-idea evaluation; nightly run not shown |
 | 2026-12-01 | Claude Code (primary session wrote it; this session reviewed and submitted it) | P06.02: Google Colab notebook, owner steps and notebook test | no content edits by humans | M10-001, FT-005; unit tests and local checks; not run on Colab or any GPU |
 | 2026-12-01 | Claude Code | P06.02 recorded done: checksum of the delivered model checked, training records stored | no content edits by humans (the owner ran the notebook) | M10-001, FT-005, FT-006, M10T-001, ARC-005; model quality and serving not shown |
+| 2026-12-01 | Claude Code | P06.03: model server, model import Job and script, scorer fallback to the hosted model, tests and live evidence | no content edits by humans | Serve the trained model in its own container (M10-001, M10-004, FT-007, FT-008, K8S-003) |
 
 Human decisions so far: see `docs/requirements/ApprovedDecisions.md`.

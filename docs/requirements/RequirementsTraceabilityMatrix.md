@@ -32,7 +32,7 @@ Generated. Source requirement → module → phase → task → test → evidenc
 | ARC-002 | Description p2 | M3 | P05 | P05.02 | inspection | none yet | in_progress |
 | ARC-003 | Description p2 | M6 | P04 | P04.04 | inspection | none yet | in_progress |
 | ARC-004 | Description p2 | M11 | P05 | P05.02 | inspection | none yet | in_progress |
-| ARC-005 | Description p2 | M10 | P06 | P06.02 | inspection | docs/evidence/phase6/P06.02-cpu-check.txt, jobs/finetune/kaggle/README.md, docs/evidence/phase6/P06.02-training-run.txt, docs/evidence/phase6/P06.02-model.txt | in_progress |
+| ARC-005 | Description p2 | M10 | P06 | P06.02 | inspection | docs/evidence/phase6/P06.02-training-run.txt, docs/evidence/phase6/P06.03-serving.txt, k8s/model.yaml | implemented |
 | ARC-006 | Description p2 | M13 | P05 | P05.05 | test | none yet | in_progress |
 | ARC-007 | Description p2 | M5 | P04 | P04.01 | infra-test | docs/evidence/phase4-egress.txt | implemented |
 | DSC-001 | Description p3 | M8 | P07 | P07.02 | test | services/ideation/scd_ideation/material.py, services/ideation/test_ideation_roles.py, services/ideation/test_ideation_debate.py | implemented |
@@ -82,10 +82,10 @@ Generated. Source requirement → module → phase → task → test → evidenc
 | M09-002 | Description p4 | M9 | P05 | P05.01 | inspection | services/validators/test_validators.py | in_progress |
 | M09-003 | Description p4 | M9 | P05 | P05.01 | test | docs/evidence/phase5/scorers.txt, services/validators/test_validators.py, docs/evidence/phase5/P05.01-live.txt | implemented |
 | M09-004 | Description p4 | M9 | P05 | P05.01 | unit | docs/evidence/phase5/scorers.txt, services/validators/test_validators.py, services/scorer/test_scorer.py, docs/evidence/phase5/P05.01-live.txt | implemented |
-| M10-001 | Description p4 | M10 | P06 | P06.02 | inspection | docs/evidence/phase6/P06.02-cpu-check.txt, jobs/finetune/kaggle/README.md, docs/evidence/phase6/P06.02-training-run.txt, docs/evidence/phase6/P06.02-model.txt | in_progress |
+| M10-001 | Description p4 | M10 | P06 | P06.02 | inspection | docs/evidence/phase6/P06.02-model.txt, k8s/model.yaml, docs/evidence/phase6/P06.03-serving.txt | implemented |
 | M10-002 | Description p4 | M10 | P06 | P06.01 | measurement | docs/evidence/phase6/dataset-trial.txt, jobs/finetune/test_finetune.py, docs/evidence/phase6/P06.01-merged.txt | implemented |
 | M10-003 | Description p4 | M10 | P06 | P06.01 | measurement | docs/evidence/phase6/dataset-trial.txt, jobs/finetune/test_finetune.py, eval/scoring/eval.jsonl, docs/evidence/phase6/hand-check.txt, docs/evidence/phase6/P06.01-merged.txt | implemented |
-| M10-004 | Description p4 | M10 | P06 | P06.03 | test | none yet | unimplemented |
+| M10-004 | Description p4 | M10 | P06 | P06.03 | test | services/scorer/test_scorer.py, docs/evidence/phase6/P06.03-serving.txt | implemented |
 | M10-005 | Description p4 | M10 | P06 | P06.04 | eval | none yet | unimplemented |
 | M10T-001 | Description p4 | M10t | P06 | P06.02 | inspection | docs/evidence/phase6/P06.02-cpu-check.txt, jobs/finetune/kaggle/README.md, docs/evidence/phase6/P06.02-training-run.txt, docs/evidence/phase6/P06.02-settings.json | implemented |
 | M11-001 | Description p4 | M11 | P03 | P03.01 | inspection | services/verdict/test_verdict_flow.py, tests/unit/test_verdict_contract.py | implemented |
@@ -111,7 +111,7 @@ Generated. Source requirement → module → phase → task → test → evidenc
 | VER-002 | Description p4 | M9 | P03 | P03.03 | contract | none yet | in_progress |
 | DIM-001 | Description p4 | M9 | P03 | P03.03 | contract | none yet | in_progress |
 | DIM-002 | Description p4 | M9 | P03 | P03.03 | inspection | none yet | in_progress |
-| DIM-003 | Description p4 | M9 | P05 | P05.01 | test | services/scorer/test_scorer.py | in_progress |
+| DIM-003 | Description p4 | M9 | P05 | P05.01 | test | services/scorer/test_scorer.py, docs/evidence/phase6/P06.03-serving.txt | implemented |
 | GAT-001 | Description p5 | M11 | P03 | P03.01 | unit | services/verdict/test_verdict_flow.py | implemented |
 | GAT-002 | Description p5 | M11 | P03 | P03.01 | unit | services/verdict/test_verdict_gates.py | implemented |
 | GAT-003 | Description p5 | M11 | P03 | P03.01 | unit | services/verdict/test_verdict_gates.py | implemented |
@@ -187,8 +187,8 @@ Generated. Source requirement → module → phase → task → test → evidenc
 | FT-004 | Guide p4 | M10t | P06 | P06.01 | contract | docs/evidence/phase6/dataset-trial.txt, jobs/finetune/test_finetune.py, docs/evidence/phase6/P06.01-merged.txt | implemented |
 | FT-005 | Guide p4 | M10t | P06 | P06.02 | inspection | docs/evidence/phase6/P06.02-cpu-check.txt, jobs/finetune/kaggle/README.md, docs/evidence/phase6/P06.02-training-run.txt, docs/evidence/phase6/P06.02-settings.json, docs/evidence/phase6/P06.02-loss.csv, docs/evidence/phase6/P06.02-loss.png | implemented |
 | FT-006 | Guide p4 | M10 | P06 | P06.02 | inspection | docs/evidence/phase6/P06.02-cpu-check.txt, jobs/finetune/kaggle/README.md, docs/evidence/phase6/P06.02-training-run.txt, docs/evidence/phase6/P06.02-model.txt | implemented |
-| FT-007 | Guide p4 | M10 | P06 | P06.03 | infra-test | none yet | unimplemented |
-| FT-008 | Guide p4 | M10 | P06 | P06.03 | test | none yet | unimplemented |
+| FT-007 | Guide p4 | M10 | P06 | P06.03 | infra-test | k8s/model.yaml, k8s/import_model.sh, docs/evidence/phase6/P06.03-serving.txt | implemented |
+| FT-008 | Guide p4 | M10 | P06 | P06.03 | test | services/scorer/test_scorer.py, docs/evidence/phase6/P06.03-serving.txt | implemented |
 | FT-009 | Guide p4 | M10t | P06 | P06.04 | eval | none yet | unimplemented |
 | FT-010 | Guide p4 | M10t | P06 | P06.04 | inspection | none yet | unimplemented |
 | FT-011 | Guide p4 | M10t | P06 | P06.02 | inspection | none yet | unimplemented |
@@ -213,7 +213,7 @@ Generated. Source requirement → module → phase → task → test → evidenc
 | JNK-004 | Guide p6 | M14 | P01 | P01.05 | inspection | docs/evidence/phase1/jenkins-runs.txt, Jenkinsfile | implemented |
 | K8S-001 | Guide p6 | M14 | P01 | P01.01 | infra-test | docs/evidence/phase1/cluster-state.txt, docs/evidence/phase1/smoke-test.txt | implemented |
 | K8S-002 | Guide p6 | M14 | P01 | P01.04 | infra-test | docs/evidence/phase1/cluster-state.txt, docs/evidence/phase1/smoke-test.txt | implemented |
-| K8S-003 | Guide p6 | M14 | P04 | P04.02 | infra-test | none yet | in_progress |
+| K8S-003 | Guide p6 | M14 | P04 | P04.02 | infra-test | k8s/jobs.yaml, k8s/model-import.yaml, docs/evidence/phase6/P06.03-serving.txt, docs/evidence/phase8/P08.02-live-run.txt | implemented |
 | K8S-004 | Guide p6 | M14 | P10 | P10.01 | inspection | none yet | unimplemented |
 | K8S-005 | Guide p6 | M14 | P06 | P06 | inspection | none yet | unimplemented |
 | K8S-006 | Guide p6 | M14 | P10 | P10.01 | demo | none yet | unimplemented |

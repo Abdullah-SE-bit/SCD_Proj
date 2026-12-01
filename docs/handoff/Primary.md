@@ -213,3 +213,10 @@
 - It is now a file on the tools-budget volume (BUDGET_FILE). Live check: docs/evidence/phase4/P04.01-day-budget.txt.
 - A probe file /budget/probe.json is left on that volume; it is not read by M5.
 - Run budgets are still in memory.
+
+## P06.03: the fine-tuned model serves, with a hosted fallback (2026-12-01)
+- model-server (llama.cpp, k8s/model.yaml) serves scorer-q4_k_m.gguf; import it once with `sh k8s/import_model.sh <file>`.
+- The scorer asks it first (MODEL_URL) and falls back to the hosted model when unreachable, too slow (130 s) or twice invalid.
+- Live: 6 of 6 from the served model; with the server off, 6 of 6 by fallback (docs/evidence/phase6/P06.03-serving.txt).
+- One score takes 20 to 35 s on CPU and requests queue: under load some scores will fall back.
+- metrics-server v0.8.0 was installed by hand; P10.01 adds it to cluster_up.sh. Recorded in_review; the P06 gate records done.

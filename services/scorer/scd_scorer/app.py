@@ -11,6 +11,8 @@ from scd_scorer.trace import Tracer
 service = Service("scorer", "M10")
 ask: scoring.Ask = model.hosted(os.environ.get("TOOLS_URL") or "http://tools:8000")
 tracer = Tracer("scorer")  # sends only when TRACE_URL is set
+# The fine-tuned model, when MODEL_URL names its server; without it the hosted model scores.
+served: scoring.Ask | None = (model.served(os.environ["MODEL_URL"], tracer) if os.environ.get("MODEL_URL") else None)
 
 
 @service.route("POST", "/score")
@@ -27,7 +29,9 @@ def score(request: dict[str, Any]) -> tuple[int, Any]:
 
 def judge(request: dict[str, Any]) -> tuple[int, Any]:
     try:
-        return 200, scoring.score(request["body"], ask, request["run_id"])
+        if served is None:
+            return 200, scoring.score(request["body"], ask, request["run_id"])
+        return 200, model.with_fallback(request["body"], served, ask, request["run_id"], tracer)
     except scoring.BadRequest as error:
         return 400, {"error": str(error)}
     except scoring.Abstain as error:

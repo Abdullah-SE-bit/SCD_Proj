@@ -485,12 +485,11 @@
    "acceptance": "Model artefact produced offline and loaded by M10.",
    "verification": "inspection",
    "depends_on": [],
-   "status": "in_progress",
+   "status": "implemented",
    "evidence": [
-    "docs/evidence/phase6/P06.02-cpu-check.txt",
-    "jobs/finetune/kaggle/README.md",
     "docs/evidence/phase6/P06.02-training-run.txt",
-    "docs/evidence/phase6/P06.02-model.txt"
+    "docs/evidence/phase6/P06.03-serving.txt",
+    "k8s/model.yaml"
    ]
   },
   {
@@ -1381,12 +1380,11 @@
    "acceptance": "Model size in range; served by own container.",
    "verification": "inspection",
    "depends_on": [],
-   "status": "in_progress",
+   "status": "implemented",
    "evidence": [
-    "docs/evidence/phase6/P06.02-cpu-check.txt",
-    "jobs/finetune/kaggle/README.md",
-    "docs/evidence/phase6/P06.02-training-run.txt",
-    "docs/evidence/phase6/P06.02-model.txt"
+    "docs/evidence/phase6/P06.02-model.txt",
+    "k8s/model.yaml",
+    "docs/evidence/phase6/P06.03-serving.txt"
    ]
   },
   {
@@ -1441,8 +1439,11 @@
    "acceptance": "Invalid or unavailable local model falls back and logs.",
    "verification": "test",
    "depends_on": [],
-   "status": "unimplemented",
-   "evidence": []
+   "status": "implemented",
+   "evidence": [
+    "services/scorer/test_scorer.py",
+    "docs/evidence/phase6/P06.03-serving.txt"
+   ]
   },
   {
    "id": "M10-005",
@@ -1887,9 +1888,10 @@
    "acceptance": "Score record has features, model and rubric version.",
    "verification": "test",
    "depends_on": [],
-   "status": "in_progress",
+   "status": "implemented",
    "evidence": [
-    "services/scorer/test_scorer.py"
+    "services/scorer/test_scorer.py",
+    "docs/evidence/phase6/P06.03-serving.txt"
    ]
   },
   {
@@ -3194,8 +3196,12 @@
    "acceptance": "Container serves; weights outside git.",
    "verification": "infra-test",
    "depends_on": [],
-   "status": "unimplemented",
-   "evidence": []
+   "status": "implemented",
+   "evidence": [
+    "k8s/model.yaml",
+    "k8s/import_model.sh",
+    "docs/evidence/phase6/P06.03-serving.txt"
+   ]
   },
   {
    "id": "FT-008",
@@ -3209,8 +3215,11 @@
    "acceptance": "Retry-then-fallback test.",
    "verification": "test",
    "depends_on": [],
-   "status": "unimplemented",
-   "evidence": []
+   "status": "implemented",
+   "evidence": [
+    "services/scorer/test_scorer.py",
+    "docs/evidence/phase6/P06.03-serving.txt"
+   ]
   },
   {
    "id": "FT-009",
@@ -3633,8 +3642,13 @@
    "acceptance": "Objects run.",
    "verification": "infra-test",
    "depends_on": [],
-   "status": "in_progress",
-   "evidence": []
+   "status": "implemented",
+   "evidence": [
+    "k8s/jobs.yaml",
+    "k8s/model-import.yaml",
+    "docs/evidence/phase6/P06.03-serving.txt",
+    "docs/evidence/phase8/P08.02-live-run.txt"
+   ]
   },
   {
    "id": "K8S-004",

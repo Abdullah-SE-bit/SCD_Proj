@@ -443,6 +443,7 @@ spec:
           imagePullPolicy: IfNotPresent
           ports: [{ containerPort: 8000 }]
           env:
+            - { name: MODEL_URL, value: "http://model-server:8000" }
             - { name: TRACE_URL, valueFrom: { configMapKeyRef: { name: app-config, key: TRACE_URL } } }
           readinessProbe: { httpGet: { path: /ready, port: 8000 }, periodSeconds: 5 }
           livenessProbe: { httpGet: { path: /health, port: 8000 }, periodSeconds: 10, initialDelaySeconds: 5 }

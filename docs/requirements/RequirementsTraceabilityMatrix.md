@@ -99,9 +99,9 @@ Generated. Source requirement → module → phase → task → test → evidenc
 | M13-001 | Description p4 | M13 | P05 | P05.05 | test | services/agentops/test_agentops_trace.py, docs/evidence/phase5/replay.txt | implemented |
 | M13-002 | Description p4 | M13 | P05 | P05.06 | test | none yet | in_progress |
 | M13-003 | Description p4 | M13 | P05 | P05.06 | test | services/agentops/test_agentops_registry.py, config/registry.json | implemented |
-| M13-004 | Description p4 | M13 | P08 | P08.02 | eval | docs/evidence/phase8/P08.02-live-run.txt, jobs/evaluation/test_evaluation.py | implemented |
-| M13-005 | Description p4 | M13 | P08 | P08.02 | test | docs/evidence/phase8/P08.02-live-run.txt, jobs/evaluation/test_evaluation.py | implemented |
-| M13-006 | Description p4 | M13 | P08 | P08.02 | demo | docs/evidence/phase8/P08.02-dashboard.png, services/agentops/test_agentops_operations.py | implemented |
+| M13-004 | Description p4 | M13 | P08 | P08.02 | eval | docs/evidence/phase8/P08.02-live-run.txt, jobs/evaluation/test_evaluation.py, docs/evidence/phase8/P08.02-full-evaluation.txt, docs/evidence/phase8/P08.02-full-evaluation-report.json | implemented |
+| M13-005 | Description p4 | M13 | P08 | P08.02 | test | docs/evidence/phase8/P08.02-live-run.txt, jobs/evaluation/test_evaluation.py, docs/evidence/phase8/P08.02-full-evaluation.txt | implemented |
+| M13-006 | Description p4 | M13 | P08 | P08.02 | demo | docs/evidence/phase8/P08.02-dashboard.png, services/agentops/test_agentops_operations.py, docs/evidence/phase8/P08.02-dashboard-full.png | implemented |
 | M14-001 | Description p4 | M14 | P00 | P00.02 | inspection | docs/evidence/phase0/github-protection.md | implemented |
 | M14-002 | Description p4 | M14 | P00 | P00.05 | ci | none yet | unimplemented |
 | M14-003 | Description p4 | M14 | P01 | P01.05 | demo | docs/evidence/phase1/jenkins-dev-run.txt | implemented |
@@ -196,10 +196,10 @@ Generated. Source requirement → module → phase → task → test → evidenc
 | OPS-002 | Guide p4 | M13 | P05 | P05.05 | test | none yet | in_progress |
 | OPS-003 | Guide p4 | M13 | P05 | P05.06 | test | none yet | in_progress |
 | OPS-004 | Guide p5 | M13 | P05 | P05.06 | ci | none yet | in_progress |
-| OPS-005 | Guide p5 | M13 | P08, P09 | P08.02, P09 | eval | docs/evidence/phase8/P08.02-live-run.txt, jobs/evaluation/test_evaluation.py | implemented |
-| OPS-006 | Guide p5 | M13 | P08 | P08.02 | demo | docs/evidence/phase8/P08.02-live-run.txt, Jenkinsfile | in_progress |
-| OPS-007 | Guide p5 | M13 | P08 | P08.02 | test | docs/evidence/phase8/P08.02-live-run.txt | in_progress |
-| OPS-008 | Guide p5 | M13 | P08 | P08.02 | demo | docs/evidence/phase8/P08.02-dashboard.png, services/agentops/test_agentops_operations.py | implemented |
+| OPS-005 | Guide p5 | M13 | P08, P09 | P08.02, P09 | eval | docs/evidence/phase8/P08.02-live-run.txt, jobs/evaluation/test_evaluation.py, docs/evidence/phase8/P08.02-full-evaluation.txt, docs/evidence/phase8/P08.02-full-evaluation-report.json | implemented |
+| OPS-006 | Guide p5 | M13 | P08 | P08.02 | demo | docs/evidence/phase8/P08.02-live-run.txt, Jenkinsfile, docs/evidence/phase8/P08.02-full-evaluation.txt | in_progress |
+| OPS-007 | Guide p5 | M13 | P08 | P08.02 | test | docs/evidence/phase8/P08.02-live-run.txt, docs/evidence/phase8/P08.02-full-evaluation.txt | implemented |
+| OPS-008 | Guide p5 | M13 | P08 | P08.02 | demo | docs/evidence/phase8/P08.02-dashboard.png, services/agentops/test_agentops_operations.py, docs/evidence/phase8/P08.02-dashboard-full.png | implemented |
 | OPS-009 | Guide p5 | M13 | P08 | P08.01, P08 | ci | eval/agent-behaviour/test_behaviour.py, docs/evidence/phase8/P08.01-tests.txt, docs/evidence/phase8/P08.01-merged.txt | implemented |
 | CIC-001 | Guide p5 | M14 | P01 | P01.05 | demo | none yet | in_progress |
 | CIC-002 | Guide p5 | M14 | P03 | P03 | ci | .github/workflows/pr-checks.yml, docs/evidence/phase3/gate-demo.txt | implemented |

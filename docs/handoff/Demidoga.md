@@ -1,6 +1,15 @@
 # Handoff: secondary (Demidoga)
 
-## Current: P06.02 done, model trained on Colab (2026-12-01, about 15:05 UTC)
+## Current: full verdict evaluation run (2026-12-01, about 15:20 UTC)
+- [Result](../evidence/phase8/P08.02-full-evaluation.txt): 24 of 24 scored; agreement 5 of 24; false GO 0 of 6; no GO
+  at all. Scorer: hosted `gemini-3.5-flash-lite`, not the tuned model. 228,245 tokens.
+- [Report for P09.02](../evidence/phase8/P08.02-full-evaluation-report.json): the verdict engine run offline on it gives
+  the live verdict for 24 of 24.
+- Finding for M10: `learning` was never scored (0 of 24) and `risk` in 14 of 24, which drives most abstentions.
+- P08.02 not recorded done: the nightly run from Jenkins is still to be shown (after the P07 gate).
+- P06.02 is done and its issues are closed.
+
+## Earlier: P06.02 done, model trained on Colab (2026-12-01, about 15:05 UTC)
 - [Training record](../evidence/phase6/P06.02-training-run.txt): the owner ran the Colab notebook (T4, commit
   `35bd878`, 345 rows). Best validation loss 0.5685 at epoch 2; it rises in epochs 3 and 4.
 - Model: `jobs/finetune/out/scorer-q4_k_m.gguf` in the Demidoga clone only (986,048,160 bytes, SHA-256 `44fe65ed...4dd1`,

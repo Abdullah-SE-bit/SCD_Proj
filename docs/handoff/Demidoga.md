@@ -1,6 +1,11 @@
 # Handoff: secondary (Demidoga)
 
-## Current: P09.02 matrices and tuning (2026-12-01, about 19:15 UTC)
+## Current: P10.02 merge conflict exercise, second edit (2026-12-02)
+- Branch `docs/P10.02-conflict-b` changes the same last line of `docs/submission/ReportOutline.md` as
+  `docs/P10.02-conflict-a`, from the same base, so it conflicts once the first merges.
+- Done by the Claude session under the Demidoga account (SUB-005).
+
+## Earlier: P09.02 matrices and tuning (2026-12-01, about 19:15 UTC)
 - [Before matrices](../evidence/phase9/P09.02a-before.txt) from the two real runs: agreement 5 and 6 of 24, false GO
   0 of 6.
 - [Tuning](../evidence/phase9/P09.02-matrices.txt), replayed offline on the recorded scores: the best candidates reach

@@ -18,7 +18,9 @@ MAX_TOKENS = 2000  # a reasoning model spends most of it before the answer start
 # asked twice (an invalid first reply) can take about 300 s; the validators then report the dimension unavailable.
 MAX_WAIT_SECONDS = 30.0
 SERVED_MAX_TOKENS = 400  # the fine-tuned model answers with one short JSON object
-SERVED_TIMEOUT = 100.0  # leaves the fallback time within the 150 s the validators give a score
+# The model server answers one request at a time, so a score may wait behind five others. This leaves the fallback
+# 20 s of the 150 s the validators give a score.
+SERVED_TIMEOUT = 130.0
 Send = Callable[[str, dict[str, Any], str], tuple[int, dict[str, Any]]]
 
 
@@ -95,7 +97,7 @@ def with_fallback(body: dict[str, Any], first: Ask, fallback: Ask, run_id: str, 
         why = "the reply was invalid twice"
     asked = {"dimension": body["rubric"]["dimension"]}
     log(service="scorer", run_id=run_id, event="fallback", reason=why, **asked)
-    tracer.record(run_id, "decision", "fallback", asked, {"reason": why})
+    tracer.record(run_id, "tool_call", "fallback", asked, {"reason": why})  # not a decision: nothing to replay
     return scoring.score(body, fallback, run_id)
 
 

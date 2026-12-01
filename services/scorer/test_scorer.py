@@ -235,7 +235,7 @@ def test_an_unavailable_or_twice_invalid_served_model_falls_back_and_says_so(rep
     record, trace = fallen_back(Model(*replies), Model(answer(score=2)))
     assert record["score"] == 2 and record["model"] == "stand-in-model"
     [(run_id, kind, tool, asked, said, _)] = trace.records
-    assert (run_id, kind, tool, asked) == ("run-9", "decision", "fallback", {"dimension": "demand_pain"})
+    assert (run_id, kind, tool, asked) == ("run-9", "tool_call", "fallback", {"dimension": "demand_pain"})
     assert reason in said["reason"] and '"event": "fallback"' in capsys.readouterr().out
 
 

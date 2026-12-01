@@ -1,9 +1,18 @@
 # Handoff: secondary (Demidoga)
 
-## Current: P10.02 merge conflict exercise, second edit (2026-12-02)
-- Branch `docs/P10.02-conflict-b` changes the same last line of `docs/submission/ReportOutline.md` as
-  `docs/P10.02-conflict-a`, from the same base, so it conflicts once the first merges.
+## Current: P10.02 merge conflict resolved (2026-12-02)
+- PR 305 (first edit) merged; PR 306 (second edit of the same line) then conflicted in ReportOutline.md, this handoff and
+  the AI log ([state read from GitHub](../evidence/phase10/P10.02a-conflict.txt)).
+- Resolved by merging origin/dev into the second branch: the line keeps both edits; both log rows kept.
+- The public browser view does not show GitHub's merge box, so no conflict screenshot exists yet; a signed-in member
+  has to take it from the PR page if the checklist needs one.
 - Done by the Claude session under the Demidoga account (SUB-005).
+
+## Earlier: P10.02 merge conflict exercise, first edit (2026-12-02)
+- Branch `docs/P10.02-conflict-a` changes the last line of `docs/submission/ReportOutline.md`; branch
+  `docs/P10.02-conflict-b` (same base) changes the same line differently. Whichever merges second conflicts.
+- Done by the Claude session under the Demidoga account, not typed by hand; recorded as such (SUB-005).
+- Next: merge this PR, show the conflict on the second PR, resolve and merge it.
 
 ## Earlier: P09.02 matrices and tuning (2026-12-01, about 19:15 UTC)
 - [Before matrices](../evidence/phase9/P09.02a-before.txt) from the two real runs: agreement 5 and 6 of 24, false GO

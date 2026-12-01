@@ -72,10 +72,10 @@ Generated from `docs/requirements/requirements.json`. Do not edit by hand. 107 r
 
 | ID | Source | Level | Requirement | Acceptance | Verify by | Status |
 |---|---|---|---|---|---|---|
-| ARC-005 | Desc p2 §3 Fig.1 | mandatory | M10t is offline and supplies the model to M10. | Model artefact produced offline and loaded by M10. | inspection | in_progress |
-| M10-004 | Desc p4 §4 | mandatory | Fallback to a hosted model. | Invalid or unavailable local model falls back and logs. | test | unimplemented |
-| FT-007 | Guide p4 §6.2 | mandatory | Serve in own container behind /score, /health, /ready; no large weights in git (release asset or registry); requests and limits from measurements. | Container serves; weights outside git. | infra-test | unimplemented |
-| FT-008 | Guide p4 §6.2 | mandatory | Validate every output against schema; invalid: retry once, then fall back to hosted model and log it. | Retry-then-fallback test. | test | unimplemented |
+| ARC-005 | Desc p2 §3 Fig.1 | mandatory | M10t is offline and supplies the model to M10. | Model artefact produced offline and loaded by M10. | inspection | implemented |
+| M10-004 | Desc p4 §4 | mandatory | Fallback to a hosted model. | Invalid or unavailable local model falls back and logs. | test | implemented |
+| FT-007 | Guide p4 §6.2 | mandatory | Serve in own container behind /score, /health, /ready; no large weights in git (release asset or registry); requests and limits from measurements. | Container serves; weights outside git. | infra-test | implemented |
+| FT-008 | Guide p4 §6.2 | mandatory | Validate every output against schema; invalid: retry once, then fall back to hosted model and log it. | Retry-then-fallback test. | test | implemented |
 
 ## M10t
 
@@ -166,7 +166,7 @@ Generated from `docs/requirements/requirements.json`. Do not edit by hand. 107 r
 | JNK-004 | Guide p6 §8.2 | mandatory | Use SCM polling (e.g. every 2 minutes) or a tunnel since webhooks cannot reach a laptop. | Trigger configured. | inspection | implemented |
 | K8S-001 | Guide p6 §9 Fig.3 | mandatory | Namespace idea-validator with Ingress as single entry point; stateless Deployments; postgres and vector-store PVCs and redis. | Objects present. | infra-test | implemented |
 | K8S-002 | Guide p6 §9.1 | mandatory | Deployments and Services for M1, M3, M5, M6, M7, M8 and M9, M10, M11, M12, M13. | Each listed module deployed. | infra-test | implemented |
-| K8S-003 | Guide p6 §9.1 | mandatory | CronJobs for scouts (hourly or daily) and ingestion with freshness check; Job for evaluation; fine-tuned model import job (Fig.3). | Objects run. | infra-test | in_progress |
+| K8S-003 | Guide p6 §9.1 | mandatory | CronJobs for scouts (hourly or daily) and ingestion with freshness check; Job for evaluation; fine-tuned model import job (Fig.3). | Objects run. | infra-test | implemented |
 | K8S-004 | Guide p6 §9.1 | mandatory | ConfigMaps for weights, thresholds, floors, rubric versions, budgets; Secrets for API keys and DB password. | Config separated from secrets. | inspection | unimplemented |
 | K8S-005 | Guide p6 §9.1 | mandatory | Liveness and readiness probes on every service; requests and limits from measurements (kubectl top). | Measurement record backs each limit. | inspection | unimplemented |
 | K8S-006 | Guide p6 §9.1 | mandatory | Autoscaler on the API gateway. | HPA scales under load. | demo | unimplemented |

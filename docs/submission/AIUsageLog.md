@@ -114,5 +114,6 @@ Columns required by Guide 11.2. Record what really happened; humans fill "What y
 | 2026-12-01 | Claude Code | P06.03: model server, model import Job and script, scorer fallback to the hosted model, tests and live evidence | no content edits by humans | Serve the trained model in its own container (M10-001, M10-004, FT-007, FT-008, K8S-003) |
 | 2026-12-01 | Claude Code (ran the job), gemini-3.5-flash-lite (scorer under test) | P08.02: full evaluation on 24 labelled ideas, drift report, dashboard, offline replay of the verdict engine | no content edits by humans | OPS-005, OPS-007; 24 runs scored, replay equals live for 24; nightly Jenkins run not shown |
 | 2026-12-01 | Claude Code | P06.04: comparison tool, its tests, the replies of three models, the table, failure case and discussion | no content edits by humans | Measure the fine-tuned model against the base and hosted models (M10-005, FT-009, FT-010, FT-011) |
+| 2026-12-01 | Claude Code | P08.02: record the task as in review; add the dashboard and drift screenshots (copy and crop of the stored dashboard image) | no content edits by humans | SUB-008 screenshots; nightly Jenkins run not shown, so not done |
 
 Human decisions so far: see `docs/requirements/ApprovedDecisions.md`.

@@ -5,7 +5,7 @@ the results in jobs/finetune/out/ of the Demidoga clone; Claude Code did not run
 cell output. Code and data: commit 35bd8786c493989e152d3d6d8e8fb8e6de940184 of dev, as written by the run into
 P06.02-settings.json.
 
-Beside this file, copied unchanged from records.zip:
+Beside this file, copied from records.zip (git stores them with LF line endings):
   P06.02-settings.json  settings, row counts, GPU, commit, library versions
   P06.02-loss.csv       training loss every 5 steps, validation loss after each epoch
   P06.02-loss.png       the same as a curve

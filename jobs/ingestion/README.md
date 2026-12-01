@@ -25,5 +25,5 @@ python -m pytest jobs/ingestion -q                   # from the repository root
 ```
 
 Cards hold only what the source gave: `problem` and `customer` are empty, `stage` is `unknown`, `funding_usd` is
-null. Niche tags come from source topics only. The scheduled CronJob in `k8s/jobs.yaml` passes these settings (database,
-vector store and snapshot paths); the first run of record used `docs/evidence/phase4/ingestion-job.yaml`.
+null. Niche tags come from source topics only. The scheduled CronJob in `k8s/` does not pass these settings yet; the
+run of record used `docs/evidence/phase4/ingestion-job.yaml`.

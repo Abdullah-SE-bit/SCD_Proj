@@ -3,8 +3,9 @@
 ## Current: P10.03 stale rows and READMEs fixed (2026-12-02)
 - SubmissionChecklist rows 2 to 10 now state what is on dev (Dockerfiles, workflow, Jenkinsfile, manifests, fine-tuning,
   rubrics, evaluation sets); row 10 says the start commands have not been run on a fresh machine.
-- Root README status and the READMEs of profile, kb, gateway, ingestion, config and eval were checked against
-  `k8s/apps.yaml`, `k8s/jobs.yaml` and the code before rewording.
+- The stale statements in the root README and the READMEs of profile, kb, gateway, ingestion, config and eval were
+  checked against the manifests, but those files are outside P10.03's scope (`docs/**`); the list with the verified
+  rewording is in the shared notes folder for a task that owns them.
 - Still open (unchanged): screenshots listed in PR 308, fresh-machine start, members' signatures and reviews.
 - Not changed: the three `tests/*/README.md` files, `k8s/README.md` job list and `KnownLimitations.md` heading.
 

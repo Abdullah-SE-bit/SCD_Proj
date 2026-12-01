@@ -220,3 +220,8 @@
 - Live: 6 of 6 from the served model; with the server off, 6 of 6 by fallback (docs/evidence/phase6/P06.03-serving.txt).
 - One score takes 20 to 35 s on CPU and requests queue: under load some scores will fall back.
 - metrics-server v0.8.0 was installed by hand; P10.01 adds it to cluster_up.sh. Recorded in_review; the P06 gate records done.
+
+## P06.04: base, fine-tuned and hosted compared (2026-12-01)
+- 65 hand-checked rows, each model once: mean absolute error base 2.36, fine-tuned 1.14, hosted 0.82; within 1 point 39 %, 62 %, 73 %.
+- The fine-tuned model is as slow as the base one on CPU (16 s a score; hosted 2 s) and never abstains.
+- Failure case ft005:competition and the limits: eval/scoring/README.md. Recorded in_review; the P06 gate records done.

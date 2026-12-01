@@ -81,7 +81,7 @@ Generated from `docs/requirements/requirements.json`. Do not edit by hand. 107 r
 
 | ID | Source | Level | Requirement | Acceptance | Verify by | Status |
 |---|---|---|---|---|---|---|
-| FT-011 | Guide p4 §6 | recommended | Goal is a cheaper, faster, more consistent model that follows rubric format and evidence rule. | Comparison discusses cost, speed, consistency. | inspection | unimplemented |
+| FT-011 | Guide p4 §6 | recommended | Goal is a cheaper, faster, more consistent model that follows rubric format and evidence rule. | Comparison discusses cost, speed, consistency. | inspection | implemented |
 
 ## M11
 

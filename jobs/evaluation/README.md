@@ -16,6 +16,21 @@ Reports are printed as JSON and stored in M13 under the run ids `evaluation-repo
 - The dashboard is not a screen of the web app: the web app may reach the API only, and the API has no route for these
   figures.
 
+## Model comparison (P06.04)
+
+`python -m scd_evaluation.compare` asks the base, the fine-tuned and the hosted model every hand-checked row of
+`eval/scoring/eval.jsonl` and compares the replies with the checked score
+([results](../../eval/scoring/README.md#comparison-p0604)). It needs no extra libraries.
+
+| Command | Does |
+|---|---|
+| `answer --name tuned --url http://127.0.0.1:18090` | Asks a llama.cpp server one row at a time and appends each reply to `eval/scoring/results/tuned.jsonl`. Run it again after an interruption. |
+| `answer --name hosted --kind hosted --url http://127.0.0.1:18002` | The same through the tool layer's `/llm` (a port-forward to `svc/tools`) |
+| `table` | Writes `results/comparison.json` and prints the table |
+
+Run from the repository root with `PYTHONPATH=jobs/evaluation`. A model's replies are kept: delete its file to ask
+again.
+
 ## On the cluster
 
 `k8s/jobs.yaml` holds the CronJob `evaluation` (suspended: Jenkins starts it each night, with the labels as the

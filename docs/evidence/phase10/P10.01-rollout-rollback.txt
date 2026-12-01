@@ -1,0 +1,41 @@
+# rollout of gateway and rollback 2026-12-01T19:50:25Z
+deployment.apps/gateway 
+REVISION  CHANGE-CAUSE
+12        <none>
+13        <none>
+14        <none>
+15        <none>
+16        <none>
+17        <none>
+18        <none>
+19        <none>
+20        <none>
+21        <none>
+22        <none>
+
+Waiting for deployment "gateway" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "gateway" rollout to finish: 1 old replicas are pending termination...
+deployment "gateway" successfully rolled out
+deployment.apps/gateway 
+REVISION  CHANGE-CAUSE
+13        <none>
+14        <none>
+15        <none>
+16        <none>
+17        <none>
+18        <none>
+19        <none>
+20        <none>
+21        <none>
+22        <none>
+23        <none>
+
+Warning: resource deployments/gateway was previously managed with 'kubectl apply'. Rolling back will not update the kubectl.kubernetes.io/last-applied-configuration annotation, which may cause unexpected behavior on future 'kubectl apply' operations. Consider using 'kubectl apply' with your previous configuration file instead.
+deployment.apps/gateway rolled back
+Waiting for deployment "gateway" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "gateway" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "gateway" rollout to finish: 1 old replicas are pending termination...
+deployment "gateway" successfully rolled out
+TRACE_URL JWT_SIGNING_KEY
+gateway-5f977497bf-kqt4m   1/1   Running       0     2s
+gateway-7d95b975f4-ctr7j   1/1   Terminating   0     9s

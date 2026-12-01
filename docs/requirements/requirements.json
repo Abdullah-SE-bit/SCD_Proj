@@ -1815,8 +1815,11 @@
    "acceptance": "Rollout and rollback demonstrated.",
    "verification": "demo",
    "depends_on": [],
-   "status": "unimplemented",
-   "evidence": []
+   "status": "implemented",
+   "evidence": [
+    "docs/evidence/phase10/P10.01-rollout-rollback.txt",
+    "docs/evidence/phase10/P10.01-pods.txt"
+   ]
   },
   {
    "id": "VER-001",
@@ -2283,8 +2286,12 @@
    "acceptance": "Captured and captioned.",
    "verification": "evidence",
    "depends_on": [],
-   "status": "unimplemented",
-   "evidence": []
+   "status": "in_progress",
+   "evidence": [
+    "docs/evidence/phase10/P10.01-pods.txt",
+    "docs/evidence/phase10/P10.01-rollout-rollback.txt",
+    "docs/evidence/phase10/P10.01-netpol.txt"
+   ]
   },
   {
    "id": "SUB-007",
@@ -3687,9 +3694,11 @@
    "acceptance": "Measurement record backs each limit.",
    "verification": "inspection",
    "depends_on": [],
-   "status": "in_progress",
+   "status": "implemented",
    "evidence": [
-    "docs/evidence/phase6/P06.03-serving.txt"
+    "docs/evidence/phase6/P06.03-serving.txt",
+    "docs/evidence/phase10/P10.01-usage.txt",
+    "docs/evidence/phase10/P10.01-pods.txt"
    ]
   },
   {
@@ -3704,8 +3713,11 @@
    "acceptance": "HPA scales under load.",
    "verification": "demo",
    "depends_on": [],
-   "status": "unimplemented",
-   "evidence": []
+   "status": "implemented",
+   "evidence": [
+    "docs/evidence/phase10/P10.01-load-test.txt",
+    "k8s/autoscaler.yaml"
+   ]
   },
   {
    "id": "K8S-007",
@@ -3719,8 +3731,10 @@
    "acceptance": "Zero-unavailable update and rollback.",
    "verification": "demo",
    "depends_on": [],
-   "status": "in_progress",
-   "evidence": []
+   "status": "implemented",
+   "evidence": [
+    "docs/evidence/phase10/P10.01-rollout-rollback.txt"
+   ]
   },
   {
    "id": "K8S-008",
@@ -3734,8 +3748,11 @@
    "acceptance": "Manifest policy passes.",
    "verification": "ci",
    "depends_on": [],
-   "status": "in_progress",
-   "evidence": []
+   "status": "implemented",
+   "evidence": [
+    "docs/evidence/phase10/P10.01-pods.txt",
+    "docs/evidence/phase10/P10.01-usage.txt"
+   ]
   },
   {
    "id": "K8S-009",
@@ -3876,9 +3893,9 @@
    ],
    "status": "implemented",
    "evidence": [
-     "docs/evidence/phase9/P09.02a-before.txt",
-     "docs/evidence/phase9/P09.02-matrices.txt"
-    ]
+    "docs/evidence/phase9/P09.02a-before.txt",
+    "docs/evidence/phase9/P09.02-matrices.txt"
+   ]
   },
   {
    "id": "TUN-004",
@@ -3896,9 +3913,9 @@
    ],
    "status": "implemented",
    "evidence": [
-     "docs/evidence/phase9/P09.02-matrices.txt",
-     "docs/decisions/DDR-004-verdict-values-kept.md"
-    ]
+    "docs/evidence/phase9/P09.02-matrices.txt",
+    "docs/decisions/DDR-004-verdict-values-kept.md"
+   ]
   },
   {
    "id": "TUN-005",
@@ -3916,9 +3933,9 @@
    ],
    "status": "in_progress",
    "evidence": [
-     "docs/evidence/phase9/P09.02-matrices.txt",
-     "docs/decisions/DDR-004-verdict-values-kept.md"
-    ]
+    "docs/evidence/phase9/P09.02-matrices.txt",
+    "docs/decisions/DDR-004-verdict-values-kept.md"
+   ]
   },
   {
    "id": "RUB-001",

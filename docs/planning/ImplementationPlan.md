@@ -850,7 +850,7 @@ Demonstrable result: Rollout, rollback, NetworkPolicy test, report and screensho
 
 kubectl top measurements, HPA, rollout, rollback, pods.
 
-- Module M14; owner `Abdullah-SE-bit`; reviewer `Demidoga`; complexity M; status not done
+- Module M14; owner `Abdullah-SE-bit`; reviewer `Demidoga`; complexity M; status done
 - Depends on: P09
 - Requirements: K8S-004, K8S-006, M14-005, M11-003, SUB-006
 - File scope: `k8s/**`, `docs/**`, `scripts/**`

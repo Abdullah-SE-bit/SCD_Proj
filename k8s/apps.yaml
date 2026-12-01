@@ -1,5 +1,6 @@
 # One Deployment and Service per module (K8S-002). Image tag "dev" is replaced with the commit SHA by
-# scripts/deploy.sh. Requests and limits are provisional until measured with kubectl top (P10.01).
+# scripts/deploy.sh. Requests and limits come from kubectl top samples (docs/evidence/phase10/P10.01-usage.txt):
+# memory and CPU limits above the measured peaks, the gateway request sized for its autoscaler.
 # scouts runs here for on-demand calls; its schedule arrives with P04.02.
 apiVersion: apps/v1
 kind: Deployment
@@ -43,7 +44,6 @@ apiVersion: apps/v1
 kind: Deployment
 metadata: { name: gateway, namespace: idea-validator, labels: { app: gateway } }
 spec:
-  replicas: 1
   strategy: { type: RollingUpdate, rollingUpdate: { maxUnavailable: 0, maxSurge: 1 } }
   selector: { matchLabels: { app: gateway } }
   template:
@@ -63,8 +63,8 @@ spec:
           readinessProbe: { httpGet: { path: /ready, port: 8000 }, periodSeconds: 5 }
           livenessProbe: { httpGet: { path: /health, port: 8000 }, periodSeconds: 10, initialDelaySeconds: 5 }
           resources:
-            requests: { cpu: 10m, memory: 32Mi }
-            limits: { cpu: 250m, memory: 128Mi }
+            requests: { cpu: 50m, memory: 32Mi }
+            limits: { cpu: 500m, memory: 128Mi }
           securityContext:
             allowPrivilegeEscalation: false
             capabilities: { drop: [ALL] }
@@ -160,7 +160,7 @@ spec:
           livenessProbe: { httpGet: { path: /health, port: 8000 }, periodSeconds: 10, initialDelaySeconds: 5 }
           resources:
             requests: { cpu: 10m, memory: 32Mi }
-            limits: { cpu: 250m, memory: 128Mi }
+            limits: { cpu: 500m, memory: 128Mi }
           securityContext:
             allowPrivilegeEscalation: false
             capabilities: { drop: [ALL] }
@@ -295,7 +295,7 @@ spec:
           readinessProbe: { httpGet: { path: /ready, port: 8000 }, periodSeconds: 5 }
           livenessProbe: { httpGet: { path: /health, port: 8000 }, periodSeconds: 10, initialDelaySeconds: 5 }
           resources:
-            requests: { cpu: 100m, memory: 256Mi }
+            requests: { cpu: 100m, memory: 512Mi }
             limits: { cpu: "2", memory: 1536Mi }
           securityContext:
             allowPrivilegeEscalation: false
@@ -489,7 +489,7 @@ spec:
           livenessProbe: { httpGet: { path: /health, port: 8000 }, periodSeconds: 10, initialDelaySeconds: 5 }
           resources:
             requests: { cpu: 10m, memory: 32Mi }
-            limits: { cpu: 250m, memory: 128Mi }
+            limits: { cpu: 500m, memory: 128Mi }
           securityContext:
             allowPrivilegeEscalation: false
             capabilities: { drop: [ALL] }
@@ -526,7 +526,7 @@ spec:
           livenessProbe: { httpGet: { path: /health, port: 8000 }, periodSeconds: 10, initialDelaySeconds: 5 }
           resources:
             requests: { cpu: 10m, memory: 32Mi }
-            limits: { cpu: 250m, memory: 128Mi }
+            limits: { cpu: 500m, memory: 128Mi }
           securityContext:
             allowPrivilegeEscalation: false
             capabilities: { drop: [ALL] }
@@ -564,7 +564,7 @@ spec:
           livenessProbe: { httpGet: { path: /health, port: 8000 }, periodSeconds: 10, initialDelaySeconds: 5 }
           resources:
             requests: { cpu: 10m, memory: 32Mi }
-            limits: { cpu: 250m, memory: 128Mi }
+            limits: { cpu: 500m, memory: 128Mi }
           securityContext:
             allowPrivilegeEscalation: false
             capabilities: { drop: [ALL] }

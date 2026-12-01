@@ -1,0 +1,23 @@
+P09.02a: confusion matrices BEFORE tuning (TUN-003, TUN-004)
+
+The verdicts two real runs on the kind cluster gave on all 24 labelled ideas (eval/verdict/labels.jsonl, labelled
+jointly by both members, DDR-003), with the starting values T_go 70, T_no 50, floor 1.5. Nothing here is replayed.
+First run: P08.02-full-evaluation-report.json (hosted scorer only). Nightly run: P08.02-nightly-report.json (tuned
+model with the hosted fallback, started by Jenkins' timer). False GO is a GO on a human NO-GO, counted separately.
+Rows are the human verdict, columns the system's.
+
+=== first run, hosted scorer: 24 labelled ideas
+BEFORE (live verdicts of the real run): agreement 5/24, false GO 0/6
+  human / system                      GO         PIVOT         NO-GO  INSUFFICIENT
+  GO                                   0             1             1             9
+  PIVOT                                0             0             3             1
+  NO-GO                                0             0             4             2
+  INSUFFICIENT_EVIDENCE                0             1             1             1
+
+=== nightly run, tuned model with hosted fallback: 24 labelled ideas
+BEFORE (live verdicts of the real run): agreement 6/24, false GO 0/6
+  human / system                      GO         PIVOT         NO-GO  INSUFFICIENT
+  GO                                   1             2             2             6
+  PIVOT                                0             0             4             0
+  NO-GO                                0             0             3             3
+  INSUFFICIENT_EVIDENCE                0             0             1             2

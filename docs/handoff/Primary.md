@@ -245,3 +245,6 @@ P10.01 done on feat/P10.01-measured-limits (PR to follow). Live cluster runs the
 
 ## P10.04 contribution table and viva notes
 P10.04 in_review: ContributionTable.md (155 vs 145 commits, 52/48 not the planned 65/35, stated plainly) and VivaNotes.md. Unsigned: roll numbers, hours and both signatures are the members' (SUB-010 and COL-003 stay in_progress). Both accounts have push access.
+
+## Rendered captures for the screenshot register
+Screenshot register: pods, rollout-rollback, netpol, load test, retrieval, ft-compare are rendered images (labelled as renderings). Still missing real screen grabs: protected-main, pr-required-checks, merge-conflict, actions-green/fail (GitHub login), ui-discover (token cap), ui-v2.

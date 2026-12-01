@@ -658,7 +658,7 @@ Base, tuned, hosted on hand-checked set with all metrics and a failure case.
 
 All Phase 6 tasks merged and demonstrated.
 
-- Module M14; owner `Demidoga`; reviewer `Abdullah-SE-bit`; complexity S; status not done
+- Module M14; owner `Demidoga`; reviewer `Abdullah-SE-bit`; complexity S; status done
 - Depends on: P05, P06.01, P06.02, P06.03, P06.04
 - Requirements: K8S-005
 - File scope: `docs/**`, `harness/task-registry/status/**`

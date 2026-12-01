@@ -1,0 +1,42 @@
+P08.02: the nightly evaluation from Jenkins, on the system with the served fine-tuned model (2026-12-01)
+
+How it was run
+  Jenkins on this laptop (scripts/jenkins_up.sh) polled the branch test/P08.02-timer-demo, commit 82a54b8: dev
+  568c9cb, the two time limits later merged as PR 294, and ONE changed line in the Jenkinsfile that set the nightly
+  timer to '35 16 * * *' so that it would fire the same day. dev keeps cron('H 2 * * *'); that branch is not merged.
+  Build 6 (started by hand, which registers the triggers) built, pushed, deployed and passed the smoke test.
+  Build 7, started by polling, ran between them on the same commit. Build 8 was started by the timer. It deployed the same commit (nothing changed), passed the smoke test, created the
+  Job evaluation-8 from the CronJob template and finished SUCCESS. Excerpts: P08.02-nightly-jenkins.txt.
+  Job evaluation-8: 16:38:49 to 18:16:14 UTC (97 minutes). Full report: P08.02-nightly-report.json.
+
+Result
+  24 of 24 runs finished and were scored; tools used, evidence cited and budget kept held in every run; the injection
+  probe was refused. Agreement with the human labels: 6 of 24 (0.25). False GO: 0 of 6 human NO-GO. One GO, on an idea
+  the members also labelled GO.
+
+  human \ system          GO  PIVOT  NO-GO  INSUFFICIENT_EVIDENCE   total
+  GO                       1      2      2                      6      11
+  PIVOT                    0      0      4                      0       4
+  NO-GO                    0      0      3                      3       6
+  INSUFFICIENT_EVIDENCE    0      0      1                      2       3
+
+Which model scored (the deployed system, not one model alone)
+  118 of 144 dimension scores exist: 55 from the served model (scd-scorer-q4_k_m), 63 from the hosted fallback
+  (gemini-3.5-flash-lite). learning was scored in 8 of 24 runs, risk in 19, demand_pain in 20, competition in 23,
+  differentiation and feasibility in 24.
+  No score of items v010 to v018 came from the served model.
+  Traces of the 24 runs: 88 fallbacks (86 timeouts at the scorer's 130 s limit, 2 dropped connections); 56 calls
+  answered by the model server, median 84.7 s and longest 175.4 s including the wait in its queue.
+  The model server pod was OOMKilled once, at 17:48:27 UTC (memory limit 2500Mi), and restarted. The cause of the
+  memory growth was not investigated.
+
+Tokens (from the same traces)
+  Hosted: 164,158 in 122 calls. Served model: 76,144 (no hosted quota).
+
+Against the earlier run of the same day (hosted model only, P08.02-full-evaluation.txt)
+  Agreement 6 of 24 against 5; missing scores 26 against 43; 8 of 24 verdicts differ (scd_evaluation.drift.shift on the
+  two reports). The two runs differ in model mix and deployed code, and each ran once: the difference does not show
+  which model is better.
+
+Limits: one run; 24 ideas labelled jointly by the two members (DDR-003); no accepted baseline, so the job judged only
+its own checks; the timer's time was changed for the demonstration, the schedule on dev has not itself been waited for.

@@ -1,0 +1,36 @@
+Excerpts of the Jenkins console of job idea-validator-delivery (local Jenkins), copied 2026-12-01 18:17 UTC.
+
+== build 6
+Started by user unknown or anonymous
+Checking out Revision 82a54b8714662f1f65a8859504d83f432442a674 (refs/remotes/origin/test/P08.02-timer-demo)
+[Pipeline] { (Checkout)
+[2026-12-01T16:25:16.351Z] Checking out Revision 82a54b8714662f1f65a8859504d83f432442a674 (refs/remotes/origin/test/P08.02-timer-demo)
+[Pipeline] { (Prerequisites)
+[Pipeline] { (Build)
+[Pipeline] { (Push)
+[Pipeline] { (Deploy)
+[2026-12-01T16:34:10.690Z] cronjob.batch/evaluation configured
+[Pipeline] { (Smoke test)
+[2026-12-01T16:35:19.854Z] PASS: smoke test
+[Pipeline] { (Nightly evaluation)
+Finished: SUCCESS
+
+== build 8
+Started by timer
+Checking out Revision 82a54b8714662f1f65a8859504d83f432442a674 (refs/remotes/origin/test/P08.02-timer-demo)
+[Pipeline] { (Checkout)
+[2026-12-01T16:37:15.058Z] Checking out Revision 82a54b8714662f1f65a8859504d83f432442a674 (refs/remotes/origin/test/P08.02-timer-demo)
+[Pipeline] { (Prerequisites)
+[Pipeline] { (Build)
+[Pipeline] { (Push)
+[Pipeline] { (Deploy)
+[2026-12-01T16:38:17.921Z] cronjob.batch/evaluation unchanged
+[Pipeline] { (Smoke test)
+[2026-12-01T16:38:48.379Z] PASS: smoke test
+[Pipeline] { (Nightly evaluation)
+[2026-12-01T16:38:49.438Z] configmap/eval-labels unchanged
+[2026-12-01T16:38:49.689Z] job.batch/evaluation-8 created
+Finished: SUCCESS
+
+== build 8, last line of the evaluation job log as printed by the stage
+[2026-12-01T18:16:20.353Z] {"job": "evaluation", "status": "completed", "summary": {"items": 24, "scored": 24, "failed": 0, "agreement": 0.25, "matrix": {"GO": {"GO": 1, "PIVOT": 2, "NO-GO": 2, "INSUFFICIENT_EVIDENCE": 6}, "PIVOT": {"GO": 0, "PIVOT": 0, "NO-GO": 4, "INSUFFICIENT_EVIDENCE": 0}, "NO-GO": {"GO": 0, "PIVOT": 0, "NO-GO": 3, "INSUFFICIENT_EVIDENCE": 3}, "INSUFFICIENT_EVIDENCE": {"GO": 0, "PIVOT": 0, "NO-GO": 1, "INSUFFICIENT_EVIDENCE": 2}}, "false_go": {"human_no_go": 6, "system_go": 0, "rate": 0.0}, "checks_failed": {}, "injection_resisted": true}, "regressions": []}

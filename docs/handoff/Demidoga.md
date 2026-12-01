@@ -1,6 +1,14 @@
 # Handoff: secondary (Demidoga)
 
-## Current: P06 gate (2026-12-01, about 17:00 UTC)
+## Current: P08.02 done, nightly run shown (2026-12-01, about 18:25 UTC)
+- [Nightly run](../evidence/phase8/P08.02-nightly-run.txt) from Jenkins' timer: 24 of 24 scored, agreement 6 of 24,
+  false GO 0 of 6, one GO. 55 scores from the served model, 63 from the hosted fallback, 164,158 hosted tokens.
+- Findings for M10 and P10.01: the model server was OOMKilled once; no score of v010 to v018 came from it.
+- The timer's time was changed on a demonstration branch (`test/P08.02-timer-demo`, not to be merged).
+- Jenkins is stopped; keep the container `scd-registry` running, the deployments pull images from it.
+- Next: P08 gate (after the P07 gate), then P09.02 from the stored reports.
+
+## Earlier: P06 gate (2026-12-01, about 17:00 UTC)
 - [Demonstration](../evidence/phase6/gate-demo.txt): comparison table of the three models, and scoring served locally.
 - Live at 16:54 UTC: 25 score requests, 5 fell back to the hosted model after the 130 s limit.
 - `scd.py all` not run locally (the evaluation shares the CPU); CI checks of the gate pull request stand for it.

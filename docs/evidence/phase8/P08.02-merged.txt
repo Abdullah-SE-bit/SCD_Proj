@@ -10,3 +10,6 @@ Acceptance "Job and nightly run shown":
   Job: shown (P08.02-full-evaluation.txt; started by hand).
   Nightly run from Jenkins: NOT shown. The stage is in the Jenkinsfile and has not run.
 So the task is recorded in_review, not done. OPS-006 stays in_progress.
+
+Later the same day: the nightly run from Jenkins was shown (P08.02-nightly-run.txt), so the acceptance is met and the
+task is recorded done.

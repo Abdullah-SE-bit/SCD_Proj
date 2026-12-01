@@ -197,7 +197,7 @@ Generated. Source requirement → module → phase → task → test → evidenc
 | OPS-003 | Guide p4 | M13 | P05 | P05.06 | test | none yet | in_progress |
 | OPS-004 | Guide p5 | M13 | P05 | P05.06 | ci | none yet | in_progress |
 | OPS-005 | Guide p5 | M13 | P08, P09 | P08.02, P09 | eval | docs/evidence/phase8/P08.02-live-run.txt, jobs/evaluation/test_evaluation.py, docs/evidence/phase8/P08.02-full-evaluation.txt, docs/evidence/phase8/P08.02-full-evaluation-report.json | implemented |
-| OPS-006 | Guide p5 | M13 | P08 | P08.02 | demo | docs/evidence/phase8/P08.02-live-run.txt, Jenkinsfile, docs/evidence/phase8/P08.02-full-evaluation.txt | in_progress |
+| OPS-006 | Guide p5 | M13 | P08 | P08.02 | demo | docs/evidence/phase8/P08.02-live-run.txt, Jenkinsfile, docs/evidence/phase8/P08.02-full-evaluation.txt, docs/evidence/phase8/P08.02-nightly-run.txt | implemented |
 | OPS-007 | Guide p5 | M13 | P08 | P08.02 | test | docs/evidence/phase8/P08.02-live-run.txt, docs/evidence/phase8/P08.02-full-evaluation.txt | implemented |
 | OPS-008 | Guide p5 | M13 | P08 | P08.02 | demo | docs/evidence/phase8/P08.02-dashboard.png, services/agentops/test_agentops_operations.py, docs/evidence/phase8/P08.02-dashboard-full.png | implemented |
 | OPS-009 | Guide p5 | M13 | P08 | P08.01, P08 | ci | eval/agent-behaviour/test_behaviour.py, docs/evidence/phase8/P08.01-tests.txt, docs/evidence/phase8/P08.01-merged.txt | implemented |

@@ -642,7 +642,7 @@ Own container, schema validation, retry once, hosted fallback.
 
 Base, tuned, hosted on hand-checked set with all metrics and a failure case.
 
-- Module M10t; owner `Abdullah-SE-bit`; reviewer `Demidoga`; complexity M; status not done
+- Module M10t; owner `Abdullah-SE-bit`; reviewer `Demidoga`; complexity M; status done
 - Depends on: P06.03
 - Requirements: FT-009, FT-010, M10-005
 - File scope: `jobs/evaluation/**`, `eval/scoring/**`, `docs/**`

@@ -228,3 +228,6 @@
 
 ## P06.03: recorded done (2026-12-01)
 - Merged by PR 292 with 21 checks (docs/evidence/phase6/P06.03-merged.txt). The scorer tests pass on dev.
+
+## P06.04: recorded done (2026-12-01)
+- Merged by PR 295 with 21 checks (docs/evidence/phase6/P06.04-merged.txt). The evaluation tests pass on dev.

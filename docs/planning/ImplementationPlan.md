@@ -830,7 +830,7 @@ Confusion matrix before and after; separate false-GO error.
 
 All Phase 9 tasks merged and demonstrated.
 
-- Module M14; owner `Abdullah-SE-bit`; reviewer `Demidoga`; complexity S; status not done
+- Module M14; owner `Abdullah-SE-bit`; reviewer `Demidoga`; complexity S; status done
 - Depends on: P08, P09.01, P09.02
 - Requirements: OPS-005
 - File scope: `docs/**`, `harness/task-registry/status/**`

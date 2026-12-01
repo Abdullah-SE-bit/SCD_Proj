@@ -1,0 +1,31 @@
+P09 gate demonstration (2026-12-02)
+
+Acceptance (ImplementationPlan, P09): "Before and after confusion matrices."
+
+1. The matrices are in P09.02-matrices.txt (script P09.02-matrices.py, repository root). BEFORE: the verdicts the two
+   real evaluation runs gave on the 24 jointly labelled ideas. AFTER: the same runs' recorded scores replayed offline
+   through the verdict engine (M11) with the final values. No model was called and nothing was stored.
+
+   Re-run today for this gate (about 90 s): the output is byte-identical to P09.02-matrices.txt, and the offline
+   replay with the starting values reproduces the live verdict on 24/24 ideas in both runs.
+
+2. Result (human label in rows, system verdict in columns; agreement = ideas where both are equal):
+
+   | Run | Agreement before | Agreement after | False GO before | False GO after |
+   |---|---|---|---|---|
+   | first run, hosted scorer | 5/24 | 5/24 | 0/6 | 0/6 |
+   | nightly run, tuned model with hosted fallback | 6/24 | 6/24 | 0/6 | 0/6 |
+
+   After equals before because tuning on the labels (497 combinations of T_go, T_no and floor, and each weight moved
+   by 20 %) gained 1 and 2 ideas at best, 0 and 1 leaving one out, and every best choice switched the floor rule off.
+   The starting values T_go 70, T_no 50, floor 1.5 and the weights were therefore kept (DDR-004). Agreement is low;
+   the matrices show that INSUFFICIENT_EVIDENCE (missing risk scores, the source gate) decides most of the misses.
+   Reported separately as TUN-004 asks: GO given where the human said NO-GO: 0 of 6 in both runs.
+
+3. Status of the decision and of the requirements:
+   - DDR-004 is proposed by Claude Code and awaits review by both members; this gate does not claim they reviewed it.
+   - The labels are the members'; no AI wrote, suggested or checked a verdict label.
+   - TUN-005 (final values in the ConfigMap, both matrices, no overfitting) stays in progress until the report
+     (P10.03) quotes the matrices; the ConfigMap already holds the kept values.
+
+4. Packages of the phase, recorded done before this gate: P09.01, P09.02.

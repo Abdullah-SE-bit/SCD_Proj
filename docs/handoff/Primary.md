@@ -236,3 +236,6 @@
 - One live Discover run: 3 ranked gap-based ideas with cards (one GO, two INSUFFICIENT_EVIDENCE), 827 s, 51,577 hosted tokens (docs/evidence/phase7/gate-demo.txt).
 - model-server was OOMKilled once during the nightly evaluation (limit 2500Mi): P10.01 sets its cache and limit.
 - M07-002 and GEN-001 stay in_progress.
+
+## P09 gate recorded
+P09 gate recorded done on docs/P09-gate. Matrices unchanged because DDR-004 keeps T_go 70, T_no 50, floor 1.5. DDR-004 still awaits both members' review (said so in the evidence). Next for me: P10.01 (measured limits, HPA, load test, rollout/rollback captures). P10.02 and P10.03 are unblocked for Demidoga once this merges.

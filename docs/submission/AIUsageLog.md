@@ -123,5 +123,6 @@ Columns required by Guide 11.2. Record what really happened; humans fill "What y
 | 2026-12-01 | Claude Code | P07 gate: live Discover demonstration script, run output and gate record | no content edits by humans | Phase 7 acceptance: Discover returns ranked gap-based ideas with cards |
 | 2026-12-01 | Claude Code (replayed runs, rendered the dashboard, wrote the record) | P08 gate: demonstration record; dashboard.png and drift.png marked captured | no content edits by humans | replay 28/28 same; behaviour tests 10 passed; scd.py all not run locally, CI runs the checks |
 | 2026-12-01 | Claude Code (wrote and ran the tuning script, drafted DDR-004) | P09.02: before matrices, offline tuning replay, starting values kept; TUN-003, TUN-004 implemented | no content edits by humans; labels are the members' | replay equals the live verdicts 24/24 on both runs; pytest jobs/evaluation 25 passed; decision awaits the members' review |
+| 2026-12-02 | Claude Code | Recorded the Phase 9 gate: re-ran the matrices script (output identical to the recorded one), wrote docs/evidence/phase9/gate-demo.txt and the P09 status file | no content edits by humans | gate evidence for P09 (before and after confusion matrices); numbers come from P09.02-matrices.txt, nothing new measured |
 
 Human decisions so far: see `docs/requirements/ApprovedDecisions.md`.

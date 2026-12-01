@@ -1,6 +1,15 @@
 # Handoff: secondary (Demidoga)
 
-## Current: full verdict evaluation run (2026-12-01, about 15:20 UTC)
+## Current: P08.02 recorded in review (2026-12-01, about 15:50 UTC)
+- [Status](../../harness/task-registry/status/P08.02.json) `in_review`: code and records are merged (PR 287, PR 291).
+- Missing for `done`: the nightly run from Jenkins ([record](../evidence/phase8/P08.02-merged.txt)). It builds and
+  redeploys, so it waits until the primary session says the cluster is free.
+- Dashboard and drift screenshots are in `docs/evidence/screenshots/` (SUB-008). Their rows in the screenshot register
+  are outside this task's file scope and are still marked "no".
+- The harness refuses work on P10.03 while P10.01 and P10.02 are not done; no report is in the repository yet.
+- Next: second full evaluation on the served tuned model (waits for the primary session), then the P06 gate.
+
+## Earlier: full verdict evaluation run (2026-12-01, about 15:20 UTC)
 - [Result](../evidence/phase8/P08.02-full-evaluation.txt): 24 of 24 scored; agreement 5 of 24; false GO 0 of 6; no GO
   at all. Scorer: hosted `gemini-3.5-flash-lite`, not the tuned model. 228,245 tokens.
 - [Report for P09.02](../evidence/phase8/P08.02-full-evaluation-report.json): the verdict engine run offline on it gives

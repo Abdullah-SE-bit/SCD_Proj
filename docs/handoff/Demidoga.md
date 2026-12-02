@@ -1,6 +1,11 @@
 # Handoff: secondary (Demidoga)
 
-## Current: P10.03 recorded done (2026-12-02)
+## Current: P10 gate recorded (2026-12-02)
+- [Gate record](../evidence/phase10/gate-demo.txt): rollout, rollback, NetworkPolicy test, report and screenshots exist;
+  open human items and limits are listed there (fresh start on a second cluster only, report approved by Abdullah only).
+- P10.03 and P10.04 are done; the P10 claim succeeded.
+
+## Earlier: P10.03 recorded done (2026-12-02)
 - Asad Ahmad (account owner) accepted DDR-004 and the remaining limits in chat: the fresh start was run on a second
   cluster only (no ingestion, not another machine) and the report is approved by Abdullah alone.
 - README start steps corrected from [P10.03c](../evidence/phase10/P10.03c-fresh-start.txt) (model import, smoke-test

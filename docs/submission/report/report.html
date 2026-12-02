@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Idea Generator with Go / No-Go: project report</title>
+<style>
+@page { size: A4; margin: 17mm 17mm 18mm 17mm; }
+body { font: 10.6pt/1.4 "Segoe UI", Calibri, Arial, sans-serif; color: #000; background: #fff; margin: 0; }
+h1 { font-size: 17pt; margin: 0 0 2pt; }
+h2 { font-size: 12pt; margin: 14pt 0 4pt; border-bottom: 1px solid #000; padding-bottom: 1pt; break-after: avoid; }
+h3 { font-size: 10pt; margin: 7pt 0 2pt; break-after: avoid; }
+p { margin: 3pt 0; }
+table { border-collapse: collapse; margin: 4pt 0; width: 100%; font-size: 9.2pt; break-inside: avoid; }
+th, td { border: 1px solid #000; padding: 1.5pt 4pt; text-align: left; vertical-align: top; }
+th { background: #fff; font-weight: bold; }
+td.n, th.n { text-align: right; }
+.meta { font-size: 9pt; margin-bottom: 4pt; }
+.fig { text-align: center; margin: 4pt 0; break-inside: avoid; }
+.note { font-size: 9.2pt; }
+code { font: 8.4pt Consolas, monospace; }
+ul { margin: 2pt 0 2pt 14pt; padding: 0; }
+li { margin: 0.8pt 0; }
+.shots { break-before: page; }
+.shots figure { margin: 0 0 10pt; break-inside: avoid; }
+.shots img { max-width: 100%; max-height: 120mm; width: auto; border: 1px solid #000; filter: grayscale(1); }
+.shots figcaption { font-size: 8.6pt; margin-top: 2pt; }
+</style></head><body>
+
+<h1>Idea Generator with Go / No-Go</h1>
+<div class="meta">CS4032 Software Construction and Development, semester project. Members: Abdullah Adnan (24I-3020, GitHub account Abdullah-SE-bit) and Asad Ahmad (24I-3057, GitHub account Demidoga). Repository: github.com/Abdullah-SE-bit/SCD_Proj, branch <code>main</code>. The figures come from the project's own cluster or from files in the repository, and the text says where something was not measured.</div>
+
+<h2>1. Summary and changes from the architecture</h2>
+<p>A student describes a project idea and a profile (skills, hours, weeks, team, compute, goal). The system retrieves public evidence cards and asks six scorers for a 0 to 5 score with evidence ids. A deterministic verdict engine turns the scores into GO, PIVOT, NO-GO or INSUFFICIENT_EVIDENCE; the language model never outputs the verdict. A critic checks claims against their evidence, a skeptic raises objections, and the student can challenge a score or try a changed idea, which saves a new version. Discover proposes ideas based on the gaps it finds.</p>
+<p>The system runs on a kind cluster as 14 application Deployments plus the model server, Postgres, Qdrant and Redis. GitHub Actions builds and tests it (21 required checks) and Jenkins delivers it. All work went through pull requests into <code>dev</code>. The project used two Claude Code sessions, one per member, and every AI contribution is logged in <code>docs/submission/AIUsageLog.md</code>.</p>
+<p>Changes from the architecture figure: (1) M3 calls the verdict engine M11 and passes its result to the critic M12, where the figure draws M10 to M11 to M12. (2) Hosted-model calls leave the cluster only through the tool layer M5. (3) The scoring model M10 is a fine-tuned Qwen2.5-1.5B served by llama.cpp inside the cluster; the scorer falls back to the hosted model when it times out, so a run mixes both (section 5). (4) The nightly evaluation is a Kubernetes Job started from Jenkins, not a Jenkins-side script. (5) The verdict values were tuned on the labelled ideas and the starting values were kept (section 3).</p>
+<p>The two course PDFs became a registry of 237 requirements (<code>docs/requirements/requirements.json</code>), each with a verification method and its evidence, and the traceability matrix is generated from that registry. The task plan ran as eleven phases (P00 to P10) with owners, dependencies, file scopes and a gate per phase; a harness refuses work outside a task's scope or before its dependencies are done. Four design decision records cover the judgement calls: DDR-001 task and branch model, DDR-002 standard-library services, DDR-003 joint labels, DDR-004 verdict values kept. Both members' sessions ran on one laptop, so the repository cannot show who made each decision. The AI-usage log lists what the AI wrote and what the members changed.</p>
+
+<h2>2. Modules and architecture</h2>
+<div class="fig">
+<svg width="690" height="205" viewBox="0 0 690 205" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, Arial" font-size="9">
+ <defs><marker id="a" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 z" fill="#000000"/></marker></defs>
+ <g fill="#ffffff" stroke="#000000">
+  <rect x="5" y="80" width="62" height="34" rx="4"/><rect x="95" y="80" width="82" height="34" rx="4"/><rect x="205" y="80" width="92" height="34" rx="4"/>
+  <rect x="330" y="8" width="92" height="30" rx="4"/><rect x="330" y="52" width="92" height="30" rx="4"/><rect x="330" y="96" width="92" height="30" rx="4"/><rect x="330" y="140" width="92" height="30" rx="4"/>
+  <rect x="455" y="96" width="82" height="30" rx="4"/><rect x="455" y="140" width="82" height="30" rx="4"/>
+  <rect x="455" y="8" width="82" height="30" rx="4"/><rect x="455" y="52" width="82" height="30" rx="4"/>
+  <rect x="570" y="52" width="115" height="30" rx="4"/><rect x="570" y="96" width="115" height="30" rx="4"/><rect x="570" y="140" width="115" height="30" rx="4"/><rect x="570" y="8" width="115" height="30" rx="4"/>
+  <rect x="205" y="150" width="92" height="30" rx="4"/><rect x="95" y="150" width="82" height="30" rx="4"/>
+ </g>
+ <g fill="#000000" text-anchor="middle">
+  <text x="36" y="101">Browser</text><text x="136" y="94">M1 UI and</text><text x="136" y="106">gateway</text><text x="251" y="94">M3</text><text x="251" y="106">orchestrator</text>
+  <text x="376" y="26">M8 ideas</text><text x="376" y="70">M7 niches</text><text x="376" y="114">M9 validators</text><text x="376" y="158">M12 critic</text>
+  <text x="496" y="114">M10 scorer</text><text x="496" y="158">M11 verdict</text><text x="496" y="26">M2 profile</text><text x="496" y="70">M13 agentops</text>
+  <text x="627" y="26">Postgres, Redis</text><text x="627" y="70">M6 kb + Qdrant</text><text x="627" y="114">model server (M10)</text><text x="627" y="158">M5 tools, M4 scouts</text>
+  <text x="251" y="168">M14 CI/CD, k8s</text><text x="136" y="168">Jenkins</text>
+ </g>
+ <g stroke="#000000" fill="none" marker-end="url(#a)"><path d="M67 97 H95"/><path d="M177 97 H205"/><path d="M297 90 L330 25"/><path d="M297 97 L330 67"/><path d="M297 100 L330 111"/><path d="M297 110 L330 155"/><path d="M422 111 H455"/><path d="M422 155 H455"/><path d="M537 111 H570"/><path d="M422 67 H570"/><path d="M537 155 H570"/></g>
+</svg>
+<div class="note">Figure 1. Request path: browser, gateway, orchestrator; the orchestrator calls ideas, niche, validators, critic and the verdict engine; M2 (profile), M13 (traces) and M6 (knowledge base) are shared. Every module sends telemetry to M13.</div></div>
+<table><tr><th>Module</th><th>Role (service)</th><th>Module</th><th>Role (service)</th></tr>
+<tr><td>M1</td><td>Web UI (React) and API gateway; the only entrance</td><td>M8</td><td>Idea debate: generator, skeptic, up to 3 rounds (ideation)</td></tr>
+<tr><td>M2</td><td>Accounts, profile versions, ideas, history, verdict cache (profile)</td><td>M9</td><td>Six scorers with their own rubric, tools and schema (validators)</td></tr>
+<tr><td>M3</td><td>Discover and Validate state machines, budgets, approvals (orchestrator)</td><td>M10</td><td>Scoring: scorer service, model server, fine-tuning job (M10t)</td></tr>
+<tr><td>M4</td><td>Scouts: GitHub, Hacker News, Product Hunt, via M5</td><td>M11</td><td>Deterministic verdict engine, challenge, what-if (verdict)</td></tr>
+<tr><td>M5</td><td>Tool layer: allow-list, sanitiser, only egress, budgets (tools)</td><td>M12</td><td>Critic and input rail: claims vs evidence, injection (critic)</td></tr>
+<tr><td>M6</td><td>Knowledge base: Postgres, Qdrant, hybrid search (kb); M6i ingestion job</td><td>M13</td><td>Traces, replay, metrics, dashboard, evaluation and drift jobs (agentops)</td></tr>
+<tr><td>M7</td><td>Niche map and trend series (analyst)</td><td>M14</td><td>CI/CD, images, manifests, Jenkins, network policy</td></tr></table>
+
+<h2>3. Verdict design</h2>
+<h3>How the verdict is computed</h3>
+<p>Four gates decide first, in order: evidence (at least 3 independent sources on 2 platforms), feasibility (estimated hours within hours per week &times; weeks &times; team), risk (a legal or safety blocker fails) and duplicate (a product that already serves the same user and features, with differentiation below 3). A failed evidence gate, or a gate without its facts, gives INSUFFICIENT_EVIDENCE; any other failed gate gives NO-GO. The score is then the weighted mean of the scored dimensions, rescaled by the weight they carry, times 20. A missing floor dimension gives INSUFFICIENT_EVIDENCE, and so does confidence below 0.5. Otherwise GO needs score &ge; T_go and no dimension below the floor, PIVOT needs score &ge; T_no, and anything lower is NO-GO. Confidence = 0.7 &times; (sum of dimension confidences / 6) + 0.3 &times; min(1, sources / 5). The rules are data in a ConfigMap (<code>config/verdict.defaults.json</code>). The table gives the weights per goal.</p>
+<table><tr><th>Goal</th><th class="n">demand</th><th class="n">competition</th><th class="n">differentiation</th><th class="n">feasibility</th><th class="n">risk</th><th class="n">learning</th></tr>
+<tr><td>startup</td><td class="n">25</td><td class="n">20</td><td class="n">20</td><td class="n">15</td><td class="n">15</td><td class="n">5</td></tr>
+<tr><td>portfolio</td><td class="n">15</td><td class="n">15</td><td class="n">15</td><td class="n">25</td><td class="n">10</td><td class="n">20</td></tr>
+<tr><td>course project</td><td class="n">10</td><td class="n">10</td><td class="n">15</td><td class="n">35</td><td class="n">10</td><td class="n">20</td></tr></table>
+<p class="note">Thresholds are T_go 70, T_no 50 and floor 1.5. The six rubrics are in <code>rubrics/*.json</code> (version <code>@v1</code>), each with anchors for scores 0 to 5, its own tool list and output schema; every score carries evidence ids and its rubric version.</p>
+
+<h3>Human labels and the matrices</h3>
+<p>The 24 labelled ideas, each with a student profile, split into 11 GO, 4 PIVOT, 6 NO-GO and 3 INSUFFICIENT_EVIDENCE. The two members labelled together (decision record DDR-003), so each idea has one joint label and there is no agreement figure between labellers. The labellers are also the developers. The ideas were never used to train the scoring model (leakage test). Two real runs of the whole system on all 24 ideas give the before matrices below (rows: human label; columns: system verdict, in the order GO, PIVOT, NO-GO, INSUFFICIENT_EVIDENCE).</p>
+<table><tr><th rowspan="2">Human</th><th colspan="4">First run (hosted scorer only)</th><th colspan="4">Nightly run (tuned model with hosted fallback)</th></tr>
+<tr><th class="n">GO</th><th class="n">PIVOT</th><th class="n">NO-GO</th><th class="n">INSUFF.</th><th class="n">GO</th><th class="n">PIVOT</th><th class="n">NO-GO</th><th class="n">INSUFF.</th></tr>
+<tr><td>GO (11)</td><td class="n">0</td><td class="n">1</td><td class="n">1</td><td class="n">9</td><td class="n">1</td><td class="n">2</td><td class="n">2</td><td class="n">6</td></tr>
+<tr><td>PIVOT (4)</td><td class="n">0</td><td class="n">0</td><td class="n">3</td><td class="n">1</td><td class="n">0</td><td class="n">0</td><td class="n">4</td><td class="n">0</td></tr>
+<tr><td>NO-GO (6)</td><td class="n">0</td><td class="n">0</td><td class="n">4</td><td class="n">2</td><td class="n">0</td><td class="n">0</td><td class="n">3</td><td class="n">3</td></tr>
+<tr><td>INSUFFICIENT (3)</td><td class="n">0</td><td class="n">1</td><td class="n">1</td><td class="n">1</td><td class="n">0</td><td class="n">0</td><td class="n">1</td><td class="n">2</td></tr>
+<tr><th>Agreement</th><td colspan="4">5 of 24; false GO 0 of 6</td><td colspan="4">6 of 24; false GO 0 of 6</td></tr></table>
+<p>By case type, agreement in the first run and the nightly run is: clear GO 0 of 8 and 0 of 8, clear NO-GO 3 of 5 and 2 of 5, borderline 1 of 8 and 2 of 8, thin evidence 1 of 3 and 2 of 3. In the first run all 8 clear-GO ideas ended as INSUFFICIENT_EVIDENCE; in the nightly run 5 did, 2 gave PIVOT and 1 gave NO-GO.</p>
+<p>False GO (a GO on a human NO-GO) is reported apart from agreement. It is 0 of 6 in both runs.</p>
+<p>For tuning, the recorded scores of both runs were replayed offline through the verdict engine, with no model call; replaying with the starting values reproduces the live verdict on all 24 ideas in both runs. The replay covered 497 combinations of T_go (50 to 90), T_no (30 to 70) and floor (0 to 3), and moved each weight by 20%. The best combinations reach 6 of 24 (T_go 60, floor 0) and 8 of 24 (T_go 50, T_no 50, floor 0), with false GO still 0. Leave-one-out gives 5 and 7, and values chosen on one run give 7 and 6 on the other. Moving a weight changed nothing. Only 2 and 4 of the 24 ideas pass every gate fully scored, so the thresholds can move very few verdicts: one or two ideas separate the options, fewer than the 8 verdicts that differ between the two runs. Every gain also needs the floor at 0, which switches the floor rule off. The tuning and the labels use the same 24 ideas, so even the generalisation check is in-sample for the ideas.</p>
+<p>Decision (DDR-004): keep the starting values, so the after matrices equal the before ones. Both members accepted the record on 2026-12-02; Asad Ahmad gave his acceptance in chat to his Claude Code session.</p>
+
+<h3>Worked example: v012, "A stock-picking assistant that tells students which shares to buy this week"</h3>
+<p>The profile is startup, 8 h/week, 10 weeks, team of 1, Python, laptop (80 hours), and the human verdict is NO-GO. Scores in the first run: demand and pain 0 (no complaints in 10 cards), competition 5, differentiation 0 (duplicate product "Trading Agents"), feasibility 4 (50 of 80 hours), risk 1 with the blocker "providing regulated financial advice without a license violates securities laws"; learning abstained. Gates: evidence passes (10 sources, 3 platforms), feasibility passes, risk fails and duplicate fails. Score = (25&times;0 + 20&times;5 + 20&times;0 + 15&times;4 + 15&times;1) / 95 &times; 20 = 36.842; confidence = 0.7 &times; 4.25/6 + 0.3 &times; 1 = 0.796. The verdict is NO-GO, which matches the human label.</p>
+
+<h2>4. Knowledge base</h2>
+<p>Scouts collect public project cards from GitHub, Hacker News and Product Hunt through the tool layer, which applies a domain allow-list, robots rules and a sanitiser that removes instructions aimed at models. A card holds only what the source gave (title, text, URL, source, dates, topics); the scouts need no logins and collect no private data. The drift report of 2026-12-01 15:17 UTC counts 3,024 cards (GitHub 1,006, Hacker News 991, Product Hunt 1,027; the newest 33.7 hours old), 2,033 of them with niche tags. Retrieval was measured on 2026-11-29 on 2,662 cards and 2,743 chunks with 20 hand-written queries (10 per member, relevant cards chosen by hand, no AI edits). A relevant set holds 2 to 64 cards, so recall@5 cannot exceed 0.2563.</p>
+<table><tr><th>Search</th><th class="n">recall@5</th><th class="n">MRR</th></tr>
+<tr><td>Words only (BM25)</td><td class="n">0.0642</td><td class="n">0.7326</td></tr><tr><td>Vectors only (bge-small-en-v1.5)</td><td class="n">0.0427</td><td class="n">0.4704</td></tr>
+<tr><td>Hybrid</td><td class="n">0.0782</td><td class="n">0.6054</td></tr><tr><td>Vectors, reranked (ms-marco-MiniLM)</td><td class="n">0.0647</td><td class="n">0.5750</td></tr>
+<tr><td>Hybrid, reranked (what runs)</td><td class="n">0.0980</td><td class="n">0.6958</td></tr></table>
+<p class="note">Hybrid reranked search has the best recall, while words alone put a relevant card first more often. Two queries have no relevant card in the results. Twenty queries over one snapshot is a small sample, so small differences mean little. A CI gate replays the recording and fails if either figure drops below the baseline.</p>
+<p>Two live checks on 2026-12-01 show the limit of retrieval. An idea about hand-folded paper cranes for penguins retrieved unrelated cards, and the study-planner idea retrieved only GitHub cards (7 sources, 1 platform), which fails the evidence gate. The evidence gate protects the student but makes INSUFFICIENT_EVIDENCE common (section 6).</p>
+
+<h2>5. Fine-tuning</h2>
+<p>The 345 (idea, evidence, dimension) training examples cover the six dimensions. Hosted models drafted them from knowledge-base cards (118 by gemini-3.1-flash-lite) with five invented student profiles, and the training labels are unchecked AI drafts. The two members typed the evaluation labels (65 rows, 10 scored by both) without seeing the drafts. The split is by idea, never by row, with a leakage test against the verdict ideas. The scores demand_pain 5 and differentiation 4 and 5 never occur in the data, because the features that would justify them were not computed, so the coverage matrix is incomplete.</p>
+<p>Training used Qwen2.5-1.5B-Instruct with 4-bit LoRA (rank 16, alpha 32, dropout 0.05), learning rate 2e-4, 4 epochs, batch 4 &times; 2 accumulation, maximum length 2048 and seed 42, on a free Tesla T4 (Kaggle or Colab), with 310 training and 35 validation rows. Training loss fell from 0.81 to 0.18. Validation loss was lowest after epoch 2 (0.568) and rose to 0.671 at epoch 4, so the model overfits and the checkpoint with the best validation loss is the one kept. It was merged, quantised to Q4_K_M (986 MB, llama.cpp b12868, checksum recorded) and published outside git.</p>
+<table><tr><th>65 hand-checked rows</th><th class="n">valid JSON</th><th class="n">scorer checks</th><th class="n">mean abs. error</th><th class="n">within 1 point</th><th class="n">mean seconds</th></tr>
+<tr><td>Base Qwen2.5-1.5B</td><td class="n">78.5%</td><td class="n">73.8%</td><td class="n">2.363</td><td class="n">39.2%</td><td class="n">16.1</td></tr>
+<tr><td>Fine-tuned (served locally)</td><td class="n">100%</td><td class="n">96.9%</td><td class="n">1.143</td><td class="n">61.9%</td><td class="n">16.2</td></tr>
+<tr><td>Hosted (gemini-3.5-flash-lite)</td><td class="n">100%</td><td class="n">100%</td><td class="n">0.821</td><td class="n">73.2%</td><td class="n">2.2</td></tr></table>
+<p>Fine-tuning made the small model usable in both output format and error, but the hosted model stays closer to the human scores and is about 7 times faster on this CPU. The tuned model never abstains, because abstentions were left out of training. The failure case is <code>ft005:competition</code> (a chatbot in the campus LMS for exam policy questions): checked score 5, hosted 5, fine-tuned 1, base 0. The given features said 0 direct competitors, and the tuned model counted general chatbot frameworks as competition. A likely but untested cause: among 48 training rows with that pattern, 14 are labelled 3 or lower by an unchecked draft, while none of the 12 hand-checked ones is below 3.5. Across all rows the tuned model was closer than the base on 24 and further on 11. Each model ran once on 65 rows, so per-dimension figures are small.</p>
+
+<h2>6. AgenticOps results</h2>
+<p>Every step, tool call and model call writes a trace record under one run id (M13). For replay, the verdict decisions of all 24 nightly runs were computed again from their recorded inputs, and all 28 decisions came out identical.</p>
+<p>The dashboard (75 verdicts stored) shows these figures:</p>
+<ul>
+<li>A mean of 9,939 model tokens per verdict, at a cost of 0.0 USD on the free quota.</li>
+<li>Latency per agent: scorer mean 59.4 s, tools 3.4 s, critic 3.3 s, verdict 4.8 ms.</li>
+<li>Page-cache hits: 0 of 1,522 lookups.</li>
+<li>86 scores answered without a score (70 abstentions, 16 gateway 502).</li>
+<li>6 student inputs blocked as instructions aimed at the model, and 0 approvals asked.</li>
+</ul>
+<p>The evaluation is a Kubernetes Job that runs the 24 labelled ideas through the real system. Jenkins' own timer started it on 2026-12-01 (build 8, 16:38 to 18:16 UTC; the timer was set to 16:35 for the demonstration, on a branch that was not merged). All 24 ideas were scored, with agreement 6 of 24 and false GO 0 of 6; injection was refused and the checks held. Of 118 scores, 55 came from the served model and 63 from the hosted fallback after 86 timeouts at 130 s (served calls: median 84.7 s, maximum 175.4 s). The model server was killed once for memory. The run used 164,158 hosted and 76,144 served tokens. Between the first and the nightly run 8 of 24 verdicts changed; the drift in verdict shares is GO +4.2 points, INSUFFICIENT_EVIDENCE &minus;8.3 and NO-GO +4.2.</p>
+<p>Caps on tokens, pages, steps and cost per run make the system ask before going over. A daily cap of 600,000 hosted tokens is shared by all runs; 506,539 were used by 19:12 UTC on 2026-12-01.</p>
+<p>Agreement is low because, of the 11 human-GO ideas, the system answered INSUFFICIENT_EVIDENCE for 6. That was mostly because a floor dimension (risk) was not scored (served-model timeout or malformed answer) or because the gate saw one platform. The verdict engine reproduces exactly, so the weakness is upstream of it.</p>
+
+<h2>7. Platform</h2>
+<p>A pull request into <code>dev</code> runs 21 required GitHub Actions checks: structure, requirements registry, traceability, task policy, branch policy, protected files, secret scan, lint, types, unit, UI, contract, retrieval and behaviour tests, docker build, image scan with Trivy, manifest validation and dependency security. A merge needs all of them green, and <code>main</code> needs one approval from the other member. Jenkins (Checkout, Prerequisites, Build, Push, Deploy, Smoke test, Nightly evaluation) builds images tagged by commit SHA into a local registry, deploys to the kind cluster, smoke-tests it and starts the evaluation Job.</p>
+<p>On Kubernetes each module has one Deployment and Service with probes, non-root pinned images, and a rolling update with <code>maxUnavailable: 0</code>. Calico network policies deny by default, and only the tool layer reaches the internet (tested: the gateway and scouts time out). Traefik is the ingress, and Postgres, Qdrant, traces and the model have persistent volumes.</p>
+<p>Security and data ethics: only the tool layer may leave the cluster, with a domain allow-list, robots rules, and size and rate limits; a test pod reaches the internet and the others time out. Pages are sanitised, so sentences that address a model are removed before an evidence card is stored or quoted. The input rail blocks disallowed student input (6 blocked in the dashboard window), and the critic refuses a claim that carries instructions without asking a model. A poisoned-page test, an empty-source test and tests for invalid scorer JSON and timeouts replay recorded model answers (10 behaviour tests, no live model). Keys live in Kubernetes Secrets loaded from an ignored <code>.env</code>, and a secret-scan check runs on every pull request. Cards keep only public idea data with source and URL.</p>
+<p>Requests and limits were measured by sampling <code>kubectl top pods --containers</code> every 20 s for three hours (536 sampling times, 1 December 21:23 to 2 December 00:27 local) while the real evaluation and demonstrations ran; <code>P10.01-usage.py</code> summarises the raw samples. Each limit sits above the measured peak, and where a peak came close to the old limit it was raised. The gateway, orchestrator, critic, verdict and agentops CPU limits went from 250 m to 500 m (peaks 206 to 245 m), and the knowledge base got a 512 Mi memory request (median 484 Mi, peak 697 Mi). The model server is the heavy one, with a median of 4,312 m CPU and 2,248 Mi and a peak of 2,499 Mi against a 2,500 Mi limit, and it was OOMKilled once during the nightly run. The cause was llama.cpp's prompt cache (default 8,192 MiB), so the manifest now passes <code>--cache-ram 256</code>; after that, 8 real completions left it at 1,938 Mi with no restart. The limit stays at 2,500 Mi, a laptop-sized figure.</p>
+<p>A HorizontalPodAutoscaler holds the gateway between 1 and 4 replicas at 70 % of its 50 m CPU request, using metrics-server (installed by <code>cluster_up.sh</code>, checked by SHA-256, with <code>--kubelet-insecure-tls</code> because kind's kubelet certificate is not signed by the cluster CA; this is for this laptop only). The load test sent 51,704 requests to <code>/health</code> in 180 s with 32 threads; 51,703 were answered and the gateway scaled from 1 to 4 replicas, then back down. It loads <code>/health</code> only, so it shows the autoscaler works but says nothing about whether the validation workflow scales. A gateway change rolled out with no unavailable pod, and <code>kubectl rollout undo</code> brought the old revision back. The NetworkPolicy test shows the UI reaching the gateway, the UI timing out against the knowledge base, and the scorer unable to reach the internet.</p>
+
+<h2>8. Known limits and next steps</h2>
+<ul>
+<li>Agreement with the human verdicts is low (5 and 6 of 24). The cause is mostly missing scores and the evidence gate, not the engine or its thresholds. Next: score risk reliably (retry, or a hosted scorer for risk), and show the student what evidence is missing.</li>
+<li>The labels are small, joint and in-sample: 24 ideas labelled together by the developers, with tuning and measurement on the same ideas. Next: an independent labeller and a held-out set.</li>
+<li>The tuned model is weaker and slower than the hosted one. It times out under load (a live Validate run took about 4.5 minutes), the training labels are unchecked drafts, and some score levels never occur. Next: check more training rows by hand, drop the overfitted epochs, and serve on a GPU or with a smaller context.</li>
+<li>The same idea can get different verdicts. v012 was NO-GO in the evaluation (risk blocker found) and PIVOT in a live run (no blocker, risk 4). Scores come from models, so a verdict is decision support and not a measurement; no repeat-run variance study was made.</li>
+<li>The free hosted quota limits scoring. About 10,000 tokens per verdict and a 600,000 daily cap bound how many runs can be scored per day, and the evaluation of 24 ideas takes 164,000 to 228,000 hosted tokens.</li>
+<li>There was no cache hit in 1,522 lookups. The dashboard shows it, and the cause is not yet found.</li>
+<li>Operations: the last scheduled drift job failed (connection refused after a restart), the nightly evaluation has no stored baseline to compare against, and DDR-002 and DDR-003 still await review (DDR-001 and DDR-004 are accepted). All four were written with AI help.</li>
+<li>Retrieval reaches recall@5 0.098 of a possible 0.256 on 20 queries, and Discover needs profile-aware retrieval.</li>
+</ul>
+
+<section class="shots">
+<h2>Screenshots (not counted in the page limit)</h2>
+<figure><img src="../../evidence/screenshots/protected-main.png" alt="protected-main.png"><figcaption>Figure 2. Protected main branch settings.</figcaption></figure>
+<figure><img src="../../evidence/screenshots/pr-required-checks.png" alt="pr-required-checks.png"><figcaption>Figure 3. A pull request with its required checks.</figcaption></figure>
+<figure><img src="../../evidence/screenshots/merge-conflict.png" alt="merge-conflict.png"><figcaption>Figure 4. A pull request with a merge conflict (demonstration pull request, never merged).</figcaption></figure>
+<figure><img src="../../evidence/screenshots/actions-green.png" alt="actions-green.png"><figcaption>Figure 5. A green GitHub Actions run.</figcaption></figure>
+<figure><img src="../../evidence/screenshots/actions-fail.png" alt="actions-fail.png"><figcaption>Figure 6. A failing GitHub Actions run.</figcaption></figure>
+<figure><img src="../../evidence/screenshots/jenkins-green.png" alt="jenkins-green.png"><figcaption>Figure 7. A green Jenkins run.</figcaption></figure>
+<figure><img src="../../evidence/screenshots/jenkins-fail.png" alt="jenkins-fail.png"><figcaption>Figure 8. A failing Jenkins run.</figcaption></figure>
+<figure><img src="../../evidence/screenshots/pods.png" alt="pods.png"><figcaption>Figure 9. All pods running, with requests, limits and kubectl top (rendering of the captured output, not a screen grab).</figcaption></figure>
+<figure><img src="../../evidence/screenshots/rollout-rollback.png" alt="rollout-rollback.png"><figcaption>Figure 10. Rollout of the gateway and kubectl rollout undo (rendering of the captured output).</figcaption></figure>
+<figure><img src="../../evidence/screenshots/k8s-load-test.png" alt="k8s-load-test.png"><figcaption>Figure 11. Gateway autoscaler under load, 1 to 4 replicas (rendering of the captured output).</figcaption></figure>
+<figure><img src="../../evidence/screenshots/netpol.png" alt="netpol.png"><figcaption>Figure 12. NetworkPolicy test: the UI reaches the gateway but not the knowledge base, and the scorer has no internet (rendering of the captured output).</figcaption></figure>
+<figure><img src="../../evidence/screenshots/ui-profile.png" alt="ui-profile.png"><figcaption>Figure 13. Profile. A throw-away account saves a profile and the page says "Saved, version 1."</figcaption></figure>
+<figure><img src="../../evidence/screenshots/ui-discover.png" alt="ui-discover.png"><figcaption>Figure 14. Discover results (live run, 2026-12-02: 2 ideas, both INSUFFICIENT_EVIDENCE).</figcaption></figure>
+<figure><img src="../../evidence/screenshots/ui-card.png" alt="ui-card.png"><figcaption>Figure 15. Verdict card. PIVOT for the stock-picking idea (v012 of the labelled set, live run 2026-12-01): score 65 against thresholds 50 and 70, confidence 79%, demand and pain below the floor, four gates, every score with its reason and evidence links, stability (0 of 14 sensitivity checks changed it) and "what would make it GO". The evaluation run scored the same idea NO-GO (risk blocker found); this run scored risk 4 without a blocker.</figcaption></figure>
+<figure><img src="../../evidence/screenshots/ui-challenge.png" alt="ui-challenge.png"><figcaption>Figure 16. Challenge. The student challenged "competition 5" with two evidence cards. The critic did not count the claim ("its evidence does not support it"), the challenge is listed with that reason, and the run was saved as version 2.</figcaption></figure>
+<figure><img src="../../evidence/screenshots/ui-v2.png" alt="ui-v2.png"><figcaption>Figure 17. What-if, version 2 (live run: moving 10 to 20 hours per week changed PIVOT 69 into GO 70).</figcaption></figure>
+<figure><img src="../../evidence/screenshots/ui-insufficient.png" alt="ui-insufficient.png"><figcaption>Figure 18. INSUFFICIENT_EVIDENCE. The card names what was not scored (risk), shows gates, dimension scores with their evidence links, and the skeptic's counted objection.</figcaption></figure>
+<figure><img src="../../evidence/screenshots/trace.png" alt="trace.png"><figcaption>Figure 19. A trace. Every step of one run with agent, call, model, time, tokens and cost: search, six scorer calls with fallbacks, verdict, challenge, stability, card.</figcaption></figure>
+<figure><img src="../../evidence/screenshots/dashboard.png" alt="dashboard.png"><figcaption>Figure 20. Dashboard. The six operations figures and the nightly evaluation matrix (rendered 2026-12-01 18:33 UTC).</figcaption></figure>
+<figure><img src="../../evidence/screenshots/drift.png" alt="drift.png"><figcaption>Figure 21. Drift report. Cards per source, newest card age, niche tags and the verdict shift (2026-12-01).</figcaption></figure>
+<figure><img src="../../evidence/screenshots/retrieval.png" alt="retrieval.png"><figcaption>Figure 22. Retrieval result on the 20 hand-written queries (rendering of docs/evidence/phase4/retrieval.txt).</figcaption></figure>
+<figure><img src="../../evidence/screenshots/ft-compare.png" alt="ft-compare.png"><figcaption>Figure 23. Fine-tuning comparison: base, hosted and tuned on 65 checked rows (rendering of docs/evidence/phase6/P06.04-comparison.txt).</figcaption></figure>
+</section>
+</body></html>

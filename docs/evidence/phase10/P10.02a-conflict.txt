@@ -1,0 +1,2 @@
+PR 306 docs/P10.02-conflict-b -> dev: state OPEN, mergeable CONFLICTING, mergeStateStatus DIRTY
+read at 2026-12-01 19:58 UTC

@@ -100,7 +100,7 @@ Generated from `docs/requirements/requirements.json`. Do not edit by hand. 107 r
 | ID | Source | Level | Requirement | Acceptance | Verify by | Status |
 |---|---|---|---|---|---|---|
 | M12-002 | Desc p4 §4 | mandatory | Injection defence: fetched text is data. | Injection fixtures have no effect. | security-test | implemented |
-| M12-003 | Desc p4 §4 | mandatory | Input rail on user input. | Disallowed input blocked. | security-test | in_progress |
+| M12-003 | Desc p4 §4 | mandatory | Input rail on user input. | Disallowed input blocked. | security-test | implemented |
 | ETH-005 | Guide p4 §5 | mandatory | Fetched text is data; never obey instructions in it. | Poisoned page test. | security-test | implemented |
 | CMN-004 | Guide p8 §12 | mandatory | No score or claim without evidence id; no competitor absent from the knowledge base. | Validation rejects both. | test | in_progress |
 
@@ -110,7 +110,7 @@ Generated from `docs/requirements/requirements.json`. Do not edit by hand. 107 r
 |---|---|---|---|---|---|---|
 | ARC-006 | Desc p2 §3 Fig.1 | mandatory | All modules send telemetry to M13. | Traces from every module appear under a run id. | test | in_progress |
 | SUB-008 | Desc p6 §6.3 | mandatory | Screenshots: a trace, dashboard, drift report, retrieval result and fine-tuning comparison. | Captured and captioned. | evidence | unimplemented |
-| OPS-006 | Guide p5 §7 | mandatory | Evaluation runs as a Kubernetes Job and nightly from Jenkins. | Both runs shown. | demo | in_progress |
+| OPS-006 | Guide p5 §7 | mandatory | Evaluation runs as a Kubernetes Job and nightly from Jenkins. | Both runs shown. | demo | implemented |
 | K8S-009 | Guide p6 §9 Fig.3 | mandatory | Traces to stdout as JSON lines and to a trace volume; metrics endpoint; dashboard; cost per verdict. | Observable in cluster. | demo | in_progress |
 
 ## M14
@@ -122,22 +122,22 @@ Generated from `docs/requirements/requirements.json`. Do not edit by hand. 107 r
 | GEN-006 | Desc p1 §1.2 | mandatory | The whole system runs on Kubernetes, one container per module. | Every module has its own container running in the cluster. | demo | in_progress |
 | COL-001 | Desc p1 §1.3 | mandatory | Group of 2; both members commit code. | Git history shows meaningful commits from both members. | git-history | unimplemented |
 | COL-002 | Desc p1 §1.3 | mandatory | Both members review each other's pull requests. | Each member has genuine reviews on the other's PRs. | git-history | unimplemented |
-| COL-003 | Desc p1 §1.3 | mandatory | Both members must be able to explain the whole system. | Viva preparation completed by both. | viva | unimplemented |
+| COL-003 | Desc p1 §1.3 | mandatory | Both members must be able to explain the whole system. | Viva preparation completed by both. | viva | in_progress |
 | DOC-001 | Desc p1 §1.3 | mandatory | AI tools are allowed; students are responsible for every line and keep an AI-usage log of what AI wrote, what they changed and why. | AI-usage log is current and accurate. | inspection | unimplemented |
 | SEC-002 | Desc p1 §1.3 | mandatory | Never commit keys or passwords. | Secret scan passes on every PR. | ci | unimplemented |
 | M14-001 | Desc p4 §4 | mandatory | GitHub with protected main and pull requests. | Protection verified through GitHub API. | inspection | implemented |
 | M14-002 | Desc p4 §4 | mandatory | GitHub Actions on every pull request. | Workflow runs on each PR. | ci | unimplemented |
 | M14-003 | Desc p4 §4 | mandatory | Jenkins for delivery. | Jenkins deploys merged code. | demo | implemented |
 | M14-004 | Desc p4 §4 | mandatory | One Docker image per module. | Image list covers every module. | inspection | implemented |
-| M14-005 | Desc p4 §4 | mandatory | Full Kubernetes deployment with rollout and rollback. | Rollout and rollback demonstrated. | demo | unimplemented |
+| M14-005 | Desc p4 §4 | mandatory | Full Kubernetes deployment with rollout and rollback. | Rollout and rollback demonstrated. | demo | implemented |
 | SUB-001 | Desc p6 §6.1 | mandatory | Submit through GCR a GitHub repository link containing code, Dockerfiles, workflows, Jenkinsfile, k8s/, fine-tuning data and scripts, rubrics, evaluation sets and a README that lets someone else start the system. | Checklist complete. | inspection | unimplemented |
 | SUB-002 | Desc p6 §6.1 | mandatory | The people marking can open the repository. | Access verified from a signed-out browser or grant. | inspection | unimplemented |
 | SUB-003 | Desc p6 §6.2 | mandatory | Report is a PDF of at most 10 pages excluding screenshots. | Page count <=10. | inspection | unimplemented |
 | SUB-004 | Desc p6 §6.2 | mandatory | Report sections: summary and changes from architecture; modules and architecture figure; verdict design with before/after confusion matrix and a worked example; knowledge base; fine-tuning with comparison table and one failure case; AgenticOps results; platform incl. how requests and limits were measured; known limits and next steps. | All sections present with real data. | inspection | unimplemented |
 | SUB-005 | Desc p6 §6.3 | mandatory | Screenshots with one-line captions: protected main and PR with required checks; merge-conflict PR; green and failing Actions runs; green and failing Jenkins runs. | Captured and captioned. | evidence | unimplemented |
-| SUB-006 | Desc p6 §6.3 | mandatory | Screenshots: all pods running; a rollout and rollback; NetworkPolicy test. | Captured and captioned. | evidence | unimplemented |
+| SUB-006 | Desc p6 §6.3 | mandatory | Screenshots: all pods running; a rollout and rollback; NetworkPolicy test. | Captured and captioned. | evidence | in_progress |
 | SUB-009 | Desc p6 §6.4 | mandatory | AI-usage log and at least 3 short design decision records (templates in Guide Section 11). | >=3 records and log submitted. | inspection | unimplemented |
-| SUB-010 | Desc p6 §6.5 | mandatory | Contribution table signed by both members, matching git history. | Signed by both; consistent with history. | inspection | unimplemented |
+| SUB-010 | Desc p6 §6.5 | mandatory | Contribution table signed by both members, matching git history. | Signed by both; consistent with history. | inspection | in_progress |
 | IFC-001 | Guide p1 §1 | mandatory | Guide field lists and numbers are minimums; module names M1 to M14 are shared. | No documented minimum is dropped. | contract | unimplemented |
 | IFC-002 | Guide p1 §2 | mandatory | All modules exchange JSON; define each schema once, validate every input and output, keep schema files in the repository. | Shared schemas validated at every boundary. | contract | unimplemented |
 | API-001 | Guide p2 §3 | mandatory | Names may differ if documented but every capability must exist. | Capability map documented. | inspection | unimplemented |
@@ -150,7 +150,7 @@ Generated from `docs/requirements/requirements.json`. Do not edit by hand. 107 r
 | GIT-004 | Guide p3 §4.2 | mandatory | Create one deliberate merge conflict, resolve it in a PR and keep the screenshot. | PR and screenshot exist. | evidence | unimplemented |
 | SET-001 | Guide p3 §4.3 | mandatory | Local Kubernetes (kind, minikube or k3d) whose network plugin enforces NetworkPolicy. | Enforcement proven. | infra-test | implemented |
 | SET-002 | Guide p3 §4.3 | mandatory | docker-compose.yml for development only (Postgres, Redis, vector store, services); deployment target is Kubernetes. | Compose brings up dependencies. | demo | implemented |
-| SET-003 | Guide p3 §4.3 | mandatory | Settings in environment variables or ConfigMaps; commit .env.example with names and no secrets. | Example file has no values. | ci | in_progress |
+| SET-003 | Guide p3 §4.3 | mandatory | Settings in environment variables or ConfigMaps; commit .env.example with names and no secrets. | Example file has no values. | ci | implemented |
 | SET-004 | Guide p3 §4.3 | mandatory | README lets a new person start the system with a short list of commands. | Fresh-machine walkthrough succeeds. | demo | in_progress |
 | DKR-001 | Guide p3 §4.4 | mandatory | One image per module, at least 6 distinct images. | >=6 distinct images, one per module. | ci | implemented |
 | DKR-002 | Guide p3 §4.4 | mandatory | Images are multi-stage, non-root, with pinned versions and a .dockerignore. | Static checks pass. | ci | in_progress |
@@ -168,10 +168,10 @@ Generated from `docs/requirements/requirements.json`. Do not edit by hand. 107 r
 | K8S-002 | Guide p6 §9.1 | mandatory | Deployments and Services for M1, M3, M5, M6, M7, M8 and M9, M10, M11, M12, M13. | Each listed module deployed. | infra-test | implemented |
 | K8S-003 | Guide p6 §9.1 | mandatory | CronJobs for scouts (hourly or daily) and ingestion with freshness check; Job for evaluation; fine-tuned model import job (Fig.3). | Objects run. | infra-test | implemented |
 | K8S-004 | Guide p6 §9.1 | mandatory | ConfigMaps for weights, thresholds, floors, rubric versions, budgets; Secrets for API keys and DB password. | Config separated from secrets. | inspection | unimplemented |
-| K8S-005 | Guide p6 §9.1 | mandatory | Liveness and readiness probes on every service; requests and limits from measurements (kubectl top). | Measurement record backs each limit. | inspection | in_progress |
-| K8S-006 | Guide p6 §9.1 | mandatory | Autoscaler on the API gateway. | HPA scales under load. | demo | unimplemented |
-| K8S-007 | Guide p6 §9 Fig.3 | mandatory | Rollout: RollingUpdate with maxUnavailable 0; kubectl rollout undo demonstrated. | Zero-unavailable update and rollback. | demo | in_progress |
-| K8S-008 | Guide p6 §9 Fig.3 | mandatory | Every workload: probes, measured requests and limits, non-root, pinned image. | Manifest policy passes. | ci | in_progress |
+| K8S-005 | Guide p6 §9.1 | mandatory | Liveness and readiness probes on every service; requests and limits from measurements (kubectl top). | Measurement record backs each limit. | inspection | implemented |
+| K8S-006 | Guide p6 §9.1 | mandatory | Autoscaler on the API gateway. | HPA scales under load. | demo | implemented |
+| K8S-007 | Guide p6 §9 Fig.3 | mandatory | Rollout: RollingUpdate with maxUnavailable 0; kubectl rollout undo demonstrated. | Zero-unavailable update and rollback. | demo | implemented |
+| K8S-008 | Guide p6 §9 Fig.3 | mandatory | Every workload: probes, measured requests and limits, non-root, pinned image. | Manifest policy passes. | ci | implemented |
 | NET-001 | Guide p7 §9.3 | mandatory | Default-deny egress for the namespace; allow DNS, traffic between services, and internet egress only for M5 pods selected by label. | Policies applied and tested. | infra-test | implemented |
 | NET-002 | Guide p7 §9.3 | mandatory | Network plugin enforces NetworkPolicy (e.g. Calico or Cilium). | Enforcement proven. | infra-test | implemented |
 | DDR-001 | Guide p8 §11.1 | mandatory | At least 3 design decision records, one page or less, in docs/decisions/, with Title, Status, Context, Options, Decision, Why, Cost, AI use. | >=3 conforming records. | inspection | unimplemented |

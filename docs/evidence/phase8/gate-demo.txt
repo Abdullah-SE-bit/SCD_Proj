@@ -1,0 +1,41 @@
+P08 gate demonstration (2026-12-01, collected 18:31 to 18:52 UTC)
+
+Acceptance (ImplementationPlan, P08): "Replay a run, view dashboard and drift report."
+Cluster: kind idea-validator on one laptop, images built by Jenkins build 8 (tag 82a54b8: dev 568c9cb, the time
+limits of PR 294 and a one-off timer). All three parts were read only: nothing was scored again for this record.
+
+1. Replay a run (gate-replay.txt, 18:31:34 to 18:32:43 UTC). For each of the 24 runs of the nightly evaluation:
+     kubectl exec deploy/agentops -- python -m scd_agentops.replay <run_id>
+   The verdict decisions recorded in M13 were computed again from their recorded inputs. 28 decisions in 24 runs
+   (four runs decided twice), all 28 "same", all 24 commands exit 0, none differs. Tool and model calls are not made
+   again; the "verdict tool_call recorded" entries are those recorded calls. What this replay covers is the verdict
+   decision, not the scoring.
+
+2. Dashboard (gate-dashboard.html and .png, rendered 18:33:02 UTC):
+     kubectl port-forward deploy/agentops 8013:8000
+     python -m scd_evaluation.job dashboard --agentops http://127.0.0.1:8013 --out gate-dashboard.html
+   75 verdicts, mean 9,939 model tokens each, cost recorded as 0.0 USD; latency per agent; cache 0 hits of 1,522
+   lookups; 70 scores without a score because the model abstained and 16 because the gateway answered 502; 0 approvals
+   asked; 6 student inputs blocked as injections; the nightly evaluation (24 of 24, agreement 25.0%, false GO 0.0%)
+   with its confusion matrix; the latest drift report.
+
+3. Drift report (gate-drift-reports.json, both stored reports). Latest, as of 2026-12-01 15:17:16 UTC: 3,024 cards
+   (GitHub 1,006, Hacker News 991, Product Hunt 1,027), newest card 33.7 hours old in each source; 233 cards since the
+   report before; 2 ideas compared, 0 verdicts changed. It was made before the nightly run, so it does not include it.
+   The shift between the two full evaluation runs, computed with scd_evaluation.drift.shift from
+   P08.02-full-evaluation-report.json and P08.02-nightly-report.json: 24 ideas compared, 8 verdicts changed
+   (GO +0.042, INSUFFICIENT_EVIDENCE -0.083, NO-GO +0.042).
+
+4. Behaviour tests (OPS-009, recorded model answers, no live model), on dev e5185c6, 18:51 UTC:
+   `pytest eval/agent-behaviour -q`: 10 passed. The CI job agent-behaviour-tests also passed on PR 301.
+
+5. Packages, each done on dev: P08.01, P08.02 (record PR 300). P07 done (PR 301).
+
+6. Checks: `scd.py all` was NOT run on this laptop. The required checks of this gate's pull request run in CI.
+
+Seen during the demonstration and left open:
+- The drift CronJob's last scheduled job (drift-29934990, about 3 h 47 min before 18:51 UTC) failed with
+  "URLError: Connection refused" while storing or reading reports; the pods had restarted at about that time. The
+  drift reports above come from jobs started by hand. Nothing was changed.
+- The evaluation CronJob is suspended, as k8s/jobs.yaml sets it; Jenkins starts the nightly job.
+- The page cache of the tool layer has no hit in 1,522 lookups.

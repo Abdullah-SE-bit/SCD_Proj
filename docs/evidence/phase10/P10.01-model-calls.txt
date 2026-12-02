@@ -1,0 +1,12 @@
+0 21.2 s 4594
+1 23.1 s 4954
+2 25.9 s 4784
+3 28.9 s 4876
+4 23.2 s 4636
+5 19.5 s 4890
+6 19.5 s 4843
+7 18.8 s 4723
+# model-server after 8 real completions (~1,000-token prompts), --cache-ram 256, limit 2500Mi
+POD                             NAME           CPU(cores)   MEMORY(bytes)   
+model-server-84f8899d7d-zdd9t   model-server   5894m        1938Mi          
+restarts=0 lastState={}

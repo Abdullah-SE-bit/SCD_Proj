@@ -1,7 +1,7 @@
 # Kubernetes manifests
 
 Status: the whole skeleton deploys with `sh scripts/deploy.sh`; `sh scripts/smoke_test.sh` probes it.
-Requests and limits are provisional until measured (P10.01).
+Requests and limits come from kubectl top samples (docs/evidence/phase10/P10.01-usage.txt).
 See [DeploymentArchitecture](../docs/architecture/DeploymentArchitecture.md).
 
 | File | Holds |
@@ -58,3 +58,24 @@ sh scripts/netpol_test.sh
 Policies select pods by the `app` label, so every workload must set it to its module directory name
 (`tools`, `gateway`, `ui`, ...). A pod that needs the internet but is not `app: tools` is blocked by design.
 There are no ingress rules: any pod in the namespace except the UI can reach any other.
+
+## Resources, autoscaling and load test (P10.01)
+- **Measured limits.** `kubectl top pods --containers` was sampled every 20 s for 3 hours while the real
+  evaluation and demonstrations ran (536 sampling times). `docs/evidence/phase10/P10.01-usage.py` summarises
+  the raw samples (`P10.01-usage-samples.log`) into `P10.01-usage.txt`. Each limit sits above the measured peak;
+  where a peak was close to the old limit it was raised (gateway, orchestrator, critic, verdict, agentops: CPU 250m
+  to 500m; kb memory request 512Mi).
+- **Model server.** It reached its 2,500 MiB limit and was killed once. llama.cpp's prompt cache defaults to
+  8,192 MiB, so `model.yaml` caps it with `--cache-ram 256`. After the change, 8 real completions left it at
+  1,938 MiB with no restart (`P10.01-model-calls.txt`). The limit stays 2,500 MiB; that is a laptop-sized figure.
+- **Autoscaler.** `autoscaler.yaml`: HPA on the gateway, 1 to 4 replicas at 70 % of its CPU request (50m). The
+  Deployment has no `replicas:` field so `kubectl apply` does not reset the autoscaler's choice. It needs
+  metrics-server, which `scripts/cluster_up.sh` installs (v0.8.0, checked by SHA-256, with `--kubelet-insecure-tls`
+  because kind's kubelet certificate is not signed by the cluster CA: this laptop only).
+- **Load test.** `sh scripts/load_test.sh [SECONDS] [THREADS]` loads `/health` of the gateway from a short-lived pod and
+  fails unless the autoscaler added a replica. Recorded run (`P10.01-load-test.txt`): 51,704 requests in 180 s with
+  32 threads, 51,703 answered, gateway scaled 1 to 4. `/health` only: it measures the autoscaler, not the validation
+  workflow, and spends no hosted-model tokens.
+- Captures: `P10.01-pods.txt` (pods, requests, limits), `P10.01-rollout-rollback.txt` (a change to the gateway
+  and `rollout undo`), `P10.01-netpol.txt` (UI reaches the gateway, not the knowledge base; the scorer cannot reach
+  the internet).

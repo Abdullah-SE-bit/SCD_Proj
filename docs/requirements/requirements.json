@@ -28,11 +28,10 @@
    "acceptance": "A Discover run returns profile-fitting ideas including at least one gap-derived idea with cited gap evidence.",
    "verification": "e2e",
    "depends_on": [],
-   "status": "in_progress",
+   "status": "implemented",
    "evidence": [
-    "services/orchestrator/test_orchestrator_discover.py",
-    "tests/e2e/test_e2e_validate.py",
-    "docs/evidence/phase7/P07.03-tests.txt"
+    "docs/evidence/phase7/gate-demo.txt",
+    "services/orchestrator/scd_orchestrator/discover.py"
    ]
   },
   {
@@ -142,8 +141,10 @@
    "acceptance": "Viva preparation completed by both.",
    "verification": "viva",
    "depends_on": [],
-   "status": "unimplemented",
-   "evidence": []
+   "status": "in_progress",
+   "evidence": [
+    "docs/submission/VivaNotes.md"
+   ]
   },
   {
    "id": "DOC-001",
@@ -356,8 +357,11 @@
    "acceptance": "Challenged claim is defended or removed with reason.",
    "verification": "e2e",
    "depends_on": [],
-   "status": "in_progress",
-   "evidence": []
+   "status": "implemented",
+   "evidence": [
+     "tests/integration/test_challenge_and_approval.py",
+     "docs/evidence/screenshots/ui-challenge.png"
+    ]
   },
   {
    "id": "USR-009",
@@ -688,8 +692,10 @@
    "acceptance": "Trace shows the order and cost.",
    "verification": "test",
    "depends_on": [],
-   "status": "in_progress",
-   "evidence": []
+   "status": "implemented",
+   "evidence": [
+     "docs/evidence/screenshots/trace.png"
+    ]
   },
   {
    "id": "VAL-006",
@@ -872,8 +878,10 @@
    "acceptance": "State transitions unit-tested.",
    "verification": "unit",
    "depends_on": [],
-   "status": "in_progress",
-   "evidence": []
+   "status": "implemented",
+   "evidence": [
+     "services/orchestrator/test_orchestrator_machine.py"
+    ]
   },
   {
    "id": "M03-002",
@@ -1607,8 +1615,10 @@
    "acceptance": "Disallowed input blocked.",
    "verification": "security-test",
    "depends_on": [],
-   "status": "in_progress",
-   "evidence": []
+   "status": "implemented",
+   "evidence": [
+     "tests/security/test_critic_guards.py"
+    ]
   },
   {
    "id": "M12-004",
@@ -1658,8 +1668,11 @@
    "acceptance": "Budget limits enforced.",
    "verification": "test",
    "depends_on": [],
-   "status": "in_progress",
-   "evidence": []
+   "status": "implemented",
+   "evidence": [
+     "services/orchestrator/test_orchestrator_budget.py",
+     "services/tools/test_tools_llm.py"
+    ]
   },
   {
    "id": "M13-003",
@@ -1816,8 +1829,11 @@
    "acceptance": "Rollout and rollback demonstrated.",
    "verification": "demo",
    "depends_on": [],
-   "status": "unimplemented",
-   "evidence": []
+   "status": "implemented",
+   "evidence": [
+    "docs/evidence/phase10/P10.01-rollout-rollback.txt",
+    "docs/evidence/phase10/P10.01-pods.txt"
+   ]
   },
   {
    "id": "VER-001",
@@ -2284,8 +2300,12 @@
    "acceptance": "Captured and captioned.",
    "verification": "evidence",
    "depends_on": [],
-   "status": "unimplemented",
-   "evidence": []
+   "status": "in_progress",
+   "evidence": [
+    "docs/evidence/phase10/P10.01-pods.txt",
+    "docs/evidence/phase10/P10.01-rollout-rollback.txt",
+    "docs/evidence/phase10/P10.01-netpol.txt"
+   ]
   },
   {
    "id": "SUB-007",
@@ -2346,8 +2366,10 @@
    "depends_on": [
     "LOG-002"
    ],
-   "status": "unimplemented",
-   "evidence": []
+   "status": "in_progress",
+   "evidence": [
+    "docs/submission/ContributionTable.md"
+   ]
   },
   {
    "id": "IFC-001",
@@ -2894,8 +2916,10 @@
    "acceptance": "Example file has no values.",
    "verification": "ci",
    "depends_on": [],
-   "status": "in_progress",
-   "evidence": []
+   "status": "implemented",
+   "evidence": [
+     ".env.example"
+    ]
   },
   {
    "id": "SET-004",
@@ -3291,8 +3315,10 @@
    "acceptance": "Completeness test.",
    "verification": "test",
    "depends_on": [],
-   "status": "in_progress",
-   "evidence": []
+   "status": "implemented",
+   "evidence": [
+     "tests/unit/test_trace_wiring.py"
+    ]
   },
   {
    "id": "OPS-002",
@@ -3306,8 +3332,10 @@
    "acceptance": "Replay reproduces decisions.",
    "verification": "test",
    "depends_on": [],
-   "status": "in_progress",
-   "evidence": []
+   "status": "implemented",
+   "evidence": [
+     "docs/evidence/phase8/gate-replay.txt"
+    ]
   },
   {
    "id": "OPS-003",
@@ -3321,8 +3349,12 @@
    "acceptance": "Each cap tested.",
    "verification": "test",
    "depends_on": [],
-   "status": "in_progress",
-   "evidence": []
+   "status": "implemented",
+   "evidence": [
+     "services/orchestrator/test_orchestrator_budget.py",
+     "services/orchestrator/test_orchestrator_tokens.py",
+     "services/tools/test_tools_llm.py"
+    ]
   },
   {
    "id": "OPS-004",
@@ -3373,11 +3405,12 @@
    "acceptance": "Both runs shown.",
    "verification": "demo",
    "depends_on": [],
-   "status": "in_progress",
+   "status": "implemented",
    "evidence": [
     "docs/evidence/phase8/P08.02-live-run.txt",
     "Jenkinsfile",
-    "docs/evidence/phase8/P08.02-full-evaluation.txt"
+    "docs/evidence/phase8/P08.02-full-evaluation.txt",
+    "docs/evidence/phase8/P08.02-nightly-run.txt"
    ]
   },
   {
@@ -3687,9 +3720,11 @@
    "acceptance": "Measurement record backs each limit.",
    "verification": "inspection",
    "depends_on": [],
-   "status": "in_progress",
+   "status": "implemented",
    "evidence": [
-    "docs/evidence/phase6/P06.03-serving.txt"
+    "docs/evidence/phase6/P06.03-serving.txt",
+    "docs/evidence/phase10/P10.01-usage.txt",
+    "docs/evidence/phase10/P10.01-pods.txt"
    ]
   },
   {
@@ -3704,8 +3739,11 @@
    "acceptance": "HPA scales under load.",
    "verification": "demo",
    "depends_on": [],
-   "status": "unimplemented",
-   "evidence": []
+   "status": "implemented",
+   "evidence": [
+    "docs/evidence/phase10/P10.01-load-test.txt",
+    "k8s/autoscaler.yaml"
+   ]
   },
   {
    "id": "K8S-007",
@@ -3719,8 +3757,10 @@
    "acceptance": "Zero-unavailable update and rollback.",
    "verification": "demo",
    "depends_on": [],
-   "status": "in_progress",
-   "evidence": []
+   "status": "implemented",
+   "evidence": [
+    "docs/evidence/phase10/P10.01-rollout-rollback.txt"
+   ]
   },
   {
    "id": "K8S-008",
@@ -3734,8 +3774,11 @@
    "acceptance": "Manifest policy passes.",
    "verification": "ci",
    "depends_on": [],
-   "status": "in_progress",
-   "evidence": []
+   "status": "implemented",
+   "evidence": [
+    "docs/evidence/phase10/P10.01-pods.txt",
+    "docs/evidence/phase10/P10.01-usage.txt"
+   ]
   },
   {
    "id": "K8S-009",
@@ -3874,8 +3917,11 @@
    "depends_on": [
     "TUN-001"
    ],
-   "status": "unimplemented",
-   "evidence": []
+   "status": "implemented",
+   "evidence": [
+    "docs/evidence/phase9/P09.02a-before.txt",
+    "docs/evidence/phase9/P09.02-matrices.txt"
+   ]
   },
   {
    "id": "TUN-004",
@@ -3891,8 +3937,11 @@
    "depends_on": [
     "TUN-003"
    ],
-   "status": "unimplemented",
-   "evidence": []
+   "status": "implemented",
+   "evidence": [
+    "docs/evidence/phase9/P09.02-matrices.txt",
+    "docs/decisions/DDR-004-verdict-values-kept.md"
+   ]
   },
   {
    "id": "TUN-005",
@@ -3908,8 +3957,11 @@
    "depends_on": [
     "TUN-004"
    ],
-   "status": "unimplemented",
-   "evidence": []
+   "status": "in_progress",
+   "evidence": [
+    "docs/evidence/phase9/P09.02-matrices.txt",
+    "docs/decisions/DDR-004-verdict-values-kept.md"
+   ]
   },
   {
    "id": "RUB-001",

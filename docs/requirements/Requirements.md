@@ -47,8 +47,8 @@ Generated from `docs/requirements/requirements.json`. Do not edit by hand. 237 r
 | DSC-004 | Desc p3 §3.1 Fig.2 | mandatory | Survivors go through the Validate workflow (M9 to M11); result is ranked ideas with verdict cards. | Each ranked idea has a card produced by Validate. | e2e | implemented |
 | VAL-001 | Desc p3 §3.2 Fig.3 | mandatory | Validate intake takes idea plus profile and clarifies if needed. | Intake asks only when needed. | test | implemented |
 | VAL-002 | Desc p3 §3.2 Fig.3 | mandatory | Evidence step retrieves cards and scouts on demand (M6, M4, M5). | Thin evidence triggers on-demand scouting within budget. | test | implemented |
-| VAL-005 | Desc p3 §3.2 Fig.3 | mandatory | Order: verdict, then challenge (Skeptic objects, critic checks claims), then stability (sensitivity and what-would-make-GO), then card with trace and cost recorded. | Trace shows the order and cost. | test | in_progress |
-| M03-001 | Desc p3 §4 | mandatory | Supervisor runs Discover and Validate as testable state machines. | State transitions unit-tested. | unit | in_progress |
+| VAL-005 | Desc p3 §3.2 Fig.3 | mandatory | Order: verdict, then challenge (Skeptic objects, critic checks claims), then stability (sensitivity and what-would-make-GO), then card with trace and cost recorded. | Trace shows the order and cost. | test | implemented |
+| M03-001 | Desc p3 §4 | mandatory | Supervisor runs Discover and Validate as testable state machines. | State transitions unit-tested. | unit | implemented |
 | M03-002 | Desc p3 §4 | mandatory | Parallel agents with retries and timeouts. | Retry and timeout tests pass. | test | implemented |
 | M03-003 | Desc p3 §4 | mandatory | Stop at budget and ask the user. | Budget exhaustion pauses and asks. | test | implemented |
 | M03-004 | Desc p3 §4 | mandatory | Re-run only what changed. | A what-if re-run skips unaffected steps. | test | implemented |
@@ -119,7 +119,7 @@ Generated from `docs/requirements/requirements.json`. Do not edit by hand. 237 r
 
 | ID | Source | Level | Requirement | Acceptance | Verify by | Status |
 |---|---|---|---|---|---|---|
-| GEN-002 | Desc p1 §1.1 | mandatory | Discover: from a student profile (skills, hours, team size, compute, goal) the system proposes fitting ideas and niches, including new ideas built from gaps found in the data. | A Discover run returns profile-fitting ideas including at least one gap-derived idea with cited gap evidence. | e2e | in_progress |
+| GEN-002 | Desc p1 §1.1 | mandatory | Discover: from a student profile (skills, hours, team size, compute, goal) the system proposes fitting ideas and niches, including new ideas built from gaps found in the data. | A Discover run returns profile-fitting ideas including at least one gap-derived idea with cited gap evidence. | e2e | implemented |
 | USR-002 | Desc p2 §2 U2 | mandatory | U2: Ask for ideas in a niche or in general (Discover). Done when a ranked list of ideas is returned, each with a verdict and a short reason. | Ranked list with verdict and reason per idea. | e2e | implemented |
 | DSC-001 | Desc p3 §3.1 Fig.2 | mandatory | Discover steps: request, niches (M7+M6), Ideator proposes ideas citing gap evidence, Gap Analyst adds complaints and missing features (M8+M6). | State machine test covers steps 1-4. | test | implemented |
 | DSC-002 | Desc p3 §3.1 Fig.2 | mandatory | Skeptic argues against each idea with evidence; Critic keeps only objections backed by evidence. | Unsupported objections are dropped in tests. | test | implemented |
@@ -208,19 +208,19 @@ Generated from `docs/requirements/requirements.json`. Do not edit by hand. 237 r
 | API-010 | Guide p3 §3 | mandatory | M11 POST /verdict and /whatif take six scores, profile, config and return verdict JSON. | Contract test. | contract | implemented |
 | TUN-001 | Guide p7 §10 | mandatory | Human labelled set of ideas with profiles and human verdicts incl. clear GO, clear NO-GO, borderline and thin-evidence cases; note who labelled what (ideally independently then resolved). | Dataset with annotators exists. | inspection | implemented |
 | TUN-002 | Guide p7 §10 | mandatory | Labelled set used only for tuning and measuring, never for training the scoring model. | Leakage test passes. | test | implemented |
-| TUN-003 | Guide p7 §10 | mandatory | Run system on every labelled idea and build a confusion matrix against human verdicts. | Matrix from real runs. | eval | unimplemented |
-| TUN-004 | Guide p7 §10 | mandatory | Tune T_go, T_no, floors and weights; report GO-on-human-NO-GO error separately. | Separate error reported. | eval | unimplemented |
-| TUN-005 | Guide p7 §10 | mandatory | Final values in ConfigMap; before and after matrices in report; avoid overfitting. | Both matrices; generalisation check described. | inspection | unimplemented |
+| TUN-003 | Guide p7 §10 | mandatory | Run system on every labelled idea and build a confusion matrix against human verdicts. | Matrix from real runs. | eval | implemented |
+| TUN-004 | Guide p7 §10 | mandatory | Tune T_go, T_no, floors and weights; report GO-on-human-NO-GO error separately. | Separate error reported. | eval | implemented |
+| TUN-005 | Guide p7 §10 | mandatory | Final values in ConfigMap; before and after matrices in report; avoid overfitting. | Both matrices; generalisation check described. | inspection | in_progress |
 | CMN-003 | Guide p8 §12 | mandatory | No model may decide or adjust the verdict. | Only M11 writes verdicts. | test | implemented |
 
 ## M12
 
 | ID | Source | Level | Requirement | Acceptance | Verify by | Status |
 |---|---|---|---|---|---|---|
-| USR-008 | Desc p2 §2 U8 | mandatory | U8: Press Challenge on a claim; the critic re-checks it against its evidence and defends or removes it. | Challenged claim is defended or removed with reason. | e2e | in_progress |
+| USR-008 | Desc p2 §2 U8 | mandatory | U8: Press Challenge on a claim; the critic re-checks it against its evidence and defends or removes it. | Challenged claim is defended or removed with reason. | e2e | implemented |
 | M12-001 | Desc p4 §4 | mandatory | M12 stops unsupported claims and manipulation with claim check against evidence. | Unsupported claim rejected. | test | implemented |
 | M12-002 | Desc p4 §4 | mandatory | Injection defence: fetched text is data. | Injection fixtures have no effect. | security-test | implemented |
-| M12-003 | Desc p4 §4 | mandatory | Input rail on user input. | Disallowed input blocked. | security-test | in_progress |
+| M12-003 | Desc p4 §4 | mandatory | Input rail on user input. | Disallowed input blocked. | security-test | implemented |
 | M12-004 | Desc p4 §4 | mandatory | Approval required above budget. | Over-budget action waits for approval. | test | implemented |
 | API-011 | Guide p3 §3 | mandatory | M12 POST /check takes claims with evidence ids and returns, per claim, whether it is supported. | Contract test. | contract | implemented |
 | ETH-005 | Guide p4 §5 | mandatory | Fetched text is data; never obey instructions in it. | Poisoned page test. | security-test | implemented |
@@ -232,7 +232,7 @@ Generated from `docs/requirements/requirements.json`. Do not edit by hand. 237 r
 |---|---|---|---|---|---|---|
 | ARC-006 | Desc p2 §3 Fig.1 | mandatory | All modules send telemetry to M13. | Traces from every module appear under a run id. | test | in_progress |
 | M13-001 | Desc p4 §4 | mandatory | Tracing per run. | Run trace retrievable by id. | test | implemented |
-| M13-002 | Desc p4 §4 | mandatory | Budgets. | Budget limits enforced. | test | in_progress |
+| M13-002 | Desc p4 §4 | mandatory | Budgets. | Budget limits enforced. | test | implemented |
 | M13-003 | Desc p4 §4 | mandatory | Prompt and rubric registry. | Versions recorded per verdict. | test | implemented |
 | M13-004 | Desc p4 §4 | mandatory | Evaluation harness. | Harness runs and stores results. | eval | implemented |
 | M13-005 | Desc p4 §4 | mandatory | Drift reports. | Report generated after ingestion. | test | implemented |
@@ -241,12 +241,12 @@ Generated from `docs/requirements/requirements.json`. Do not edit by hand. 237 r
 | DBS-003 | Guide p1 §2 Fig.1 | mandatory | Files on volumes: traces/*.jsonl, prompts/ and rubrics/ versioned in git, eval/results/*.json; Redis only holds cache entries with TTL. | Layout implemented; Redis TTL set. | inspection | in_progress |
 | SCH-006 | Guide p2 §2.3 | mandatory | Trace record per step with run_id, step_id, parent_step, agent, kind, tool, input, output, tokens, cost_usd, latency_ms, retries, model, cache_hit, error, ts. | Schema contains all fields. | contract | implemented |
 | API-012 | Guide p3 §3 | mandatory | M13 POST /trace and GET /runs/{id}/trace write and read traces. | Contract test. | contract | implemented |
-| OPS-001 | Guide p4 §7 | mandatory | Every agent step, tool call and model call writes a trace record under one run id. | Completeness test. | test | in_progress |
-| OPS-002 | Guide p4 §7 | mandatory | A replay command re-runs a stored run using recorded tool results. | Replay reproduces decisions. | test | in_progress |
-| OPS-003 | Guide p4 §7 | mandatory | Caps on tokens, pages, steps and cost per run enforced in orchestrator and tool layer; over budget stops or asks. | Each cap tested. | test | in_progress |
+| OPS-001 | Guide p4 §7 | mandatory | Every agent step, tool call and model call writes a trace record under one run id. | Completeness test. | test | implemented |
+| OPS-002 | Guide p4 §7 | mandatory | A replay command re-runs a stored run using recorded tool results. | Replay reproduces decisions. | test | implemented |
+| OPS-003 | Guide p4 §7 | mandatory | Caps on tokens, pages, steps and cost per run enforced in orchestrator and tool layer; over budget stops or asks. | Each cap tested. | test | implemented |
 | OPS-004 | Guide p5 §7 | mandatory | Prompts and rubrics are versioned files; each verdict records versions; a change means a new version and a new evaluation. | Version bump triggers evaluation. | ci | in_progress |
 | OPS-005 | Guide p5 §7 | mandatory | Evaluation harness scores verdicts on labelled ideas (agreement, confusion matrix) and checks tools used, evidence cited, budget kept, injection resisted. | Report includes all checks. | eval | implemented |
-| OPS-006 | Guide p5 §7 | mandatory | Evaluation runs as a Kubernetes Job and nightly from Jenkins. | Both runs shown. | demo | in_progress |
+| OPS-006 | Guide p5 §7 | mandatory | Evaluation runs as a Kubernetes Job and nightly from Jenkins. | Both runs shown. | demo | implemented |
 | OPS-007 | Guide p5 §7 | mandatory | After each ingestion report data freshness, niche coverage and verdict distribution shift. | Drift report generated. | test | implemented |
 | OPS-008 | Guide p5 §7 | mandatory | Dashboard: cost per verdict, latency per agent, cache hit rate, fallbacks, approvals, blocked injections. | All six metrics visible. | demo | implemented |
 | OPS-009 | Guide p5 §7 | mandatory | Behaviour tests replay recorded model responses; cover invalid scorer JSON, tool timeout, empty source and poisoned page. | Four cases pass without a live model. | ci | implemented |
@@ -261,22 +261,22 @@ Generated from `docs/requirements/requirements.json`. Do not edit by hand. 237 r
 | GEN-006 | Desc p1 §1.2 | mandatory | The whole system runs on Kubernetes, one container per module. | Every module has its own container running in the cluster. | demo | in_progress |
 | COL-001 | Desc p1 §1.3 | mandatory | Group of 2; both members commit code. | Git history shows meaningful commits from both members. | git-history | unimplemented |
 | COL-002 | Desc p1 §1.3 | mandatory | Both members review each other's pull requests. | Each member has genuine reviews on the other's PRs. | git-history | unimplemented |
-| COL-003 | Desc p1 §1.3 | mandatory | Both members must be able to explain the whole system. | Viva preparation completed by both. | viva | unimplemented |
+| COL-003 | Desc p1 §1.3 | mandatory | Both members must be able to explain the whole system. | Viva preparation completed by both. | viva | in_progress |
 | DOC-001 | Desc p1 §1.3 | mandatory | AI tools are allowed; students are responsible for every line and keep an AI-usage log of what AI wrote, what they changed and why. | AI-usage log is current and accurate. | inspection | unimplemented |
 | SEC-002 | Desc p1 §1.3 | mandatory | Never commit keys or passwords. | Secret scan passes on every PR. | ci | unimplemented |
 | M14-001 | Desc p4 §4 | mandatory | GitHub with protected main and pull requests. | Protection verified through GitHub API. | inspection | implemented |
 | M14-002 | Desc p4 §4 | mandatory | GitHub Actions on every pull request. | Workflow runs on each PR. | ci | unimplemented |
 | M14-003 | Desc p4 §4 | mandatory | Jenkins for delivery. | Jenkins deploys merged code. | demo | implemented |
 | M14-004 | Desc p4 §4 | mandatory | One Docker image per module. | Image list covers every module. | inspection | implemented |
-| M14-005 | Desc p4 §4 | mandatory | Full Kubernetes deployment with rollout and rollback. | Rollout and rollback demonstrated. | demo | unimplemented |
+| M14-005 | Desc p4 §4 | mandatory | Full Kubernetes deployment with rollout and rollback. | Rollout and rollback demonstrated. | demo | implemented |
 | SUB-001 | Desc p6 §6.1 | mandatory | Submit through GCR a GitHub repository link containing code, Dockerfiles, workflows, Jenkinsfile, k8s/, fine-tuning data and scripts, rubrics, evaluation sets and a README that lets someone else start the system. | Checklist complete. | inspection | unimplemented |
 | SUB-002 | Desc p6 §6.1 | mandatory | The people marking can open the repository. | Access verified from a signed-out browser or grant. | inspection | unimplemented |
 | SUB-003 | Desc p6 §6.2 | mandatory | Report is a PDF of at most 10 pages excluding screenshots. | Page count <=10. | inspection | unimplemented |
 | SUB-004 | Desc p6 §6.2 | mandatory | Report sections: summary and changes from architecture; modules and architecture figure; verdict design with before/after confusion matrix and a worked example; knowledge base; fine-tuning with comparison table and one failure case; AgenticOps results; platform incl. how requests and limits were measured; known limits and next steps. | All sections present with real data. | inspection | unimplemented |
 | SUB-005 | Desc p6 §6.3 | mandatory | Screenshots with one-line captions: protected main and PR with required checks; merge-conflict PR; green and failing Actions runs; green and failing Jenkins runs. | Captured and captioned. | evidence | unimplemented |
-| SUB-006 | Desc p6 §6.3 | mandatory | Screenshots: all pods running; a rollout and rollback; NetworkPolicy test. | Captured and captioned. | evidence | unimplemented |
+| SUB-006 | Desc p6 §6.3 | mandatory | Screenshots: all pods running; a rollout and rollback; NetworkPolicy test. | Captured and captioned. | evidence | in_progress |
 | SUB-009 | Desc p6 §6.4 | mandatory | AI-usage log and at least 3 short design decision records (templates in Guide Section 11). | >=3 records and log submitted. | inspection | unimplemented |
-| SUB-010 | Desc p6 §6.5 | mandatory | Contribution table signed by both members, matching git history. | Signed by both; consistent with history. | inspection | unimplemented |
+| SUB-010 | Desc p6 §6.5 | mandatory | Contribution table signed by both members, matching git history. | Signed by both; consistent with history. | inspection | in_progress |
 | IFC-001 | Guide p1 §1 | mandatory | Guide field lists and numbers are minimums; module names M1 to M14 are shared. | No documented minimum is dropped. | contract | unimplemented |
 | IFC-002 | Guide p1 §2 | mandatory | All modules exchange JSON; define each schema once, validate every input and output, keep schema files in the repository. | Shared schemas validated at every boundary. | contract | unimplemented |
 | API-001 | Guide p2 §3 | mandatory | Names may differ if documented but every capability must exist. | Capability map documented. | inspection | unimplemented |
@@ -289,7 +289,7 @@ Generated from `docs/requirements/requirements.json`. Do not edit by hand. 237 r
 | GIT-004 | Guide p3 §4.2 | mandatory | Create one deliberate merge conflict, resolve it in a PR and keep the screenshot. | PR and screenshot exist. | evidence | unimplemented |
 | SET-001 | Guide p3 §4.3 | mandatory | Local Kubernetes (kind, minikube or k3d) whose network plugin enforces NetworkPolicy. | Enforcement proven. | infra-test | implemented |
 | SET-002 | Guide p3 §4.3 | mandatory | docker-compose.yml for development only (Postgres, Redis, vector store, services); deployment target is Kubernetes. | Compose brings up dependencies. | demo | implemented |
-| SET-003 | Guide p3 §4.3 | mandatory | Settings in environment variables or ConfigMaps; commit .env.example with names and no secrets. | Example file has no values. | ci | in_progress |
+| SET-003 | Guide p3 §4.3 | mandatory | Settings in environment variables or ConfigMaps; commit .env.example with names and no secrets. | Example file has no values. | ci | implemented |
 | SET-004 | Guide p3 §4.3 | mandatory | README lets a new person start the system with a short list of commands. | Fresh-machine walkthrough succeeds. | demo | in_progress |
 | DKR-001 | Guide p3 §4.4 | mandatory | One image per module, at least 6 distinct images. | >=6 distinct images, one per module. | ci | implemented |
 | DKR-002 | Guide p3 §4.4 | mandatory | Images are multi-stage, non-root, with pinned versions and a .dockerignore. | Static checks pass. | ci | in_progress |
@@ -307,10 +307,10 @@ Generated from `docs/requirements/requirements.json`. Do not edit by hand. 237 r
 | K8S-002 | Guide p6 §9.1 | mandatory | Deployments and Services for M1, M3, M5, M6, M7, M8 and M9, M10, M11, M12, M13. | Each listed module deployed. | infra-test | implemented |
 | K8S-003 | Guide p6 §9.1 | mandatory | CronJobs for scouts (hourly or daily) and ingestion with freshness check; Job for evaluation; fine-tuned model import job (Fig.3). | Objects run. | infra-test | implemented |
 | K8S-004 | Guide p6 §9.1 | mandatory | ConfigMaps for weights, thresholds, floors, rubric versions, budgets; Secrets for API keys and DB password. | Config separated from secrets. | inspection | unimplemented |
-| K8S-005 | Guide p6 §9.1 | mandatory | Liveness and readiness probes on every service; requests and limits from measurements (kubectl top). | Measurement record backs each limit. | inspection | in_progress |
-| K8S-006 | Guide p6 §9.1 | mandatory | Autoscaler on the API gateway. | HPA scales under load. | demo | unimplemented |
-| K8S-007 | Guide p6 §9 Fig.3 | mandatory | Rollout: RollingUpdate with maxUnavailable 0; kubectl rollout undo demonstrated. | Zero-unavailable update and rollback. | demo | in_progress |
-| K8S-008 | Guide p6 §9 Fig.3 | mandatory | Every workload: probes, measured requests and limits, non-root, pinned image. | Manifest policy passes. | ci | in_progress |
+| K8S-005 | Guide p6 §9.1 | mandatory | Liveness and readiness probes on every service; requests and limits from measurements (kubectl top). | Measurement record backs each limit. | inspection | implemented |
+| K8S-006 | Guide p6 §9.1 | mandatory | Autoscaler on the API gateway. | HPA scales under load. | demo | implemented |
+| K8S-007 | Guide p6 §9 Fig.3 | mandatory | Rollout: RollingUpdate with maxUnavailable 0; kubectl rollout undo demonstrated. | Zero-unavailable update and rollback. | demo | implemented |
+| K8S-008 | Guide p6 §9 Fig.3 | mandatory | Every workload: probes, measured requests and limits, non-root, pinned image. | Manifest policy passes. | ci | implemented |
 | NET-001 | Guide p7 §9.3 | mandatory | Default-deny egress for the namespace; allow DNS, traffic between services, and internet egress only for M5 pods selected by label. | Policies applied and tested. | infra-test | implemented |
 | NET-002 | Guide p7 §9.3 | mandatory | Network plugin enforces NetworkPolicy (e.g. Calico or Cilium). | Enforcement proven. | infra-test | implemented |
 | NET-003 | Guide p7 §9.3 | mandatory | Show external access failing from a non-M5 pod and working from M5. | Recorded test. | evidence | implemented |

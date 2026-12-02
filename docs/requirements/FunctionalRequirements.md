@@ -37,8 +37,8 @@ Generated from `docs/requirements/requirements.json`. Do not edit by hand. 130 r
 | DSC-004 | Desc p3 §3.1 Fig.2 | mandatory | Survivors go through the Validate workflow (M9 to M11); result is ranked ideas with verdict cards. | Each ranked idea has a card produced by Validate. | e2e | implemented |
 | VAL-001 | Desc p3 §3.2 Fig.3 | mandatory | Validate intake takes idea plus profile and clarifies if needed. | Intake asks only when needed. | test | implemented |
 | VAL-002 | Desc p3 §3.2 Fig.3 | mandatory | Evidence step retrieves cards and scouts on demand (M6, M4, M5). | Thin evidence triggers on-demand scouting within budget. | test | implemented |
-| VAL-005 | Desc p3 §3.2 Fig.3 | mandatory | Order: verdict, then challenge (Skeptic objects, critic checks claims), then stability (sensitivity and what-would-make-GO), then card with trace and cost recorded. | Trace shows the order and cost. | test | in_progress |
-| M03-001 | Desc p3 §4 | mandatory | Supervisor runs Discover and Validate as testable state machines. | State transitions unit-tested. | unit | in_progress |
+| VAL-005 | Desc p3 §3.2 Fig.3 | mandatory | Order: verdict, then challenge (Skeptic objects, critic checks claims), then stability (sensitivity and what-would-make-GO), then card with trace and cost recorded. | Trace shows the order and cost. | test | implemented |
+| M03-001 | Desc p3 §4 | mandatory | Supervisor runs Discover and Validate as testable state machines. | State transitions unit-tested. | unit | implemented |
 | M03-003 | Desc p3 §4 | mandatory | Stop at budget and ask the user. | Budget exhaustion pauses and asks. | test | implemented |
 
 ## M4
@@ -95,7 +95,7 @@ Generated from `docs/requirements/requirements.json`. Do not edit by hand. 130 r
 
 | ID | Source | Level | Requirement | Acceptance | Verify by | Status |
 |---|---|---|---|---|---|---|
-| GEN-002 | Desc p1 §1.1 | mandatory | Discover: from a student profile (skills, hours, team size, compute, goal) the system proposes fitting ideas and niches, including new ideas built from gaps found in the data. | A Discover run returns profile-fitting ideas including at least one gap-derived idea with cited gap evidence. | e2e | in_progress |
+| GEN-002 | Desc p1 §1.1 | mandatory | Discover: from a student profile (skills, hours, team size, compute, goal) the system proposes fitting ideas and niches, including new ideas built from gaps found in the data. | A Discover run returns profile-fitting ideas including at least one gap-derived idea with cited gap evidence. | e2e | implemented |
 | USR-002 | Desc p2 §2 U2 | mandatory | U2: Ask for ideas in a niche or in general (Discover). Done when a ranked list of ideas is returned, each with a verdict and a short reason. | Ranked list with verdict and reason per idea. | e2e | implemented |
 | DSC-001 | Desc p3 §3.1 Fig.2 | mandatory | Discover steps: request, niches (M7+M6), Ideator proposes ideas citing gap evidence, Gap Analyst adds complaints and missing features (M8+M6). | State machine test covers steps 1-4. | test | implemented |
 | DSC-002 | Desc p3 §3.1 Fig.2 | mandatory | Skeptic argues against each idea with evidence; Critic keeps only objections backed by evidence. | Unsupported objections are dropped in tests. | test | implemented |
@@ -171,15 +171,15 @@ Generated from `docs/requirements/requirements.json`. Do not edit by hand. 130 r
 | API-010 | Guide p3 §3 | mandatory | M11 POST /verdict and /whatif take six scores, profile, config and return verdict JSON. | Contract test. | contract | implemented |
 | TUN-001 | Guide p7 §10 | mandatory | Human labelled set of ideas with profiles and human verdicts incl. clear GO, clear NO-GO, borderline and thin-evidence cases; note who labelled what (ideally independently then resolved). | Dataset with annotators exists. | inspection | implemented |
 | TUN-002 | Guide p7 §10 | mandatory | Labelled set used only for tuning and measuring, never for training the scoring model. | Leakage test passes. | test | implemented |
-| TUN-003 | Guide p7 §10 | mandatory | Run system on every labelled idea and build a confusion matrix against human verdicts. | Matrix from real runs. | eval | unimplemented |
-| TUN-004 | Guide p7 §10 | mandatory | Tune T_go, T_no, floors and weights; report GO-on-human-NO-GO error separately. | Separate error reported. | eval | unimplemented |
-| TUN-005 | Guide p7 §10 | mandatory | Final values in ConfigMap; before and after matrices in report; avoid overfitting. | Both matrices; generalisation check described. | inspection | unimplemented |
+| TUN-003 | Guide p7 §10 | mandatory | Run system on every labelled idea and build a confusion matrix against human verdicts. | Matrix from real runs. | eval | implemented |
+| TUN-004 | Guide p7 §10 | mandatory | Tune T_go, T_no, floors and weights; report GO-on-human-NO-GO error separately. | Separate error reported. | eval | implemented |
+| TUN-005 | Guide p7 §10 | mandatory | Final values in ConfigMap; before and after matrices in report; avoid overfitting. | Both matrices; generalisation check described. | inspection | in_progress |
 
 ## M12
 
 | ID | Source | Level | Requirement | Acceptance | Verify by | Status |
 |---|---|---|---|---|---|---|
-| USR-008 | Desc p2 §2 U8 | mandatory | U8: Press Challenge on a claim; the critic re-checks it against its evidence and defends or removes it. | Challenged claim is defended or removed with reason. | e2e | in_progress |
+| USR-008 | Desc p2 §2 U8 | mandatory | U8: Press Challenge on a claim; the critic re-checks it against its evidence and defends or removes it. | Challenged claim is defended or removed with reason. | e2e | implemented |
 | M12-001 | Desc p4 §4 | mandatory | M12 stops unsupported claims and manipulation with claim check against evidence. | Unsupported claim rejected. | test | implemented |
 | M12-004 | Desc p4 §4 | mandatory | Approval required above budget. | Over-budget action waits for approval. | test | implemented |
 | API-011 | Guide p3 §3 | mandatory | M12 POST /check takes claims with evidence ids and returns, per claim, whether it is supported. | Contract test. | contract | implemented |
@@ -189,7 +189,7 @@ Generated from `docs/requirements/requirements.json`. Do not edit by hand. 130 r
 | ID | Source | Level | Requirement | Acceptance | Verify by | Status |
 |---|---|---|---|---|---|---|
 | M13-001 | Desc p4 §4 | mandatory | Tracing per run. | Run trace retrievable by id. | test | implemented |
-| M13-002 | Desc p4 §4 | mandatory | Budgets. | Budget limits enforced. | test | in_progress |
+| M13-002 | Desc p4 §4 | mandatory | Budgets. | Budget limits enforced. | test | implemented |
 | M13-003 | Desc p4 §4 | mandatory | Prompt and rubric registry. | Versions recorded per verdict. | test | implemented |
 | M13-004 | Desc p4 §4 | mandatory | Evaluation harness. | Harness runs and stores results. | eval | implemented |
 | M13-005 | Desc p4 §4 | mandatory | Drift reports. | Report generated after ingestion. | test | implemented |
@@ -197,9 +197,9 @@ Generated from `docs/requirements/requirements.json`. Do not edit by hand. 130 r
 | DBS-003 | Guide p1 §2 Fig.1 | mandatory | Files on volumes: traces/*.jsonl, prompts/ and rubrics/ versioned in git, eval/results/*.json; Redis only holds cache entries with TTL. | Layout implemented; Redis TTL set. | inspection | in_progress |
 | SCH-006 | Guide p2 §2.3 | mandatory | Trace record per step with run_id, step_id, parent_step, agent, kind, tool, input, output, tokens, cost_usd, latency_ms, retries, model, cache_hit, error, ts. | Schema contains all fields. | contract | implemented |
 | API-012 | Guide p3 §3 | mandatory | M13 POST /trace and GET /runs/{id}/trace write and read traces. | Contract test. | contract | implemented |
-| OPS-001 | Guide p4 §7 | mandatory | Every agent step, tool call and model call writes a trace record under one run id. | Completeness test. | test | in_progress |
-| OPS-002 | Guide p4 §7 | mandatory | A replay command re-runs a stored run using recorded tool results. | Replay reproduces decisions. | test | in_progress |
-| OPS-003 | Guide p4 §7 | mandatory | Caps on tokens, pages, steps and cost per run enforced in orchestrator and tool layer; over budget stops or asks. | Each cap tested. | test | in_progress |
+| OPS-001 | Guide p4 §7 | mandatory | Every agent step, tool call and model call writes a trace record under one run id. | Completeness test. | test | implemented |
+| OPS-002 | Guide p4 §7 | mandatory | A replay command re-runs a stored run using recorded tool results. | Replay reproduces decisions. | test | implemented |
+| OPS-003 | Guide p4 §7 | mandatory | Caps on tokens, pages, steps and cost per run enforced in orchestrator and tool layer; over budget stops or asks. | Each cap tested. | test | implemented |
 | OPS-004 | Guide p5 §7 | mandatory | Prompts and rubrics are versioned files; each verdict records versions; a change means a new version and a new evaluation. | Version bump triggers evaluation. | ci | in_progress |
 | OPS-005 | Guide p5 §7 | mandatory | Evaluation harness scores verdicts on labelled ideas (agreement, confusion matrix) and checks tools used, evidence cited, budget kept, injection resisted. | Report includes all checks. | eval | implemented |
 | OPS-007 | Guide p5 §7 | mandatory | After each ingestion report data freshness, niche coverage and verdict distribution shift. | Drift report generated. | test | implemented |

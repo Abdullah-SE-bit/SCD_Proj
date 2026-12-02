@@ -9,5 +9,6 @@ resources:
   - apps.yaml
   - jobs.yaml
   - model.yaml
+  - autoscaler.yaml
   - ingress.yaml
   - ingress-controller.yaml

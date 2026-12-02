@@ -231,3 +231,20 @@
 
 ## P06.04: recorded done (2026-12-01)
 - Merged by PR 295 with 21 checks (docs/evidence/phase6/P06.04-merged.txt). The evaluation tests pass on dev.
+
+## P07: gate passed (2026-12-01)
+- One live Discover run: 3 ranked gap-based ideas with cards (one GO, two INSUFFICIENT_EVIDENCE), 827 s, 51,577 hosted tokens (docs/evidence/phase7/gate-demo.txt).
+- model-server was OOMKilled once during the nightly evaluation (limit 2500Mi): P10.01 sets its cache and limit.
+- M07-002 and GEN-001 stay in_progress.
+
+## P09 gate recorded
+P09 gate recorded done on docs/P09-gate. Matrices unchanged because DDR-004 keeps T_go 70, T_no 50, floor 1.5. DDR-004 still awaits both members' review (said so in the evidence). Next for me: P10.01 (measured limits, HPA, load test, rollout/rollback captures). P10.02 and P10.03 are unblocked for Demidoga once this merges.
+
+## P10.01 measured limits, autoscaler, load test
+P10.01 done on feat/P10.01-measured-limits (PR to follow). Live cluster runs the new manifests with images 82a54b8. Gateway scaled 1 to 4 under /health load (51,703 of 51,704 ok). Model server held 1,938 MiB after 8 real calls (limit 2,500 MiB), no restart. SUB-006 stays in progress: the captures are text; screenshots are for P10.03. Failed CronJob pods (scouts, ingestion, drift) from earlier days are still listed; not investigated here.
+
+## P10.04 contribution table and viva notes
+P10.04 in_review: ContributionTable.md (155 vs 145 commits, 52/48 not the planned 65/35, stated plainly) and VivaNotes.md. Unsigned: roll numbers, hours and both signatures are the members' (SUB-010 and COL-003 stay in_progress). Both accounts have push access.
+
+## Rendered captures for the screenshot register
+Screenshot register: pods, rollout-rollback, netpol, load test, retrieval, ft-compare are rendered images (labelled as renderings). Still missing real screen grabs: protected-main, pr-required-checks, merge-conflict, actions-green/fail (GitHub login), ui-discover (token cap), ui-v2.

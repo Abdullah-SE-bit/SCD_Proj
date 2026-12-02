@@ -1,6 +1,72 @@
 # Handoff: secondary (Demidoga)
 
-## Current: P06 gate (2026-12-01, about 17:00 UTC)
+## Current: P10 gate evidence (no status file) (2026-12-02)
+- [Gate record](../evidence/phase10/gate-demo.txt): what exists, the open human items (signatures, roll numbers, hours,
+  reviews, login-only screenshots, GCR submission, main approval) and the final requirements pass (nine requirements
+  implemented).
+- Not done: gate claim is refused while P10.03 and P10.04 are in_review, so no status file is recorded for P10 (task-policy refuses it as well).
+- ui-discover and ui-v2 are not captured (token cap resets 00:00 UTC).
+
+## Earlier: P10.03 stale rows and READMEs fixed (2026-12-02)
+- SubmissionChecklist rows 2 to 10 now state what is on dev (Dockerfiles, workflow, Jenkinsfile, manifests, fine-tuning,
+  rubrics, evaluation sets); row 10 says the start commands have not been run on a fresh machine.
+- The stale statements in the root README and the READMEs of profile, kb, gateway, ingestion, config and eval were
+  checked against the manifests, but those files are outside P10.03's scope (`docs/**`); the list with the verified
+  rewording is in the shared notes folder for a task that owns them.
+- Still open (unchanged): screenshots listed in PR 308, fresh-machine start, members' signatures and reviews.
+- Not changed: the three `tests/*/README.md` files, `k8s/README.md` job list and `KnownLimitations.md` heading.
+
+## Earlier: P10.03 report draft and screenshots (2026-12-02)
+- [Report draft](../submission/report/Report-draft.pdf): 5 pages of text (limit 10) in the eight sections of
+  ReportOutline, then the screenshots. Every number comes from a file in `docs/evidence/`; the measurement section
+  uses the P10.01 records.
+- Screenshots added from the live app with a throw-away account: profile, verdict card (PIVOT), challenge,
+  INSUFFICIENT EVIDENCE, trace, version list. Still missing: Discover results (the daily hosted-token cap resets
+  at 00:00 UTC), what-if version 2 judged (the run was cut by a redeploy; version 3 exists, not judged), pods,
+  rollout, rollback and netpol screens (only text captures in P10.01), protected-main, pr-required-checks,
+  actions-green/fail and merge-conflict (need a signed-in GitHub session).
+- Not done: the signed contribution table and the members' review of the report and DDR-004 (human); stale READMEs
+  outside `docs/**` (listed in the shared notes folder). P10.03 is not marked done: it needs the human signatures.
+
+## Earlier: P10.02 merge conflict resolved (2026-12-02)
+- PR 305 (first edit) merged; PR 306 (second edit of the same line) then conflicted in ReportOutline.md, this handoff and
+  the AI log ([state read from GitHub](../evidence/phase10/P10.02a-conflict.txt)).
+- Resolved by merging origin/dev into the second branch: the line keeps both edits; both log rows kept.
+- The public browser view does not show GitHub's merge box, so no conflict screenshot exists yet; a signed-in member
+  has to take it from the PR page if the checklist needs one.
+- Done by the Claude session under the Demidoga account (SUB-005).
+
+## Earlier: P10.02 merge conflict exercise, first edit (2026-12-02)
+- Branch `docs/P10.02-conflict-a` changes the last line of `docs/submission/ReportOutline.md`; branch
+  `docs/P10.02-conflict-b` (same base) changes the same line differently. Whichever merges second conflicts.
+- Done by the Claude session under the Demidoga account, not typed by hand; recorded as such (SUB-005).
+- Next: merge this PR, show the conflict on the second PR, resolve and merge it.
+
+## Earlier: P09.02 matrices and tuning (2026-12-01, about 19:15 UTC)
+- [Before matrices](../evidence/phase9/P09.02a-before.txt) from the two real runs: agreement 5 and 6 of 24, false GO
+  0 of 6.
+- [Tuning](../evidence/phase9/P09.02-matrices.txt), replayed offline on the recorded scores: the best candidates reach
+  6 and 8 of 24 only with the floor at 0. [DDR-004](../decisions/DDR-004-verdict-values-kept.md) keeps the starting
+  values, so the after matrices equal the before ones. Both members still have to review that decision.
+- TUN-005 stays in_progress until the report holds both matrices (P10.03).
+- Next: P09 gate (primary), then P10.
+
+## Earlier: P08 gate (2026-12-01, about 18:55 UTC)
+- [Gate demonstration](../evidence/phase8/gate-demo.txt): 28 verdict decisions of the 24 nightly runs replayed, all
+  the same; dashboard rendered; both stored drift reports; 10 behaviour tests passed.
+- Open for P10.01: the last scheduled drift job failed (agentops refused the connection after a restart); the tool
+  layer's cache has no hit in 1,522 lookups.
+- Next: P09.02, matrices from the two real evaluation runs, tuning replayed offline.
+
+## Earlier: P08.02 done, nightly run shown (2026-12-01, about 18:25 UTC)
+- [Nightly run](../evidence/phase8/P08.02-nightly-run.txt) from Jenkins' timer: 24 of 24 scored, agreement 6 of 24,
+  false GO 0 of 6, one GO. 55 scores from the served model, 63 from the hosted fallback, 164,158 hosted tokens.
+- Findings for M10 and P10.01: the model server was OOMKilled once; no score of v010 to v018 came from it.
+- The timer's time was changed on a demonstration branch (`test/P08.02-timer-demo`, not to be merged).
+- Jenkins is stopped; keep the container `scd-registry` running, the deployments pull images from it.
+- Next: P08 gate (after the P07 gate), then P09.02 from the stored reports.
+
+## Earlier: P06 gate (2026-12-01, about 17:00 UTC)
 - [Demonstration](../evidence/phase6/gate-demo.txt): comparison table of the three models, and scoring served locally.
 - Live at 16:54 UTC: 25 score requests, 5 fell back to the hosted model after the 130 s limit.
 - `scd.py all` not run locally (the evaluation shares the CPU); CI checks of the gate pull request stand for it.

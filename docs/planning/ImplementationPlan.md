@@ -726,7 +726,7 @@ Survivors validated and ranked.
 
 All Phase 7 tasks merged and demonstrated.
 
-- Module M14; owner `Abdullah-SE-bit`; reviewer `Demidoga`; complexity S; status not done
+- Module M14; owner `Abdullah-SE-bit`; reviewer `Demidoga`; complexity S; status done
 - Depends on: P06, P07.01, P07.02, P07.03
 - Requirements: USR-011
 - File scope: `docs/**`, `harness/task-registry/status/**`
@@ -762,7 +762,7 @@ Recorded responses: invalid JSON, timeout, empty source, poisoned page.
 
 Harness as Job, drift reports, dashboard metrics.
 
-- Module M13; owner `Demidoga`; reviewer `Abdullah-SE-bit`; complexity L; status not done
+- Module M13; owner `Demidoga`; reviewer `Abdullah-SE-bit`; complexity L; status done
 - Depends on: P05.05, P09.01
 - Requirements: M13-004, M13-005, M13-006, OPS-005, OPS-006, OPS-007, OPS-008
 - File scope: `jobs/evaluation/**`, `services/agentops/**`, `services/ui/**`, `k8s/**`, `Jenkinsfile`
@@ -778,7 +778,7 @@ Harness as Job, drift reports, dashboard metrics.
 
 All Phase 8 tasks merged and demonstrated.
 
-- Module M14; owner `Demidoga`; reviewer `Abdullah-SE-bit`; complexity S; status not done
+- Module M14; owner `Demidoga`; reviewer `Abdullah-SE-bit`; complexity S; status done
 - Depends on: P07, P08.01, P08.02
 - Requirements: OPS-009
 - File scope: `docs/**`, `harness/task-registry/status/**`
@@ -814,7 +814,7 @@ Both students label independently, resolve differences, record annotators.
 
 Confusion matrix before and after; separate false-GO error.
 
-- Module M11; owner `Demidoga`; reviewer `Abdullah-SE-bit`; complexity M; status not done
+- Module M11; owner `Demidoga`; reviewer `Abdullah-SE-bit`; complexity M; status done
 - Depends on: P08, P09.01
 - Requirements: TUN-003, TUN-004, TUN-005
 - File scope: `eval/verdict/**`, `config/**`, `k8s/**`, `docs/**`
@@ -830,7 +830,7 @@ Confusion matrix before and after; separate false-GO error.
 
 All Phase 9 tasks merged and demonstrated.
 
-- Module M14; owner `Abdullah-SE-bit`; reviewer `Demidoga`; complexity S; status not done
+- Module M14; owner `Abdullah-SE-bit`; reviewer `Demidoga`; complexity S; status done
 - Depends on: P08, P09.01, P09.02
 - Requirements: OPS-005
 - File scope: `docs/**`, `harness/task-registry/status/**`
@@ -850,7 +850,7 @@ Demonstrable result: Rollout, rollback, NetworkPolicy test, report and screensho
 
 kubectl top measurements, HPA, rollout, rollback, pods.
 
-- Module M14; owner `Abdullah-SE-bit`; reviewer `Demidoga`; complexity M; status not done
+- Module M14; owner `Abdullah-SE-bit`; reviewer `Demidoga`; complexity M; status done
 - Depends on: P09
 - Requirements: K8S-004, K8S-006, M14-005, M11-003, SUB-006
 - File scope: `k8s/**`, `docs/**`, `scripts/**`
@@ -866,7 +866,7 @@ kubectl top measurements, HPA, rollout, rollback, pods.
 
 Two branches edit the same lines; resolve in a PR.
 
-- Module M14; owner `Demidoga`; reviewer `Abdullah-SE-bit`; complexity S; status not done
+- Module M14; owner `Demidoga`; reviewer `Abdullah-SE-bit`; complexity S; status done
 - Depends on: P09
 - Requirements: GIT-004, GIT-003, SUB-005
 - File scope: `docs/**`

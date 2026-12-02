@@ -1,0 +1,13 @@
+# network policies
+NAME                     POD-SELECTOR     AGE
+allow-dns                <none>           3d12h
+allow-tools-internet     app=tools        3d12h
+allow-ui-to-api          app=ui           3d12h
+allow-within-namespace   app notin (ui)   3d12h
+default-deny-egress      <none>           3d12h
+
+{"status": "ok", "service": "gateway"} <- ui to gateway
+wget: download timed out
+ <- ui to kb (should fail)
+command terminated with exit code 1
+(the last command above: scorer pod to https://example.com, blocked by default-deny egress, exit 1)

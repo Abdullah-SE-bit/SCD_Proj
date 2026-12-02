@@ -258,3 +258,6 @@ P10.04 done. Contribution table carries roll numbers, hours and signatures enter
 ## ui-discover screenshot
 ui-discover.png captured from a real run on the cluster. Still without an image: ui-v2 and the GitHub-login pages (protected-main, pr-required-checks, merge-conflict, actions-green/fail). Docker Desktop and the kind node had stopped after a restart and were started again.
 The members added protected-main.png themselves (their own capture); it is in this PR with their register edit.
+
+## Merge-conflict and green-run screenshots
+merge-conflict.png and actions-green.png are the members' own captures. Demo PR 317 (conflict plus failing lint) exists only for the members' screenshots and is to be deleted by them; never merge it. Still without an image: pr-required-checks.png, actions-fail.png (members taking them from PR 317).

@@ -1,6 +1,11 @@
 # Handoff: secondary (Demidoga)
 
-## Current: P10 gate evidence (no status file) (2026-12-02)
+## Current: P10.03 checked, stays in_review (2026-12-02)
+- SubmissionChecklist rows checked against dev. Rows without full evidence: 10 (README fresh-machine start: not run; the
+  smoke test passed on the live cluster) and 14 (DDR-004 awaits both members' review). Report approved by Abdullah only.
+- All screenshot rows are captured (PRs 315, 318, 320). P10.03 therefore stays in_review and the P10 gate is not claimed.
+
+## Earlier: P10 gate evidence (no status file) (2026-12-02)
 - [Gate record](../evidence/phase10/gate-demo.txt): what exists, the open human items (signatures, roll numbers, hours,
   reviews, login-only screenshots, GCR submission, main approval) and the final requirements pass (nine requirements
   implemented).

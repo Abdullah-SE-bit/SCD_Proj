@@ -5,10 +5,10 @@ Each needs a one-line caption. Capture only real results; store under `docs/evid
 | File                   | Caption subject                                                                                                           | Task   | Captured      |
 | ---------------------- | ------------------------------------------------------------------------------------------------------------------------- | ------ | ------------- |
 | protected-main.png     | Protected main                                                                                                            | P00.02 | yes           |
-| pr-required-checks.png | Pull request with required checks                                                                                         | P00.02 | no            |
+| pr-required-checks.png | Pull request with required checks                                                                                         | P00.02 | yes           |
 | merge-conflict.png     | Merge-conflict pull request                                                                                               | P10.02 | yes           |
 | actions-green.png      | Green GitHub Actions run                                                                                                  | P00.05 | yes           |
-| actions-fail.png       | Failing GitHub Actions run                                                                                                | P00.05 | no            |
+| actions-fail.png       | Failing GitHub Actions run                                                                                                | P00.05 | yes           |
 | jenkins-green.png      | Green Jenkins run                                                                                                         | P01.05 | yes           |
 | jenkins-fail.png       | Failing Jenkins run                                                                                                       | P01.05 | yes           |
 | pods.png               | All pods running (rendering of the captured kubectl output, not a screen grab)                                            | P10.01 | yes, rendered |
@@ -19,7 +19,7 @@ Each needs a one-line caption. Capture only real results; store under `docs/evid
 | ui-discover.png        | Discover results (live run, 2026-12-02: 2 ideas, both INSUFFICIENT EVIDENCE)                                              | P07.03 | yes           |
 | ui-card.png            | Verdict card                                                                                                              | P05.04 | yes           |
 | ui-challenge.png       | Challenge                                                                                                                 | P05.04 | yes           |
-| ui-v2.png              | What-if version 2                                                                                                         | P05.04 | no            |
+| ui-v2.png              | What-if version 2 (live: 10 to 20 hours per week moved PIVOT 69 to GO 70)                                                                                                         | P05.04 | yes           |
 | ui-insufficient.png    | INSUFFICIENT EVIDENCE                                                                                                     | P05.04 | yes           |
 | trace.png              | A trace                                                                                                                   | P05.05 | yes           |
 | dashboard.png          | Dashboard                                                                                                                 | P08.02 | yes           |

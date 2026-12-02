@@ -1,6 +1,7 @@
 Title: The starting verdict values are kept after tuning
 
-Status: Proposed by Claude Code in P09.02; awaiting review by both members.
+Status: Proposed by Claude Code in P09.02. Accepted by Abdullah Adnan (account Abdullah-SE-bit) in chat on 2026-12-02;
+awaiting Asad Ahmad (account Demidoga).
 
 Context: TUN-004 asks to tune T_go, T_no, the floor and the weights on the human labels and to report GO on a human
 NO-GO separately; TUN-005 asks for the final values in the ConfigMap, both matrices, and no overfitting. The data are
@@ -28,4 +29,4 @@ is mainly upstream of these values: missing risk scores and the evidence gate de
 verdicts. Changing those rules was not part of this tuning.
 
 AI use: Claude Code wrote the script, ran it and drafted this record. The labels are the members'; no AI wrote,
-suggested or checked a verdict. The members have not yet reviewed the decision.
+suggested or checked a verdict. Abdullah Adnan accepted it on 2026-12-02; Asad Ahmad has not yet reviewed it.

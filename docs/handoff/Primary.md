@@ -267,3 +267,6 @@ All GitHub-page screenshots are in (protected-main, pr-required-checks, merge-co
 
 ## ui-v2 screenshot
 ui-v2.png captured from a real run. Screenshot register is now complete. The port-forward on 8080 and the test account on the local cluster are still there.
+
+## Fresh-start README check, DDR-004 acceptance
+Fresh-start check done and recorded with its failures stated. README corrected. DDR-004: accepted by Abdullah, awaiting Asad. Not run: ingestion/scouts on the fresh cluster, another machine. The working cluster idea-validator was paused for the test and is running again; the test cluster is deleted.

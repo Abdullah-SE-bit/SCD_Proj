@@ -1,7 +1,8 @@
 # Contribution table
 
-Template from Guide 11.2, filled from the real history on 2026-12-02 (`origin/dev`). **Not signed.** Roll numbers,
-hours and signatures are the members' to fill in by hand; nothing below was invented for them.
+Template from Guide 11.2, filled from the real history on 2026-12-02 (`origin/dev`). **Not signed.** Roll numbers
+were given by the members on 2026-12-02. Hours and signatures are theirs to fill in by hand; nothing below was invented
+for them.
 
 How the figures were taken (run from the repository root):
 
@@ -17,7 +18,7 @@ below therefore count commits made under each account, not hours a member typed.
 training, typed the human labels (evaluation rows and the 24 verdict ideas) and approve the promotions into `main`.
 The Phase 0 foundation was written by AI and is not counted as manual work by either member.
 
-| Area | Member 1: Abdullah Adnan, roll no. ____ | Member 2: Asad Ahmed, roll no. ____ |
+| Area | Member 1: Abdullah Adnan, roll no. 24I-3020 | Member 2: Asad Ahmad, roll no. 24I-3057 |
 |---|---|---|
 | Account | `Abdullah-SE-bit` | `Demidoga` |
 | Non-merge commits on `dev` | 155 (51.7 %) | 145 (48.3 %) |
@@ -32,6 +33,6 @@ Notes for the reader:
 - The planned split was 65 % / 35 %; the real split on `dev` is 52 % / 48 %, because the two sessions took tasks as
   they became unblocked, not as the ownership table assigned them. That table is a plan, not a record; the registry's
   status files and `git log` are the record.
-- `Abdullah-SE-bit` and `Demidoga` are the GitHub accounts of Abdullah Adnan and Asad Ahmed. Each member must be able to
+- `Abdullah-SE-bit` and `Demidoga` are the GitHub accounts of Abdullah Adnan and Asad Ahmad (the git author name of that account reads "Asad Ahmed"). Each member must be able to
   explain every module in the viva (COL-003); see `VivaNotes.md`.
 - Commit counts and line counts measure activity, not quality or effort, and they include generated records.

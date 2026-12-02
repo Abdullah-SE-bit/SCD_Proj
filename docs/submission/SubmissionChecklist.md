@@ -11,7 +11,7 @@
 | 7 | Fine-tuning data and scripts | M10T-001 | P06 | `jobs/finetune/` (data, scripts, notebooks, tests) |
 | 8 | Rubrics | RUB-001 | P03.03 | `rubrics/`: six dimension files and a test |
 | 9 | Evaluation sets | TUN-001, M06-006 | P04.05, P09.01 | 20 retrieval queries and 24 joint verdict labels, with scoring and behaviour sets under `eval/` |
-| 10 | README that starts the system | SET-004 | P01.04 | fresh clone followed on 2026-12-02 ([record](../evidence/phase10/P10.03c-fresh-start.txt)): works to the ingress and login once the model is imported; smoke test fails at the knowledge base search until ingestion has run; README corrected; not tried on another machine |
+| 10 | README that starts the system | SET-004 | P01.04 | fresh clone followed on 2026-12-02 ([record](../evidence/phase10/P10.03c-fresh-start.txt)): works to the ingress and login once the model is imported; smoke test fails at the knowledge base search until ingestion has run; README correction proposed to the P10.03 owner; not tried on another machine |
 | 11 | Report PDF, 10 pages max | SUB-003, SUB-004 | P10.03 | draft in docs/submission/report (5 pages, screenshots after); approved by Abdullah Adnan only (issue 195); final export and GCR submission stay with the members |
 | 12 | Screenshots | SUB-005..008 | various | see ScreenshotChecklist |
 | 13 | AI-usage log | SUB-009 | every PR | maintained in every pull request |

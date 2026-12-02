@@ -24,8 +24,8 @@ Not run: the ingestion and scout jobs on the fresh cluster (they need the keys i
 Discover run on the fresh cluster, and a check on a different machine or operating system.
 
 Conclusion: the README steps work up to the ingress and login on a fresh cluster once the model is imported; without the
-model import and the ingestion jobs the stated sequence does not end in a passing smoke test. The README was corrected
-(model import step, smoke test expectation) in the same pull request as this record.
+model import and the ingestion jobs the stated sequence does not end in a passing smoke test. The README correction (model import step, smoke-test expectation)
+is proposed to the owner of P10.03, because README.md is outside P10.04's file scope.
 
 --- output of step 2 (first run, last lines) ---
 deployment "critic" successfully rolled out

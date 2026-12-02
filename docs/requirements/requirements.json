@@ -13,8 +13,10 @@
    "acceptance": "Niche map with trend series is built from collected public-source cards.",
    "verification": "e2e",
    "depends_on": [],
-   "status": "in_progress",
-   "evidence": []
+   "status": "implemented",
+   "evidence": [
+     "docs/evidence/phase7/niche-map.txt"
+    ]
   },
   {
    "id": "GEN-002",
@@ -357,8 +359,11 @@
    "acceptance": "Challenged claim is defended or removed with reason.",
    "verification": "e2e",
    "depends_on": [],
-   "status": "in_progress",
-   "evidence": []
+   "status": "implemented",
+   "evidence": [
+     "tests/integration/test_challenge_and_approval.py",
+     "docs/evidence/screenshots/ui-challenge.png"
+    ]
   },
   {
    "id": "USR-009",
@@ -689,8 +694,10 @@
    "acceptance": "Trace shows the order and cost.",
    "verification": "test",
    "depends_on": [],
-   "status": "in_progress",
-   "evidence": []
+   "status": "implemented",
+   "evidence": [
+     "docs/evidence/screenshots/trace.png"
+    ]
   },
   {
    "id": "VAL-006",
@@ -873,8 +880,10 @@
    "acceptance": "State transitions unit-tested.",
    "verification": "unit",
    "depends_on": [],
-   "status": "in_progress",
-   "evidence": []
+   "status": "implemented",
+   "evidence": [
+     "services/orchestrator/test_orchestrator_machine.py"
+    ]
   },
   {
    "id": "M03-002",
@@ -1608,8 +1617,10 @@
    "acceptance": "Disallowed input blocked.",
    "verification": "security-test",
    "depends_on": [],
-   "status": "in_progress",
-   "evidence": []
+   "status": "implemented",
+   "evidence": [
+     "tests/security/test_critic_guards.py"
+    ]
   },
   {
    "id": "M12-004",
@@ -1659,8 +1670,11 @@
    "acceptance": "Budget limits enforced.",
    "verification": "test",
    "depends_on": [],
-   "status": "in_progress",
-   "evidence": []
+   "status": "implemented",
+   "evidence": [
+     "services/orchestrator/test_orchestrator_budget.py",
+     "services/tools/test_tools_llm.py"
+    ]
   },
   {
    "id": "M13-003",
@@ -2904,8 +2918,10 @@
    "acceptance": "Example file has no values.",
    "verification": "ci",
    "depends_on": [],
-   "status": "in_progress",
-   "evidence": []
+   "status": "implemented",
+   "evidence": [
+     ".env.example"
+    ]
   },
   {
    "id": "SET-004",
@@ -3301,8 +3317,10 @@
    "acceptance": "Completeness test.",
    "verification": "test",
    "depends_on": [],
-   "status": "in_progress",
-   "evidence": []
+   "status": "implemented",
+   "evidence": [
+     "tests/unit/test_trace_wiring.py"
+    ]
   },
   {
    "id": "OPS-002",
@@ -3316,8 +3334,10 @@
    "acceptance": "Replay reproduces decisions.",
    "verification": "test",
    "depends_on": [],
-   "status": "in_progress",
-   "evidence": []
+   "status": "implemented",
+   "evidence": [
+     "docs/evidence/phase8/gate-replay.txt"
+    ]
   },
   {
    "id": "OPS-003",
@@ -3331,8 +3351,12 @@
    "acceptance": "Each cap tested.",
    "verification": "test",
    "depends_on": [],
-   "status": "in_progress",
-   "evidence": []
+   "status": "implemented",
+   "evidence": [
+     "services/orchestrator/test_orchestrator_budget.py",
+     "services/orchestrator/test_orchestrator_tokens.py",
+     "services/tools/test_tools_llm.py"
+    ]
   },
   {
    "id": "OPS-004",

@@ -1,6 +1,6 @@
 # Contribution table
 
-Template from Guide 11.2, filled from the real history on 2026-12-02 (`origin/dev`). **Not signed.** Roll numbers,
+DEMO EDIT for a screenshot of a merge conflict: this line is changed on both sides. **Not signed.** Roll numbers,
 hours and signatures are the members' to fill in by hand; nothing below was invented for them.
 
 How the figures were taken (run from the repository root):

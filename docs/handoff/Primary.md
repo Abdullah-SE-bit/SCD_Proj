@@ -251,3 +251,6 @@ Screenshot register: pods, rollout-rollback, netpol, load test, retrieval, ft-co
 
 ## Roll numbers in the contribution table
 ContributionTable.md now has both roll numbers. Still blank and the members' own: hours and both signatures (SUB-010 stays in_progress, P10.04 stays in_review).
+
+## P10.04 done: table signed by the members
+P10.04 done. Contribution table carries roll numbers, hours and signatures entered by the members (not AI). SUB-010 implemented. The P10 gate (issue 202) can now be claimed once P10.03 is done.

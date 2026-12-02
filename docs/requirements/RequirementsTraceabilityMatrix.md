@@ -138,7 +138,7 @@ Generated. Source requirement → module → phase → task → test → evidenc
 | SUB-007 | Description p6 | M1 | P10 | P10.03 | evidence | none yet | unimplemented |
 | SUB-008 | Description p6 | M13 | P10 | P10.03 | evidence | none yet | unimplemented |
 | SUB-009 | Description p6 | M14 | P10 | P10.03 | inspection | none yet | unimplemented |
-| SUB-010 | Description p6 | M14 | P10 | P10.04 | inspection | docs/submission/ContributionTable.md | in_progress |
+| SUB-010 | Description p6 | M14 | P10 | P10.04 | inspection | docs/submission/ContributionTable.md | implemented |
 | IFC-001 | Guide p1 | M14 | P00 | P00.01 | contract | none yet | unimplemented |
 | IFC-002 | Guide p1 | M14 | P00, P02 | P00.03, P02 | contract | none yet | unimplemented |
 | DBS-001 | Guide p1 | M2 | P02 | P02.01 | integration | docs/evidence/phase2/m2-migrations.txt, contracts/database/entities.md | implemented |

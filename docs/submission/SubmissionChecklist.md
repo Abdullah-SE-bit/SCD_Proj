@@ -2,7 +2,7 @@
 
 | # | Item | Requirement | Task | State |
 |---|---|---|---|---|
-| 1 | GitHub link opens for markers | SUB-002 | P10.04 | not verified |
+| 1 | GitHub link opens for markers | SUB-002 | P10.04 | repository page answered 200 without signing in (2026-12-02); the members confirm the link they submit |
 | 2 | Source code | SUB-001 | all | on dev; the final promotion to main waits for the other account's approval |
 | 3 | Dockerfiles | DKR-001 | P01.02 | 18 Dockerfiles on dev; docker-build and image-scan run in CI |
 | 4 | Workflows | M14-002 | P00.05 | `.github/workflows/pr-checks.yml` runs the required checks on every pull request |
@@ -11,11 +11,19 @@
 | 7 | Fine-tuning data and scripts | M10T-001 | P06 | `jobs/finetune/` (data, scripts, notebooks, tests) |
 | 8 | Rubrics | RUB-001 | P03.03 | `rubrics/`: six dimension files and a test |
 | 9 | Evaluation sets | TUN-001, M06-006 | P04.05, P09.01 | 20 retrieval queries and 24 joint verdict labels, with scoring and behaviour sets under `eval/` |
-| 10 | README that starts the system | SET-004 | P01.04 | written ("Start it on Kubernetes"); not yet run on a fresh machine |
-| 11 | Report PDF, 10 pages max | SUB-003, SUB-004 | P10.03 | draft in docs/submission/report (5 pages, screenshots after); members review and export |
+| 10 | README that starts the system | SET-004 | P01.04 | written ("Start it on Kubernetes"); checked on the live cluster, not on a fresh machine (see below) |
+| 11 | Report PDF, 10 pages max | SUB-003, SUB-004 | P10.03 | draft in docs/submission/report (5 pages, screenshots after); approved by Abdullah Adnan only (issue 195); final export and GCR submission stay with the members |
 | 12 | Screenshots | SUB-005..008 | various | see ScreenshotChecklist |
-| 13 | AI-usage log | SUB-009 | every PR | started |
+| 13 | AI-usage log | SUB-009 | every PR | maintained in every pull request |
 | 14 | 3+ decision records | DDR-001 | ongoing | 4 (DDR-001 to DDR-004); DDR-004 awaits both members' review |
 | 15 | Signed contribution table | SUB-010 | P10.04 | signed by both members (their own entries) |
 
 Submitted through GCR by the students.
+
+## Fresh-start check of the README (SET-004), 2026-12-02
+Could run: tool versions match the README (kind 0.33.0, kubectl 1.36, Docker 29); all four scripts and `.env.example`
+exist and pass `sh -n`; `scripts/smoke_test.sh` passed on the running cluster (14 services, databases, ingress, register
+and log in, knowledge base search).
+Could not run: `cluster_up.sh` and `deploy.sh` on a machine or cluster with nothing in it. That means deleting the
+working cluster (its data, the loaded images and the stored hosted-model key), so it was not done. SET-004 stays
+in_progress until someone runs the commands on a clean machine.

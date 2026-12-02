@@ -1,10 +1,12 @@
 {
- "status": "in_review",
- "pr": "https://github.com/Abdullah-SE-bit/SCD_Proj/pull/308",
+ "status": "done",
+ "pr": "https://github.com/Abdullah-SE-bit/SCD_Proj/pull/323",
  "evidence": [
   "docs/submission/report/Report-draft.pdf",
-  "docs/submission/ScreenshotChecklist.md",
   "docs/submission/SubmissionChecklist.md",
+  "docs/submission/ScreenshotChecklist.md",
+  "docs/evidence/phase10/P10.03c-fresh-start.txt",
+  "docs/evidence/phase10/gate-demo.txt",
   "docs/decisions/DDR-004-verdict-values-kept.md"
  ]
 }

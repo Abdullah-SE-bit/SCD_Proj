@@ -29,4 +29,4 @@ is mainly upstream of these values: missing risk scores and the evidence gate de
 verdicts. Changing those rules was not part of this tuning.
 
 AI use: Claude Code wrote the script, ran it and drafted this record. The labels are the members'; no AI wrote,
-suggested or checked a verdict. Abdullah Adnan accepted it on 2026-12-02; Asad Ahmad has not yet reviewed it.
+suggested or checked a verdict. Abdullah Adnan accepted it on 2026-12-02. Asad Ahmad accepted it on 2026-12-02, stated in chat to the Claude session working under his account (not typed into this file by him).

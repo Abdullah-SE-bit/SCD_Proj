@@ -3,14 +3,14 @@
 Course project (CS4032 Software Construction and Development). A student describes a project idea and gets a verdict
 (`GO`, `PIVOT`, `NO-GO` or `INSUFFICIENT_EVIDENCE`) with scores that link to the evidence they cite.
 
-**Status (2026-11-29).**
+**Status (2026-12-02).**
 
-| Works on the cluster | Not built or not finished |
+| Works on the cluster | Not finished or weak |
 |---|---|
-| Accounts, profile, history and comparison | Fine-tuned scoring model (P06); scores come from a hosted model |
-| Knowledge base of public project cards with search | A live check of the Discover workflow (P07.03) |
-| Validate: live progress, verdict card, challenge, what-if, budgets and approval | Evaluation on human-labelled ideas, drift reports and dashboard (P08, P09) |
-| Verdict engine, critic and input checks, tracing and replay, niche map, idea debate and Discover screen (live check pending) | Measured resources, autoscaling and the report (P10) |
+| Accounts, profile, history and comparison; knowledge base of public project cards with search | Agreement with the members' verdict labels is low: 5 of 24 and 6 of 24 ideas, no false GO (DDR-004) |
+| Validate: live progress, verdict card, challenge, what-if, budgets and approval; Discover from complaints in the data | The served model on CPU takes 20 to 35 s per score, so some scores fall back to the hosted model |
+| Fine-tuned scoring model served by llama.cpp, with hosted fallback; verdict engine, critic, tracing and replay | 29 of 237 requirements are unimplemented and 38 in progress ([requirements](docs/requirements/Requirements.md)) |
+| Evaluation job, drift report, dashboard; measured requests and limits, gateway autoscaler, rollout and rollback evidence | The report is a draft ([submission](docs/submission/)); the fresh-machine start of this README is checked in [SubmissionChecklist](docs/submission/SubmissionChecklist.md) |
 
 The hosted model's free quota limits how many runs a day can be scored; a run says so when it cannot reach the model.
 
@@ -27,11 +27,16 @@ The hosted model's free quota limits how many runs a day can be scored; a run sa
 Needs Docker (about 8 GB of memory), kind 0.33.0, kubectl, curl and git. Run from Git Bash on Windows.
 
 ```sh
-sh scripts/cluster_up.sh      # kind cluster "idea-validator" with Calico
+sh scripts/cluster_up.sh      # kind cluster "idea-validator" with Calico and metrics-server
+sh k8s/import_model.sh path/to/scorer-q4_k_m.gguf   # the fine-tuned model is not in git ([k8s](k8s/README.md))
 sh scripts/deploy.sh          # build, load and apply everything; generates the database password
 sh scripts/smoke_test.sh      # probes every service and the path through the ingress
 kubectl -n ingress port-forward svc/traefik 8080:80
 ```
+
+Import the model before `deploy.sh`, which waits for the model server. On a new cluster `smoke_test.sh` passes up to
+the login checks and fails at the knowledge base search until the ingestion job has loaded cards (fresh-start record:
+[P10.03c](docs/evidence/phase10/P10.03c-fresh-start.txt)).
 
 Then open <http://localhost:8080>. Scoring needs a hosted model key: put `HOSTED_LLM_API_KEY` and `HOSTED_LLM_MODEL`
 (a Groq model, for example `openai/gpt-oss-120b`) in `.env` (names in `.env.example`) and run

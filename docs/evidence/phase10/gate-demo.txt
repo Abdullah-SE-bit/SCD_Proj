@@ -27,7 +27,7 @@ Open items that are measurements or captures, not human-only
 - Stale READMEs outside docs/**: root README status, profile, kb, gateway, ingestion, config, eval, tests/*; the checked
   rewordings are in the primary's shared notes folder.
 
-Final requirements pass (this PR): ten requirements moved from in_progress to implemented, each with files that exist:
-OPS-001, OPS-002, OPS-003, M13-002, M03-001, M12-003, USR-008, VAL-005, SET-003, GEN-001.
-Left in_progress on purpose: FT-001, OPS-004, JNK-001, CIC-001, K8S-005, K8S-007, K8S-008, K8S-009, GEN-006, SET-004,
+Final requirements pass (this PR): nine requirements moved from in_progress to implemented, each with files that exist:
+OPS-001, OPS-002, OPS-003, M13-002, M03-001, M12-003, USR-008, VAL-005, SET-003.
+Left in_progress on purpose: GEN-001 (the harness unit test needs the first registry entry without evidence), FT-001, OPS-004, JNK-001, CIC-001, K8S-005, K8S-007, K8S-008, K8S-009, GEN-006, SET-004,
 M02-001, USR-001, USR-005, and those with reservations (USR-004, SCR-010, M01-001, ARC-006, DBS-003, TUN-005).

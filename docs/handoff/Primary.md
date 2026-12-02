@@ -261,3 +261,6 @@ The members added protected-main.png themselves (their own capture); it is in th
 
 ## Merge-conflict and green-run screenshots
 merge-conflict.png and actions-green.png are the members' own captures. Demo PR 317 (conflict plus failing lint) exists only for the members' screenshots and is to be deleted by them; never merge it. Still without an image: pr-required-checks.png, actions-fail.png (members taking them from PR 317).
+
+## actions-fail and pr-required-checks screenshots
+All GitHub-page screenshots are in (protected-main, pr-required-checks, merge-conflict, actions-green, actions-fail), taken by the members. Report approved by Abdullah Adnan in chat on 2026-12-02 (issue 195 closed); Asad's approval is his own. Only ui-v2 was still open.

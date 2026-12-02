@@ -5,10 +5,10 @@ Each needs a one-line caption. Capture only real results; store under `docs/evid
 | File                   | Caption subject                                                                                                           | Task   | Captured      |
 | ---------------------- | ------------------------------------------------------------------------------------------------------------------------- | ------ | ------------- |
 | protected-main.png     | Protected main                                                                                                            | P00.02 | yes           |
-| pr-required-checks.png | Pull request with required checks                                                                                         | P00.02 | no            |
+| pr-required-checks.png | Pull request with required checks                                                                                         | P00.02 | yes           |
 | merge-conflict.png     | Merge-conflict pull request                                                                                               | P10.02 | yes           |
 | actions-green.png      | Green GitHub Actions run                                                                                                  | P00.05 | yes           |
-| actions-fail.png       | Failing GitHub Actions run                                                                                                | P00.05 | no            |
+| actions-fail.png       | Failing GitHub Actions run                                                                                                | P00.05 | yes           |
 | jenkins-green.png      | Green Jenkins run                                                                                                         | P01.05 | yes           |
 | jenkins-fail.png       | Failing Jenkins run                                                                                                       | P01.05 | yes           |
 | pods.png               | All pods running (rendering of the captured kubectl output, not a screen grab)                                            | P10.01 | yes, rendered |

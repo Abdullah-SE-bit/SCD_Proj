@@ -25,7 +25,7 @@ The Phase 0 foundation was written by AI and is not counted as manual work by ei
 | Merged pull requests authored | 57 into `dev`, 4 into `main` | 58 into `dev`, 1 into `main` |
 | Modules owned (TaskOwnership, proposed D-08) | M2, M3, M4, M5, M8, M10, M10t, M11, M12, M13, M14 | M1, M2, M3, M6, M6i, M7, M9, M10t, M11, M13, M14 |
 | Pull requests reviewed | Pull requests into `dev` are merged without review (project rule). Into `main`: see the GitHub review list. | Same |
-| Approximate hours | ____ | ____ |
+| Approximate hours | DEMO 5 | DEMO 5 |
 | Signature | ____ | ____ |
 
 Notes for the reader:

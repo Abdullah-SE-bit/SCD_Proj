@@ -898,7 +898,7 @@ Two branches edit the same lines; resolve in a PR.
 
 Truthful table, signatures, both can explain system.
 
-- Module M14; owner `Abdullah-SE-bit`; reviewer `Demidoga`; complexity S; status not done
+- Module M14; owner `Abdullah-SE-bit`; reviewer `Demidoga`; complexity S; status done
 - Depends on: P10.03
 - Requirements: SUB-010, LOG-002, COL-001, COL-002, COL-003, SUB-002
 - File scope: `docs/**`

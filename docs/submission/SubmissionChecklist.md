@@ -16,6 +16,6 @@
 | 12 | Screenshots | SUB-005..008 | various | see ScreenshotChecklist |
 | 13 | AI-usage log | SUB-009 | every PR | started |
 | 14 | 3+ decision records | DDR-001 | ongoing | 4 (DDR-001 to DDR-004); DDR-004 awaits both members' review |
-| 15 | Signed contribution table | SUB-010 | P10.04 | unsigned |
+| 15 | Signed contribution table | SUB-010 | P10.04 | signed by both members (their own entries) |
 
 Submitted through GCR by the students.

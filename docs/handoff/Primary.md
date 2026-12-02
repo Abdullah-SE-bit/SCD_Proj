@@ -270,3 +270,6 @@ ui-v2.png captured from a real run. Screenshot register is now complete. The por
 
 ## Fresh-start README check, DDR-004 acceptance
 Fresh-start check done and recorded with its failures stated. README corrected. DDR-004: accepted by Abdullah, awaiting Asad. Not run: ingestion/scouts on the fresh cluster, another machine. The working cluster idea-validator was paused for the test and is running again; the test cluster is deleted.
+
+## Report rewritten, black and white (P10.04)
+The report prose was edited with the humanizer rules (github.com/blader/humanizer, v4.0.0), keeping every figure and claim; the page styling is black and white, and the screenshots are shown in grayscale. Stale notes were corrected: DDR status, the screenshot list (all 22 now included with one-line captions), the matrix column headings, and the members' names and roll numbers. The text is 6 pages (limit 10); screenshots follow and are not counted. Source: docs/submission/report/report.html; the PDF was printed from it with headless Chrome. The report is still approved by Abdullah Adnan only.

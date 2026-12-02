@@ -19,7 +19,7 @@ Each needs a one-line caption. Capture only real results; store under `docs/evid
 | ui-discover.png        | Discover results (live run, 2026-12-02: 2 ideas, both INSUFFICIENT EVIDENCE)                                              | P07.03 | yes           |
 | ui-card.png            | Verdict card                                                                                                              | P05.04 | yes           |
 | ui-challenge.png       | Challenge                                                                                                                 | P05.04 | yes           |
-| ui-v2.png              | What-if version 2                                                                                                         | P05.04 | no            |
+| ui-v2.png              | What-if version 2 (live: 10 to 20 hours per week moved PIVOT 69 to GO 70)                                                                                                         | P05.04 | yes           |
 | ui-insufficient.png    | INSUFFICIENT EVIDENCE                                                                                                     | P05.04 | yes           |
 | trace.png              | A trace                                                                                                                   | P05.05 | yes           |
 | dashboard.png          | Dashboard                                                                                                                 | P08.02 | yes           |

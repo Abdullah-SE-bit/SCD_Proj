@@ -264,3 +264,6 @@ merge-conflict.png and actions-green.png are the members' own captures. Demo PR 
 
 ## actions-fail and pr-required-checks screenshots
 All GitHub-page screenshots are in (protected-main, pr-required-checks, merge-conflict, actions-green, actions-fail), taken by the members. Report approved by Abdullah Adnan in chat on 2026-12-02 (issue 195 closed); Asad's approval is his own. Only ui-v2 was still open.
+
+## ui-v2 screenshot
+ui-v2.png captured from a real run. Screenshot register is now complete. The port-forward on 8080 and the test account on the local cluster are still there.

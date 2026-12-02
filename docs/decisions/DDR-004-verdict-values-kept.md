@@ -1,7 +1,7 @@
 Title: The starting verdict values are kept after tuning
 
-Status: Proposed by Claude Code in P09.02. Accepted by Abdullah Adnan (account Abdullah-SE-bit) in chat on 2026-12-02;
-awaiting Asad Ahmad (account Demidoga).
+Status: Proposed by Claude Code in P09.02. Accepted by Abdullah Adnan and, in chat to his session, Asad Ahmad,
+2026-12-02.
 
 Context: TUN-004 asks to tune T_go, T_no, the floor and the weights on the human labels and to report GO on a human
 NO-GO separately; TUN-005 asks for the final values in the ConfigMap, both matrices, and no overfitting. The data are

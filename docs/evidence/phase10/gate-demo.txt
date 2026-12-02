@@ -1,7 +1,7 @@
 P10 gate record (2026-12-02)
 
 Acceptance (ImplementationPlan, P10): "Rollout, rollback, NetworkPolicy test, report and screenshots."
-Status recorded: in_review, not done. P10.03 and P10.04 are in_review and the gate claim refuses (blocked by both).
+No P10 status file is recorded: task-policy refuses P10 (in_review or done) while P10.03 and P10.04 are in_review, and the claim refuses too.
 
 What exists on dev
 - Rollout, rollback and NetworkPolicy test: text captures in P10.01-rollout-rollback.txt and P10.01-netpol.txt; rendered,

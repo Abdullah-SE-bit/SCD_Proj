@@ -359,9 +359,9 @@
    "depends_on": [],
    "status": "implemented",
    "evidence": [
-     "tests/integration/test_challenge_and_approval.py",
-     "docs/evidence/screenshots/ui-challenge.png"
-    ]
+    "tests/integration/test_challenge_and_approval.py",
+    "docs/evidence/screenshots/ui-challenge.png"
+   ]
   },
   {
    "id": "USR-009",
@@ -694,8 +694,8 @@
    "depends_on": [],
    "status": "implemented",
    "evidence": [
-     "docs/evidence/screenshots/trace.png"
-    ]
+    "docs/evidence/screenshots/trace.png"
+   ]
   },
   {
    "id": "VAL-006",
@@ -880,8 +880,8 @@
    "depends_on": [],
    "status": "implemented",
    "evidence": [
-     "services/orchestrator/test_orchestrator_machine.py"
-    ]
+    "services/orchestrator/test_orchestrator_machine.py"
+   ]
   },
   {
    "id": "M03-002",
@@ -1617,8 +1617,8 @@
    "depends_on": [],
    "status": "implemented",
    "evidence": [
-     "tests/security/test_critic_guards.py"
-    ]
+    "tests/security/test_critic_guards.py"
+   ]
   },
   {
    "id": "M12-004",
@@ -1670,9 +1670,9 @@
    "depends_on": [],
    "status": "implemented",
    "evidence": [
-     "services/orchestrator/test_orchestrator_budget.py",
-     "services/tools/test_tools_llm.py"
-    ]
+    "services/orchestrator/test_orchestrator_budget.py",
+    "services/tools/test_tools_llm.py"
+   ]
   },
   {
    "id": "M13-003",
@@ -2366,7 +2366,7 @@
    "depends_on": [
     "LOG-002"
    ],
-   "status": "in_progress",
+   "status": "implemented",
    "evidence": [
     "docs/submission/ContributionTable.md"
    ]
@@ -2918,8 +2918,8 @@
    "depends_on": [],
    "status": "implemented",
    "evidence": [
-     ".env.example"
-    ]
+    ".env.example"
+   ]
   },
   {
    "id": "SET-004",
@@ -3317,8 +3317,8 @@
    "depends_on": [],
    "status": "implemented",
    "evidence": [
-     "tests/unit/test_trace_wiring.py"
-    ]
+    "tests/unit/test_trace_wiring.py"
+   ]
   },
   {
    "id": "OPS-002",
@@ -3334,8 +3334,8 @@
    "depends_on": [],
    "status": "implemented",
    "evidence": [
-     "docs/evidence/phase8/gate-replay.txt"
-    ]
+    "docs/evidence/phase8/gate-replay.txt"
+   ]
   },
   {
    "id": "OPS-003",
@@ -3351,10 +3351,10 @@
    "depends_on": [],
    "status": "implemented",
    "evidence": [
-     "services/orchestrator/test_orchestrator_budget.py",
-     "services/orchestrator/test_orchestrator_tokens.py",
-     "services/tools/test_tools_llm.py"
-    ]
+    "services/orchestrator/test_orchestrator_budget.py",
+    "services/orchestrator/test_orchestrator_tokens.py",
+    "services/tools/test_tools_llm.py"
+   ]
   },
   {
    "id": "OPS-004",

@@ -1,7 +1,7 @@
 P10 gate record (2026-12-02)
 
 Acceptance (ImplementationPlan, P10): "Rollout, rollback, NetworkPolicy test, report and screenshots."
-No P10 status file is recorded: task-policy refuses P10 (in_review or done) while P10.03 and P10.04 are in_review, and the claim refuses too.
+Recorded done after P10.03 was recorded done (PR 323) and P10.04 was done: the claim and task-policy accept it now.
 
 What exists on dev
 - Rollout, rollback and NetworkPolicy test: text captures in P10.01-rollout-rollback.txt and P10.01-netpol.txt; rendered,
@@ -31,3 +31,12 @@ Final requirements pass (this PR): nine requirements moved from in_progress to i
 OPS-001, OPS-002, OPS-003, M13-002, M03-001, M12-003, USR-008, VAL-005, SET-003.
 Left in_progress on purpose: GEN-001 (the harness unit test needs the first registry entry without evidence), FT-001, OPS-004, JNK-001, CIC-001, K8S-005, K8S-007, K8S-008, K8S-009, GEN-006, SET-004,
 M02-001, USR-001, USR-005, and those with reservations (USR-004, SCR-010, M01-001, ARC-006, DBS-003, TUN-005).
+
+Update (later on 2026-12-02)
+- All 22 screenshot rows are captured (rendered images for pods, rollout and rollback, load test, NetworkPolicy test,
+  retrieval and fine-tuning comparison; the five GitHub screens were taken by the members).
+- Fresh start of the README: run on a second kind cluster (docs/evidence/phase10/P10.03c-fresh-start.txt); two README
+  gaps found and corrected. Not run: ingestion on that cluster, another machine. SET-004 stays in_progress.
+- DDR-004 accepted by Abdullah Adnan and Asad Ahmad (the latter in chat to the Claude session under his account).
+- The report is approved by Abdullah Adnan only; final export and GCR submission stay with the members.
+- Still human-only: GCR submission, the dev to main approval, final PDF export.

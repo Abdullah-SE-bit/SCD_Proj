@@ -882,7 +882,7 @@ Two branches edit the same lines; resolve in a PR.
 
 10-page report, evidence register, 3+ DDRs, security pass.
 
-- Module M14; owner `Demidoga`; reviewer `Abdullah-SE-bit`; complexity L; status not done
+- Module M14; owner `Demidoga`; reviewer `Abdullah-SE-bit`; complexity L; status done
 - Depends on: P10.01, P10.02
 - Requirements: SUB-001, SUB-002, SUB-003, SUB-004, SUB-007, SUB-008, SUB-009, DDR-001, CIC-004, SEC-002, SET-003
 - File scope: `docs/**`, `README.md`
@@ -898,7 +898,7 @@ Two branches edit the same lines; resolve in a PR.
 
 Truthful table, signatures, both can explain system.
 
-- Module M14; owner `Abdullah-SE-bit`; reviewer `Demidoga`; complexity S; status not done
+- Module M14; owner `Abdullah-SE-bit`; reviewer `Demidoga`; complexity S; status done
 - Depends on: P10.03
 - Requirements: SUB-010, LOG-002, COL-001, COL-002, COL-003, SUB-002
 - File scope: `docs/**`
@@ -914,7 +914,7 @@ Truthful table, signatures, both can explain system.
 
 Submission verified.
 
-- Module M14; owner `Demidoga`; reviewer `Abdullah-SE-bit`; complexity S; status not done
+- Module M14; owner `Demidoga`; reviewer `Abdullah-SE-bit`; complexity S; status done
 - Depends on: P09, P10.01, P10.02, P10.03, P10.04
 - Requirements: SUB-001, GEN-004, GEN-005
 - File scope: `docs/**`, `harness/task-registry/status/**`

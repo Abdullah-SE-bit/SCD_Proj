@@ -1,6 +1,13 @@
 # Handoff: secondary (Demidoga)
 
-## Current: P10.03 checked, stays in_review (2026-12-02)
+## Current: P10.03 recorded done (2026-12-02)
+- Asad Ahmad (account owner) accepted DDR-004 and the remaining limits in chat: the fresh start was run on a second
+  cluster only (no ingestion, not another machine) and the report is approved by Abdullah alone.
+- README start steps corrected from [P10.03c](../evidence/phase10/P10.03c-fresh-start.txt) (model import, smoke-test
+  expectation) and the status table refreshed. SET-004 stays in_progress.
+- Next: claim and record the P10 gate once this merges.
+
+## Earlier: P10.03 checked, stays in_review (2026-12-02)
 - SubmissionChecklist rows checked against dev. Rows without full evidence: 10 (README fresh-machine start: not run; the
   smoke test passed on the live cluster) and 14 (DDR-004 awaits both members' review). Report approved by Abdullah only.
 - All screenshot rows are captured (PRs 315, 318, 320). P10.03 therefore stays in_review and the P10 gate is not claimed.

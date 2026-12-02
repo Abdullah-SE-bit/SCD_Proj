@@ -1,0 +1,61 @@
+P10.03c fresh-start check of the README (SET-004), 2026-12-02
+
+What was done: `git clone` of the repository (branch dev, a8414d4) into an empty folder, then the README's "Start it on
+Kubernetes" steps in order, on the same laptop (Windows, Git Bash, Docker Desktop 8 GB). One deviation: a second kind
+cluster named `fresh` was used so that the working cluster `idea-validator` (model, database, 2,662 cards) was only
+paused, not touched; the scripts take the name as their last argument. The working cluster was restarted afterwards and
+the test cluster deleted. Logs below are the scripts' own output, lightly trimmed.
+
+Result by step
+1. sh scripts/cluster_up.sh fresh      PASSED (kind + Calico + metrics-server; about 5 minutes).
+2. sh scripts/deploy.sh fresh          FAILED the first time: builds and loads 16 images and applies the manifests, then
+                                       "error: timed out waiting for the condition" on model-server, because the model file
+                                       is not in git and the root README does not say it must be imported first (only
+                                       k8s/README.md does). Postgres, Qdrant and llama.cpp images were still being pulled.
+3. sh k8s/import_model.sh <gguf> fresh PASSED (model file taken from the training run; the script checks its SHA-256).
+   sh scripts/deploy.sh fresh          PASSED on the second run (safe to repeat).
+4. sh scripts/smoke_test.sh fresh      FAILED at "knowledge base search": HTTP 503, kb log "card store: DatabaseError".
+                                       Before it: "UI to gateway through the ingress answers" and "register, log in,
+                                       profile, history and cache metrics through the ingress" both passed.
+                                       Cause: the card tables are created by the ingestion job, which has not run on a new
+                                       cluster; the README says the knowledge base is empty at first but lists the smoke
+                                       test before any data is loaded.
+Not run: the ingestion and scout jobs on the fresh cluster (they need the keys in .env and take hours), a Validate or
+Discover run on the fresh cluster, and a check on a different machine or operating system.
+
+Conclusion: the README steps work up to the ingress and login on a fresh cluster once the model is imported; without the
+model import and the ingestion jobs the stated sequence does not end in a passing smoke test. The README correction (model import step, smoke-test expectation)
+is proposed to the owner of P10.03, because README.md is outside P10.04's file scope.
+
+--- output of step 2 (first run, last lines) ---
+deployment "critic" successfully rolled out
+deployment "gateway" successfully rolled out
+deployment "ideation" successfully rolled out
+deployment "kb" successfully rolled out
+Waiting for deployment "model-server" rollout to finish: 0 of 1 updated replicas are available...
+error: timed out waiting for the condition
+deploy exit 1
+2026-12-02T05:52:36Z
+
+--- output of step 3 ---
+Waiting for deployment "model-server" rollout to finish: 1 old replicas are pending termination...
+deployment "model-server" successfully rolled out
+import exit 0
+2026-12-02T05:59:15Z
+
+--- output of step 4 (second run) ---
+deployment "traefik" successfully rolled out
+deployed a8414d4. Open the app with: kubectl -n ingress port-forward svc/traefik 8080:80
+deploy2 exit 0
+
+--- output of step 5 ---
+OK: every workload is ready
+OK: 14 services answer /health and /ready
+OK: postgres, redis and qdrant answer
+OK: ingress serves the UI
+OK: UI to gateway through the ingress answers
+OK: register, log in, profile, history and cache metrics through the ingress
+urllib.error.HTTPError: HTTP Error 503: Service Unavailable
+command terminated with exit code 1
+FAIL: knowledge base search
+smoke exit 1

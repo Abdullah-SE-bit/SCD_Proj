@@ -248,3 +248,13 @@ P10.04 in_review: ContributionTable.md (155 vs 145 commits, 52/48 not the planne
 
 ## Rendered captures for the screenshot register
 Screenshot register: pods, rollout-rollback, netpol, load test, retrieval, ft-compare are rendered images (labelled as renderings). Still missing real screen grabs: protected-main, pr-required-checks, merge-conflict, actions-green/fail (GitHub login), ui-discover (token cap), ui-v2.
+
+## Roll numbers in the contribution table
+ContributionTable.md now has both roll numbers. Still blank and the members' own: hours and both signatures (SUB-010 stays in_progress, P10.04 stays in_review).
+
+## P10.04 done: table signed by the members
+P10.04 done. Contribution table carries roll numbers, hours and signatures entered by the members (not AI). SUB-010 implemented. The P10 gate (issue 202) can now be claimed once P10.03 is done.
+
+## ui-discover screenshot
+ui-discover.png captured from a real run on the cluster. Still without an image: ui-v2 and the GitHub-login pages (protected-main, pr-required-checks, merge-conflict, actions-green/fail). Docker Desktop and the kind node had stopped after a restart and were started again.
+The members added protected-main.png themselves (their own capture); it is in this PR with their register edit.

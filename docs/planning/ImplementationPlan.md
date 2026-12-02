@@ -914,7 +914,7 @@ Truthful table, signatures, both can explain system.
 
 Submission verified.
 
-- Module M14; owner `Demidoga`; reviewer `Abdullah-SE-bit`; complexity S; status not done
+- Module M14; owner `Demidoga`; reviewer `Abdullah-SE-bit`; complexity S; status done
 - Depends on: P09, P10.01, P10.02, P10.03, P10.04
 - Requirements: SUB-001, GEN-004, GEN-005
 - File scope: `docs/**`, `harness/task-registry/status/**`

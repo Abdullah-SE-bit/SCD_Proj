@@ -24,7 +24,7 @@ Generated. Source requirement → module → phase → task → test → evidenc
 | USR-005 | Description p2 | M3 | P05 | P05.02 | e2e | none yet | in_progress |
 | USR-006 | Description p2 | M1 | P05 | P05.04 | component | services/ui/src/VerdictCard.test.tsx, tests/e2e/test_e2e_validate.py, docs/evidence/phase5/P05.04-live.txt, docs/evidence/phase5/P05.04-card-fixture.png, docs/evidence/phase5/P05.04-merged.txt | implemented |
 | USR-007 | Description p2 | M11 | P05 | P05.04 | e2e | services/ui/src/App.test.tsx, tests/e2e/test_e2e_validate.py, docs/evidence/phase5/P05.04-live.txt | implemented |
-| USR-008 | Description p2 | M12 | P05 | P05.03 | e2e | none yet | in_progress |
+| USR-008 | Description p2 | M12 | P05 | P05.03 | e2e | tests/integration/test_challenge_and_approval.py, docs/evidence/screenshots/ui-challenge.png | implemented |
 | USR-009 | Description p2 | M2 | P02 | P02.03 | e2e | services/profile/test_profile_history.py, services/profile/test_profile_compare.py, services/gateway/test_gateway_history.py | implemented |
 | USR-010 | Description p2 | M1 | P05 | P05.04 | e2e | services/ui/src/VerdictCard.test.tsx, tests/e2e/test_e2e_validate.py | implemented |
 | USR-011 | Description p2 | M11 | P03, P07 | P03.02, P07 | test | services/verdict/test_verdict_suggest.py | implemented |
@@ -43,7 +43,7 @@ Generated. Source requirement → module → phase → task → test → evidenc
 | VAL-002 | Description p3 | M3 | P05 | P05.02 | test | services/orchestrator/scd_orchestrator/evidence.py, services/orchestrator/test_orchestrator_evidence.py | implemented |
 | VAL-003 | Description p3 | M9 | P05 | P05.01 | test | docs/evidence/phase5/scorers.txt, services/validators/test_validators.py, docs/evidence/phase5/P05.01-live.txt | implemented |
 | VAL-004 | Description p3 | M7 | P05 | P05.01 | unit | docs/evidence/phase5/scorers.txt, services/validators/test_validators.py, docs/evidence/phase5/P05.01-live.txt | implemented |
-| VAL-005 | Description p3 | M3 | P05 | P05.02 | test | none yet | in_progress |
+| VAL-005 | Description p3 | M3 | P05 | P05.02 | test | docs/evidence/screenshots/trace.png | implemented |
 | VAL-006 | Description p3 | M11 | P05 | P05.02, P05 | test | services/orchestrator/scd_orchestrator/steps.py, services/orchestrator/test_orchestrator_validate.py | implemented |
 | M01-001 | Description p3 | M1 | P02 | P02.04 | e2e | none yet | in_progress |
 | M01-002 | Description p3 | M1 | P01 | P01.03 | test | docs/evidence/phase1/ui-runtime-api.txt, services/ui/nginx/default.conf.template | implemented |
@@ -54,7 +54,7 @@ Generated. Source requirement → module → phase → task → test → evidenc
 | M02-003 | Description p3 | M2 | P02 | P02.03 | unit | services/profile/test_profile_cache.py | implemented |
 | M02-004 | Description p3 | M2 | P02 | P02.03 | test | services/profile/test_profile_cache.py, services/gateway/test_gateway_history.py | implemented |
 | M02-005 | Description p3 | M2 | P02 | P02.01 | inspection | none yet | in_progress |
-| M03-001 | Description p3 | M3 | P05 | P05.02 | unit | none yet | in_progress |
+| M03-001 | Description p3 | M3 | P05 | P05.02 | unit | services/orchestrator/test_orchestrator_machine.py | implemented |
 | M03-002 | Description p3 | M3 | P05 | P05.02 | test | services/orchestrator/scd_orchestrator/clients.py, services/orchestrator/test_orchestrator_scorers.py | implemented |
 | M03-003 | Description p3 | M3 | P05 | P05.02 | test | services/orchestrator/scd_orchestrator/flow.py, services/orchestrator/test_orchestrator_approval.py | implemented |
 | M03-004 | Description p3 | M3 | P05 | P05.02 | test | services/orchestrator/scd_orchestrator/flow.py, services/orchestrator/test_orchestrator_validate.py | implemented |
@@ -94,10 +94,10 @@ Generated. Source requirement → module → phase → task → test → evidenc
 | M11-004 | Description p4 | M11 | P03 | P03.02 | ci | services/verdict/test_verdict_sensitivity.py, services/verdict/test_verdict_suggest.py, services/verdict/test_verdict_challenge.py, tests/unit/test_verdict_whatif.py | implemented |
 | M12-001 | Description p4 | M12 | P05 | P05.03 | test | services/critic/scd_critic/claims.py, services/critic/test_critic_check.py | implemented |
 | M12-002 | Description p4 | M12 | P05 | P05.03 | security-test | services/critic/scd_critic/guard.py, tests/security/test_critic_guards.py | implemented |
-| M12-003 | Description p4 | M12 | P05 | P05.03 | security-test | none yet | in_progress |
+| M12-003 | Description p4 | M12 | P05 | P05.03 | security-test | tests/security/test_critic_guards.py | implemented |
 | M12-004 | Description p4 | M12 | P05 | P05.03 | test | services/orchestrator/scd_orchestrator/flow.py, tests/integration/test_challenge_and_approval.py | implemented |
 | M13-001 | Description p4 | M13 | P05 | P05.05 | test | services/agentops/test_agentops_trace.py, docs/evidence/phase5/replay.txt | implemented |
-| M13-002 | Description p4 | M13 | P05 | P05.06 | test | none yet | in_progress |
+| M13-002 | Description p4 | M13 | P05 | P05.06 | test | services/orchestrator/test_orchestrator_budget.py, services/tools/test_tools_llm.py | implemented |
 | M13-003 | Description p4 | M13 | P05 | P05.06 | test | services/agentops/test_agentops_registry.py, config/registry.json | implemented |
 | M13-004 | Description p4 | M13 | P08 | P08.02 | eval | docs/evidence/phase8/P08.02-live-run.txt, jobs/evaluation/test_evaluation.py, docs/evidence/phase8/P08.02-full-evaluation.txt, docs/evidence/phase8/P08.02-full-evaluation-report.json | implemented |
 | M13-005 | Description p4 | M13 | P08 | P08.02 | test | docs/evidence/phase8/P08.02-live-run.txt, jobs/evaluation/test_evaluation.py, docs/evidence/phase8/P08.02-full-evaluation.txt | implemented |
@@ -170,7 +170,7 @@ Generated. Source requirement → module → phase → task → test → evidenc
 | GIT-004 | Guide p3 | M14 | P10 | P10.02 | evidence | none yet | unimplemented |
 | SET-001 | Guide p3 | M14 | P01 | P01.01 | infra-test | docs/evidence/phase1/netpol-test.txt | implemented |
 | SET-002 | Guide p3 | M14 | P01 | P01.04 | demo | docker-compose.yml, docs/evidence/phase1/compose-check.txt | implemented |
-| SET-003 | Guide p3 | M14 | P00, P10 | P00.05, P10.03 | ci | none yet | in_progress |
+| SET-003 | Guide p3 | M14 | P00, P10 | P00.05, P10.03 | ci | .env.example | implemented |
 | SET-004 | Guide p3 | M14 | P01 | P01.04 | demo | none yet | in_progress |
 | DKR-001 | Guide p3 | M14 | P01 | P01.02 | ci | tests/unit/test_images.py, docs/evidence/P01.02-probes.txt | implemented |
 | DKR-002 | Guide p3 | M14 | P01 | P01.02 | ci | none yet | in_progress |
@@ -192,9 +192,9 @@ Generated. Source requirement → module → phase → task → test → evidenc
 | FT-009 | Guide p4 | M10t | P06 | P06.04 | eval | docs/evidence/phase6/P06.04-comparison.txt, eval/scoring/results/comparison.json, jobs/evaluation/test_compare.py | implemented |
 | FT-010 | Guide p4 | M10t | P06 | P06.04 | inspection | eval/scoring/README.md | implemented |
 | FT-011 | Guide p4 | M10t | P06 | P06.02 | inspection | eval/scoring/README.md | implemented |
-| OPS-001 | Guide p4 | M13 | P05 | P05.05 | test | none yet | in_progress |
-| OPS-002 | Guide p4 | M13 | P05 | P05.05 | test | none yet | in_progress |
-| OPS-003 | Guide p4 | M13 | P05 | P05.06 | test | none yet | in_progress |
+| OPS-001 | Guide p4 | M13 | P05 | P05.05 | test | tests/unit/test_trace_wiring.py | implemented |
+| OPS-002 | Guide p4 | M13 | P05 | P05.05 | test | docs/evidence/phase8/gate-replay.txt | implemented |
+| OPS-003 | Guide p4 | M13 | P05 | P05.06 | test | services/orchestrator/test_orchestrator_budget.py, services/orchestrator/test_orchestrator_tokens.py, services/tools/test_tools_llm.py | implemented |
 | OPS-004 | Guide p5 | M13 | P05 | P05.06 | ci | none yet | in_progress |
 | OPS-005 | Guide p5 | M13 | P08, P09 | P08.02, P09 | eval | docs/evidence/phase8/P08.02-live-run.txt, jobs/evaluation/test_evaluation.py, docs/evidence/phase8/P08.02-full-evaluation.txt, docs/evidence/phase8/P08.02-full-evaluation-report.json | implemented |
 | OPS-006 | Guide p5 | M13 | P08 | P08.02 | demo | docs/evidence/phase8/P08.02-live-run.txt, Jenkinsfile, docs/evidence/phase8/P08.02-full-evaluation.txt, docs/evidence/phase8/P08.02-nightly-run.txt | implemented |

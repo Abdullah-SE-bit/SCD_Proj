@@ -1,6 +1,13 @@
 # Handoff: secondary (Demidoga)
 
-## Current: P10.03 stale rows and READMEs fixed (2026-12-02)
+## Current: P10 gate evidence (no status file) (2026-12-02)
+- [Gate record](../evidence/phase10/gate-demo.txt): what exists, the open human items (signatures, roll numbers, hours,
+  reviews, login-only screenshots, GCR submission, main approval) and the final requirements pass (nine requirements
+  implemented).
+- Not done: gate claim is refused while P10.03 and P10.04 are in_review, so no status file is recorded for P10 (task-policy refuses it as well).
+- ui-discover and ui-v2 are not captured (token cap resets 00:00 UTC).
+
+## Earlier: P10.03 stale rows and READMEs fixed (2026-12-02)
 - SubmissionChecklist rows 2 to 10 now state what is on dev (Dockerfiles, workflow, Jenkinsfile, manifests, fine-tuning,
   rubrics, evaluation sets); row 10 says the start commands have not been run on a fresh machine.
 - The stale statements in the root README and the READMEs of profile, kb, gateway, ingestion, config and eval were

@@ -1,0 +1,33 @@
+P10 gate record (2026-12-02)
+
+Acceptance (ImplementationPlan, P10): "Rollout, rollback, NetworkPolicy test, report and screenshots."
+No P10 status file is recorded: task-policy refuses P10 (in_review or done) while P10.03 and P10.04 are in_review, and the claim refuses too.
+
+What exists on dev
+- Rollout, rollback and NetworkPolicy test: text captures in P10.01-rollout-rollback.txt and P10.01-netpol.txt; rendered,
+  captioned images (not screen grabs) in docs/evidence/screenshots, added in PR 310.
+- Measured limits, autoscaler and load test: P10.01-usage.txt, P10.01-load-test.txt (51,704 requests, gateway 1 to 4),
+  k8s/README.md "Resources, autoscaling and load test".
+- Merge conflict exercise: PR 305 and PR 306; GitHub's reported state of the conflicted PR is in P10.02a-conflict.txt.
+- Report: draft PDF docs/submission/report/Report-draft.pdf (5 pages of text, limit 10, screenshots after).
+- Decision records: DDR-001 to DDR-004. Contribution table and viva notes: PR 309.
+
+Open items that only the humans can close
+- Both members' signatures on the contribution table, roll numbers and hours (P10.04 stays in_review until signed).
+- Both members' review of the report draft and of DDR-004.
+- Screenshots that need a signed-in GitHub session: protected-main, pr-required-checks, merge-conflict, actions-green,
+  actions-fail.
+- Submission through GCR.
+- Approval of the dev to main promotion by the other account's owner.
+
+Open items that are measurements or captures, not human-only
+- ui-discover: not captured; the daily hosted-token cap (600,000) was at 550,303 on 2026-12-01 and resets at 00:00 UTC.
+- ui-v2: a version 3 exists in the app but its run was cut short by a redeploy and was never judged.
+- Fresh-machine start (SET-004): the README commands have not been run on a new machine.
+- Stale READMEs outside docs/**: root README status, profile, kb, gateway, ingestion, config, eval, tests/*; the checked
+  rewordings are in the primary's shared notes folder.
+
+Final requirements pass (this PR): nine requirements moved from in_progress to implemented, each with files that exist:
+OPS-001, OPS-002, OPS-003, M13-002, M03-001, M12-003, USR-008, VAL-005, SET-003.
+Left in_progress on purpose: GEN-001 (the harness unit test needs the first registry entry without evidence), FT-001, OPS-004, JNK-001, CIC-001, K8S-005, K8S-007, K8S-008, K8S-009, GEN-006, SET-004,
+M02-001, USR-001, USR-005, and those with reservations (USR-004, SCR-010, M01-001, ARC-006, DBS-003, TUN-005).
